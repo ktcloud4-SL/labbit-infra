@@ -1,0 +1,7 @@
+{
+  "command": "addNicToVirtualMachine",
+  "parameters": {
+    "networkid": "<NETWORK_ID>",
+    "virtualmachineid": "<VM_ID>"
+  }
+}

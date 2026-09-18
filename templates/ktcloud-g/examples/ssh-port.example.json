@@ -1,0 +1,13 @@
+{
+  "command": "createPortForwardingRule",
+  "parameters": {
+    "ipaddressid": "<PUBLIC_IP_RESOURCE_ID>",
+    "virtualmachineid": "<VM_ID>",
+    "publicport": 2222,
+    "privateport": 22,
+    "protocol": "tcp",
+    "cidrlist": [
+      "<ADMIN_PUBLIC_IP>/32"
+    ]
+  }
+}
