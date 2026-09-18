@@ -1,8 +1,10 @@
 # kt cloud 1차 환경 — 자동화 범위와 도구 경계
 
-**팀 공유용 제안 · 2026-09-18 · 실계정 API 미검증**
+**팀 공유용 범위 제안 · 2026-09-18 · 실제 API Key 호출 테스트 성공 기록 있음**
 
-이 문서는 1차 kt cloud 테스트환경에서 무엇을 어떤 도구로 수행할지 제안합니다. 기존 역할 분담·확정 설계를 대체하지 않습니다. 정책·역할·우선순위 합의는 Confluence, 코드·실행 명령·테스트는 이 저장소, 담당자·진행 상태는 Jira에서 관리합니다.
+경훈이 실제 API Key로 코드 테스트를 진행했고 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 성공을 기록했습니다. 구체 API명·Zone·VM/네트워크 생성·접속·삭제의 작업별 범위는 [검증 기록](../templates/ktcloud-g/TEST_RESULTS.md)을 따릅니다. 전체 API를 검증했다고 확대하지 않습니다.
+
+이 문서는 1차 kt cloud 테스트환경에서 무엇을 어떤 도구로 수행할지 제안합니다. 기존 역할 분담·확정 설계를 대체하지 않습니다. 정책·역할·우선순위 합의는 Confluence, 코드·실행 명령·테스트는 이 저장소, 담당자·진행 상태는 Jira에서 관리합니다. 구체적인 팀 실행 절차는 [GUI/Python 선택과 프로비저닝 가이드](ktcloud-team-workflow.md)를 참고합니다.
 
 ## 1. 목적과 경계
 
@@ -15,16 +17,18 @@
 | 계층 | 사용할 수단 | 수행할 일 | 포함하지 않을 일 |
 |---|---|---|---|
 | 계정·사용 준비 | 콘솔/계정 관리자 | API Key 준비, Zone·권한·상품·비용 확인 | 모든 계정/행정 절차가 API로 지원된다고 단정하지 않음 |
-| kt cloud 기반 자원 | Python Open API, 검증 전에는 콘솔 병행 | VM, 사설망, NIC, 공인 IP, 포트포워딩; 디스크·방화벽 추가 자동화는 후속 | OS 설정, Kubernetes 앱 배포, 자체 Terraform 엔진 개발 |
+| kt cloud 기반 자원 | Python Open API + 콘솔 병행 | VM, 사설망, NIC, 공인 IP, 포트포워딩; 디스크·방화벽 추가 자동화는 후속 | OS 설정, Kubernetes 앱 배포, 자체 Terraform 엔진 개발 |
 | VM 최초 부팅 | cloud-init/user-data 선택 | 최초 SSH/관리 접근·최소 bootstrap | 지속적인 구성관리 전체; 이번 템플릿에는 user-data 미포함 |
 | VM 내부 구성 | Ansible | OS 네트워크·라우팅, SSH/방화벽, 디스크 마운트, containerd·Kubernetes 설치 | kt cloud의 포트포워딩을 OS 방화벽과 혼동하지 않음 |
 | Kubernetes 컴포넌트·앱 | Helm + Argo CD | 앱·관측·정책의 선언적 배포와 환경별 values | 같은 리소스를 Terraform/Python으로 동시에 변경하지 않음 |
 | CI·이미지 | 기존 GitHub Actions + Registry 구성 | 빌드·테스트·이미지 스캔·버전 식별 | Registry를 이번 문서만으로 교체/확정하지 않음 |
 | AWS 최종 환경 | Terraform AWS Provider + 기존 공통 배포 정의 | AWS VPC/EKS/IAM/RDS/LB 등, AWS 전용 연동 검증 | kt cloud 호환성 시험으로 AWS 검증을 대체하지 않음 |
 
+초기에는 GUI로 상품·설정과 현재 자원을 확인하고, 검증된 반복 작업부터 Python으로 수행합니다. 기존 자원을 코드화 목적으로 삭제·재생성하지 않습니다. 코드 미구현 작업과 정리는 콘솔로 처리하되 실제 변경·반납 결과를 기록합니다. 이는 현재 템플릿의 범위에 따른 선택이며 해당 기능이 GUI 전용이라는 뜻이 아닙니다.
+
 Ansible은 파일·서비스 설정의 반복 적용을 책임지고, cloud-init은 최초 준비에 제한하는 안입니다. 같은 설정을 두 도구에서 서로 덮어쓰지 않습니다. Ansible 플레이북·Helm 구성은 이번 코드 제출에 포함되지 않았습니다.
 
-Terraform의 kt cloud 전용 Provider 지원과 generic CloudStack Provider 호환은 검증되지 않았습니다. 따라서 **불가능하다고 단정하지도, 가능하다고 전제하지도 않고** 1차 환경에서는 공식 @G Open API 기반 예제를 검토합니다.
+Terraform의 kt cloud 전용 Provider 지원과 generic CloudStack Provider 호환은 검증되지 않았습니다. 따라서 **불가능하다고 단정하지도, 가능하다고 전제하지도 않고** 1차 환경에서는 공식 @G Open API 기반 예제를 사용합니다. 현재 구현은 공식 SDK가 아닌 자체 HTTP 클라이언트입니다.
 
 ## 3. API 지원 범위와 이번 코드 구현 범위를 분리
 
@@ -41,7 +45,7 @@ Terraform의 kt cloud 전용 Provider 지원과 generic CloudStack Provider 호�
 
 @G 인증/Endpoint와 요청 필드는 공식 문서 [1][2][3]에 근거합니다. Private Subnet은 임의 CIDR이 아니라 `ipcount`를 요청합니다. 포트포워딩은 기본 설정에서 방화벽 변경도 동반할 수 있으므로 허용 Source CIDR과 기존 규칙을 검토합니다. 실제 VM NIC/OS 경로와 연결 상태는 생성 응답만으로 보장되지 않습니다.
 
-## 4. 먼저 검증할 순서
+## 4. 단계별 검증 순서
 
 1. 실행자·계정·Zone·비용·정리계획을 확인하고 API 인증 정보를 안전하게 준비합니다.
 2. Zone·상품·현재 VM·공인 IP를 조회합니다. 기존 자원 재사용 여부를 먼저 확인합니다.
@@ -81,7 +85,7 @@ AWS에서는 EKS/VPC CNI/IAM, AWS LB/WAF/ACM, EBS CSI/S3 접근, RDS Multi-AZ/Cr
 
 변경 CLI의 기본값은 요청 미리보기이며 `--execute`에서만 실제 요청합니다. 실제 실행은 과금·네트워크 변경이 생길 수 있습니다. API 응답 유실 시 자동 재전송/전체 rollback/삭제를 하지 않습니다. API Key·서명 URL·raw 응답·Terminal 본문·실제 inventory는 Git/로그에 남기지 않습니다.
 
-공식 문서는 계정의 API를 1초당 1건 이하로 호출하도록 안내합니다. 코드 limiter는 클라이언트 하나에만 적용되므로 여러 실행자/CI는 팀 차원에서 직렬화해야 합니다. 실제 계정·Zone에서 인증/생성/접속/삭제는 미검증입니다. 로컬 검증 결과는 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)를 따릅니다.
+공식 문서는 계정의 API를 1초당 1건 이하로 호출하도록 안내합니다. 코드 limiter는 클라이언트 하나에만 적용되므로 여러 실행자/CI는 팀 차원에서 직렬화해야 합니다. 경훈의 실제 API Key 호출 테스트 성공은 PR #1에 기록되어 있습니다. 로컬 모의 테스트와 개별 자원 작업의 실계정 검증 범위는 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)를 따릅니다.
 
 ## 참고 원본
 
@@ -93,4 +97,4 @@ AWS에서는 EKS/VPC CNI/IAM, AWS LB/WAF/ACM, EBS CSI/S3 접근, RDS Multi-AZ/Cr
 
 [4] [Ansible Playbook 소개](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html)
 
-상위 Confluence의 확정 정책 변경은 별도 합의가 필요합니다. 이 문서는 구현 범위 제안이며 팀의 승인이나 실계정 성공을 대신하지 않습니다.
+상위 Confluence의 확정 정책 변경은 별도 합의가 필요합니다. 이 문서는 구현 범위 제안이며 팀의 승인이나 개별 작업의 실계정 성공을 대신하지 않습니다.

@@ -1,6 +1,14 @@
 # kt cloud Platform @G Python 템플릿
 
-**팀 검토용 / 실계정 미검증 / 공식 SDK 아님.** Platform @G(G1/G2)의 `server/v1|v2/client/api` 전용입니다. DX/Platform @D, LB·NAS·WAF 전용 Endpoint에는 그대로 사용하지 않습니다. 이 코드는 Terraform Provider가 아니며 desired-state reconciliation·plan·destroy를 제공하지 않습니다.
+**팀 공유용 / 실제 API Key 호출 테스트 성공 기록 있음 / 공식 SDK 아님.** 경훈이 실제 API Key로 테스트한 성공 기록은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 있습니다. 구체 API명·Zone·자원별 검증 범위는 [TEST_RESULTS.md](TEST_RESULTS.md)에서 구분하며 전체 생성·연결·삭제를 검증했다고 가정하지 않습니다.
+
+Platform @G(G1/G2)의 `server/v1|v2/client/api` 전용입니다. DX/Platform @D, LB·NAS·WAF 전용 Endpoint에는 그대로 사용하지 않습니다. 이 코드는 Terraform Provider가 아니며 desired-state reconciliation·plan·destroy를 제공하지 않습니다.
+
+팀 적용 순서는 [GUI/Python 선택과 팀 실행 가이드](../../docs/ktcloud-team-workflow.md)를 먼저 참고합니다. 기존 자원을 모두 재생성하지 않고, 검증한 작업부터 코드로 수행하며 콘솔은 초기 확인·미구현 작업·정리에 병행합니다.
+
+## SDK와 API
+
+이 템플릿은 공식 SDK 설치 없이 `requests`와 Python 표준 라이브러리로 @G 공식 API를 직접 호출합니다. 과거 공식 기술 블로그의 Toolkit 안내는 과거 배포 이력입니다. 2026-09-18 경훈이 현재 공식 자료실에서 Toolkit 항목을 찾지 못했다고 확인했으며, 최신 다운로드·유지보수 상태는 확인되지 않았습니다. 옛 다운로드 경로를 필수 설치 단계로 안내하지 않습니다. Toolkit 미확인과 Open API 사용 불가 또는 공식 지원 종료는 같은 의미가 아닙니다.
 
 ## 포함 범위
 
@@ -27,7 +35,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -v
 ```
 
-실행 기록은 [TEST_RESULTS.md](TEST_RESULTS.md)를 참고합니다. 테스트 성공은 실계정·상품 호환성을 보장하지 않습니다.
+실행 기록은 [TEST_RESULTS.md](TEST_RESULTS.md)를 참고합니다. 로컬 모의 테스트 성공은 실계정·상품 호환성을 보장하지 않습니다. 실제 API 테스트도 수행한 작업과 환경 범위에서만 유효합니다.
 
 ## Endpoint와 인증 준비
 
@@ -38,7 +46,7 @@ python -m unittest discover -v
 | KOR-Central A/B, Seoul M, KOR-HA | `--api-version v1` |
 | Seoul M2, Enterprise Security, Finance | `--api-version v2` |
 
-아래 명령은 v2 예시입니다. v2가 최신이라서 선택하는 것이 아닙니다.
+아래 명령은 v2 예시입니다. v2가 최신이라서 선택하는 것이 아닙니다. 이미 계정에서 성공시킨 API 버전·Zone을 사용합니다.
 
 인증은 `KT_CLOUD_API_KEY`·`KT_CLOUD_SECRET_KEY` 환경변수에서 읽고, 없으면 화면에 표시하지 않는 입력창에서 받습니다. 키를 코드·명령줄 인자·JSON·Git·채팅에 넣지 않습니다. API Key는 콘솔의 API Key 메뉴에서 준비하고 팀의 승인된 보안 경로로 관리합니다.
 
@@ -119,11 +127,11 @@ python ktcloud_demo.py --api-version v2 job --job-id '<기록한_JOB_ID>'
 - receipt에는 자원 ID·요청 파라미터 등 내부정보가 있습니다. Git 밖의 승인된 저장 위치에 보관합니다. 서명 URL·raw API 응답·디버그 HTTP 로그는 공유하지 않습니다.
 - 삭제는 미구현입니다. 최초 시험 전 콘솔에서의 개별 자원 식별·반납 절차를 준비하고, 종료 후 VM·별도 디스크·공인 IP·규칙·서브넷의 잔존 여부를 확인합니다. 환경 전체 자동 rollback은 하지 않습니다.
 
-`--execute` 안전장치는 이 CLI의 변경 명령에 적용됩니다. 직접 `client.call()`이나 `submit_*()`를 호출하는 사용자 코드는 별도의 실행 승인과 검토가 필요합니다.
+`--execute` 안전장치는 이 CLI의 변경 명령에 적용됩니다. 직접 `client.call()`이나 `submit_*()`를 호출하는 사용자 코드는 별도의 실행 승인과 검토가 필요합니다. JSON을 고쳐 create 명령을 다시 실행하는 것은 기존 자원을 수정하는 동작이 아닙니다. 같은 요청의 재확인에는 기존 receipt/Job을 사용하고, 새 자원을 의도적으로 만드는 승인된 작업에만 새 receipt를 사용합니다.
 
 ## 검증 후 다음 도구에 전달할 것
 
-실제 자원 목록과 사설 IP를 안전한 inventory로 정리한 뒤 Ansible에 전달합니다. 이 예제는 Ansible inventory를 자동으로 생성하지 않습니다. OS 네트워크·SSH·패키지·containerd·Kubernetes는 Ansible 범위, 앱 배포는 Helm/Argo CD 범위로 분리합니다. [팀 범위 문서](../../docs/ktcloud-phase1-scope.md)를 참고합니다.
+실제 자원 목록과 사설 IP를 안전한 inventory로 정리한 뒤 Ansible에 전달합니다. 이 예제는 Ansible inventory를 자동으로 생성하지 않습니다. OS 네트워크·SSH·패키지·containerd·Kubernetes는 Ansible 범위, 앱 배포는 Helm/Argo CD 범위로 분리합니다. [팀 범위 문서](../../docs/ktcloud-phase1-scope.md)와 [팀 실행 가이드](../../docs/ktcloud-team-workflow.md)를 참고합니다.
 
 ## 공식 근거
 
@@ -132,4 +140,4 @@ python ktcloud_demo.py --api-version v2 job --job-id '<기록한_JOB_ID>'
 - [공인 IP·포트포워딩·방화벽 API](https://cloud.kt.com/docs/open-api-guide/g/computing/networking/)
 - [kt cloud 공식 VM 생성 예제(2021, 구 SDK 기반)](https://tech.ktcloud.com/entry/5분이면-따라하는-KT-Cloud-Open-API-활용-팁2)
 
-확인일: 2026-09-18. 실제 지원은 현재 계정·Zone·상품의 응답으로 추가 검증해야 합니다.
+확인일: 2026-09-18. 실제 지원은 현재 계정·Zone·상품의 작업별 응답으로 추가 검증해야 합니다.
