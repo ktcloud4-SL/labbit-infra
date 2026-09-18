@@ -11,7 +11,7 @@ Labbit 플랫폼 인프라·운영 설정 저장소입니다.
 - [Confluence 팀 공유 가이드](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/13402123)
 - 앱 실행 인터페이스의 원본: [rabbit-app/runtime](https://github.com/ktcloud4-SL/rabbit-app/tree/main/runtime)
 
-**현재 상태: 팀 공유 템플릿 / 실제 API Key 호출 테스트 성공 기록 있음 / 공식 SDK 아님.** 최초 템플릿은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)로 main에 병합되었습니다. 경훈이 실제 API Key로 테스트한 성공 기록을 반영합니다. 구체적인 API명·Zone·자원 생성·연결·삭제의 작업별 검증 범위는 아직 기록이 없어 전체 지원을 보장하지 않습니다. 로컬 모의 테스트와 실계정 테스트의 근거는 TEST_RESULTS.md에서 구분합니다. 코드 등록은 팀의 아키텍처 확정이나 전체 환경 구축 완료를 의미하지 않습니다.
+**현재 상태: 팀 공유 템플릿 / 실제 API Key 호출 테스트 성공 기록 있음 / 공식 SDK 아님.** 최초 템플릿은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)로 main에 병합되었습니다. 실제 API Key를 사용한 호출 테스트 성공 기록을 반영합니다. 구체적인 API명·Zone·자원 생성·연결·삭제의 작업별 검증 범위는 아직 기록이 없어 전체 지원을 보장하지 않습니다. 로컬 모의 테스트와 실계정 테스트의 근거는 TEST_RESULTS.md에서 구분합니다. 코드 등록은 팀의 아키텍처 확정이나 전체 환경 구축 완료를 의미하지 않습니다.
 
 ## 관리 경계 제안
 

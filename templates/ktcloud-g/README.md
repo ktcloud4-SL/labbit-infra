@@ -1,6 +1,6 @@
 # kt cloud Platform @G Python 템플릿
 
-**팀 공유용 / 실제 API Key 호출 테스트 성공 기록 있음 / 공식 SDK 아님.** 경훈이 실제 API Key로 테스트한 성공 기록은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 있습니다. 구체 API명·Zone·자원별 검증 범위는 [TEST_RESULTS.md](TEST_RESULTS.md)에서 구분하며 전체 생성·연결·삭제를 검증했다고 가정하지 않습니다.
+**팀 공유용 / 실제 API Key 호출 테스트 성공 기록 있음 / 공식 SDK 아님.** 실제 API Key를 사용한 호출 테스트 성공 기록은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 있습니다. 구체 API명·Zone·자원별 검증 범위는 [TEST_RESULTS.md](TEST_RESULTS.md)에서 구분하며 전체 생성·연결·삭제를 검증했다고 가정하지 않습니다.
 
 Platform @G(G1/G2)의 `server/v1|v2/client/api` 전용입니다. DX/Platform @D, LB·NAS·WAF 전용 Endpoint에는 그대로 사용하지 않습니다. 이 코드는 Terraform Provider가 아니며 desired-state reconciliation·plan·destroy를 제공하지 않습니다.
 
@@ -8,7 +8,7 @@ Platform @G(G1/G2)의 `server/v1|v2/client/api` 전용입니다. DX/Platform @D,
 
 ## SDK와 API
 
-이 템플릿은 공식 SDK 설치 없이 `requests`와 Python 표준 라이브러리로 @G 공식 API를 직접 호출합니다. 과거 공식 기술 블로그의 Toolkit 안내는 과거 배포 이력입니다. 2026-09-18 경훈이 현재 공식 자료실에서 Toolkit 항목을 찾지 못했다고 확인했으며, 최신 다운로드·유지보수 상태는 확인되지 않았습니다. 옛 다운로드 경로를 필수 설치 단계로 안내하지 않습니다. Toolkit 미확인과 Open API 사용 불가 또는 공식 지원 종료는 같은 의미가 아닙니다.
+이 템플릿은 공식 SDK 설치 없이 `requests`와 Python 표준 라이브러리로 @G 공식 API를 직접 호출합니다. 과거 공식 기술 블로그의 Toolkit 안내는 과거 배포 이력입니다. 2026-09-18 공식 자료실 확인 시 Toolkit 항목을 찾지 못했으며, 최신 다운로드·유지보수 상태는 확인되지 않았습니다. 옛 다운로드 경로를 필수 설치 단계로 안내하지 않습니다. Toolkit 미확인과 Open API 사용 불가 또는 공식 지원 종료는 같은 의미가 아닙니다.
 
 ## 포함 범위
 

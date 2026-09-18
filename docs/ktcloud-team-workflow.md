@@ -120,6 +120,6 @@ GUI와 Python이 같은 자원을 동시에 변경하지 않도록 작업을 조
 
 ## 5. 검증 표기
 
-경훈의 실제 API Key 호출 성공은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)과 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)에 반영합니다. API Key로 한 호출이 성공했다는 사실을 VM/네트워크의 전체 생성·수정·삭제 검증으로 확대하지 않습니다. 작업별 증거가 쌓인 범위부터 팀의 표준 실행 절차로 사용합니다.
+실제 API Key를 사용한 호출 테스트 성공은 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)과 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)에 반영합니다. API Key로 한 호출이 성공했다는 사실을 VM/네트워크의 전체 생성·수정·삭제 검증으로 확대하지 않습니다. 작업별 증거가 쌓인 범위부터 팀의 표준 실행 절차로 사용합니다.
 
 참고: [공식 @G 요청·서명·Job·호출 제한](https://cloud.kt.com/docs/open-api-guide/g/guide/how-to-use/), [기존 템플릿 실행 README](../templates/ktcloud-g/README.md), [도구 경계](ktcloud-phase1-scope.md).

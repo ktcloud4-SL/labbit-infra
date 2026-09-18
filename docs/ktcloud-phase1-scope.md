@@ -2,7 +2,7 @@
 
 **팀 공유용 범위 제안 · 2026-09-18 · 실제 API Key 호출 테스트 성공 기록 있음**
 
-경훈이 실제 API Key로 코드 테스트를 진행했고 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 성공을 기록했습니다. 구체 API명·Zone·VM/네트워크 생성·접속·삭제의 작업별 범위는 [검증 기록](../templates/ktcloud-g/TEST_RESULTS.md)을 따릅니다. 전체 API를 검증했다고 확대하지 않습니다.
+실제 API Key를 사용한 호출 테스트에 성공했으며 [PR #1](https://github.com/ktcloud4-SL/labbit-infra/pull/1)에 결과를 기록했습니다. 구체 API명·Zone·VM/네트워크 생성·접속·삭제의 작업별 범위는 [검증 기록](../templates/ktcloud-g/TEST_RESULTS.md)을 따릅니다. 전체 API를 검증했다고 확대하지 않습니다.
 
 이 문서는 1차 kt cloud 테스트환경에서 무엇을 어떤 도구로 수행할지 제안합니다. 기존 역할 분담·확정 설계를 대체하지 않습니다. 정책·역할·우선순위 합의는 Confluence, 코드·실행 명령·테스트는 이 저장소, 담당자·진행 상태는 Jira에서 관리합니다. 구체적인 팀 실행 절차는 [GUI/Python 선택과 프로비저닝 가이드](ktcloud-team-workflow.md)를 참고합니다.
 
@@ -85,7 +85,7 @@ AWS에서는 EKS/VPC CNI/IAM, AWS LB/WAF/ACM, EBS CSI/S3 접근, RDS Multi-AZ/Cr
 
 변경 CLI의 기본값은 요청 미리보기이며 `--execute`에서만 실제 요청합니다. 실제 실행은 과금·네트워크 변경이 생길 수 있습니다. API 응답 유실 시 자동 재전송/전체 rollback/삭제를 하지 않습니다. API Key·서명 URL·raw 응답·Terminal 본문·실제 inventory는 Git/로그에 남기지 않습니다.
 
-공식 문서는 계정의 API를 1초당 1건 이하로 호출하도록 안내합니다. 코드 limiter는 클라이언트 하나에만 적용되므로 여러 실행자/CI는 팀 차원에서 직렬화해야 합니다. 경훈의 실제 API Key 호출 테스트 성공은 PR #1에 기록되어 있습니다. 로컬 모의 테스트와 개별 자원 작업의 실계정 검증 범위는 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)를 따릅니다.
+공식 문서는 계정의 API를 1초당 1건 이하로 호출하도록 안내합니다. 코드 limiter는 클라이언트 하나에만 적용되므로 여러 실행자/CI는 팀 차원에서 직렬화해야 합니다. 실제 API Key를 사용한 호출 테스트 성공은 PR #1에 기록되어 있습니다. 로컬 모의 테스트와 개별 자원 작업의 실계정 검증 범위는 [TEST_RESULTS.md](../templates/ktcloud-g/TEST_RESULTS.md)를 따릅니다.
 
 ## 참고 원본
 
