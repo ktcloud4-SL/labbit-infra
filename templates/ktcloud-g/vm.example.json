@@ -1,7 +1,0 @@
-{
-  "zoneid": "<조회한_ZONE_ID>",
-  "templateid": "<조회한_TEMPLATE_ID>",
-  "serviceofferingid": "<조회한_SERVICE_OFFERING_ID>",
-  "name": "labbit-test-worker-01",
-  "displayname": "labbit-test-worker-01"
-}
