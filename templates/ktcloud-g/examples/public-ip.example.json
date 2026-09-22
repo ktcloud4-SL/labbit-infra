@@ -1,6 +1,0 @@
-{
-  "command": "associateIpAddress",
-  "parameters": {
-    "zoneid": "<ZONE_ID>"
-  }
-}
