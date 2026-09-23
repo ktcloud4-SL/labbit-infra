@@ -2,8 +2,8 @@
 
 Labbit의 **Local Kubernetes 사전환경**과 **AWS 운영 인프라**를 코드와 검증 기록으로 관리하는 저장소입니다.
 
-> 기준일: 2026-09-22  
-> 현재 상태: 저장소 초기화 단계. 인프라 코드와 Runbook은 아직 구현되지 않았으며, 이 README는 Confluence의 현행 설계 기준을 요약합니다.
+> 기준일: 2026-09-23  
+> 현재 상태: 저장소 초기화 완료. Terraform State 격리 원칙에 따른 디렉터리 구조 및 팀 협업 규칙이 반영되었습니다.
 
 ## 저장소 책임
 
@@ -73,29 +73,32 @@ Local 환경은 AWS를 그대로 복제하는 환경이 아닙니다. 공통 Kub
 
 1차 Local 환경은 실제 Multi-AZ, EKS 관리형 제어면, RDS Multi-AZ, ALB/WAF, Karpenter, Cross-Region DR을 입증하지 않습니다. 이러한 항목은 AWS 단계에서 별도 검증합니다.
 
-## 계획 중인 디렉터리 구조
+## 인프라 레포지토리 디렉터리 구조
 
-아래 구조는 구현 시작을 위한 초안이며, 아직 생성된 자산을 의미하지 않습니다.
+아래 구조는 HashiCorp의 'Standard Module Structure' 및 장애 반경(Blast Radius) 격리 원칙에 따라 구성되었습니다.
 
 ```text
 labbit-infra/
-├─ local/
-│  ├─ vm/
-│  ├─ kubernetes/
-│  ├─ postgres/
-│  └─ tailscale-gateway/
-├─ aws/
-│  └─ terraform/
-│     ├─ modules/
-│     │  ├─ vpc/
-│     │  ├─ eks/
-│     │  ├─ rds/
-│     │  ├─ s3/
-│     │  ├─ iam/
-│     │  └─ load-balancing/
-│     └─ environments/
-│        ├─ seoul/
-│        └─ osaka/
+├─ local/                            # 로컬 개발환경(VMware) 구축 스크립트
+│  ├─ vm-base/                       # Ubuntu 24.04 기본 이미지 및 패키지 셋업
+│  ├─ tailscale-gateway/             # Subnet Router 라우팅 설정
+│  ├─ kubernetes/                 
+│  │  └─ kubeadm/                    # kubeadm 1.36 기반 Control Plane 및 Worker Join
+│  └─ postgres/                      # 독립된 로컬 PostgreSQL 세팅
+│
+├─ aws/terraform/                    # AWS 클라우드 프로비저닝 (IaC)
+│  ├─ modules/                       # HashiCorp Standard Module Structure 기반 자체 모듈
+│  │  ├─ vpc/ | eks/ | rds/ | s3/ | iam/ | alb/
+│  │
+│  └─ environments/                  # 리전 및 상태(State) 물리적 격리 폴더
+│     ├─ seoul/                      # Primary 리전 (운영 환경)
+│     │  ├─ 01-network/              # [사용 모듈: vpc] 가장 먼저 생성되며 변경이 없는 뼈대
+│     │  ├─ 02-cluster/              # [사용 모듈: eks, iam, alb] K8s 클러스터 및 컴퓨팅 자원
+│     │  └─ 03-data/                 # [사용 모듈: rds, s3] 장애 시 데이터 유실과 직결되는 민감한 계층
+│     │
+│     └─ osaka/                      # DR(재난 복구) 리전 (추후 확장 시)
+│        ├─ 01-network/ | 02-cluster/ | 03-data/
+│
 ├─ runbooks/
 └─ README.md
 ```
@@ -125,13 +128,31 @@ labbit-infra/
 
 설치되었다는 사실만으로 HA·확장·복구가 검증됐다고 표시하지 않습니다.
 
-## 보안 및 변경 원칙
+## 보안 및 협업 규칙
 
-- API Key, Secret Key, 비밀번호, 개인키, 실제 DSN과 내부 식별자는 Git에 커밋하지 않습니다.
-- 평문 Secret YAML을 저장하지 않습니다.
-- 실제 자원 생성·변경·삭제는 코드 병합과 분리해 검토합니다.
-- 동일 자원을 Console, Terraform, Ansible, Argo CD 등 여러 도구가 동시에 소유하지 않도록 합니다.
-- 애플리케이션의 listener, probe, config/secret, migration, shutdown 계약은 [Runtime Contract](https://github.com/ktcloud4-SL/labbit-app/tree/main/runtime)를 따릅니다.
+본 저장소는 운영팀 공통 협업 규칙을 엄격히 준수합니다.
+
+### 1. Branch Naming (브랜치 명명 규칙)
+작업 브랜치는 Jira 이슈 키를 포함하여 생성하며, 작업 완료 후 PR 머지 시 삭제(Short-lived)합니다.
+- **형식:** `<type>/<jira-key>-<english-slug>`
+- **예시:** `feat/SL-123-seoul-vpc`, `fix/SL-145-network-policy`
+
+### 2. Commit / PR 제목 규칙
+- **형식:** `<type>(<scope>): <한글 설명>`
+- **예시:** `feat(terraform): 서울 VPC 기본 구성 추가`
+- **허용 Type:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`
+
+### 3. Review & Merge 규칙
+- **Self Review:** 본인 담당 영역의 일반적인 변경은 스스로 검증 후 직접 Merge 가능합니다.
+- **Peer Review:** 타인의 담당 영역을 수정하거나, 대규모 Resource 변경(VPC 구조 변경, EKS/RDS 재생성 등) 시 해당 **Technical Owner**의 리뷰를 필수로 받습니다.
+- **Merge 방식:** `main` 브랜치로 **Squash Merge**를 기본으로 하여 히스토리를 단일 목적 단위로 깔끔하게 유지합니다.
+
+### 4. 보안 및 Git 제외 항목
+다음 항목들은 절대 Git에 Commit하지 않습니다.
+- Terraform State (`*.tfstate`, `.terraform/`) 및 실제 `*.tfvars`
+- AWS Credential (`*.pem`, `*.key`, Access Key 등)
+- Kubeconfig 파일 및 실제 환경 변수 (`.env`)
+- 평문 Secret YAML
 
 ## Confluence 기준 문서
 
@@ -141,5 +162,6 @@ labbit-infra/
 - [Network Address Plan — Local 1차·AWS](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/14385279/Network+Address+Plan+Local+1+AWS)
 - [Local 실행환경 · AWS 이식성 기준](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16154627/2026-09-21+Local+AWS)
 - [Repository 구조 예시 — 참고용 초안](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16810012/2026-09-22+Repository)
+- **[NEW]** [인프라(Terraform) 레포지토리 구조 및 State 격리 전략](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16285701)
 
 설계 기준이 바뀌면 Confluence 결정 페이지를 먼저 갱신하고, 실제 구현과 검증 결과는 이 저장소에서 함께 변경합니다.
