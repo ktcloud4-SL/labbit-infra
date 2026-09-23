@@ -1,0 +1,24 @@
+{% set label_pairs = [] %}
+{% for item in labbit_node_labels | dict2items | sort(attribute='key') %}
+{% set _ = label_pairs.append(item.key ~ '=' ~ item.value) %}
+{% endfor %}
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: JoinConfiguration
+discovery:
+  bootstrapToken:
+    apiServerEndpoint: "{{ kubeadm_api_server_endpoint }}"
+    token: "{{ kubeadm_join_token }}"
+    caCertHashes:
+      - "{{ kubeadm_ca_cert_hash }}"
+nodeRegistration:
+  name: "{{ inventory_hostname }}"
+  criSocket: "{{ kubeadm_cri_socket }}"
+  imagePullPolicy: IfNotPresent
+  imagePullSerial: true
+  kubeletExtraArgs:
+    - name: node-ip
+      value: "{{ ansible_host }}"
+    - name: node-labels
+      value: "{{ label_pairs | join(',') }}"
+
