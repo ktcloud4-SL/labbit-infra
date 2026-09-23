@@ -1,0 +1,112 @@
+---
+- name: Detect workers that require kubeadm join
+  hosts: kube_workers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Check whether kubeadm already configured kubelet
+      ansible.builtin.stat:
+        path: /etc/kubernetes/kubelet.conf
+      register: kubelet_configuration
+
+- name: Create a short-lived join credential only when needed
+  hosts: kube_control_plane
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Initialize the worker join list
+      ansible.builtin.set_fact:
+        workers_requiring_join: []
+
+    - name: Collect workers requiring join
+      ansible.builtin.set_fact:
+        workers_requiring_join: "{{ workers_requiring_join + [item] }}"
+      loop: "{{ groups['kube_workers'] }}"
+      when: not hostvars[item].kubelet_configuration.stat.exists
+
+    - name: Create a 30-minute bootstrap token
+      ansible.builtin.command: kubeadm token create --ttl 30m
+      register: kubeadm_bootstrap_token
+      when: workers_requiring_join | length > 0
+      changed_when: true
+      no_log: true
+
+    - name: Calculate the cluster CA certificate hash
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt |
+            openssl rsa -pubin -outform der 2>/dev/null |
+            openssl dgst -sha256 -hex |
+            awk '{print "sha256:" $2}'
+        executable: /bin/bash
+      register: kubeadm_ca_hash
+      when: workers_requiring_join | length > 0
+      changed_when: false
+
+- name: Join missing workers and remove transient credentials
+  hosts: kube_workers
+  become: true
+  gather_facts: false
+
+  vars:
+    control_plane_host: "{{ groups['kube_control_plane'][0] }}"
+
+  tasks:
+    - name: Join this worker when kubelet is not configured
+      when: not kubelet_configuration.stat.exists
+      block:
+        - name: Create the transient kubeadm directory
+          ansible.builtin.file:
+            path: /run/labbit
+            state: directory
+            owner: root
+            group: root
+            mode: "0700"
+
+        - name: Render the transient kubeadm JoinConfiguration
+          ansible.builtin.template:
+            src: ../templates/kubeadm-join.yaml.j2
+            dest: /run/labbit/kubeadm-join.yaml
+            owner: root
+            group: root
+            mode: "0600"
+          vars:
+            kubeadm_join_token: >-
+              {{ hostvars[control_plane_host].kubeadm_bootstrap_token.stdout }}
+            kubeadm_ca_cert_hash: >-
+              {{ hostvars[control_plane_host].kubeadm_ca_hash.stdout }}
+          no_log: true
+
+        - name: Join the worker to the cluster
+          ansible.builtin.command:
+            argv:
+              - kubeadm
+              - join
+              - --config
+              - /run/labbit/kubeadm-join.yaml
+          changed_when: true
+          no_log: true
+
+      always:
+        - name: Delete the transient JoinConfiguration
+          ansible.builtin.file:
+            path: /run/labbit/kubeadm-join.yaml
+            state: absent
+          no_log: true
+
+    - name: Wait until the worker is Ready
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - wait
+          - --for=condition=Ready
+          - "node/{{ inventory_hostname }}"
+          - --timeout=180s
+      delegate_to: "{{ control_plane_host }}"
+      environment:
+        KUBECONFIG: /etc/kubernetes/admin.conf
+      changed_when: false
+

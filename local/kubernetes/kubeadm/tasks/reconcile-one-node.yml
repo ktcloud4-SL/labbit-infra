@@ -1,0 +1,138 @@
+---
+- name: "Read Node {{ target_node }}"
+  ansible.builtin.command:
+    argv:
+      - kubectl
+      - get
+      - node
+      - "{{ target_node }}"
+      - -o
+      - json
+  register: labbit_node_before
+  changed_when: false
+
+- name: "Parse Node {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_node_before_document: "{{ labbit_node_before.stdout | from_json }}"
+
+- name: "Verify Node identity for {{ target_node }}"
+  ansible.builtin.assert:
+    that:
+      - >-
+        hostvars[target_node].ansible_host in
+        (labbit_node_before_document.status.addresses
+         | selectattr('type', 'equalto', 'InternalIP')
+         | map(attribute='address')
+         | list)
+    fail_msg: >-
+      Refusing to manage {{ target_node }} because its Kubernetes InternalIP
+      does not match inventory address {{ hostvars[target_node].ansible_host }}.
+
+- name: "Build label arguments for {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_label_arguments: []
+
+- name: "Add declared labels for {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_label_arguments: >-
+      {{ labbit_label_arguments + [label_item.key ~ '=' ~ label_item.value] }}
+  loop: >-
+    {{ hostvars[target_node].labbit_node_labels
+       | dict2items
+       | sort(attribute='key') }}
+  loop_control:
+    loop_var: label_item
+
+- name: "Apply declared labels to {{ target_node }}"
+  ansible.builtin.command:
+    argv: >-
+      {{ ['kubectl', 'label', 'node', target_node]
+         + labbit_label_arguments
+         + ['--overwrite'] }}
+  register: labbit_label_apply
+  when: labbit_apply_labels | bool
+  changed_when: "'not labeled' not in labbit_label_apply.stdout"
+
+- name: "Remove an undeclared Labbit role from {{ target_node }}"
+  ansible.builtin.command:
+    argv:
+      - kubectl
+      - label
+      - node
+      - "{{ target_node }}"
+      - labbit.io/node-role-
+  register: labbit_role_removal
+  when:
+    - labbit_apply_labels | bool
+    - "'labbit.io/node-role' not in hostvars[target_node].labbit_node_labels"
+    - "'labbit.io/node-role' in labbit_node_before_document.metadata.labels"
+  changed_when: "'unlabeled' in labbit_role_removal.stdout"
+
+- name: "Read reconciled Node {{ target_node }}"
+  ansible.builtin.command:
+    argv:
+      - kubectl
+      - get
+      - node
+      - "{{ target_node }}"
+      - -o
+      - json
+  register: labbit_node_after
+  changed_when: false
+
+- name: "Parse reconciled Node {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_node_after_document: "{{ labbit_node_after.stdout | from_json }}"
+
+- name: "Verify reconciled labels on {{ target_node }}"
+  ansible.builtin.assert:
+    that:
+      - >-
+        (labbit_node_after_document.metadata.labels[label_item.key]
+         | default(none)) == label_item.value
+    fail_msg: >-
+      {{ target_node }} label {{ label_item.key }} does not match the inventory.
+  loop: "{{ hostvars[target_node].labbit_node_labels | dict2items }}"
+  loop_control:
+    loop_var: label_item
+  when: labbit_apply_labels | bool
+
+- name: "Record label drift on {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_label_drift: >-
+      {{ labbit_label_drift
+         + [target_node ~ ': ' ~ label_item.key
+            ~ ' expected=' ~ label_item.value
+            ~ ' actual=' ~
+            (labbit_node_after_document.metadata.labels[label_item.key]
+             | default('<missing>'))] }}
+  loop: "{{ hostvars[target_node].labbit_node_labels | dict2items }}"
+  loop_control:
+    loop_var: label_item
+  when:
+    - not (labbit_apply_labels | bool)
+    - >-
+      (labbit_node_after_document.metadata.labels[label_item.key]
+       | default(none)) != label_item.value
+
+- name: "Verify the reconciled control plane has no Labbit workload role"
+  ansible.builtin.assert:
+    that:
+      - "'labbit.io/node-role' not in labbit_node_after_document.metadata.labels"
+    fail_msg: >-
+      {{ target_node }} must not retain labbit.io/node-role because the inventory
+      does not declare one.
+  when:
+    - labbit_apply_labels | bool
+    - "'labbit.io/node-role' not in hostvars[target_node].labbit_node_labels"
+
+- name: "Record undeclared control-plane role on {{ target_node }}"
+  ansible.builtin.set_fact:
+    labbit_label_drift: >-
+      {{ labbit_label_drift
+         + [target_node ~ ': labbit.io/node-role expected=<missing> actual='
+            ~ labbit_node_after_document.metadata.labels['labbit.io/node-role']] }}
+  when:
+    - not (labbit_apply_labels | bool)
+    - "'labbit.io/node-role' not in hostvars[target_node].labbit_node_labels"
+    - "'labbit.io/node-role' in labbit_node_after_document.metadata.labels"

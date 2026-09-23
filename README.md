@@ -3,7 +3,7 @@
 Labbit의 **Local Kubernetes 사전환경**과 **AWS 운영 인프라**를 코드와 검증 기록으로 관리하는 저장소입니다.
 
 > 기준일: 2026-09-23  
-> 현재 상태: 저장소 초기화 완료. Terraform State 격리 원칙에 따른 디렉터리 구조 및 팀 협업 규칙이 반영되었습니다.
+> 현재 상태: Local kubeadm Node/Worker bootstrap 자동화 구현. 현재 6개 Node의 Ready 상태를 확인했으며, 선언 라벨 적용과 Worker 재프로비저닝 검증은 남아 있습니다.
 
 ## 저장소 책임
 
@@ -29,8 +29,8 @@ Kubernetes에 무엇을 어떻게 배포할지는 Helm·Argo CD·Istio·Observab
 | 영역 | Local 1차 | AWS 목표 |
 | --- | --- | --- |
 | 실행 환경 | VMware Workstation Multi-VM | Amazon EKS |
-| Kubernetes | Bootstrap 방식 최종 결정 필요. 구현 초안은 kubeadm 1.36을 우선 검토 | EKS 1.36 목표 |
-| CNI | Cilium 검토 | Amazon VPC CNI |
+| Kubernetes | kubeadm 1.36.4 + Ansible Node/Worker bootstrap | EKS 1.36 목표 |
+| CNI | Cilium 1.20.2 설치·6개 Node Ready 확인 | Amazon VPC CNI |
 | 공통 네트워크 정책 | 표준 `networking.k8s.io/v1` NetworkPolicy | 표준 NetworkPolicy + VPC CNI 기능 검증 |
 | Service Mesh | Istio + Istio CNI 조합 검증 | EKS 내부 SaaS 구간에 Istio 적용 |
 | 제품 진입 | Cloudflare Tunnel → cloudflared → Istio Gateway 초안 | Route 53 → WAF/ALB/ACM → Istio Gateway 초안 |
@@ -61,8 +61,8 @@ Local 환경은 AWS를 그대로 복제하는 환경이 아닙니다. 공통 Kub
 
 다음 항목은 Confluence의 구현 초안 또는 검토 후보이며, Git에 값을 넣기 전에 팀 결정이 필요합니다.
 
-- Local Kubernetes bootstrap: kubeadm 또는 k3s
-- VM 대수·CPU·RAM·Disk와 VMnet·CIDR
+- Control Plane 최초 `kubeadm init`·Cilium 재설치·전체 클러스터 복구 자동화 범위
+- Worker 재프로비저닝·재가입·라벨 자동 복구의 실제 장애 검증
 - Frontend hosting: EKS Web Pod 또는 Object Storage + CDN
 - ALB/NLB/WAF/Ingress/Istio Gateway의 최종 조합
 - Application workload의 Deployment·Pod·Replica 경계
@@ -83,7 +83,7 @@ labbit-infra/
 │  ├─ vm-base/                       # Ubuntu 24.04 기본 이미지 및 패키지 셋업
 │  ├─ tailscale-gateway/             # Subnet Router 라우팅 설정
 │  ├─ kubernetes/                 
-│  │  └─ kubeadm/                    # kubeadm 1.36 기반 Control Plane 및 Worker Join
+│  │  └─ kubeadm/                    # kubeadm 1.36 Node 준비·Worker Join·라벨 재현
 │  └─ postgres/                      # 독립된 로컬 PostgreSQL 세팅
 │
 ├─ aws/terraform/                    # AWS 클라우드 프로비저닝 (IaC)
@@ -159,9 +159,9 @@ labbit-infra/
 - [플랫폼 설계 — 인프라·배포·관측·복구](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6520866)
 - [D-16 · SaaS 배포환경·플랫폼 구성](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6914050/D-16+SaaS)
 - [결정 목록](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6619182)
-- [Network Address Plan — Local 1차·AWS](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/14385279/Network+Address+Plan+Local+1+AWS)
-- [Local 실행환경 · AWS 이식성 기준](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16154627/2026-09-21+Local+AWS)
+- [Local 실행환경 설계 — AWS 이식성 기준](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/14385279/Local+AWS)
+- [Kubernetes Node Labeling & Scheduling 규칙 — Local/EKS](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/18317414/Kubernetes+Node+Labeling+Scheduling+Local+EKS)
 - [Repository 구조 예시 — 참고용 초안](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16810012/2026-09-22+Repository)
-- **[NEW]** [인프라(Terraform) 레포지토리 구조 및 State 격리 전략](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16285701)
+- [인프라(Terraform) 레포지토리 구조 및 State 격리 전략](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/16744501/2026-09-22+Terraform+State)
 
 설계 기준이 바뀌면 Confluence 결정 페이지를 먼저 갱신하고, 실제 구현과 검증 결과는 이 저장소에서 함께 변경합니다.

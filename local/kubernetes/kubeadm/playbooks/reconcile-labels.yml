@@ -1,0 +1,27 @@
+---
+- name: Reconcile the Labbit Node label contract
+  hosts: kube_control_plane
+  become: true
+  gather_facts: false
+
+  vars:
+    labbit_apply_labels: true
+
+  environment:
+    KUBECONFIG: /etc/kubernetes/admin.conf
+
+  tasks:
+    - name: Validate requested label targets
+      ansible.builtin.assert:
+        that:
+          - target_node in groups['kube_cluster']
+        fail_msg: "Unknown Kubernetes Node in labbit_label_target_nodes: {{ target_node }}"
+      loop: "{{ labbit_label_target_nodes | default(groups['kube_cluster']) }}"
+      loop_control:
+        loop_var: target_node
+
+    - name: Reconcile each declared Kubernetes Node
+      ansible.builtin.include_tasks: ../tasks/reconcile-one-node.yml
+      loop: "{{ labbit_label_target_nodes | default(groups['kube_cluster']) }}"
+      loop_control:
+        loop_var: target_node

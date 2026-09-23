@@ -1,0 +1,10 @@
+---
+- name: Prepare Kubernetes nodes
+  ansible.builtin.import_playbook: prepare-nodes.yml
+
+- name: Join missing workers
+  ansible.builtin.import_playbook: join-workers.yml
+
+- name: Reconcile Kubernetes Node labels
+  ansible.builtin.import_playbook: reconcile-labels.yml
+
