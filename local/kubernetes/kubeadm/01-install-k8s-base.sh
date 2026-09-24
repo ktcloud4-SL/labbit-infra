@@ -1,6 +1,5 @@
 #!/bin/bash
-# 작성자: 이진희
-# 목적: K8s 구동을 위한 기본 패키지 및 containerd 설치 (모든 노드에서 실행)
+# K8s 구동을 위한 기본 패키지 및 containerd 설치 (모든 노드에서 실행)
 
 echo ">>> 1. Swap 메모리 비활성화..."
 sudo swapoff -a
@@ -17,4 +16,4 @@ sudo apt-get update
 sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 
-echo ">>> ✅ K8s 기본 패키지 설치 완료!"
+echo ">>> K8s 기본 패키지 설치 완료!"
