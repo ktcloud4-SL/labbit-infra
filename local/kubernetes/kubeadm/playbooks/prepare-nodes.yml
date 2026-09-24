@@ -1,0 +1,183 @@
+---
+- name: Prepare Labbit Kubernetes nodes
+  hosts: kube_cluster
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Require Ubuntu 24.04 nodes
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == "Ubuntu"
+          - ansible_distribution_version is version("24.04", ">=")
+        fail_msg: >-
+          This automation is validated for Ubuntu 24.04 or newer. Detected
+          {{ ansible_distribution }} {{ ansible_distribution_version }}.
+
+    - name: Set the declared node hostname
+      ansible.builtin.hostname:
+        name: "{{ inventory_hostname }}"
+
+    - name: Disable active swap
+      ansible.builtin.command: swapoff -a
+      when: ansible_swaptotal_mb | int > 0
+      changed_when: true
+
+    - name: Disable swap entries across reboots
+      ansible.builtin.replace:
+        path: /etc/fstab
+        regexp: '^([^#].*\s+swap\s+.*)$'
+        replace: '# \1'
+
+    - name: Install operating-system prerequisites
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - gpg
+          - containerd
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create the APT keyring directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Download the Kubernetes repository signing key
+      ansible.builtin.get_url:
+        url: >-
+          https://pkgs.k8s.io/core:/stable:/{{ kubernetes_apt_channel }}/deb/Release.key
+        dest: /etc/apt/keyrings/kubernetes-release.key
+        owner: root
+        group: root
+        mode: "0644"
+      register: kubernetes_release_key
+
+    - name: Check for the Kubernetes binary keyring
+      ansible.builtin.stat:
+        path: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+      register: kubernetes_binary_keyring
+
+    - name: Build the Kubernetes binary keyring
+      ansible.builtin.command:
+        argv:
+          - gpg
+          - --dearmor
+          - --yes
+          - --output
+          - /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+          - /etc/apt/keyrings/kubernetes-release.key
+      when: kubernetes_release_key.changed or not kubernetes_binary_keyring.stat.exists
+      changed_when: true
+
+    - name: Configure the Kubernetes package repository
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/kubernetes.list
+        owner: root
+        group: root
+        mode: "0644"
+        content: >-
+          deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg]
+          https://pkgs.k8s.io/core:/stable:/{{ kubernetes_apt_channel }}/deb/ /
+
+    - name: Install the pinned Kubernetes node packages
+      ansible.builtin.apt:
+        name:
+          - "kubeadm={{ kubernetes_package_version }}"
+          - "kubectl={{ kubernetes_package_version }}"
+          - "kubelet={{ kubernetes_package_version }}"
+        state: present
+        update_cache: true
+        allow_downgrade: false
+
+    - name: Hold the Kubernetes node packages
+      ansible.builtin.dpkg_selections:
+        name: "{{ item }}"
+        selection: hold
+      loop:
+        - kubeadm
+        - kubectl
+        - kubelet
+
+    - name: Persist required kernel modules
+      ansible.builtin.copy:
+        dest: /etc/modules-load.d/kubernetes.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          overlay
+          br_netfilter
+      notify: Load required kernel modules
+
+    - name: Configure Kubernetes network sysctls
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-kubernetes-cri.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          net.bridge.bridge-nf-call-iptables = 1
+          net.bridge.bridge-nf-call-ip6tables = 1
+          net.ipv4.ip_forward = 1
+      notify: Apply Kubernetes sysctls
+
+    - name: Check for the containerd configuration
+      ansible.builtin.stat:
+        path: /etc/containerd/config.toml
+      register: containerd_configuration
+
+    - name: Generate the default containerd configuration
+      ansible.builtin.command: containerd config default
+      register: containerd_default_configuration
+      when: not containerd_configuration.stat.exists
+      changed_when: false
+
+    - name: Install the default containerd configuration
+      ansible.builtin.copy:
+        dest: /etc/containerd/config.toml
+        owner: root
+        group: root
+        mode: "0644"
+        content: "{{ containerd_default_configuration.stdout }}\n"
+      when: not containerd_configuration.stat.exists
+      notify: Restart containerd
+
+    - name: Use systemd cgroups in containerd
+      ansible.builtin.replace:
+        path: /etc/containerd/config.toml
+        regexp: '^([ \t]*)SystemdCgroup = false$'
+        replace: '\1SystemdCgroup = true'
+      notify: Restart containerd
+
+    - name: Enable the node services
+      ansible.builtin.service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - containerd
+        - kubelet
+
+  handlers:
+    - name: Load required kernel modules
+      ansible.builtin.command: "modprobe {{ item }}"
+      loop:
+        - overlay
+        - br_netfilter
+      changed_when: false
+
+    - name: Apply Kubernetes sysctls
+      ansible.builtin.command: sysctl --system
+      changed_when: true
+
+    - name: Restart containerd
+      ansible.builtin.service:
+        name: containerd
+        state: restarted
+

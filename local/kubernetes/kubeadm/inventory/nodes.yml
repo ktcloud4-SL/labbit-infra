@@ -1,0 +1,61 @@
+---
+all:
+  vars:
+    ansible_user: admin
+    ansible_python_interpreter: /usr/bin/python3
+
+    labbit_environment: local
+    kubeadm_api_server_endpoint: 172.16.8.10:6443
+    kubeadm_cri_socket: unix:///var/run/containerd/containerd.sock
+
+    kubernetes_apt_channel: v1.36
+    kubernetes_package_version: 1.36.4-1.1
+
+  children:
+    kube_cluster:
+      children:
+        kube_control_plane:
+          hosts:
+            labbit-k8s-cp-01:
+              ansible_host: 172.16.8.10
+              labbit_node_labels:
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-a
+
+        kube_workers:
+          hosts:
+            labbit-k8s-platform-a-01:
+              ansible_host: 172.16.8.21
+              labbit_node_labels:
+                labbit.io/node-role: platform
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-a
+
+            labbit-k8s-platform-c-01:
+              ansible_host: 172.16.8.22
+              labbit_node_labels:
+                labbit.io/node-role: platform
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-c
+
+            labbit-k8s-service-a-01:
+              ansible_host: 172.16.8.31
+              labbit_node_labels:
+                labbit.io/node-role: service
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-a
+
+            labbit-k8s-service-c-01:
+              ansible_host: 172.16.8.32
+              labbit_node_labels:
+                labbit.io/node-role: service
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-c
+
+            labbit-k8s-obs-01:
+              ansible_host: 172.16.8.41
+              labbit_node_labels:
+                labbit.io/node-role: observability
+                labbit.io/environment: local
+                topology.kubernetes.io/zone: local-a
+

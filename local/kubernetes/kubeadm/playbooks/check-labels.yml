@@ -1,0 +1,40 @@
+---
+- name: Check the Labbit Node label contract without mutation
+  hosts: kube_control_plane
+  become: true
+  gather_facts: false
+
+  vars:
+    labbit_apply_labels: false
+
+  environment:
+    KUBECONFIG: /etc/kubernetes/admin.conf
+
+  tasks:
+    - name: Validate requested label targets
+      ansible.builtin.assert:
+        that:
+          - target_node in groups['kube_cluster']
+        fail_msg: "Unknown Kubernetes Node in labbit_label_target_nodes: {{ target_node }}"
+      loop: "{{ labbit_label_target_nodes | default(groups['kube_cluster']) }}"
+      loop_control:
+        loop_var: target_node
+
+    - name: Initialize the label drift report
+      ansible.builtin.set_fact:
+        labbit_label_drift: []
+
+    - name: Check each declared Kubernetes Node
+      ansible.builtin.include_tasks: ../tasks/reconcile-one-node.yml
+      loop: "{{ labbit_label_target_nodes | default(groups['kube_cluster']) }}"
+      loop_control:
+        loop_var: target_node
+
+    - name: Fail when the cluster differs from the inventory
+      ansible.builtin.assert:
+        that:
+          - labbit_label_drift | length == 0
+        fail_msg: >-
+          Node label drift detected:
+          {{ labbit_label_drift | join('; ') }}
+        success_msg: All declared Node labels match the inventory.
