@@ -9,7 +9,7 @@ sudo sed -i "s/#listen_addresses = 'localhost'/listen_addresses = '*'/g" /etc/po
 # Cilium 기본 IPv4 masquerading에서는 Pod→외부 VM 트래픽의 source가 Node IP로 SNAT된다.
 # Local Node/VM 네트워크 SSOT인 172.16.8.0/24를 PostgreSQL 접근 대역으로 허용한다.
 HBA_RULE="host    all             all             172.16.8.0/24          scram-sha-256"
-grep -Fqx "$HBA_RULE" /etc/postgresql/16/main/pg_hba.conf || echo "$HBA_RULE" | sudo tee -a /etc/postgresql/16/main/pg_hba.conf
+sudo grep -Fqx "$HBA_RULE" /etc/postgresql/16/main/pg_hba.conf || echo "$HBA_RULE" | sudo tee -a /etc/postgresql/16/main/pg_hba.conf
 
 echo ">>> 2. DB 재시작..."
 sudo systemctl restart postgresql
