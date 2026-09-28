@@ -130,29 +130,12 @@ labbit-infra/
 
 ## 보안 및 협업 규칙
 
-본 저장소는 운영팀 공통 협업 규칙을 엄격히 준수합니다.
+Git/PR 협업 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)를 기준으로 합니다.
 
-### 1. Branch Naming (브랜치 명명 규칙)
-작업 브랜치는 Jira 이슈 키를 포함하여 생성하며, 작업 완료 후 PR 머지 시 삭제(Short-lived)합니다.
-- **형식:** `<type>/<jira-key>-<english-slug>`
-- **예시:** `feat/SL-123-seoul-vpc`, `fix/SL-145-network-policy`
-
-### 2. Commit / PR 제목 규칙
-- **형식:** `<type>(<scope>): <한글 설명>`
-- **예시:** `feat(terraform): 서울 VPC 기본 구성 추가`
-- **허용 Type:** `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`
-
-### 3. Review & Merge 규칙
-- **Self Review:** 본인 담당 영역의 일반적인 변경은 스스로 검증 후 직접 Merge 가능합니다.
-- **Peer Review:** 타인의 담당 영역을 수정하거나, 대규모 Resource 변경(VPC 구조 변경, EKS/RDS 재생성 등) 시 해당 **Technical Owner**의 리뷰를 필수로 받습니다.
-- **Merge 방식:** `main` 브랜치로 **Squash Merge**를 기본으로 하여 히스토리를 단일 목적 단위로 깔끔하게 유지합니다.
-
-### 4. 보안 및 Git 제외 항목
-다음 항목들은 절대 Git에 Commit하지 않습니다.
-- Terraform State (`*.tfstate`, `.terraform/`) 및 실제 `*.tfvars`
-- AWS Credential (`*.pem`, `*.key`, Access Key 등)
-- Kubeconfig 파일 및 실제 환경 변수 (`.env`)
-- 평문 Secret YAML
+- Jira Task가 있는 작업은 branch와 PR 제목에 `LBT-*`를 남깁니다.
+- Commit에는 Jira key를 강제하지 않습니다.
+- `main` 반영은 Squash Merge를 사용하고 merge 후 작업 브랜치는 삭제합니다.
+- Terraform state, 실제 `*.tfvars`, Credential, kubeconfig, 실제 `.env`, 평문 Secret은 Git에 추가하지 않습니다.
 
 ## Confluence 기준 문서
 
