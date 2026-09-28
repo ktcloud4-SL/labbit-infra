@@ -130,7 +130,7 @@ labbit-infra/
 
 ## 보안 및 협업 규칙
 
-본 저장소는 운영팀 공통 협업 규칙을 엄격히 준수합니다.
+공통 Git 협업 규칙의 단일 기준은 [CONTRIBUTING.md](CONTRIBUTING.md)입니다. 아래 내용은 저장소 특성상 자주 확인하는 핵심 규칙의 요약입니다.
 
 ### 1. Branch Naming (브랜치 명명 규칙)
 작업 브랜치는 Jira 이슈 키를 포함하여 생성하며, 작업 완료 후 PR 머지 시 삭제(Short-lived)합니다.
