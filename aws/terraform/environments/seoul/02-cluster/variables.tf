@@ -1,0 +1,4 @@
+ variable "whitelist_ips" {                                                                                                                                                                              
+      type        = list(string)                                                                                                                                                                            
+      description = "EKS API 서버에 접근 가능한 IP 목록"                                                                                                                                                    
+}     
