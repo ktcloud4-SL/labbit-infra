@@ -13,7 +13,7 @@ module "eks_cluster" {
 
   # 클러스터 기본 정보
   cluster_name    = "labbit-seoul-cluster"
-  cluster_version = "1.30"
+  cluster_version = "1.34"
   environment     = "seoul"
 
   # 01-network에서 뱉어낸(Outputs) VPC ID와 서브넷 ID를 동적으로 주입

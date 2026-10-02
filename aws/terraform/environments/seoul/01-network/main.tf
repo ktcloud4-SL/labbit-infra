@@ -1,5 +1,5 @@
 module "seoul_vpc" {
-  # 자체 VPC 모듈의 상대 경로를 가리킵니다.
+  
   source = "../../../modules/vpc"
 
 
