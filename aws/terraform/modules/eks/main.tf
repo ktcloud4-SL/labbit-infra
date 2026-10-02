@@ -5,6 +5,9 @@ module "eks" {
   cluster_name               = var.cluster_name
   cluster_version    = var.cluster_version
 
+  cluster_addons = {
+    eks-pod-identity-agent = {}
+  }
   # 클러스터 API 서버 엔드포인트 접근 설정
   # 관리자 > api서버
   cluster_endpoint_public_access = true

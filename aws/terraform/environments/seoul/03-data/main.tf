@@ -81,3 +81,40 @@ module "rds" {
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
   password               = random_password.db_password.result
 }
+
+
+# 1. EKS Pod Identity 전용 신뢰 관계를 갖는 IAM Role 생성
+resource "aws_iam_role" "secret_reader_role" {
+  name = "labbit-secret-reader-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Principal = {
+          # EKS Pod Identity 전용 주체 (IRSA보다 설정이 훨씬 단순하고 최신 방식입니다)
+          Service = "pods.eks.amazonaws.com"
+        }
+        Action = [
+          "sts:AssumeRole",
+          "sts:TagSession"
+        ]
+      }
+    ]
+  })
+}
+
+# 2. 위에서 만든 IAM Policy(시크릿 읽기 권한)를 이 Role에 연결
+resource "aws_iam_role_policy_attachment" "secret_reader_attach" {
+  role       = aws_iam_role.secret_reader_role.name
+  policy_arn = aws_iam_policy.secret_read_policy.arn
+}
+
+# 3. EKS 클러스터 - 네임스페이스 - ServiceAccount를 Role과 1:1 바인딩
+resource "aws_eks_pod_identity_association" "secret_reader" {
+  cluster_name    = "labbit-seoul-cluster"
+  namespace       = "default"          # 추후 네임스페이스와 맞춤
+  service_account = "labbit-app-sa"    # 추후 생성할 ServiceAccount 이름
+  role_arn        = aws_iam_role.secret_reader_role.arn
+}
