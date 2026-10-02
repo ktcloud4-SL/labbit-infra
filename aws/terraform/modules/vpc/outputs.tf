@@ -3,6 +3,11 @@ output "vpc_id" {
   value       = module.vpc.vpc_id
 }
 
+output "public_subnets" {
+  description = "EKS가 배치될 Public 서브넷 ID 목록"
+  value       = module.vpc.public_subnets
+}
+
 output "private_subnets" {
   description = "EKS가 배치될 Private 서브넷 ID 목록"
   value       = module.vpc.private_subnets
