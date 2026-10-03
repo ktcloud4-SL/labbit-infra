@@ -5,6 +5,8 @@ module "db" {
   identifier     = var.identifier
   engine         = "postgres"
   engine_version = "16.3"          # 로컬과 버전 맞춤
+  family         = "postgres16"    # DB 파라미터 그룹 패밀리 (필수)
+  major_engine_version = "16"      # 옵션 그룹 메이저 버전
   instance_class = "db.t3.micro"   # 예산 보호를 위한 최소 사양
   
   allocated_storage = 20
