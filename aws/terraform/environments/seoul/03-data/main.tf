@@ -41,7 +41,7 @@ resource "aws_ecr_repository" "app_repo" {
 resource "random_password" "db_password" {
   length           = 16
   special          = true
-  override_special = "!#$%&*()-_=+[]{}<>:?"
+  override_special = "!-_=+"
 }
 
 resource "aws_secretsmanager_secret" "db_secret" {
@@ -60,7 +60,7 @@ resource "aws_secretsmanager_secret" "db_dsn" {
 }
 resource "aws_secretsmanager_secret_version" "db_dsn_val" {
   secret_id     = aws_secretsmanager_secret.db_dsn.id
-  secret_string = "postgresql://labbit_user:${random_password.db_password.result}@${module.rds.db_instance_endpoint}/labbit_db"
+  secret_string = "postgresql://labbit_user:${urlencode(random_password.db_password.result)}@${module.rds.db_instance_endpoint}/labbit_db"
 }
 
 
