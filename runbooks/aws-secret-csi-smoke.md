@@ -1,95 +1,42 @@
-# AWS Secret CSI 주입 구조 및 스모크 테스트 가이드
+# AWS Secret CSI 파일 주입 스모크 검증
 
-> **관련 티켓**: LBT-62 ([G1-Prep] AWS1 Minimal Infra / Secret Readiness), LBT-98 (Secret CSI 주입 구조 구현 및 오프라인 검증 완료)  
-> **목적**: EKS 애플리케이션 파드가 AWS Secrets Manager의 DB 비밀번호를 로컬과 동일한 파일 경로(`/mnt/secrets/db-password`)로 안전하게 주입받는지 검증
+관련 작업: [LBT-62](https://samsunglions.atlassian.net/browse/LBT-62), [LBT-98](https://samsunglions.atlassian.net/browse/LBT-98)
 
----
+## 검증 대상
 
-## 1. 파일 계약 (File Contract) 기준
+`labbit` 네임스페이스의 `labbit-app-sa`에 연결된 EKS Pod Identity로 Secrets Manager의
+`labbit/seoul/rds-dsn`을 읽고, 파일 `/mnt/secrets/database-dsn`으로 마운트한다.
+애플리케이션은 파일 **경로**를 `LABBIT_DATABASE_DSN_FILE`로 받으며 DSN 값 자체는
+환경변수, 로그, 터미널 출력에 넣지 않는다. Local 앱 배포도 같은 파일 경로로 맞춰야 한다.
 
-* **Local K8s**: Kubernetes Secret ➔ Read-only file mount (`/mnt/secrets/db-password`)
-* **AWS EKS**: Secrets Manager (`labbit/seoul/rds-password`) ➔ EKS Pod Identity (`labbit-app-sa`) ➔ Secrets Store CSI Driver + ASCP ➔ Read-only file mount (`/mnt/secrets/db-password`)
-* **원칙**: 인프라 환경이 바뀌어도 **애플리케이션 컨테이너 내부의 파일 경로 및 읽기 방식은 100% 동일하게 유지**합니다.
+AWS Terraform의 Pod Identity association, EKS Pod Identity Agent, Secrets Store CSI
+Driver와 AWS Provider(ASCP), `labbit` 네임스페이스 및 `labbit-app-sa`가 준비된 뒤
+아래 스모크를 실행한다. SecretProviderClass의 `usePodIdentity: "true"`는 ASCP가
+기본값인 IRSA 대신 Pod Identity를 사용하도록 명시한다.
 
----
+## 실행
 
-## 2. 역할 분담 (R&R)
-
-* **Infra**:
-  * Secrets Manager (`labbit/seoul/rds-password`) 및 랜덤 암호 생성 (`03-data/main.tf`)
-  * IAM Policy & Role, EKS Pod Identity Association 구성 (`03-data/main.tf`)
-  * EKS Pod Identity Agent 애드온 활성화 (`modules/eks/main.tf`)
-* **Platform**:
-  * EKS 클러스터에 Secrets Store CSI Driver 및 AWS Provider(ASCP) Helm 설치
-  * 네임스페이스 및 `labbit-app-sa` ServiceAccount 생성
-* **Application**:
-  * 컨테이너 내부 마운트 경로 확인 및 애플리케이션 연동
-
----
-
-## 3. 검증용 매니페스트 (Smoke Test Manifest)
-
-### Step 1: SecretProviderClass 정의
-AWS Secrets Manager의 비밀값을 쿠버네티스 파일 시스템으로 매핑합니다.
-
-```yaml
-apiVersion: secrets-store.csi.x-k8s.io/v1
-kind: SecretProviderClass
-metadata:
-  name: labbit-db-secret-provider
-  namespace: default
-spec:
-  provider: aws
-  parameters:
-    objects: |
-      - objectName: "labbit/seoul/rds-password"
-        objectType: "secretsmanager"
-        objectAlias: "db-password"
-```
-
-### Step 2: 스모크 테스트 파드 배포
-Pod Identity로 권한을 부여받은 ServiceAccount(`labbit-app-sa`)를 장착하고 비밀번호 파일 마운트를 검증합니다.
-
-```yaml
-apiVersion: v1
-kind: Pod
-metadata:
-  name: secret-smoke-test-pod
-  namespace: default
-spec:
-  serviceAccountName: labbit-app-sa
-  containers:
-  - name: busybox
-    image: public.ecr.aws/docker/library/busybox:latest
-    command: ["sh", "-c", "echo 'Secret successfully mounted:'; cat /mnt/secrets/db-password; sleep 3600"]
-    volumeMounts:
-    - name: secret-volume
-      mountPath: "/mnt/secrets"
-      readOnly: true
-  volumes:
-  - name: secret-volume
-    csi:
-      driver: secrets-store.csi.k8s.io
-      readOnly: true
-      volumeAttributes:
-        secretProviderClass: "labbit-db-secret-provider"
-```
-
----
-
-## 4. 검증 명령어 및 결과 확인
+저장소의 [`aws-secret-csi-smoke.yaml`](aws-secret-csi-smoke.yaml)은
+SecretProviderClass와 짧게 실행되는 Pod를 정의한다. Pod는 파일이 비어 있지 않고
+읽을 수 있는지만 검사하며 **DSN 원문을 출력하지 않는다**.
 
 ```bash
-# 1. 매니페스트 적용
-kubectl apply -f runbooks/aws-secret-csi-smoke.yaml # 또는 상기 yaml 적용
-
-# 2. 파드 상태 확인 (Running 확인)
-kubectl get pod secret-smoke-test-pod
-
-# 3. 로그를 통해 마운트된 비밀번호 확인
-kubectl logs secret-smoke-test-pod
-
-# 4. 검증 완료 후 테스트 리소스 정리 (비용 및 잔존 리소스 방지)
-kubectl delete pod secret-smoke-test-pod
-kubectl delete secretproviderclass labbit-db-secret-provider
+kubectl -n labbit get serviceaccount labbit-app-sa
+kubectl apply -f runbooks/aws-secret-csi-smoke.yaml
+kubectl -n labbit wait --for=condition=Ready pod/secret-smoke-test-pod --timeout=120s
+kubectl -n labbit logs pod/secret-smoke-test-pod
 ```
+
+로그에는 `DSN file readable`만 보여야 한다. Pod가 Ready가 되지 않으면
+`kubectl -n labbit describe pod secret-smoke-test-pod`의 Event를 확인한다. Secret
+값을 화면에 출력하는 명령이나 디버그 로그는 증거로 남기지 않는다.
+
+검증 후 두 리소스를 정리한다.
+
+```bash
+kubectl delete -f runbooks/aws-secret-csi-smoke.yaml
+```
+
+이 스모크는 **허가된 ServiceAccount의 파일 마운트**만 확인한다. 실제 비인가
+ServiceAccount의 접근 거부, 앱의 DB 연결 및 Secret 회전은 AWS1 보안 통합에서
+별도로 검증한다.
