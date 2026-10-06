@@ -1,0 +1,68 @@
+module "eks" {
+  source  = "terraform-aws-modules/eks/aws"
+  version = "~> 20.0"
+
+  cluster_name               = var.cluster_name
+  cluster_version    = var.cluster_version
+
+  cluster_addons = {
+    eks-pod-identity-agent = {}
+  }
+  # 클러스터 API 서버 엔드포인트 접근 설정
+  # 관리자 > api서버
+  cluster_endpoint_public_access = true
+  # 워커노드 > api서버
+  cluster_endpoint_private_access = true
+
+  # 클러스터 API 서버 접근 허용IP(화이트리스트)
+  cluster_endpoint_public_access_cidrs = var.whitelist_ips
+
+  vpc_id     = var.vpc_id
+  subnet_ids = var.subnet_ids
+
+  # 쿠버네티스 서비스 계정에 IAM권한을 주기 위한 설정 
+  enable_irsa = true
+  
+   # Bastion대신 ssm사용. 모든 노드 그룹에 SSM 접근을 위한 IAM 정책 추가                                                                                                                                               
+  eks_managed_node_group_defaults = {                                                                                                                                                                  
+    iam_role_additional_policies = {                                                                                                                                                                   
+      AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"                                                                                                            
+    }                                                                                                                                                                                                  
+  }    
+   eks_managed_node_groups = {                                                                           
+        # 1. 플랫폼                                                                                     
+        platform = {                                                                                        
+          min_size       = 1     
+          max_size       = 3           
+          desired_size   = 1                                                                
+          instance_types = ["t3.medium", "t3.small"]                                                        
+          capacity_type  = "ON_DEMAND"                                                                      
+          labels         = { Role = "platform" }                                                            
+        }                                                                                                   
+                                                                                                            
+        # 2. 서비스                                                                                
+        service = {                                                                                         
+          min_size       = 1       
+          max_size       = 4 
+          desired_size   = 1                                                                          
+          instance_types = ["t3.small", "t3.small"]                                                        
+          capacity_type  = "SPOT"                                                                           
+          labels         = { Role = "service" }                                                             
+        }                                                                                                   
+                                                                                                            
+        # 3. 모니터링 및 로깅                                                                               
+        observability = {                                                                                   
+          min_size       = 0    
+          max_size       = 2 
+          desired_size   = 0                                                                            
+          instance_types = ["t3.medium"]                                                                     
+          capacity_type  = "ON_DEMAND"                                                                      
+          labels         = { Role = "observability" }                                                       
+        }                                                                                                   
+      }                
+
+  tags = {
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
