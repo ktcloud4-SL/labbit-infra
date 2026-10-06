@@ -54,6 +54,16 @@ resource "aws_secretsmanager_secret_version" "db_secret_val" {
   secret_string = random_password.db_password.result
 }
 
+resource "aws_secretsmanager_secret" "db_dsn" {
+  name        = "labbit/seoul/rds-dsn"
+  description = "PostgreSQL Full DSN Connection String"
+}
+resource "aws_secretsmanager_secret_version" "db_dsn_val" {
+  secret_id     = aws_secretsmanager_secret.db_dsn.id
+  secret_string = "postgresql://labbit_user:${random_password.db_password.result}@${module.rds.db_instance_endpoint}/labbit_db"
+}
+
+
 resource "aws_iam_policy" "secret_read_policy" {
   name        = "labbit-secret-reader-policy"
   description = "Allows EKS pods to read RDS secret"
@@ -67,7 +77,10 @@ resource "aws_iam_policy" "secret_read_policy" {
           "secretsmanager:DescribeSecret"
         ]
         # 최소 권한 원칙
-        Resource = aws_secretsmanager_secret.db_secret.arn 
+       Resource = [
+          aws_secretsmanager_secret.db_secret.arn,
+          aws_secretsmanager_secret.db_dsn.arn
+        ]
       }
     ]
   })
@@ -114,7 +127,7 @@ resource "aws_iam_role_policy_attachment" "secret_reader_attach" {
 # 3. EKS 클러스터 - 네임스페이스 - ServiceAccount를 Role과 1:1 바인딩
 resource "aws_eks_pod_identity_association" "secret_reader" {
   cluster_name    = "labbit-seoul-cluster"
-  namespace       = "default"          # 추후 네임스페이스와 맞춤
+  namespace       = "labbit"          # 추후 네임스페이스와 맞춤
   service_account = "labbit-app-sa"    # 추후 생성할 ServiceAccount 이름
   role_arn        = aws_iam_role.secret_reader_role.arn
 }

@@ -37,7 +37,7 @@ module "eks" {
           desired_size   = 1                                                                
           instance_types = ["t3.medium", "t3.small"]                                                        
           capacity_type  = "ON_DEMAND"                                                                      
-          labels         = { Role = "platform" }                                                            
+          labels         = { "labbit.io/node-role" = "platform" }                                                            
         }                                                                                                   
                                                                                                             
         # 2. 서비스                                                                                
@@ -47,7 +47,7 @@ module "eks" {
           desired_size   = 1                                                                          
           instance_types = ["t3.small", "t3.small"]                                                        
           capacity_type  = "SPOT"                                                                           
-          labels         = { Role = "service" }                                                             
+          labels         = { "labbit.io/node-role" = "service" }                                                             
         }                                                                                                   
                                                                                                             
         # 3. 모니터링 및 로깅                                                                               
@@ -57,7 +57,7 @@ module "eks" {
           desired_size   = 0                                                                            
           instance_types = ["t3.medium"]                                                                     
           capacity_type  = "ON_DEMAND"                                                                      
-          labels         = { Role = "observability" }                                                       
+          labels         = { "labbit.io/node-role" = "observability" }                                                       
         }                                                                                                   
       }                
 
