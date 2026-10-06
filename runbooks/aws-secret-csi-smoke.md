@@ -5,9 +5,10 @@
 ## 검증 대상
 
 `labbit` 네임스페이스의 `labbit-app-sa`에 연결된 EKS Pod Identity로 Secrets Manager의
-`labbit/seoul/rds-dsn`을 읽고, 파일 `/mnt/secrets/database-dsn`으로 마운트한다.
-애플리케이션은 파일 **경로**를 `LABBIT_DATABASE_DSN_FILE`로 받으며 DSN 값 자체는
-환경변수, 로그, 터미널 출력에 넣지 않는다. Local 앱 배포도 같은 파일 경로로 맞춰야 한다.
+`labbit/seoul/rds-dsn`을 읽고, 스모크 Pod의 파일 `/mnt/secrets/database-dsn`으로
+마운트한다. 실제 앱 배포에서는 Local과 AWS에서 동일한 파일 경로를 확정해
+`LABBIT_DATABASE_DSN_FILE`로 전달한다. DSN 값 자체는 환경변수, 로그, 터미널 출력에
+넣지 않는다.
 
 AWS Terraform의 Pod Identity association, EKS Pod Identity Agent, Secrets Store CSI
 Driver와 AWS Provider(ASCP), `labbit` 네임스페이스 및 `labbit-app-sa`가 준비된 뒤
