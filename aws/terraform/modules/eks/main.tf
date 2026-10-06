@@ -33,7 +33,8 @@ module "eks" {
         # 1. 플랫폼                                                                                     
         platform = {                                                                                        
           min_size       = 1     
-          max_size       = 3                                                                           
+          max_size       = 3           
+          desired_size   = 1                                                                
           instance_types = ["t3.medium", "t3.small"]                                                        
           capacity_type  = "ON_DEMAND"                                                                      
           labels         = { Role = "platform" }                                                            
@@ -42,7 +43,8 @@ module "eks" {
         # 2. 서비스                                                                                
         service = {                                                                                         
           min_size       = 1       
-          max_size       = 4                                                                           
+          max_size       = 4 
+          desired_size   = 1                                                                          
           instance_types = ["t3.small", "t3.small"]                                                        
           capacity_type  = "SPOT"                                                                           
           labels         = { Role = "service" }                                                             
@@ -50,8 +52,9 @@ module "eks" {
                                                                                                             
         # 3. 모니터링 및 로깅                                                                               
         observability = {                                                                                   
-          min_size       = 1    
-          max_size       = 3                                                                            
+          min_size       = 0    
+          max_size       = 2 
+          desired_size   = 0                                                                            
           instance_types = ["t3.medium"]                                                                     
           capacity_type  = "ON_DEMAND"                                                                      
           labels         = { Role = "observability" }                                                       
