@@ -11,8 +11,8 @@ module "db" {
   
   allocated_storage = 20
   
-  db_name  = "labbitdb"
-  username = "admin"
+  db_name  = "labbit_db"
+  username = "labbit_user"
   port     = 5432
 
   # 01-network에서 생성한 DB 전용 서브넷 사용
