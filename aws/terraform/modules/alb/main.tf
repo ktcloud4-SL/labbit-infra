@@ -5,6 +5,7 @@ module "alb" {
   name    = var.alb_name
   vpc_id  = var.vpc_id
   subnets = var.public_subnets # 인터넷과 통신하기 위해 Public Subnet 사용
+  enable_deletion_protection = false   # 실습 및 차수별 destroy 시 삭제 에러가 나지 않도록 삭제 보호 잠금 해제
 
   # 외부 접속 허용 (HTTPS 443, HTTP 80)
   security_group_ingress_rules = {
