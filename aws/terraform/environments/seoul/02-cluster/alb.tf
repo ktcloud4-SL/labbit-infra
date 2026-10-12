@@ -15,7 +15,7 @@ module "ingress_alb" {
   certificate_arn = aws_acm_certificate_validation.cert.certificate_arn
 }
 
-resource "aws_route53_zone" "main" {
+data "aws_route53_zone" "main" {
   name = "jinnythecloud.cloud"
 }
 
@@ -32,7 +32,7 @@ resource "aws_route53_record" "cert_validation" {
   records         = [each.value.record]
   ttl             = 60
   type            = each.value.type
-  zone_id         = aws_route53_zone.main.zone_id
+  zone_id         = data.aws_route53_zone.main.zone_id
 }
 
 resource "aws_acm_certificate_validation" "cert" {
@@ -41,7 +41,7 @@ resource "aws_acm_certificate_validation" "cert" {
 }
 
 resource "aws_route53_record" "alb_alias" {
-  zone_id = aws_route53_zone.main.zone_id
+  zone_id = data.aws_route53_zone.main.zone_id
   name    = "*.jinnythecloud.cloud"
   type    = "A"
   alias {
@@ -52,7 +52,7 @@ resource "aws_route53_record" "alb_alias" {
 }
 
    resource "aws_route53_record" "alb_alias_root" {                                                                                                                                                        
-      zone_id = aws_route53_zone.main.zone_id                                                                                                                                                               
+      zone_id = data.aws_route53_zone.main.zone_id                                                                                                                                                               
       name    = "jinnythecloud.cloud"  # 루트 도메인                                                                                                                                                                  
       type    = "A"                                                                                                                                                                                         
       alias {                                                                                                                                                                                               
