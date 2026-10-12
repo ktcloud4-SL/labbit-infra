@@ -18,3 +18,9 @@ variable "password" {
   description = "PostgreSQL 최고 관리자(labbitadmin) 비밀번호"
   sensitive   = true
 }
+
+variable "multi_az" {
+  type        = bool
+  description = "다중 AZ(고가용성) 활성화 여부 (평소 비용 절감을 위해 기본값 false, G3/G4 검증 시 true)"
+  default     = false
+}

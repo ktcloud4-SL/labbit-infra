@@ -95,6 +95,7 @@ module "rds" {
   db_subnet_group_name   = data.terraform_remote_state.network.outputs.database_subnet_group_name
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
   password               = random_password.db_password.result
+   multi_az               = false # G3/G4 고가용성 테스트 시 true로 변경
 }
 
 

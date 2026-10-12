@@ -20,7 +20,7 @@ module "db" {
   vpc_security_group_ids = var.vpc_security_group_ids
 
   # 비용 절감: 다중 AZ(이중화) 끄기
-  multi_az = false
+  multi_az = var.multi_az
 
   manage_master_user_password = false
   password = var.password
