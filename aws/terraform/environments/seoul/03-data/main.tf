@@ -1,7 +1,9 @@
 data "terraform_remote_state" "network" {
-  backend = "local"
+  backend = "s3"
   config = {
-    path = "../01-network/terraform.tfstate"
+    bucket = "labbit-tfstate-ktcloud4-sl"
+    key    = "seoul/01-network/terraform.tfstate"
+    region = "ap-northeast-2"
   }
 }
 
@@ -130,4 +132,20 @@ resource "aws_eks_pod_identity_association" "secret_reader" {
   namespace       = "labbit"          # 추후 네임스페이스와 맞춤
   service_account = "labbit-app-sa"    # 추후 생성할 ServiceAccount 이름
   role_arn        = aws_iam_role.secret_reader_role.arn
+}
+
+# Loki 로그 장기 저장용 S3 버킷
+module "loki_s3" {
+  source = "../../../modules/s3"
+  bucket_name       = "labbit-seoul-loki-ktcloud4-sl"
+  enable_versioning = false # 로그 데이터 중복 과금 방지
+  force_destroy     = true  # 테스트 종료 후 terraform destroy 시 내부 로그까지 한 번에 정리
+}
+
+# Tempo 트레이스 저장용 S3 버킷
+module "tempo_s3" {
+  source = "../../../modules/s3"
+  bucket_name       = "labbit-seoul-tempo-ktcloud4-sl"
+  enable_versioning = false
+  force_destroy     = true
 }
