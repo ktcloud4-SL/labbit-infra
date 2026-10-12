@@ -2,8 +2,8 @@
 
 Labbit의 **Local Kubernetes 사전환경**과 **AWS 운영 인프라**를 코드와 검증 기록으로 관리하는 저장소입니다.
 
-> 기준일: 2026-09-23  
-> 현재 상태: Local kubeadm Node/Worker bootstrap 자동화 구현. 현재 6개 Node의 Ready 상태를 확인했으며, 선언 라벨 적용과 Worker 재프로비저닝 검증은 남아 있습니다.
+> 초기 Local 구성 스냅샷: 2026-09-23  
+> 당시 확인 사항: Local kubeadm Node/Worker bootstrap 자동화와 6개 Node Ready를 기록했습니다. 선언 라벨·Worker 재프로비저닝 검증은 당시 잔여였습니다. 이 문구는 현재 완료 상태를 뜻하지 않으며, 최신 Task/검증 Evidence는 Jira에서 확인합니다.
 
 ## 저장소 책임
 
@@ -22,7 +22,7 @@ Labbit의 **Local Kubernetes 사전환경**과 **AWS 운영 인프라**를 코�
 - 학생 실습 VM 내부의 교육용 Kubernetes
 - 팀 결정·정책·담당자·일정의 원본 관리
 
-Kubernetes에 무엇을 어떻게 배포할지는 Helm·Argo CD·Istio·Observability 정의의 저장소 경계를 팀에서 확정한 뒤 연결합니다. 3-Repo 분리는 현재 참고용 초안이며 최종 결정이 아닙니다.
+현재 저장소 역할은 실제 Git 기준으로 구분합니다. Application/Runtime Contract는 [labbit-app](https://github.com/ktcloud4-SL/labbit-app), Kubernetes Helm·Argo CD·Istio 배포 정의는 [labbit-gitops](https://github.com/ktcloud4-SL/labbit-gitops), Local/AWS Infrastructure·Terraform·실행 Runbook은 이 저장소가 원본입니다. 배포 선언이 있다는 사실만으로 실제 Runtime 검증 완료를 의미하지 않습니다.
 
 ## 현재 Architecture Baseline
 
@@ -33,7 +33,7 @@ Kubernetes에 무엇을 어떻게 배포할지는 Helm·Argo CD·Istio·Observab
 | CNI | Cilium 1.20.2 설치·6개 Node Ready 확인 | Amazon VPC CNI |
 | 공통 네트워크 정책 | 표준 `networking.k8s.io/v1` NetworkPolicy | 표준 NetworkPolicy + VPC CNI 기능 검증 |
 | Service Mesh | Istio + Istio CNI 조합 검증 | EKS 내부 SaaS 구간에 Istio 적용 |
-| 제품 진입 | Cloudflare Tunnel → cloudflared → Istio Gateway 초안 | Route 53 → WAF/ALB/ACM → Istio Gateway 초안 |
+| 제품 진입 | Cloudflare Tunnel → cloudflared → Istio Gateway | Route53 Alias → Internet-facing ALB(ACM HTTPS 443 종료) → Istio Ingress Gateway. WAF는 AWS2 Count baseline 이후 단계적 적용 |
 | 운영자 접근 | Tailscale Gateway/Operator 후속 적용 검토 | AWS 관리 경로 + Tailscale Operator 후속 검토 |
 | PostgreSQL | PostgreSQL 16 전용 VM | Amazon RDS for PostgreSQL |
 | Metrics | Prometheus 계열 + Grafana | Prometheus 계열 + Grafana |
@@ -51,6 +51,7 @@ Local 환경은 AWS를 그대로 복제하는 환경이 아닙니다. 공통 Kub
 - 운영 목표 환경은 AWS이며 중앙 SaaS는 EKS와 RDS PostgreSQL을 사용합니다.
 - 1차 사전 검증 환경은 VMware Workstation 기반 Local Multi-VM입니다.
 - 제품 공개 진입은 HTTPS/WSS 443을 기준으로 합니다.
+- AWS1/Seoul Public Entry 실행안은 **Route53 Alias → Internet-facing ALB(AWS Load Balancer Controller, IP target) → Istio Ingress Gateway**입니다. TLS는 ALB의 ACM HTTPS 443 Listener에서 종료하고, G1의 ALB→Gateway 구간은 HTTP로 유지합니다. WAF 전체 tuning·blocking을 G1/G2 완료조건으로 두지 않습니다. 결정 원본은 [D-16](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6914050)입니다.
 - Connector는 고객 환경에서 중앙 SaaS로 outbound persistent WSS를 연결합니다.
 - Istio는 중앙 SaaS의 내부 서비스 구간에 적용하며, 고객 OpenStack과 Connector 외부 연결은 Mesh 범위에서 제외합니다.
 - API/Control, 장시간 Operation, Terminal·Live, Preview는 lifecycle과 종료 특성이 다른 논리 역할로 구분합니다.
@@ -64,7 +65,7 @@ Local 환경은 AWS를 그대로 복제하는 환경이 아닙니다. 공통 Kub
 - Control Plane 최초 `kubeadm init`·Cilium 재설치·전체 클러스터 복구 자동화 범위
 - Worker 재프로비저닝·재가입·라벨 자동 복구의 실제 장애 검증
 - Frontend hosting: EKS Web Pod 또는 Object Storage + CDN
-- ALB/NLB/WAF/Ingress/Istio Gateway의 최종 조합
+- AWS2에서 WAF Count baseline을 확인한 뒤 필요한 Managed Rule을 Block으로 전환할지와 운영 tuning 범위. AWS1/Seoul Public Entry 실행안은 위에서 확정했으며 NLB·ALB→Gateway 이중 TLS·Mesh 전면 mTLS는 G1 기본안에서 제외
 - Application workload의 Deployment·Pod·Replica 경계
 - Istio 적용 Namespace와 Ambient/Sidecar 등 세부 방식
 - KEDA 도입 대상과 Relay/Worker의 실제 scaling signal
