@@ -1,9 +1,10 @@
-# 1. 01-network(VPC)의 상태(State) 데이터를 읽어옵니다.
+# 01-network(VPC)의 상태(State) 데이터를 전역 S3에서 읽어옵니다.
 data "terraform_remote_state" "network" {
-  backend = "local"
+  backend = "s3"
   config = {
-    # 01-network 폴더에 있는 tfstate 파일 경로
-    path = "../01-network/terraform.tfstate"
+    bucket = "labbit-tfstate-ktcloud4-sl"
+    key    = "seoul/01-network/terraform.tfstate"
+    region = "ap-northeast-2"
   }
 }
 
