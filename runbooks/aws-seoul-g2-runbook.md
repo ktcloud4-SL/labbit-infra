@@ -1,0 +1,137 @@
+# AWS Seoul (G1/G2) 인프라 생성 · CSI/ASCP Bootstrap · 정리 Runbook
+
+본 문서는 `LBT-50` 및 `LBT-54`(G2 Smoke) 수행을 위한 AWS Seoul 리전(`ap-northeast-2`) 인프라 프로비저닝, Secrets Store CSI Driver + ASCP 설치/검증, 그리고 테스트 종료 후 리소스 정리(Teardown) 표준 절차를 정의합니다.
+
+---
+
+## 1. Terraform 인프라 생성 순서 (`01 → 02 → 03`)
+
+의존성 순서에 따라 반드시 아래 순서대로 `terraform apply`를 수행합니다.
+
+```bash
+# 1) 01-network (VPC, Public/Private/DB Subnet, NAT Gateway)
+cd aws/terraform/environments/seoul/01-network
+terraform init
+terraform apply
+
+# 2) 02-cluster (EKS labbit-seoul-cluster, Pod Identity Agent, ACM, Route53)
+cd ../02-cluster
+terraform init
+terraform apply
+
+# 3) 03-data (RDS PostgreSQL, Secrets Manager rds-dsn, Pod Identity Association)
+cd ../03-data
+terraform init
+terraform apply
+```
+
+### EKS `kubeconfig` 연결 확인
+```bash
+aws eks update-kubeconfig --region ap-northeast-2 --name labbit-seoul-cluster
+kubectl get nodes
+kubectl get pods -n kube-system -l app.kubernetes.io/name=eks-pod-identity-agent
+```
+
+---
+
+## 2. Secrets Store CSI Driver + ASCP 설치 및 재설치 (단일 경로)
+
+중복 설치를 방지하기 위해 **Helm(`kube-system` 네임스페이스) + AWS 공식 ASCP 매니페스트** 단일 경로만 사용합니다.
+
+### ① 최초 설치 (또는 업그레이드)
+```bash
+# 1) Secrets Store CSI Driver Helm 설치
+helm repo add secrets-store-csi-driver https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts
+helm repo update
+
+helm upgrade --install csi-secrets-store secrets-store-csi-driver/secrets-store-csi-driver \
+  --namespace kube-system \
+  --set syncSecret.enabled=true
+
+# 2) AWS Provider (ASCP) 설치
+kubectl apply -f https://raw.githubusercontent.com/aws/secrets-store-csi-driver-provider-aws/main/deployment/aws-provider-installer.yaml
+```
+
+### ② 설치 상태 확인
+모든 워커 노드에 DaemonSet Pod가 `Running` 상태인지 확인합니다.
+```bash
+kubectl get daemonset,pods -n kube-system -l app=secrets-store-csi-driver
+kubectl get daemonset,pods -n kube-system -l app=csi-secrets-store-provider-aws
+```
+
+### ③ 장애 시 재설치 절차
+클러스터 재생성 또는 드라이버 오류 시 아래 순서로 정리 후 **① 최초 설치** 명령을 다시 실행합니다.
+```bash
+kubectl delete -f https://raw.githubusercontent.com/aws/secrets-store-csi-driver-provider-aws/main/deployment/aws-provider-installer.yaml --ignore-not-found
+helm uninstall csi-secrets-store -n kube-system
+```
+
+---
+
+## 3. DB DSN Secret CSI 마운트 Smoke 검증
+
+운영 Backend 앱 배포 전, 인프라 레벨에서 `labbit/seoul/rds-dsn` Secret이 `/var/secrets/labbit/db-dsn` 경로로 정상 마운트되는지 검증합니다.
+
+> **보안 주의:** 어떠한 경우에도 DSN 원문을 `cat`, `kubectl logs`, Jira 코멘트 등에 평문으로 출력하지 않습니다.
+
+```bash
+# 1) Namespace 및 ServiceAccount 준비 (아직 생성되지 않은 경우)
+kubectl get ns labbit || kubectl create namespace labbit
+kubectl get sa backend -n labbit || kubectl create serviceaccount backend -n labbit
+
+# 2) Smoke Pod 및 SecretProviderClass 배포 (프로젝트 루트 기준)
+kubectl apply -f runbooks/aws-secret-csi-smoke.yaml
+
+# 3) Pod 기동 및 파일 읽기 성공 확인 ("DSN file readable" 한 줄만 출력되어야 함)
+kubectl wait --for=condition=Ready pod/secret-smoke-test-pod -n labbit --timeout=60s
+kubectl logs secret-smoke-test-pod -n labbit
+
+# 4) 검증 완료 후 Smoke Pod 삭제 (SecretProviderClass는 앱 배포와 계약이 동일하나 충돌 방지를 위해 함께 정리 가능)
+kubectl delete pod secret-smoke-test-pod -n labbit
+```
+
+---
+
+## 4. G2 테스트 종료 및 리소스 정리 (Teardown & Cleanup)
+
+과금 방지를 위해 G2 Smoke(`LBT-54`) 완료 후에는 생성의 **역순**으로 리소스를 정리합니다.
+
+### ① 사전 정리: Kubernetes Ingress / ALB 제거 (진욱님 조율)
+AWS Load Balancer Controller가 생성한 ALB와 Security Group이 남아 있으면 Terraform이 VPC/Subnet을 삭제할 수 없습니다. 반드시 K8s 리소스를 먼저 삭제합니다.
+```bash
+# Ingress 및 서비스 리소스 삭제 확인 후 AWS 상에서 ALB가 완전히 삭제되었는지 확인
+kubectl get ingress -A
+```
+
+### ② Terraform 역순 삭제 (`03 → 02 → 01`)
+```bash
+# 1) 03-data 삭제 (RDS, Secrets Manager, S3, IAM/Pod Identity)
+cd aws/terraform/environments/seoul/03-data
+terraform destroy
+
+# 2) 02-cluster 삭제 (EKS, NodeGroup, ACM, Route53)
+cd ../02-cluster
+terraform destroy
+
+# 3) 01-network 삭제 (NAT Gateway, EIP, Subnet, VPC)
+cd ../01-network
+terraform destroy
+```
+
+### ③ Secrets Manager 재구축 정책 안내
+* `03-data/main.tf`의 `aws_secretsmanager_secret`(`labbit/seoul/rds-password`, `labbit/seoul/rds-dsn`)에는 **`recovery_window_in_days = 0`**이 설정되어 있습니다.
+* 따라서 `terraform destroy` 실행 시 30일 복구 대기기간 없이 즉시 삭제되며, 다음 G2/G3 재시험 시 동일 이름으로 즉시 `terraform apply` 재구축이 가능합니다.
+
+### ④ 잔존 비용 리소스 최종 점검
+`terraform destroy` 완료 후 아래 명령으로 과금 리소스가 남아 있지 않은지 최종 확인합니다.
+```bash
+# 1) 미삭제 ALB 확인
+aws elbv2 describe-load-balancers --region ap-northeast-2 --query "LoadBalancers[].LoadBalancerName"
+
+# 2) 미삭제 NAT Gateway 및 탄력적 IP(EIP) 확인
+aws ec2 describe-nat-gateways --region ap-northeast-2 --filter "Name=state,Values=available,pending" --query "NatGateways[].NatGatewayId"
+aws ec2 describe-addresses --region ap-northeast-2 --query "Addresses[].PublicIp"
+
+# 3) 미삭제 EBS 볼륨 확인
+aws ec2 describe-volumes --region ap-northeast-2 --query "Volumes[].{ID:VolumeId,State:State,Size:Size}"
+```

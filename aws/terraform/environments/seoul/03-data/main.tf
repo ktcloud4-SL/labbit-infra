@@ -49,6 +49,7 @@ resource "random_password" "db_password" {
 resource "aws_secretsmanager_secret" "db_secret" {
   name        = "labbit/seoul/rds-password" 
   description = "PostgreSQL Admin Password"
+  recovery_window_in_days = 0
 }
 
 resource "aws_secretsmanager_secret_version" "db_secret_val" {
@@ -59,6 +60,7 @@ resource "aws_secretsmanager_secret_version" "db_secret_val" {
 resource "aws_secretsmanager_secret" "db_dsn" {
   name        = "labbit/seoul/rds-dsn"
   description = "PostgreSQL Full DSN Connection String"
+  recovery_window_in_days = 0
 }
 resource "aws_secretsmanager_secret_version" "db_dsn_val" {
   secret_id     = aws_secretsmanager_secret.db_dsn.id
@@ -80,7 +82,6 @@ resource "aws_iam_policy" "secret_read_policy" {
         ]
         # 최소 권한 원칙
        Resource = [
-          aws_secretsmanager_secret.db_secret.arn,
           aws_secretsmanager_secret.db_dsn.arn
         ]
       }
@@ -131,7 +132,7 @@ resource "aws_iam_role_policy_attachment" "secret_reader_attach" {
 resource "aws_eks_pod_identity_association" "secret_reader" {
   cluster_name    = "labbit-seoul-cluster"
   namespace       = "labbit"          # 추후 네임스페이스와 맞춤
-  service_account = "labbit-app-sa"    # 추후 생성할 ServiceAccount 이름
+  service_account = "backend"    # 추후 생성할 ServiceAccount 이름
   role_arn        = aws_iam_role.secret_reader_role.arn
 }
 
@@ -149,4 +150,102 @@ module "tempo_s3" {
   bucket_name       = "labbit-seoul-tempo-ktcloud4-sl"
   enable_versioning = false
   force_destroy     = true
+}
+
+# Loki S3 IAM Role & Pod Identity (G3/G4 사전 인계)
+resource "aws_iam_policy" "loki_s3_policy" {
+  name        = "labbit-seoul-loki-s3-policy"
+  description = "Allows Loki to access its dedicated S3 bucket"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = ["arn:aws:s3:::${module.loki_s3.bucket_id}"]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ]
+        Resource = ["arn:aws:s3:::${module.loki_s3.bucket_id}/*"]
+      }
+    ]
+  })
+}
+resource "aws_iam_role" "loki_s3_role" {
+  name = "labbit-seoul-loki-s3-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { Service = "pods.eks.amazonaws.com" }
+        Action    = ["sts:AssumeRole", "sts:TagSession"]
+      }
+    ]
+  })
+}
+resource "aws_iam_role_policy_attachment" "loki_s3_attach" {
+  role       = aws_iam_role.loki_s3_role.name
+  policy_arn = aws_iam_policy.loki_s3_policy.arn
+}
+resource "aws_eks_pod_identity_association" "loki_s3" {
+  cluster_name    = "labbit-seoul-cluster"
+  namespace       = "observability"
+  service_account = "loki"
+  role_arn        = aws_iam_role.loki_s3_role.arn
+}
+
+# Tempo S3 IAM Role & Pod Identity (G3/G4 사전 인계)
+resource "aws_iam_policy" "tempo_s3_policy" {
+  name        = "labbit-seoul-tempo-s3-policy"
+  description = "Allows Tempo to access its dedicated S3 bucket"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = ["arn:aws:s3:::${module.tempo_s3.bucket_id}"]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject",
+          "s3:GetObjectTagging",
+          "s3:PutObjectTagging"
+        ]
+        Resource = ["arn:aws:s3:::${module.tempo_s3.bucket_id}/*"]
+      }
+    ]
+  })
+}
+resource "aws_iam_role" "tempo_s3_role" {
+  name = "labbit-seoul-tempo-s3-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { Service = "pods.eks.amazonaws.com" }
+        Action    = ["sts:AssumeRole", "sts:TagSession"]
+      }
+    ]
+  })
+}
+resource "aws_iam_role_policy_attachment" "tempo_s3_attach" {
+  role       = aws_iam_role.tempo_s3_role.name
+  policy_arn = aws_iam_policy.tempo_s3_policy.arn
+}
+resource "aws_eks_pod_identity_association" "tempo_s3" {
+  cluster_name    = "labbit-seoul-cluster"
+  namespace       = "observability"
+  service_account = "tempo"
+  role_arn        = aws_iam_role.tempo_s3_role.arn
 }
