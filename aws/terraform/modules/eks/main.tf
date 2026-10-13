@@ -7,6 +7,7 @@ module "eks" {
 
   cluster_addons = {
     eks-pod-identity-agent = {}
+    aws-ebs-csi-driver     = {}
   }
   # 클러스터 API 서버 엔드포인트 접근 설정
   # 관리자 > api서버
@@ -65,4 +66,30 @@ module "eks" {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
+}
+
+resource "aws_iam_role" "ebs_csi_role" {
+  name = "${var.cluster_name}-ebs-csi-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { Service = "pods.eks.amazonaws.com" }
+        Action    = ["sts:AssumeRole", "sts:TagSession"]
+      }
+    ]
+  })
+}
+# AWS 공식 EBS CSI 드라이버 권한 연결
+resource "aws_iam_role_policy_attachment" "ebs_csi_attach" {
+  role       = aws_iam_role.ebs_csi_role.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
+}
+# kube-system 네임스페이스의 ebs-csi-controller-sa 와 바인딩
+resource "aws_eks_pod_identity_association" "ebs_csi" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "kube-system"
+  service_account = "ebs-csi-controller-sa"
+  role_arn        = aws_iam_role.ebs_csi_role.arn
 }
