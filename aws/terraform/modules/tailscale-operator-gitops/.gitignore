@@ -1,0 +1,3 @@
+# 로컬 검증 산출물
+.terraform.lock.hcl
+__pycache__/
