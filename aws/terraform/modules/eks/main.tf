@@ -8,6 +8,17 @@ module "eks" {
   cluster_addons = {
     eks-pod-identity-agent = {}
     aws-ebs-csi-driver     = {}
+    # NetworkPolicy enforcement is opt-in for the EKS VPC CNI. Configure it
+    # before managed node groups so application Pods never start on an
+    # unconfigured CNI in a freshly recreated cluster.
+    vpc-cni = {
+      before_compute              = true
+      most_recent                 = true
+      resolve_conflicts_on_create = "OVERWRITE"
+      configuration_values = jsonencode({
+        enableNetworkPolicy = "true"
+      })
+    }
   }
   # 클러스터 API 서버 엔드포인트 접근 설정
   # 관리자 > api서버
