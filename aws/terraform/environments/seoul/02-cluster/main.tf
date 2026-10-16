@@ -14,7 +14,8 @@ module "eks_cluster" {
 
   # 클러스터 기본 정보
   cluster_name    = "labbit-seoul-cluster"
-  cluster_version = "1.34"
+  # Next Seoul deployment recreates the cluster at 1.36 (not an in-place upgrade).
+  cluster_version = "1.36"
   environment     = "seoul"
 
   # 01-network에서 뱉어낸(Outputs) VPC ID와 서브넷 ID를 동적으로 주입
@@ -22,8 +23,5 @@ module "eks_cluster" {
   subnet_ids = data.terraform_remote_state.network.outputs.private_subnets
 
   # 바깥에서 받은 var.whitelist_ips를 eks 모듈의 whitelist_ips로 넘겨줌                                                                                                                             
-  whitelist_ips = var.whitelist_ips        
-} 
- 
- 
- 
+  whitelist_ips = var.whitelist_ips
+}

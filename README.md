@@ -94,7 +94,7 @@ labbit-infra/
 │  └─ environments/                  # 리전 및 상태(State) 물리적 격리 폴더
 │     ├─ seoul/                      # Primary 리전 (운영 환경)
 │     │  ├─ 01-network/              # [사용 모듈: vpc] 가장 먼저 생성되며 변경이 없는 뼈대
-│     │  ├─ 02-cluster/              # [사용 모듈: eks, iam, alb] K8s 클러스터 및 컴퓨팅 자원
+│     │  ├─ 02-cluster/              # [사용 모듈: eks] K8s 클러스터·노드, ALB Controller IAM·ACM
 │     │  └─ 03-data/                 # [사용 모듈: rds, s3] 장애 시 데이터 유실과 직결되는 민감한 계층
 │     │
 │     └─ osaka/                      # DR(재난 복구) 리전 (추후 확장 시)
@@ -114,6 +114,8 @@ labbit-infra/
 6. Probe, graceful shutdown, WebSocket draining과 rollout을 검증합니다.
 7. 같은 계약을 유지하면서 AWS Terraform으로 VPC/EKS/RDS 기반을 구축합니다.
 8. AWS에서 ALB/WAF, VPC CNI, EBS/S3, Pod Identity, Karpenter와 DR을 별도 검증합니다.
+
+Seoul `02-cluster`는 현재 `modules/alb`를 호출하지 않습니다. `modules/alb`의 Istio NodePort target group은 사용 중인 배포 선언이 아닙니다. G1/G2 GitOps Ingress는 ALB에서 Backend/Web으로 직접 연결하도록 작성됐으며, D-16의 ALB → Istio Ingress Gateway 목표로 전환하는 실제 경로는 LBT-51에서 확정·검증해야 합니다. 다음 새 EKS 클러스터의 1.36/VPC CNI NetworkPolicy 설정은 [사전 확인 절차](runbooks/aws-seoul-networkpolicy-preflight.md)를 따릅니다.
 
 ## 검증 기록 원칙
 
