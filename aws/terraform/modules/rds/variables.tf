@@ -24,3 +24,9 @@ variable "multi_az" {
   description = "다중 AZ(고가용성) 활성화 여부 (평소 비용 절감을 위해 기본값 false, G3/G4 검증 시 true)"
   default     = false
 }
+
+variable "engine_version" {
+  type        = string
+  description = "PostgreSQL 엔진 버전 (기본값 16.9)"
+  default     = "16.9"
+}
