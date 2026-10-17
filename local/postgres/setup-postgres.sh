@@ -1,5 +1,5 @@
 #!/bin/bash
-# 작성자: 이진희
+# 작성: Platform / Infra
 # 목적: Local K8s 파드들이 VM7 PostgreSQL(172.16.8.51)에 접근할 수 있도록 원격 접속을 허용
 
 echo ">>> 1. PostgreSQL 원격 접속 허용 설정..."

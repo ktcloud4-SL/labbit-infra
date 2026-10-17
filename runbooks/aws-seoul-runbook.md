@@ -1,6 +1,6 @@
-# AWS Seoul (G1/G2) 인프라 생성 · CSI/ASCP Bootstrap · 정리 Runbook
+# AWS Seoul Primary 인프라 프로비저닝 및 서비스 연동 Runbook
 
-본 문서는 `LBT-50` 및 `LBT-54`(G2 Smoke) 수행을 위한 AWS Seoul 리전(`ap-northeast-2`) 인프라 프로비저닝, Secrets Store CSI Driver + ASCP 설치/검증, 그리고 테스트 종료 후 리소스 정리(Teardown) 표준 절차를 정의합니다.
+본 문서는 AWS Seoul 리전(`ap-northeast-2`)의 인프라 프로비저닝(Terraform `01 → 02 → 03`), Secrets Store CSI Driver, Istio Ingress Gateway 배포, Route53 도메인 연결, 그리고 테스트 종료 후 리소스 정리(Teardown) 표준 절차를 정의합니다.
 
 ---
 
@@ -46,7 +46,8 @@ helm repo update
 
 helm upgrade --install csi-secrets-store secrets-store-csi-driver/secrets-store-csi-driver \
   --namespace kube-system \
-  --set syncSecret.enabled=true
+  --set syncSecret.enabled=true \
+  --set "tokenRequests[0].audience=pods.eks.amazonaws.com"
 
 # 2) AWS Provider (ASCP) 설치
 kubectl apply -f https://raw.githubusercontent.com/aws/secrets-store-csi-driver-provider-aws/main/deployment/aws-provider-installer.yaml
@@ -68,7 +69,40 @@ helm uninstall csi-secrets-store -n kube-system
 
 ---
 
-## 3. DB DSN Secret CSI 마운트 Smoke 검증
+## 3. Istio Ingress Gateway 설치 (D-16 Public Entry 연동)
+
+우리 팀의 표준 아키텍처(D-16 결정: `Route53 → ALB → Istio Ingress Gateway → Web/Backend`)에 따라, ALB의 트래픽을 수신할 Istio Service Mesh 및 Ingress Gateway를 배포합니다.
+
+### ① Istio Helm 차트 설치
+```bash
+# 1) Istio 공식 Helm 저장소 등록
+helm repo add istio https://istio-release.storage.googleapis.com/charts
+helm repo update
+
+# 2) Istio 기본 CRD (Base) 설치
+helm upgrade --install istio-base istio/base \
+  -n istio-system \
+  --create-namespace
+
+# 3) Istiod (Service Mesh 제어면) 배포
+helm upgrade --install istiod istio/istiod \
+  -n istio-system \
+  --wait
+
+# 4) Istio Ingress Gateway 배포 (ALB 백엔드 타겟용)
+helm upgrade --install istio-ingressgateway istio/gateway \
+  -n istio-system \
+  --wait
+```
+
+### ② Istio Ingress Gateway 정상 기동 확인
+```bash
+kubectl get pods,svc -n istio-system
+```
+
+---
+
+## 4. DB DSN Secret CSI 마운트 Smoke 검증
 
 운영 Backend 앱 배포 전, 인프라 레벨에서 `labbit/seoul/rds-dsn` Secret이 `/var/secrets/labbit/db-dsn` 경로로 정상 마운트되는지 검증합니다.
 
@@ -92,11 +126,55 @@ kubectl delete pod secret-smoke-test-pod -n labbit
 
 ---
 
-## 4. G2 테스트 종료 및 리소스 정리 (Teardown & Cleanup)
+## 5. Ingress 배포 후 Route53 도메인(Alias A) 자동 매핑 및 Public 검증
 
-과금 방지를 위해 G2 Smoke(`LBT-54`) 완료 후에는 생성의 **역순**으로 리소스를 정리합니다.
+쿠버네티스 Ingress를 배포하여 ALB가 생성된 후, AWS 콘솔에 들어가지 않고 CLI 한 줄로 Route53 Alias A 레코드를 자동 등록하는 절차입니다.
 
-### ① 사전 정리: Kubernetes Ingress / ALB 제거 (진욱님 조율)
+### ① Route53 Alias A 레코드 자동 등록
+```bash
+# 1) Ingress에서 생성된 ALB의 DNS 조회 (호스트 주소가 뜰 때까지 대기)
+ALB_DNS=$(kubectl get ingress -n labbit -o jsonpath='{.items[0].status.loadBalancer.ingress[0].hostname}')
+echo "생성된 ALB DNS: $ALB_DNS"
+
+# 2) Route53 Hosted Zone ID 및 ALB Canonical Zone ID 조회
+ZONE_ID=$(aws route53 list-hosted-zones-by-name --dns-name "jinnythecloud.cloud." --query "HostedZones[0].Id" --output text | sed 's/\/hostedzone\///')
+ALB_ZONE_ID=$(aws elbv2 describe-load-balancers --region ap-northeast-2 --query "LoadBalancers[?DNSName=='$ALB_DNS'].CanonicalHostedZoneId" --output text)
+
+# 3) Route53에 labbit.jinnythecloud.cloud Alias A 레코드 자동 등록 (UPSERT)
+aws route53 change-resource-record-sets \
+  --hosted-zone-id "$ZONE_ID" \
+  --change-batch "{
+    \"Comment\": \"Auto map labbit.jinnythecloud.cloud to ALB\",
+    \"Changes\": [
+      {
+        \"Action\": \"UPSERT\",
+        \"ResourceRecordSet\": {
+          \"Name\": \"labbit.jinnythecloud.cloud\",
+          \"Type\": \"A\",
+          \"AliasTarget\": {
+            \"HostedZoneId\": \"$ALB_ZONE_ID\",
+            \"DNSName\": \"$ALB_DNS\",
+            \"EvaluateTargetHealth\": false
+          }
+        }
+      }
+    ]
+  }"
+```
+
+### ② Public Entry 도메인 접속 검증
+```bash
+# 도메인으로 HTTPS 200 OK 응답 확인
+curl -I https://labbit.jinnythecloud.cloud
+```
+
+---
+
+## 6. 테스트 종료 및 리소스 정리 (Teardown & Cleanup)
+
+과금 방지를 위해 테스트 완료 후에는 생성의 **역순**으로 리소스를 정리합니다.
+
+### ① 사전 정리: Kubernetes Ingress / ALB 제거 
 AWS Load Balancer Controller가 생성한 ALB와 Security Group이 남아 있으면 Terraform이 VPC/Subnet을 삭제할 수 없습니다. 반드시 K8s 리소스를 먼저 삭제합니다.
 ```bash
 # Ingress 및 서비스 리소스 삭제 확인 후 AWS 상에서 ALB가 완전히 삭제되었는지 확인

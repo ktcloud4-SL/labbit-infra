@@ -171,7 +171,7 @@ resource "aws_iam_role_policy_attachment" "alb_controller_attach" {
 }
 
 resource "aws_eks_pod_identity_association" "alb_controller" {
-  cluster_name    = "labbit-seoul-cluster"
+  cluster_name    = module.eks_cluster.cluster_name
   namespace       = "kube-system"
   service_account = "aws-load-balancer-controller"
   role_arn        = aws_iam_role.alb_controller_role.arn
