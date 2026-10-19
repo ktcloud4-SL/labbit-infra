@@ -19,7 +19,7 @@ module "db" {
   db_subnet_group_name   = var.db_subnet_group_name
   vpc_security_group_ids = var.vpc_security_group_ids
 
-  # 비용 절감: 다중 AZ(이중화) 끄기
+  # 환경별 Multi-AZ 선택은 호출자가 명시한다.
   multi_az = var.multi_az
 
   manage_master_user_password = false
