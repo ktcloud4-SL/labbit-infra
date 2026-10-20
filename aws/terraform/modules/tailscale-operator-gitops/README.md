@@ -1,29 +1,28 @@
-# AWS Tailscale Operator의 Terraform·Argo CD 자동 배포
+# AWS EKS Tailscale Operator: Terraform → Argo CD
 
-## 목적과 현재 상태
+## 실행 순서
 
-새 EKS를 만들 때마다 사람이 SSH로 접속하거나 Operator 비밀번호를 입력하지 않도록 한다. Terraform은 EKS OIDC 신뢰 관계와 Argo CD Application을 만들고, Argo CD는 Operator·운영 화면을 배포한다. Operator는 1시간 수명의 서비스 계정 토큰으로 인증하며 장기 OAuth Secret을 만들지 않는다.
-
-이 모듈과 실행 예시는 **준비한 코드**다. 기존 `environments/seoul/02-cluster`에서는 호출하지 않고 AWS에 plan/apply/destroy를 실행하지 않았다. 현재 저장소에는 AWS용 Argo CD 초기 배포·CI 연결이 없어, 전체 자동화가 연결된 상태는 아니다.
+1. 팀 관리자가 Tailnet 정책에 `tag:labbit-aws-operator`와 `tag:labbit-aws-ops-ui`를 준비하고, Terraform 실행자에게 `federated_keys` 쓰기 권한이 있는 Tailscale 신뢰 자격 증명을 **최초 한 번** 제공한다. GitHub Actions OIDC 또는 Tailscale OAuth client 환경변수를 사용할 수 있다. Local Operator의 자격 증명은 재사용하지 않는다.
+2. 기존 순서대로 Seoul `01-network`, `02-cluster`를 `terraform apply`한다. `02-cluster`가 EKS와 **그 클러스터의** OIDC issuer에 연결된 Tailscale federated identity를 생성한다. Argo CD는 이 시점에 없어도 된다. AWS IAM OIDC provider는 EKS 모듈의 IRSA 설정이 만든다. 이것과 Tailscale의 OIDC 신뢰 관계는 서로 다른 리소스다.
+3. Argo CD 담당자가 EKS에 Argo CD를 설치한다. `Application` CRD, `argocd` namespace, multi-source Application 기능(Argo CD 2.6+)이 있어야 한다.
+4. 담당자의 설치 자동화 마지막 단계에서 `02-cluster` 디렉터리의 `python bootstrap-argocd.py --apply`를 실행한다. 스크립트는 Terraform state의 client ID·audience와 현재 `kubectl` EKS endpoint를 확인하고 Tailscale Operator Application을 만든다. 이후 Operator Helm 리소스와 Pod는 Argo CD가 동기화한다. `--apply` 없이 실행하면 생성될 Application을 확인만 한다.
+5. AWS의 `argocd-server`와 Grafana Service가 준비되면 같은 스크립트에 `--with-ops-ui --apply`를 붙여 두 운영 화면의 Tailnet Ingress Application도 만든다.
 
 ```mermaid
 flowchart LR
-    E[새 EKS 생성] --> B[Argo CD 초기 설치]
-    E --> I[새 OIDC issuer]
-    I --> F[Terraform: Tailscale 신뢰 관계]
-    F --> A[Terraform: Argo CD Application]
-    B --> A
-    A --> O[Argo CD: Operator와 운영 화면 배포]
-    O --> T[단기 토큰으로 기기 자동 등록]
+    T[Terraform 01-network, 02-cluster apply] --> E[EKS와 OIDC issuer]
+    E --> F[Tailscale federated identity]
+    F --> A[Argo CD 설치]
+    A --> B[bootstrap-argocd.py --apply]
+    B --> O[Argo CD: Operator 동기화]
+    O --> U[선택: 운영 화면 Ingress 동기화]
 ```
 
-## 팀 공통으로 최초 한 번 준비할 것
+**Terraform apply와 Argo CD 설치만으로는 완료되지 않는다.** 차트의 `oauth.clientId`와 `oauth.audience`는 이번 EKS issuer로 Terraform이 생성한 값이다. 정적 GitOps values에 미리 적을 수 없으므로 4번 bootstrap 호출이 필요하다. 이를 Argo CD 설치 파이프라인 마지막 단계에 넣으면 재생성 때마다 AWS 콘솔에서 값을 옮길 필요는 없다. 현재 저장소에는 그 설치 파이프라인이 없으며 이 연결은 Argo CD 담당자가 해야 한다.
 
-- Tailnet HTTPS와 아래 AWS 태그 소유 관계를 준비한다. Local 태그·OAuth와 분리한다.
-- CI 전용 신뢰 자격 증명을 한 번 설정한다. `federated_keys` 쓰기로 EKS별 신뢰 관계를 관리하고 `devices:core` 쓰기로 AWS 기기를 정리할 수 있어야 한다. AWS Operator 태그와 그것이 소유하는 AWS 운영 화면 태그로 범위를 제한한다.
-- GitHub Actions라면 `id-token: write`를 허용하고 `TAILSCALE_OAUTH_CLIENT_ID`, `TAILSCALE_AUDIENCE`를 CI 설정에 저장한다. Provider와 정리 스크립트가 매 실행의 OIDC 토큰을 요청한다. 다른 CI는 매 실행의 토큰을 `TAILSCALE_IDENTITY_TOKEN`으로 전달한다. 기존 CI OAuth 방식도 환경변수로 지원하지만 Local 자격 증명은 재사용하지 않는다.
-- `TF_VAR_tailnet_dns_suffix`에 현재 Tailnet DNS 도메인을 저장한다. 비밀값이 아니며 삭제 대상 확인에 사용한다.
-- CI 실행기는 EKS API에 접근 가능한 기존 네트워크와 EKS 권한을 가져야 한다. 최초 단계에서는 아직 설치하지 않은 Operator 자신을 통해 접속할 수 없다.
+Terraform 실행자의 Tailscale 권한 설정이 없으면 `02-cluster` 전체 apply가 실패한다. 이 권한은 Argo CD가 만드는 것이 아니며, 아무 사전 준비 없는 계정에서 Terraform만 실행해 자동으로 얻을 수도 없다. AWS 권한, Terraform backend 접근, `whitelist_ips`, 네트워크 state, DNS/ACM 설정도 기존 `02-cluster`의 선행 조건이다. 최초 Tailscale 신뢰 자격 증명을 만드는 사람은 허용할 CI 저장소와 환경을 제한해야 한다.
+
+Tailnet 정책에는 기존 규칙을 유지한 채 다음 소유 관계를 추가한다.
 
 ```json
 "tagOwners": {
@@ -32,39 +31,14 @@ flowchart LR
 }
 ```
 
-위 태그를 기존 정책에 추가하며 전체 Tailnet 정책을 예시로 대체하지 않는다. CI 신뢰는 허용할 저장소·배포 환경을 정확히 지정한다. 최초 신뢰 설정 이후에는 각 클러스터에서 비밀번호를 입력하지 않는다.
+Operator identity의 subject는 `system:serviceaccount:tailscale:operator`이다. Operator는 장기 OAuth Secret 대신 1시간 수명의 서비스 계정 토큰을 사용한다. EKS issuer의 공개 discovery/JWKS와 Pod의 Tailscale API·DERP outbound 접근이 가능해야 한다. EKS API endpoint를 Tailscale 때문에 추가 공개할 필요는 없다.
 
-## 자동 생성 순서
+## 삭제와 재생성
 
-1. 기존 절차로 네트워크·EKS를 생성한다.
-2. Argo CD와 Application CRD를 먼저 설치한다. **현재 팀 배포 흐름에 추가해야 하는 선행 작업**이다. Kubernetes Provider가 plan 때 CRD를 조회하므로 EKS·Argo CD가 없는 상태에서 이 모듈을 최초 plan에 합치지 않는다.
-3. `aws/terraform/examples/tailscale-operator-gitops`처럼 이번 EKS의 `identity.oidc.issuer`를 모듈에 전달한다.
-4. Terraform이 생성한 client ID·audience를 Argo CD Helm parameter에 자동 전달한다. 식별자이며 장기 비밀값이 아니다.
-5. Argo CD가 공식 차트 `1.104.1`과 AWS values로 Operator를 배포한다. Kubernetes API 서버 프록시는 꺼져 있다.
-6. AWS Argo CD·Grafana Service를 준비한 뒤 CI의 `enable_ops_ui`를 true로 실행하면 운영 화면도 자동 관리한다. 예상 이름은 `argocd/argocd-server`의 Pod selector와 `observability/kube-prometheus-stack-grafana:80`이다. 플랫폼 담당자가 다른 이름을 사용하면 Manifest를 먼저 맞춘다.
+Argo CD가 살아 있는 동안 운영 화면 Application을 먼저 삭제하고 프록시 삭제를 확인한 다음 Operator Application을 삭제한다. 그 뒤 Tailnet에서 **현재 클러스터의** 잔여 AWS 기기를 확인하고 `02-cluster terraform destroy`를 진행한다. 동일 태그·호스트명을 쓰는 신구 EKS가 동시에 존재할 수 있어, 이전 PR의 태그/호스트명만으로 전체 기기를 자동 삭제하는 destroy provisioner는 제거했다. Terraform destroy 단독 실행으로 Tailnet 기기 정리까지 보장하지 않는다. 이 삭제 절차는 아직 CI에 연결되지 않았다.
 
-대응하는 `labbit-gitops` 파일도 리뷰·병합되어 있어야 한다. Local root-app을 AWS에 그대로 복사하면 Local 노드 선택·스토리지·OAuth가 적용되므로 사용하지 않는다. 이 코드 자체가 기존 AWS bootstrap을 완성하는 것은 아니다.
+## 검증 상태
 
-EKS의 공개 OIDC discovery/JWKS는 토큰 공개키 검증용 별도 endpoint다. 이를 위해 EKS API 접근 범위를 넓히거나 Local API를 공개하지 않는다. 기존 outbound 경로로 Tailscale API·DERP에 접근해야 한다. 이 모듈은 NAT·VPC endpoint·EC2·LoadBalancer·Secrets Manager를 생성하지 않는다.
+Terraform 정적 검증 및 bootstrap 스크립트 단위 검증은 PR에서 수행할 수 있다. 실제 AWS apply, Argo CD 동기화, Tailscale 토큰 교환, Grafana Service, destroy 순서는 EKS 접근 권한과 운영 환경이 있어야 통합 검증할 수 있다. 검증 전에는 자동 배포 완료로 간주하지 않는다.
 
-## 삭제와 기기 누적 방지
-
-**CI는 이 모듈의 destroy 성공 후 EKS·네트워크 destroy를 실행해야 한다.** 별도 state의 EKS만 먼저 삭제하면 Kubernetes finalizer와 정리를 보장할 수 없다.
-
-모듈 의존 관계가 다음 순서를 유지한다.
-
-1. 운영 화면 Application을 삭제하고 Argo CD foreground finalizer로 프록시 정리를 기다린다.
-2. Operator Application을 삭제한다.
-3. CI의 `cleanup-tailnet.py --apply`가 남은 AWS 기기를 정리한다.
-4. EKS용 Tailscale OIDC 신뢰 관계를 삭제한다.
-5. 상위 CI가 EKS·네트워크를 삭제한다. 앞 단계 실패 시 다음 destroy로 진행하지 않는다.
-
-정리 스크립트는 AWS 전용 태그·허용한 호스트 이름·지정한 Tailnet 도메인이 모두 맞는 기기만 대상으로 한다. Local 태그가 섞이거나 예상하지 않은 기기가 있으면 실패한다. 직접 실행 시 기본은 조회 모드이며 `--apply`가 있어야 삭제한다. 비밀값이나 HTTP 오류 응답 원문은 출력하지 않는다. GitHub Actions OIDC 또는 CI에서 공급한 단기 토큰을 지원하며 Terraform state에 인증값을 저장하지 않는다.
-
-## 검증과 남은 연결
-
-Terraform fmt·init(backend=false)·validate로 Provider 스키마를 확인하고, 삭제 경계·조회 모드·민감값 출력 방지를 실제 API 없는 단위 테스트로 확인한다. 실제 기기 삭제, EKS OIDC 교환, 신규 Argo CD 초기 부팅, 재생성·destroy는 AWS 재배포 시 통합 검증해야 한다.
-
-아직 기존 CI에 자동 생성·삭제 순서를 연결하지 않았고 AWS Argo CD·Grafana bootstrap도 기존 코드에 없다. 이 연결과 통합 검증 전에는 전체 자동화 완료로 보고하지 않는다. 장기 저장소 하나에 비밀번호를 매번 새로 만드는 구조는 사용하지 않는다.
-
-참고: [Operator OIDC](https://tailscale.com/docs/kubernetes-operator/manage-and-configure/workload-identity-federation), [공식 Terraform 리소스](https://registry.terraform.io/providers/tailscale/tailscale/latest/docs/resources/federated_identity), [Provider 인증](https://tailscale.com/docs/integrations/terraform-provider), [EKS 서비스 계정 OIDC](https://aws.amazon.com/blogs/containers/diving-into-iam-roles-for-service-accounts/).
+참고: [Tailscale Operator workload identity](https://tailscale.com/docs/kubernetes-operator/manage-and-configure/workload-identity-federation), [Tailscale Terraform resource](https://registry.terraform.io/providers/tailscale/tailscale/latest/docs/resources/federated_identity), [Provider 인증](https://tailscale.com/docs/integrations/terraform-provider).

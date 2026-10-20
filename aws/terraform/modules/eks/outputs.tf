@@ -17,3 +17,8 @@ output "cluster_certificate_authority_data" {
   description = "Base64 encoded certificate data required to communicate with the cluster"
   value       = module.eks.cluster_certificate_authority_data
 }
+
+output "cluster_oidc_issuer_url" {
+  description = "Tailscale Operator의 OIDC 신뢰 관계에 사용할 현재 EKS issuer."
+  value       = module.eks.cluster_oidc_issuer_url
+}

@@ -13,7 +13,7 @@ module "eks_cluster" {
   source = "../../../modules/eks"
 
   # 클러스터 기본 정보
-  cluster_name    = "labbit-seoul-cluster"
+  cluster_name = "labbit-seoul-cluster"
   # Next Seoul deployment recreates the cluster at 1.36 (not an in-place upgrade).
   cluster_version = "1.36"
   environment     = "seoul"
@@ -24,4 +24,11 @@ module "eks_cluster" {
 
   # 바깥에서 받은 var.whitelist_ips를 eks 모듈의 whitelist_ips로 넘겨줌                                                                                                                             
   whitelist_ips = var.whitelist_ips
+}
+
+# EKS 생성 이후 이 클러스터의 issuer를 Tailscale에 등록한다.
+# Argo CD 또는 Kubernetes API의 Application CRD는 이 apply에 필요하지 않다.
+module "tailscale_operator_identity" {
+  source              = "../../../modules/tailscale-operator-gitops"
+  eks_oidc_issuer_url = module.eks_cluster.cluster_oidc_issuer_url
 }

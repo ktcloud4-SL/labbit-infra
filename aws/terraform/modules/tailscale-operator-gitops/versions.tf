@@ -5,9 +5,5 @@ terraform {
       source  = "tailscale/tailscale"
       version = "~> 0.29.2"
     }
-    kubernetes = {
-      source  = "hashicorp/kubernetes"
-      version = "~> 2.38"
-    }
   }
 }

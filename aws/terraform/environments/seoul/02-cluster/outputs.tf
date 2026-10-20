@@ -11,3 +11,23 @@ output "acm_certificate_arn" {
   description = "Ingress ALB HTTPS 리스너에 등록할 ACM 인증서 ARN"
   value       = aws_acm_certificate_validation.cert.certificate_arn
 }
+
+output "cluster_name" {
+  value = module.eks_cluster.cluster_name
+}
+
+output "cluster_endpoint" {
+  value = module.eks_cluster.cluster_endpoint
+}
+
+output "cluster_oidc_issuer_url" {
+  value = module.eks_cluster.cluster_oidc_issuer_url
+}
+
+output "tailscale_operator_client_id" {
+  value = module.tailscale_operator_identity.client_id
+}
+
+output "tailscale_operator_audience" {
+  value = module.tailscale_operator_identity.audience
+}
