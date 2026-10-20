@@ -1,6 +1,6 @@
 # AWS Seoul Primary 인프라 프로비저닝 및 서비스 연동 Runbook
 
-본 문서는 AWS Seoul 리전(`ap-northeast-2`)의 인프라 프로비저닝(Terraform `01 → 02 → 03`), Secrets Store CSI Driver, Istio Ingress Gateway 배포, Route53 도메인 연결, 그리고 테스트 종료 후 리소스 정리(Teardown) 표준 절차를 정의합니다.
+본 문서는 AWS Seoul 리전(`ap-northeast-2`)의 G4 통합 검증 인프라 프로비저닝(Terraform `01 → 02 → 03`), Multi-AZ 상태 검증, Secrets Store CSI Driver, Istio Ingress Gateway 배포, Route53 도메인 연결, AWS WAF (Count 모드) 연동 및 테스트 종료 후 리소스 정리(Teardown) 표준 절차를 정의합니다.
 
 ---
 
@@ -9,27 +9,38 @@
 의존성 순서에 따라 반드시 아래 순서대로 `terraform apply`를 수행합니다.
 
 ```bash
-# 1) 01-network (VPC, Public/Private/DB Subnet, NAT Gateway)
+# 1) 01-network (VPC, 2-AZ Public/Private/DB Subnet, NAT Gateway)
 cd aws/terraform/environments/seoul/01-network
 terraform init
 terraform apply
 
-# 2) 02-cluster (EKS labbit-seoul-cluster, Pod Identity Agent, ACM, Route53)
+# 2) 02-cluster (EKS 1.36 labbit-seoul-cluster, WAF Web ACL, ACM, Route53)
 cd ../02-cluster
 terraform init
 terraform apply
 
-# 3) 03-data (RDS PostgreSQL, Secrets Manager rds-dsn, Pod Identity Association)
+# 3) 03-data (RDS Multi-AZ PostgreSQL, Secrets Manager, 관측성 S3/Pod Identity)
 cd ../03-data
 terraform init
 terraform apply
 ```
 
-### EKS `kubeconfig` 연결 확인
+### EKS `kubeconfig` 연결 및 Multi-AZ 상태 확인 (LBT-55 Evidence)
 ```bash
+# 1) EKS kubeconfig 갱신
 aws eks update-kubeconfig --region ap-northeast-2 --name labbit-seoul-cluster
-kubectl get nodes
+
+# 2) 워커 노드의 2-AZ(ap-northeast-2a, 2c) 분산 배치 확인
+kubectl get nodes -L topology.kubernetes.io/zone -L labbit.io/node-role
+
+# 3) EKS Pod Identity Agent DaemonSet 정상 동작 확인
 kubectl get pods -n kube-system -l app.kubernetes.io/name=eks-pod-identity-agent
+
+# 4) RDS PostgreSQL Multi-AZ 활성화 상태 확인 ("true" 확인 필수)
+aws rds describe-db-instances \
+  --db-instance-identifier labbit-seoul-rds \
+  --region ap-northeast-2 \
+  --query "DBInstances[0].MultiAZ"
 ```
 
 ---
@@ -120,15 +131,33 @@ kubectl apply -f runbooks/aws-secret-csi-smoke.yaml
 kubectl wait --for=condition=Ready pod/secret-smoke-test-pod -n labbit --timeout=60s
 kubectl logs secret-smoke-test-pod -n labbit
 
-# 4) 검증 완료 후 Smoke Pod 삭제 (SecretProviderClass는 앱 배포와 계약이 동일하나 충돌 방지를 위해 함께 정리 가능)
+# 4) 검증 완료 후 Smoke Pod 삭제
 kubectl delete pod secret-smoke-test-pod -n labbit
 ```
 
 ---
 
-## 5. Ingress 배포 후 Route53 도메인(Alias A) 자동 매핑 및 Public 검증
+## 5. 관측성 S3 버킷 및 Pod Identity 인계 (LBT-172)
 
-쿠버네티스 Ingress를 배포하여 ALB가 생성된 후, AWS 콘솔에 들어가지 않고 CLI 한 줄로 Route53 Alias A 레코드를 자동 등록하는 절차입니다.
+관측성 담당자가 Loki(LBT-146) 및 Tempo(LBT-106)를 배포할 수 있도록, `03-data`에서 프로비저닝된 S3 버킷명과 ServiceAccount 계약을 확인하고 인계합니다.
+
+```bash
+# 1) S3 버킷명 조회 (Loki / Tempo 배포 시 helm values 입력값)
+cd aws/terraform/environments/seoul/03-data
+echo "Loki Bucket: $(terraform output -raw loki_s3_bucket_name)"
+echo "Tempo Bucket: $(terraform output -raw tempo_s3_bucket_name)"
+
+# 2) EKS Pod Identity 바인딩 계약 확인
+# - Loki: namespace 'observability', ServiceAccount 'loki' -> labbit-seoul-loki-s3-role
+# - Tempo: namespace 'observability', ServiceAccount 'tempo' -> labbit-seoul-tempo-s3-role
+aws eks list-pod-identity-associations --cluster-name labbit-seoul-cluster --region ap-northeast-2
+```
+
+---
+
+## 6. Ingress 배포, Route53 도메인 연결 및 WAF Count 연동 (LBT-50, LBT-155)
+
+쿠버네티스 Ingress를 배포하여 ALB가 생성된 후, AWS 콘솔에 들어가지 않고 CLI 한 줄로 Route53 Alias A 레코드를 자동 등록하고, **LBT-50 원칙(정상 트래픽 확인 후 WAF 연결)**에 따라 WAF Web ACL(Count 모드)을 연계합니다.
 
 ### ① Route53 Alias A 레코드 자동 등록
 ```bash
@@ -162,15 +191,45 @@ aws route53 change-resource-record-sets \
   }"
 ```
 
-### ② Public Entry 도메인 접속 검증
+### ② Public Entry 도메인 접속 검증 (WAF 연결 전 정상 통신 확인)
 ```bash
 # 도메인으로 HTTPS 200 OK 응답 확인
 curl -I https://labbit.jinnythecloud.cloud
 ```
 
+### ③ AWS WAFv2 Web ACL (Count 모드) 연결 (LBT-50, LBT-155)
+HTTP/WSS 정상 통신을 확인한 후, WAF Web ACL을 ALB에 연결합니다.
+
+> **연결 방식 안내:** Kubernetes Ingress 매니페스트에 어노테이션(`alb.ingress.kubernetes.io/wafv2-acl-arn: <WAF_ARN>`)을 넣거나, 아래 CLI로 실행 중인 ALB에 즉시 바인딩할 수 있습니다.
+
+```bash
+# 1) ALB ARN 및 WAF Web ACL ARN 조회
+ALB_ARN=$(aws elbv2 describe-load-balancers --region ap-northeast-2 --query "LoadBalancers[?DNSName=='$ALB_DNS'].LoadBalancerArn" --output text)
+WAF_ARN=$(cd aws/terraform/environments/seoul/02-cluster && terraform output -raw waf_web_acl_arn)
+
+# 2) ALB에 WAF Web ACL 연결
+aws wafv2 associate-web-acl \
+  --web-acl-arn "$WAF_ARN" \
+  --resource-arn "$ALB_ARN" \
+  --region ap-northeast-2
+
+# 3) WAF 연결 상태 확인
+aws wafv2 get-web-acl-for-resource \
+  --resource-arn "$ALB_ARN" \
+  --region ap-northeast-2 \
+  --query "WebACL.Name"
+```
+
+### ④ CloudWatch WAF Count 메트릭 확인 (LBT-155 보안 검증 Evidence)
+* 실제 애플리케이션 트래픽을 발생시킨 후, CloudWatch 콘솔 또는 CLI로 메트릭을 확인합니다.
+* **확인 메트릭:**
+  * `labbit-seoul-alb-waf-metric` (전체 허용 트래픽)
+  * `AWSManagedRulesCommonRuleSetMetric` (Count된 룰셋 매칭 트래픽)
+* 이 메트릭 화면을 캡처하여 **`LBT-155` (보안 검증) 및 `LBT-55` (G4 증적)**에 첨부합니다.
+
 ---
 
-## 6. 테스트 종료 및 리소스 정리 (Teardown & Cleanup)
+## 7. 테스트 종료 및 리소스 정리 (Teardown & Cleanup)
 
 과금 방지를 위해 테스트 완료 후에는 생성의 **역순**으로 리소스를 정리합니다.
 
@@ -187,7 +246,7 @@ kubectl get ingress -A
 cd aws/terraform/environments/seoul/03-data
 terraform destroy
 
-# 2) 02-cluster 삭제 (EKS, NodeGroup, ACM, Route53)
+# 2) 02-cluster 삭제 (EKS, NodeGroup, WAF, ACM, Route53)
 cd ../02-cluster
 terraform destroy
 
@@ -198,7 +257,7 @@ terraform destroy
 
 ### ③ Secrets Manager 재구축 정책 안내
 * `03-data/main.tf`의 `aws_secretsmanager_secret`(`labbit/seoul/rds-password`, `labbit/seoul/rds-dsn`)에는 **`recovery_window_in_days = 0`**이 설정되어 있습니다.
-* 따라서 `terraform destroy` 실행 시 30일 복구 대기기간 없이 즉시 삭제되며, 다음 G2/G3 재시험 시 동일 이름으로 즉시 `terraform apply` 재구축이 가능합니다.
+* 따라서 `terraform destroy` 실행 시 30일 복구 대기기간 없이 즉시 삭제되며, 다음 재시험 시 동일 이름으로 즉시 `terraform apply` 재구축이 가능합니다.
 
 ### ④ 잔존 비용 리소스 최종 점검
 `terraform destroy` 완료 후 아래 명령으로 과금 리소스가 남아 있지 않은지 최종 확인합니다.
