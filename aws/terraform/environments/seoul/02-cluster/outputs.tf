@@ -11,3 +11,7 @@ output "acm_certificate_arn" {
   description = "Ingress ALB HTTPS 리스너에 등록할 ACM 인증서 ARN"
   value       = aws_acm_certificate_validation.cert.certificate_arn
 }
+output "waf_web_acl_arn" {
+  description = "AWS WAF Web ACL ARN for Ingress / ALB Association"
+  value       = aws_wafv2_web_acl.alb_waf.arn
+}

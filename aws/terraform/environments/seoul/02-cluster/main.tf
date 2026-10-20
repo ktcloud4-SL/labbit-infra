@@ -18,6 +18,13 @@ module "eks_cluster" {
   cluster_version = "1.36"
   environment     = "seoul"
 
+  # 서울 환경: G4 Multi-AZ 및 관측성 활성화 (총 5대)
+  node_group_configs = {
+    platform      = { min_size = 2, max_size = 4, desired_size = 2 }
+    service       = { min_size = 2, max_size = 4, desired_size = 2 }
+    observability = { min_size = 1, max_size = 2, desired_size = 1 }
+  }
+
   # 01-network에서 뱉어낸(Outputs) VPC ID와 서브넷 ID를 동적으로 주입
   vpc_id     = data.terraform_remote_state.network.outputs.vpc_id
   subnet_ids = data.terraform_remote_state.network.outputs.private_subnets
