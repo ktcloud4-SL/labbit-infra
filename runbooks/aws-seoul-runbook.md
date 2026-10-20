@@ -43,6 +43,24 @@ aws rds describe-db-instances \
   --query "DBInstances[0].MultiAZ"
 ```
 
+### EKS 팀원 접근 권한(Access Entry) 확인 및 팀원 접속 가이드
+`02-cluster` 프로비저닝 시 `access_entries.tf`에 의해 `root` 및 팀원 계정(`admin1` ~ `admin8`)에 `AmazonEKSClusterAdminPolicy`가 자동 부여됩니다.
+
+```bash
+# 1) EKS Access Entry 등록 상태 확인 (root 및 admin1~admin8 등록 여부 검증)
+aws eks list-access-entries --cluster-name labbit-seoul-cluster --region ap-northeast-2 --output table
+
+# 2) 팀원(admin1~admin8) 접속 절차 안내
+# ① [필수] 접속 전 현재 공인 IP가 02-cluster/terraform.tfvars의 whitelist_ips에 등록되어 있는지 확인
+curl -s https://checkip.amazonaws.com
+
+# ② 팀원 로컬 PC에서 EKS kubeconfig 갱신
+aws eks update-kubeconfig --region ap-northeast-2 --name labbit-seoul-cluster
+
+# ③ 클러스터 연결 및 노드 조회 정상 응답 확인
+kubectl get nodes
+```
+
 ---
 
 ## 2. Secrets Store CSI Driver + ASCP 설치 및 재설치 (단일 경로)
