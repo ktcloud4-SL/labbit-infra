@@ -55,6 +55,10 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(run.call_args.args, ("kubectl", "apply", "-f", "-"))
             self.assertIn("example-audience", run.call_args.kwargs["input_text"])
 
+            with patch.object(bootstrap.sys, "argv", ["bootstrap-argocd.py", "--with-ops-ui", "--apply"]):
+                self.assertEqual(bootstrap.main(), 0)
+            self.assertIn("\n---\n", run.call_args.kwargs["input_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

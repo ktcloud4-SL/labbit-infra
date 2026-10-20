@@ -122,7 +122,7 @@ def main():
         values = terraform_values()
         check_cluster(values, args.with_ops_ui)
         manifests = applications(values, args.with_ops_ui)
-        payload = "\n".join(json.dumps(manifest, ensure_ascii=False) for manifest in manifests) + "\n"
+        payload = "\n---\n".join(json.dumps(manifest, ensure_ascii=False) for manifest in manifests) + "\n"
         if args.apply:
             command("kubectl", "apply", "-f", "-", input_text=payload)
             print(f"Argo CD Application {len(manifests)}개 적용 완료")
