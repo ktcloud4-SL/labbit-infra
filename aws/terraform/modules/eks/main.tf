@@ -41,37 +41,34 @@ module "eks" {
       AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"                                                                                                            
     }                                                                                                                                                                                                  
   }    
-   eks_managed_node_groups = {                                                                           
-        # 1. 플랫폼                                                                                     
-        platform = {                                                                                        
-          min_size       = 1     
-          max_size       = 3           
-          desired_size   = 1                                                                
-          instance_types = ["t3.medium", "t3.small"]                                                        
-          capacity_type  = "ON_DEMAND"                                                                      
-          labels         = { "labbit.io/node-role" = "platform" }                                                            
-        }                                                                                                   
-                                                                                                            
-        # 2. 서비스                                                                                
-        service = {                                                                                         
-          min_size       = 1       
-          max_size       = 4 
-          desired_size   = 1                                                                          
-          instance_types = ["t3.small", "t3.small"]                                                        
-          capacity_type  = "SPOT"                                                                           
-          labels         = { "labbit.io/node-role" = "service" }                                                             
-        }                                                                                                   
-                                                                                                            
-        # 3. 모니터링 및 로깅                                                                               
-        observability = {                                                                                   
-          min_size       = 0    
-          max_size       = 2 
-          desired_size   = 0                                                                            
-          instance_types = ["t3.medium"]                                                                     
-          capacity_type  = "ON_DEMAND"                                                                      
-          labels         = { "labbit.io/node-role" = "observability" }                                                       
-        }                                                                                                   
-      }                
+  eks_managed_node_groups = {                                                                           
+    platform = {                                                                                        
+      min_size       = var.node_group_configs["platform"].min_size     
+      max_size       = var.node_group_configs["platform"].max_size           
+      desired_size   = var.node_group_configs["platform"].desired_size                                                            
+      instance_types = ["t3.medium", "t3.small"]                                                        
+      capacity_type  = "ON_DEMAND"                                                                      
+      labels         = { "labbit.io/node-role" = "platform" }                                                            
+    }                                                                                                   
+                                                                                                        
+    service = {                                                                                         
+      min_size       = var.node_group_configs["service"].min_size       
+      max_size       = var.node_group_configs["service"].max_size 
+      desired_size   = var.node_group_configs["service"].desired_size                                                                        
+      instance_types = ["t3.small", "t3.small"]                                                        
+      capacity_type  = "SPOT"                                                                           
+      labels         = { "labbit.io/node-role" = "service" }                                                             
+    }                                                                                                   
+                                                                                                        
+    observability = {                                                                                   
+      min_size       = var.node_group_configs["observability"].min_size    
+      max_size       = var.node_group_configs["observability"].max_size 
+      desired_size   = var.node_group_configs["observability"].desired_size                                                                          
+      instance_types = ["t3.medium"]                                                                     
+      capacity_type  = "ON_DEMAND"                                                                      
+      labels         = { "labbit.io/node-role" = "observability" }                                                       
+    }                                                                                                   
+  }     
 
   tags = {
     Environment = var.environment

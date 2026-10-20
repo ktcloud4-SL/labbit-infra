@@ -28,3 +28,17 @@ variable "whitelist_ips" {
     type        = list(string)                                                                                                                                                                            
     description = "EKS API 서버에 접근 가능한 IP 목록"                                                                                                                                                    
 }       
+
+variable "node_group_configs" {
+  description = "환경별 노드 그룹 크기 설정"
+  type = map(object({
+    min_size     = number
+    max_size     = number
+    desired_size = number
+  }))
+  default = {
+    platform      = { min_size = 1, max_size = 3, desired_size = 1 }
+    service       = { min_size = 1, max_size = 4, desired_size = 1 }
+    observability = { min_size = 0, max_size = 2, desired_size = 0 }
+  }
+}
