@@ -22,7 +22,7 @@ cd ../02-cluster
 terraform init
 terraform apply -auto-approve
 ```
-* **체크포인트**: EKS 클러스터가 뜨는 데 약 10~15분이 소요됩니다.
+* **체크포인트**: EKS 클러스터가 뜨는 데 약 10~15분이 소요됩니다. (배포 시 `access_entries.tf`에 의해 root 및 admin1~admin8 팀원 EKS 관리자 권한이 자동 프로비저닝됩니다.)
 
 ### Step 3: Data (RDS, ECR, Secrets Manager)
 ```bash
