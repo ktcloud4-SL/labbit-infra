@@ -40,5 +40,6 @@ variable "node_group_configs" {
     platform      = { min_size = 1, max_size = 3, desired_size = 1 }
     service       = { min_size = 1, max_size = 4, desired_size = 1 }
     observability = { min_size = 0, max_size = 2, desired_size = 0 }
+    gitops         = { min_size = 1, max_size = 2, desired_size = 1 }
   }
 }

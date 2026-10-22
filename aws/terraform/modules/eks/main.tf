@@ -48,7 +48,10 @@ module "eks" {
       desired_size   = var.node_group_configs["platform"].desired_size                                                            
       instance_types = ["t3.medium", "t3.small"]                                                        
       capacity_type  = "ON_DEMAND"                                                                      
-      labels         = { "labbit.io/node-role" = "platform" }                                                            
+      labels         = { 
+        "labbit.io/node-role" = "platform"
+        "labbit.io/environment" = "prod"
+      }                                                            
     }                                                                                                   
                                                                                                         
     service = {                                                                                         
@@ -57,7 +60,10 @@ module "eks" {
       desired_size   = var.node_group_configs["service"].desired_size                                                                        
       instance_types = ["t3.small", "t3.small"]                                                        
       capacity_type  = "SPOT"                                                                           
-      labels         = { "labbit.io/node-role" = "service" }                                                             
+      labels         = {
+       "labbit.io/node-role" = "service"
+        "labbit.io/environment" = "prod"
+      }                                                             
     }                                                                                                   
                                                                                                         
     observability = {                                                                                   
@@ -66,8 +72,23 @@ module "eks" {
       desired_size   = var.node_group_configs["observability"].desired_size                                                                          
       instance_types = ["t3.medium"]                                                                     
       capacity_type  = "ON_DEMAND"                                                                      
-      labels         = { "labbit.io/node-role" = "observability" }                                                       
-    }                                                                                                   
+      labels         = { 
+        "labbit.io/node-role" = "observability"
+         "labbit.io/environment" = "prod"
+      }                                                       
+    }    
+    gitops = {
+      min_size       = var.node_group_configs["gitops"].min_size
+      max_size       = var.node_group_configs["gitops"].max_size
+      desired_size   = var.node_group_configs["gitops"].desired_size
+      instance_types = ["t3.medium"] 
+      capacity_type  = "ON_DEMAND"
+
+      labels = {
+        "labbit.io/node-role"   = "gitops"
+        "labbit.io/environment" = "prod"
+      }
+  }                                                                                               
   }     
 
   tags = {
@@ -101,3 +122,4 @@ resource "aws_eks_pod_identity_association" "ebs_csi" {
   service_account = "ebs-csi-controller-sa"
   role_arn        = aws_iam_role.ebs_csi_role.arn
 }
+

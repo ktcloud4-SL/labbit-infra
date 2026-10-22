@@ -23,6 +23,7 @@ module "eks_cluster" {
     platform      = { min_size = 2, max_size = 4, desired_size = 2 }
     service       = { min_size = 2, max_size = 4, desired_size = 2 }
     observability = { min_size = 1, max_size = 2, desired_size = 1 }
+    gitops        = { min_size = 1, max_size = 2, desired_size = 1 }
   }
 
   # 01-network에서 뱉어낸(Outputs) VPC ID와 서브넷 ID를 동적으로 주입
