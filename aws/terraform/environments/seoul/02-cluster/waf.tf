@@ -1,7 +1,7 @@
 # AWS WAFv2 Web ACL (Seoul ALB 연동용 - Count 모드)
 resource "aws_wafv2_web_acl" "alb_waf" {
   name        = "labbit-seoul-alb-waf"
-  description = "WAF for Seoul ALB (Count Mode for G4 Baseline)"
+  description = "WAF for Seoul ALB - Count Mode for G4 Baseline"
   scope       = "REGIONAL" # 서울 ALB 대상이므로 REGIONAL 지정
 
   # 기본 동작: 정상 트래픽 통과 (Allow)

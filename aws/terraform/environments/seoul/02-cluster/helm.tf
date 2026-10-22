@@ -31,7 +31,7 @@ resource "helm_release" "aws_load_balancer_controller" {
   # alb.tf에 이미 선언된 Pod Identity ServiceAccount 매핑
   set {
     name  = "serviceAccount.create"
-    value = "false"
+    value = "true"
   }
 
   set {
@@ -43,5 +43,68 @@ resource "helm_release" "aws_load_balancer_controller" {
   depends_on = [
     module.eks_cluster,
     aws_eks_pod_identity_association.alb_controller
+  ]
+}
+
+# 3. Istio Base (CRD 설치)
+resource "helm_release" "istio_base" {
+  name             = "istio-base"
+  repository       = "https://istio-release.storage.googleapis.com/charts"
+  chart            = "base"
+  namespace        = "istio-system"
+  create_namespace = true
+  version          = "1.30.6" # 클러스터 istiod와 버전 일치
+}
+
+# 4. [피드백 반영] istio-cni 릴리즈 추가
+resource "helm_release" "istio_cni" {
+  name       = "istio-cni"
+  repository = "https://istio-release.storage.googleapis.com/charts"
+  chart      = "cni"
+  namespace  = "kube-system" # CNI 플러그인은 kube-system에 배치
+  version    = "1.30.6"
+
+  depends_on = [
+    helm_release.istio_base,
+    module.eks_cluster
+  ]
+}
+
+# 5. [피드백 반영] istiod 배포 및 cni.enabled=true 활성화
+resource "helm_release" "istiod" {
+  name       = "istiod"
+  repository = "https://istio-release.storage.googleapis.com/charts"
+  chart      = "istiod"
+  namespace  = "istio-system"
+  version    = "1.30.6"
+
+  # 핵심 설정: CNI 활성화
+  set {
+    name  = "cni.enabled"
+    value = "true"
+  }
+
+  # 버전/차트에 따라 pilot.cni.enabled도 함께 설정 (팀 values 규약)
+  set {
+    name  = "pilot.cni.enabled"
+    value = "true"
+  }
+
+  depends_on = [
+    helm_release.istio_base,
+    helm_release.istio_cni
+  ]
+}
+
+# 6. Istio Ingress Gateway 배포 (D-16 표준 진입로)
+resource "helm_release" "istio_ingressgateway" {
+  name       = "istio-ingressgateway"
+  repository = "https://istio-release.storage.googleapis.com/charts"
+  chart      = "gateway"
+  namespace  = "istio-system"
+  version    = "1.30.6"
+
+  depends_on = [
+    helm_release.istiod
   ]
 }
