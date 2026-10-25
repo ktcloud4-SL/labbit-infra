@@ -58,7 +58,7 @@ module "eks" {
       min_size       = var.node_group_configs["service"].min_size       
       max_size       = var.node_group_configs["service"].max_size 
       desired_size   = var.node_group_configs["service"].desired_size                                                                        
-      instance_types = ["t3.small", "t3.small"]                                                        
+      instance_types = ["t3.small"]                                                        
       capacity_type  = "SPOT"                                                                           
       labels         = {
        "labbit.io/node-role" = "service"
