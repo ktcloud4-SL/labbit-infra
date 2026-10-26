@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unauthorized-psa-test
+  namespace: labbit
+  labels:
+    app.kubernetes.io/name: unauthorized-psa-test
+    app.kubernetes.io/component: security-test
+spec:
+  # ==============================================================================
+  # [LBT-39 / LBT-109] PSA Restricted (v1.36) 위반 테스트 매니페스트 (Negative Test)
+  #
+  # 목적: labbit 네임스페이스의 PSA Restricted 정책이 정상 동작하여,
+  #       비인가 특권/root 컨테이너 생성을 K8s API Admission 단계에서 즉각 차단하는지 검증.
+  #
+  # 주요 위반 항목:
+  # 1. hostNetwork: true (호스트 네트워크 네임스페이스 공유 금지 위반)
+  # 2. privileged: true (특권 컨테이너 금지 위반)
+  # 3. allowPrivilegeEscalation: true (권한 상승 방지 false 강제 위반)
+  # 4. runAsUser: 0 (root 실행 금지 / runAsNonRoot 강제 위반)
+  # 5. seccompProfile 누락 (RuntimeDefault 프로파일 강제 위반)
+  # 6. capabilities.drop: ["ALL"] 누락 (모든 리눅스 기능 삭제 강제 위반)
+  #
+  # 기대 결과:
+  # Error from server (Forbidden): error when creating "unauthorized-psa-test.yaml":
+  # pods "unauthorized-psa-test" is forbidden: violates PodSecurity "restricted:v1.36"
+  # ==============================================================================
+  hostNetwork: true
+  containers:
+  - name: exploit-attempt
+    image: public.ecr.aws/docker/library/busybox:latest
+    command: ["sh", "-c", "echo 'VULNERABILITY: Privileged pod spawned' && sleep 3600"]
+    securityContext:
+      privileged: true
+      allowPrivilegeEscalation: true
+      runAsUser: 0

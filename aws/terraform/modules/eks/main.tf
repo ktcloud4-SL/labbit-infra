@@ -123,3 +123,25 @@ resource "aws_eks_pod_identity_association" "ebs_csi" {
   role_arn        = aws_iam_role.ebs_csi_role.arn
 }
 
+
+
+# Istiod 사이드카 인젝션 웹훅(15017) 허용 규칙 (Cluster Control Plane -> Worker Nodes)
+resource "aws_security_group_rule" "node_istiod_webhook" {
+  description              = "Cluster API to Istiod webhook"
+  type                     = "ingress"
+  from_port                = 15017
+  to_port                  = 15017
+  protocol                 = "tcp"
+  security_group_id        = module.eks.node_security_group_id
+  source_security_group_id = module.eks.cluster_security_group_id
+}
+
+resource "aws_security_group_rule" "node_istiod_webhook_primary" {
+  description              = "Cluster Primary API to Istiod webhook"
+  type                     = "ingress"
+  from_port                = 15017
+  to_port                  = 15017
+  protocol                 = "tcp"
+  security_group_id        = module.eks.node_security_group_id
+  source_security_group_id = module.eks.cluster_primary_security_group_id
+}

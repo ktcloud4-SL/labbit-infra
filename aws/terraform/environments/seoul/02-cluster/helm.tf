@@ -39,6 +39,9 @@ resource "helm_release" "aws_load_balancer_controller" {
     value = "aws-load-balancer-controller"
   }
 
+  wait    = true
+  timeout = 300
+
   # EKS 클러스터와 IAM 권한이 완전히 준비된 후 배포되도록 명시적 의존성 지정
   depends_on = [
     module.eks_cluster,
@@ -94,7 +97,8 @@ resource "helm_release" "istiod" {
 
   depends_on = [
     helm_release.istio_base,
-    helm_release.istio_cni
+    helm_release.istio_cni,
+    helm_release.aws_load_balancer_controller
   ]
 }
 
