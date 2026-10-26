@@ -18,6 +18,9 @@ module "eks_cluster" {
   cluster_version = "1.36"
   environment     = "seoul"
 
+  # A stable team role, not the identity running Terraform today.
+  kms_key_administrators = [aws_iam_role.eks_kms_admin.arn]
+
   # 서울 환경: G4 Multi-AZ 및 관측성 활성화 (총 5대)
   node_group_configs = {
     platform      = { min_size = 2, max_size = 4, desired_size = 2 }

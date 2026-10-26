@@ -4,6 +4,7 @@ module "eks" {
 
   cluster_name               = var.cluster_name
   cluster_version    = var.cluster_version
+  kms_key_administrators = var.kms_key_administrators
 
   cluster_addons = {
     eks-pod-identity-agent = {}

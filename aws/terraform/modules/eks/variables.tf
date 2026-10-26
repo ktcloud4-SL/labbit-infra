@@ -24,6 +24,13 @@ variable "environment" {
   description = "배포 환경 이름 (예: seoul, osaka)"
 }
 
+variable "kms_key_administrators" {
+  description = "Explicit stable KMS administrator ARNs. Empty preserves the upstream default for existing callers; Seoul sets its team role."
+  type        = list(string)
+  default     = []
+  nullable    = false
+}
+
 variable "whitelist_ips" {                                                                                                                                                                              
     type        = list(string)                                                                                                                                                                            
     description = "EKS API 서버에 접근 가능한 IP 목록"                                                                                                                                                    

@@ -15,3 +15,8 @@ output "waf_web_acl_arn" {
   description = "AWS WAF Web ACL ARN for Ingress / ALB Association"
   value       = aws_wafv2_web_acl.alb_waf.arn
 }
+
+output "eks_kms_admin_role_arn" {
+  description = "Team role for Seoul EKS KMS administration; assumes MFA and membership in infra-admin-group at the last apply."
+  value       = aws_iam_role.eks_kms_admin.arn
+}
