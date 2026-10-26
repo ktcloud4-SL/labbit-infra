@@ -180,7 +180,7 @@ aws eks list-pod-identity-associations --cluster-name labbit-seoul-cluster --reg
 ### ① Route53 Alias A 레코드 자동 등록
 ```bash
 # 1) Ingress에서 생성된 ALB의 DNS 조회 (호스트 주소가 뜰 때까지 대기)
-ALB_DNS=$(kubectl get ingress -n labbit -o jsonpath='{.items[0].status.loadBalancer.ingress[0].hostname}')
+ALB_DNS=$(kubectl get ingress -n istio-system -o jsonpath='{.items[0].status.loadBalancer.ingress[0].hostname}')
 echo "생성된 ALB DNS: $ALB_DNS"
 
 # 2) Route53 Hosted Zone ID 및 ALB Canonical Zone ID 조회

@@ -1,0 +1,203 @@
+# ==============================================================================
+# [LBT-40 / LBT-111] AWS Seoul EKS 1.36 Service NetworkPolicy
+#
+# 대상 환경: AWS Seoul Region (labbit-seoul-cluster, Amazon VPC CNI NetworkPolicy)
+# 대상 네임스페이스: labbit
+# 대상 워크로드: backend (common-app), web (common-app)
+#
+# 설계 원칙:
+# 1. Default Deny 원칙: podSelector로 지정된 워크로드는 Ingress/Egress 규칙에
+#    명시되지 않은 모든 트래픽을 CNI 레벨에서 자동 차단(Drop)함.
+# 2. Ingress 최소화: Istio Ingress Gateway(8080) 및 Prometheus(9090)만 허용.
+# 3. Egress 최소화:
+#    - CoreDNS(53), Istiod(15012) 필수 통신 공통 허용.
+#    - Backend: AWS RDS PostgreSQL(10.0.0.0/16:5432) 및 Alloy(4318) 허용.
+#    - Web: 외부/내부 DB(5432) 및 Backend(8080/9090) 직접 연결을 원천 차단.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Backend Ingress: 외부 트래픽(Istio) 및 메트릭 수집(Prometheus)만 허용
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-ingress
+  namespace: labbit
+  labels:
+    app.kubernetes.io/name: backend-ingress
+    app.kubernetes.io/part-of: labbit-networkpolicy
+    environment: seoul-prod
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: common-app
+      app.kubernetes.io/instance: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    # 1-1. Istio Ingress Gateway로부터의 사용자 요청 트래픽 인입 허용
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+          podSelector:
+            matchLabels:
+              istio: ingressgateway
+      ports:
+        - protocol: TCP
+          port: 8080
+    # 1-2. Prometheus로부터의 메트릭 스크랩 허용
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 9090
+
+---
+# ------------------------------------------------------------------------------
+# 2. Backend Egress: DNS, Istiod, AWS RDS PostgreSQL(5432), Alloy(4318)만 허용
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-egress
+  namespace: labbit
+  labels:
+    app.kubernetes.io/name: backend-egress
+    app.kubernetes.io/part-of: labbit-networkpolicy
+    environment: seoul-prod
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: common-app
+      app.kubernetes.io/instance: backend
+  policyTypes:
+    - Egress
+  egress:
+    # 2-1. CoreDNS 이름 조회 (kube-system)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # 2-2. Istiod 사이드카 xDS 및 mTLS 인증서 갱신 (istio-system)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+          podSelector:
+            matchLabels:
+              app: istiod
+      ports:
+        - protocol: TCP
+          port: 15012
+    # 2-3. AWS RDS PostgreSQL 접속 (서울 VPC 내부 Private Database 서브넷 대역)
+    #      참고: 서울 VPC CIDR 10.0.0.0/16, DB Subnets 10.0.200.0/24, 10.0.201.0/24
+    - to:
+        - ipBlock:
+            cidr: 10.0.0.0/16
+      ports:
+        - protocol: TCP
+          port: 5432
+    # 2-4. Alloy 분산 추적(Tracing) OTLP 전송 (observability)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: alloy
+      ports:
+        - protocol: TCP
+          port: 4318
+
+---
+# ------------------------------------------------------------------------------
+# 3. Web Ingress: 외부 트래픽(Istio Ingress Gateway)만 허용
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-ingress
+  namespace: labbit
+  labels:
+    app.kubernetes.io/name: web-ingress
+    app.kubernetes.io/part-of: labbit-networkpolicy
+    environment: seoul-prod
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: common-app
+      app.kubernetes.io/instance: web
+  policyTypes:
+    - Ingress
+  ingress:
+    # 3-1. Istio Ingress Gateway로부터의 정적 웹 요청 트래픽 인입 허용
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+          podSelector:
+            matchLabels:
+              istio: ingressgateway
+      ports:
+        - protocol: TCP
+          port: 8080
+
+---
+# ------------------------------------------------------------------------------
+# 4. Web Egress: DNS, Istiod만 허용 (DB 및 백엔드 직접 연결 원천 차단)
+# ------------------------------------------------------------------------------
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-egress
+  namespace: labbit
+  labels:
+    app.kubernetes.io/name: web-egress
+    app.kubernetes.io/part-of: labbit-networkpolicy
+    environment: seoul-prod
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: common-app
+      app.kubernetes.io/instance: web
+  policyTypes:
+    - Egress
+  egress:
+    # 4-1. CoreDNS 이름 조회 (kube-system)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # 4-2. Istiod 사이드카 통신 (istio-system)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+          podSelector:
+            matchLabels:
+              app: istiod
+      ports:
+        - protocol: TCP
+          port: 15012
