@@ -24,7 +24,7 @@ resource "helm_release" "aws_load_balancer_controller" {
 
   # EKS 클러스터 이름 전달
   set {
-    name  = "clusterName" 
+    name  = "clusterName"
     value = module.eks_cluster.cluster_name
   }
 
@@ -78,6 +78,8 @@ resource "helm_release" "istiod" {
   namespace  = "istio-system"
   version    = "1.30.6"
 
+  values = [file("${path.module}/helm-values/platform-placement.yaml")]
+
   # 핵심 설정: CNI 활성화
   set {
     name  = "cni.enabled"
@@ -103,6 +105,8 @@ resource "helm_release" "istio_ingressgateway" {
   chart      = "gateway"
   namespace  = "istio-system"
   version    = "1.30.6"
+
+  values = [file("${path.module}/helm-values/platform-placement.yaml")]
 
   depends_on = [
     helm_release.istiod

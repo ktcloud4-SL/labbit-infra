@@ -1,0 +1,4 @@
+# Shared root-level value supported by Istio istiod/gateway charts 1.30.6.
+# CNI is a node-wide DaemonSet and must not use this role selector.
+nodeSelector:
+  labbit.io/node-role: platform
