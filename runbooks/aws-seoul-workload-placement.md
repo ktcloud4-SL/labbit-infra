@@ -5,6 +5,7 @@
 | 대상 | 선택 역할 | 관리 위치 |
 | --- | --- | --- |
 | Istiod / Istio Ingress Gateway | `platform` | Seoul `02-cluster/helm.tf` + `helm-values/platform-placement.yaml` |
+| EBS CSI Controller | `platform`, 2개를 서로 다른 노드에 배치 | Seoul `02-cluster/addon-values/ebs-csi-controller.json` + EKS add-on 입력 |
 | Backend / Web | `service` | GitOps `common-app`와 AWS 앱 values의 별도 변경 |
 | Argo CD | 기존 GitOps 노드 배치 유지 | 이 변경에서 수정하지 않음 |
 | 관측 스택 | 기존 `observability` selector 유지 | 이 변경에서 배포하지 않음 |
@@ -14,10 +15,12 @@
 `nodeSelector`를 사용하며 버전·replica·CNI·TLS·routing은 변경하지 않는다.
 이 selector는 node reservation이나 장애 격리/HA 보장이 아니다.
 
-CoreDNS, EBS CSI controller, ALB controller, Argo CD, node-wide DaemonSet,
+CoreDNS, ALB controller, Argo CD, node-wide DaemonSet,
 taint/toleration 및 노드 수·사양·maxPods 변경은 범위 밖이다.
 특히 CNI·Pod Identity·CSI node 등 DaemonSet을 Platform에만 제한하지 않는다.
-공유 controller의 역할별 고정은 별도 capacity 검토 후 진행한다.
+EBS CSI Controller의 후속 변경·검증·복구 경계는
+[별도 실행 절차](aws-seoul-ebs-controller-placement.md)를 따른다.
+다른 공유 controller의 역할별 고정은 별도 capacity 검토 후 진행한다.
 
 ## 배포 전 중단 조건과 순서
 

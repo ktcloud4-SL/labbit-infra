@@ -1,0 +1,39 @@
+{
+  "controller": {
+    "replicaCount": 2,
+    "nodeSelector": {
+      "kubernetes.io/os": "linux",
+      "labbit.io/node-role": "platform"
+    },
+    "affinity": {
+      "nodeAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "weight": 1,
+            "preference": {
+              "matchExpressions": [
+                {
+                  "key": "eks.amazonaws.com/compute-type",
+                  "operator": "NotIn",
+                  "values": ["fargate", "auto", "hybrid"]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "podAntiAffinity": {
+        "requiredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "labelSelector": {
+              "matchLabels": {
+                "app": "ebs-csi-controller"
+              }
+            },
+            "topologyKey": "kubernetes.io/hostname"
+          }
+        ]
+      }
+    }
+  }
+}

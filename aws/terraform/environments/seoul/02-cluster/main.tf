@@ -21,6 +21,9 @@ module "eks_cluster" {
   # A stable team role, not the identity running Terraform today.
   kms_key_administrators = [aws_iam_role.eks_kms_admin.arn]
 
+  # Seoul-only shared storage controller placement; per-node CSI stays on every node.
+  ebs_csi_controller_configuration_values = file("${path.module}/addon-values/ebs-csi-controller.json")
+
   # 서울 환경: G4 Multi-AZ 및 관측성 활성화 (총 5대)
   node_group_configs = {
     platform      = { min_size = 2, max_size = 4, desired_size = 2 }
