@@ -8,7 +8,10 @@ module "eks" {
 
   cluster_addons = {
     eks-pod-identity-agent = {}
-    aws-ebs-csi-driver     = {}
+    aws-ebs-csi-driver = {
+      # Controller scheduling only. Node DaemonSet settings remain EKS defaults.
+      configuration_values = var.ebs_csi_controller_configuration_values
+    }
     # NetworkPolicy enforcement is opt-in for the EKS VPC CNI. Configure it
     # before managed node groups so application Pods never start on an
     # unconfigured CNI in a freshly recreated cluster.

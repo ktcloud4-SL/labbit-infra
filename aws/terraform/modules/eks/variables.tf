@@ -31,6 +31,21 @@ variable "kms_key_administrators" {
   nullable    = false
 }
 
+variable "ebs_csi_controller_configuration_values" {
+  description = "Optional EKS add-on JSON containing only controller settings. Null preserves existing callers and the per-node CSI configuration."
+  type        = string
+  default     = null
+
+  validation {
+    condition = var.ebs_csi_controller_configuration_values == null ? true : try(
+      length(keys(jsondecode(var.ebs_csi_controller_configuration_values))) == 1 &&
+      contains(keys(jsondecode(var.ebs_csi_controller_configuration_values)), "controller"),
+      false
+    )
+    error_message = "EBS CSI configuration must be a JSON object with only the controller key; do not restrict the node DaemonSet here."
+  }
+}
+
 variable "whitelist_ips" {                                                                                                                                                                              
     type        = list(string)                                                                                                                                                                            
     description = "EKS API 서버에 접근 가능한 IP 목록"                                                                                                                                                    
