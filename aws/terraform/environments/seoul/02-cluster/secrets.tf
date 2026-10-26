@@ -17,6 +17,16 @@ data "aws_secretsmanager_secret_version" "argocd_deploy_key" {
 resource "kubernetes_namespace" "labbit" {
   metadata {
     name = "labbit"
+    # Keep the namespace contract aligned with GitOps apps/aws-seoul/namespace.yaml.
+    labels = {
+      name              = "labbit"
+      "istio-injection" = "enabled"
+    }
+  }
+
+  lifecycle {
+    # Argo CD owns its tracking value; do not hardcode it or ignore all metadata.
+    ignore_changes = [metadata[0].annotations["argocd.argoproj.io/tracking-id"]]
   }
   depends_on = [module.eks_cluster]
 }

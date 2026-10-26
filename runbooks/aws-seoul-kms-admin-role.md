@@ -13,7 +13,10 @@ EKS 모듈은 `kms_key_administrators`가 비어 있으면 Terraform 실행 iden
 - 역할에 AWS AdministratorAccess 또는 전 계정 KMS 관리 정책을 붙이지 않음.
   같은 계정의 해당 EKS 키 정책 `KeyAdministration` statement에서 권한 부여.
 - 키의 암호화/복호화 사용자, EKS cluster role, default 계정 위임 정책은 유지.
-- Namespace metadata, Istio/Argo 배포, 다른 리전/키는 이 변경 범위 밖.
+- 앱 Namespace의 `name: labbit`, `istio-injection: enabled`를 GitOps와 같은 값으로 명시.
+  Argo 추적 annotation 하나만 외부 소유로 유지하며 labels/annotations 전체를 무시하지 않음.
+  PSA 라벨은 기존 GitOps 관리를 유지한다. 두 저장소의 고정 라벨을 바꿀 때 함께 조율한다.
+- Istio/Argo 설치 설정, 다른 리전/키는 이 변경 범위 밖.
 
 키 관리자에게는 정책 변경·비활성화·삭제 예약 같은 강한 권한이 있으므로
 팀원 전체에 허용하는 선택을 IAM/인프라 담당자가 리뷰해야 한다.
@@ -39,8 +42,8 @@ MFA 등록 여부와 실제 요청의 MFA context는 다르다. MFA가 확인되
    IAM 역할 추가 및 EKS KMS 관리자 정책 변경 외 변경을 모두 별도 리뷰한다.
 3. trust policy를 IAM Access Analyzer `ValidatePolicy`로 문법/정책 검사.
    이 검사는 실제 AssumeRole/MFA 거부/키 관리 동작의 증거가 아니다.
-4. 기존 전체 plan에 남아 있던 Namespace metadata 제거는 별도 조율 필요.
-   이 변경으로 자동 해결됐다고 간주하지 않는다.
+4. Namespace가 no-op이고 라벨/추적 정보가 plan에서 그대로 유지되는지 확인.
+   이 PR의 metadata 보존 코드가 누락된 revision으로 apply하지 않는다.
 5. 권한/배포 담당자 승인 후에만 apply. 새 역할이 먼저 생성되고 키 정책에 추가되도록
    Terraform의 역할 ARN 참조 의존성을 사용한다. KMS lockout safety check를 우회하지 않는다.
 6. 적용 후 승인된 팀원들이 각자 MFA로 로그인하고 Switch Role/AssumeRole 검증.
