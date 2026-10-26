@@ -112,3 +112,26 @@ resource "helm_release" "istio_ingressgateway" {
     helm_release.istiod
   ]
 }
+
+# 7. ArgoCD Helm 릴리즈 배포 (GitOps 엔진 자동 프로비저닝)
+resource "helm_release" "argocd" {
+  name             = "argocd"
+  repository       = "https://argoproj.github.io/argo-helm"
+  chart            = "argo-cd"
+  namespace        = "argocd"
+  create_namespace = true
+  version          = "7.7.0" # 최신 안정 버전
+  # ArgoCD 모든 파드를 gitops 전용 노드로 자동 배치
+  values = [
+    yamlencode({
+      global = {
+        nodeSelector = {
+          "labbit.io/node-role" = "gitops"
+        }
+      }
+    })
+  ]
+  depends_on = [
+    module.eks_cluster
+  ]
+}
