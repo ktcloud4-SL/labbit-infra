@@ -22,3 +22,8 @@ output "database_subnet_group_name" {
   description = "RDS 생성 시 필요한 DB 서브넷 그룹 이름"
   value       = module.vpc.database_subnet_group_name
 }
+
+output "private_route_table_ids" {
+  description = "EKS Private 서브넷 라우팅 테이블 ID 목록"
+  value       = module.vpc.private_route_table_ids
+}

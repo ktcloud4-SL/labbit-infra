@@ -12,10 +12,10 @@ module "vpc" {
 
   # Private Subnet에 있는 EKS Pod들이 외부 인터넷(예: 도커 이미지 다운로드)과 통신하기 위해 필수입니다.
   enable_nat_gateway = true
-  
+
   # 실무(Production)에서는 고가용성을 위해 false로 두어 AZ마다 NAT를 만들지만, 
   # 사전 검증 환경에서는 비용 절감을 위해 1개만(single) 만듭니다.
-  single_nat_gateway = true 
+  single_nat_gateway = true
 
   # DNS 설정 (EKS와 RDS 통신에 주로 필요함)
   enable_dns_hostnames = true
