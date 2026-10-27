@@ -9,6 +9,8 @@ Observability 등에 배치될 수 있다. 이는 관측 스택 배치와 별개
 - Seoul `02-cluster/main.tf`가 `addon-values/ebs-csi-controller.json`을 EKS 모듈에 전달.
 - EKS managed add-on의 `configuration_values` 사용. Deployment 수동 patch/Helm 중복 설치 없음.
 - Controller replica 2 유지. Platform selector + hostname required anti-affinity 적용.
+- Linux selector는 add-on 기본 템플릿이 제공하므로 custom `nodeSelector`에
+  `kubernetes.io/os`를 중복 선언하지 않는다. JSON schema 검사만으로 이를 잡지 못할 수 있다.
 - 기존 compute-type 선호 조건 유지. IAM/Pod Identity·버전·resources·PDB·노드 수/사양 변경 없음.
 - `node`/`additionalDaemonSets` 미설정: CSI Node DaemonSet은 기존 노드들에서 유지.
 - 공통 모듈 입력 기본값은 `null`. 이를 지정하지 않는 Osaka에는 해당 배치 변경 없음.
@@ -55,6 +57,8 @@ python -m unittest discover -s tests -p 'test_ebs_controller_placement.py' -v
 ```
 
 입력 범위/replica/selector/anti-affinity/Seoul 연결/Osaka 미변경을 검사하며 AWS에 연결하지 않는다.
+`LABBIT_EBS_CHART_DIR`를 공식 EBS CSI chart 2.67.2 디렉터리로 지정하면 실제 Helm 렌더링에서
+중복 key 거부/수정 후 selector/CSI Node DaemonSet 불변도 검사한다. 미지정 시 해당 검사만 SKIP이다.
 실제 add-on schema 확인, Terraform plan 및 배치 확인은 별도 런타임 증거다.
 
 ## 복구
