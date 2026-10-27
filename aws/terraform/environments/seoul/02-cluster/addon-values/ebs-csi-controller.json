@@ -2,7 +2,6 @@
   "controller": {
     "replicaCount": 2,
     "nodeSelector": {
-      "kubernetes.io/os": "linux",
       "labbit.io/node-role": "platform"
     },
     "affinity": {
