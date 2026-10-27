@@ -7,6 +7,8 @@
 Observability 등에 배치될 수 있다. 이는 관측 스택 배치와 별개의 scheduling 계약이다.
 
 - Seoul `02-cluster/main.tf`가 `addon-values/ebs-csi-controller.json`을 EKS 모듈에 전달.
+- 파일 끝 개행은 `trimspace`로 제거해 EKS가 반환하는 문자열과 맞춘다. JSON 의미가 같은데도
+  매번 `configuration_values` update가 남는 것을 방지하며 `ignore_changes`로 숨기지 않는다.
 - EKS managed add-on의 `configuration_values` 사용. Deployment 수동 patch/Helm 중복 설치 없음.
 - Controller replica 2 유지. Platform selector + hostname required anti-affinity 적용.
 - Linux selector는 add-on 기본 템플릿이 제공하므로 custom `nodeSelector`에

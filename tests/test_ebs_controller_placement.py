@@ -101,7 +101,7 @@ class EBSControllerPlacement(unittest.TestCase):
     def test_seoul_consumes_configuration_and_wrapper_forwards_it(self):
         caller = module(load(CLUSTER / "main.tf"), "eks_cluster")
         self.assertEqual(caller["ebs_csi_controller_configuration_values"],
-                         '${file("${path.module}/addon-values/ebs-csi-controller.json")}')
+                         '${trimspace(file("${path.module}/addon-values/ebs-csi-controller.json"))}')
         eks = module(load(MODULE / "main.tf"), "eks")
         self.assertEqual(eks["cluster_addons"]["aws-ebs-csi-driver"], {
             "configuration_values": "${var.ebs_csi_controller_configuration_values}"})
