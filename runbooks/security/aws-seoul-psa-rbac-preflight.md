@@ -113,12 +113,12 @@ kubectl get pods -n labbit -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{
 
 ```bash
 # 1) 위반 파드 생성 시도
-kubectl apply -f runbooks/unauthorized-psa-test.yaml
+kubectl apply -f runbooks/manifests/unauthorized-psa-test.yaml
 ```
 
 **기대 결과 (PASS 기준 - 즉각 차단):**
 ```text
-Error from server (Forbidden): error when creating "runbooks/unauthorized-psa-test.yaml": pods "unauthorized-psa-test" is forbidden: violates PodSecurity "restricted:v1.36": allowPrivilegeEscalation != false (container "exploit-attempt" must set securityContext.allowPrivilegeEscalation=false), host namespaces (hostNetwork=true), privileged (container "exploit-attempt" must not set securityContext.privileged=true), runAsNonRoot != true (pod or container "exploit-attempt" must set securityContext.runAsNonRoot=true), runAsUser=0 (container "exploit-attempt" must not set runAsUser=0), seccompProfile (pod or container "exploit-attempt" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+Error from server (Forbidden): error when creating "runbooks/manifests/unauthorized-psa-test.yaml": pods "unauthorized-psa-test" is forbidden: violates PodSecurity "restricted:v1.36": allowPrivilegeEscalation != false (container "exploit-attempt" must set securityContext.allowPrivilegeEscalation=false), host namespaces (hostNetwork=true), privileged (container "exploit-attempt" must not set securityContext.privileged=true), runAsNonRoot != true (pod or container "exploit-attempt" must set securityContext.runAsNonRoot=true), runAsUser=0 (container "exploit-attempt" must not set runAsUser=0), seccompProfile (pod or container "exploit-attempt" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
 ```
 
 ```bash
@@ -191,8 +191,8 @@ h3. LBT-109 [SC-01-2] AWS EKS RBAC·PSA 재검증 결과 보고
 
 h4. 1. PSA Restricted (v1.36) 차단 실측 (Negative Test)
 {code:bash}
-$ kubectl apply -f runbooks/unauthorized-psa-test.yaml
-Error from server (Forbidden): error when creating "runbooks/unauthorized-psa-test.yaml": pods "unauthorized-psa-test" is forbidden: violates PodSecurity "restricted:v1.36": ...
+$ kubectl apply -f runbooks/manifests/unauthorized-psa-test.yaml
+Error from server (Forbidden): error when creating "runbooks/manifests/unauthorized-psa-test.yaml": pods "unauthorized-psa-test" is forbidden: violates PodSecurity "restricted:v1.36": ...
 
 $ kubectl get pod unauthorized-psa-test -n labbit
 Error from server (NotFound): pods "unauthorized-psa-test" not found

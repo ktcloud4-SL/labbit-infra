@@ -78,10 +78,10 @@ kubectl get crd policyendpoints.networking.k8s.aws -o name
 
 ```bash
 # 1) 드라이런(Server Dry-Run)으로 문법 및 스키마 검증
-kubectl apply --dry-run=server -f runbooks/aws-seoul-networkpolicy.yaml
+kubectl apply --dry-run=server -f runbooks/manifests/aws-seoul-networkpolicy.yaml
 
 # 2) 실제 정책 배포
-kubectl apply -f runbooks/aws-seoul-networkpolicy.yaml
+kubectl apply -f runbooks/manifests/aws-seoul-networkpolicy.yaml
 
 # 3) 배포된 NetworkPolicy 상태 확인
 kubectl get networkpolicy -n labbit
@@ -145,7 +145,7 @@ kubectl exec -n labbit "$WEB_POD" -c common-app -- \
 
 ```bash
 # 1) NetworkPolicy 즉시 삭제 (기본 Allow 상태로 즉시 환원)
-kubectl delete -f runbooks/aws-seoul-networkpolicy.yaml
+kubectl delete -f runbooks/manifests/aws-seoul-networkpolicy.yaml
 
 # 2) 서비스 복구 확인
 curl -s -o /dev/null -w "%{http_code}\n" https://labbit.jinnythecloud.cloud/
