@@ -24,10 +24,10 @@ module "eks_cluster" {
   # Seoul-only shared storage controller placement; per-node CSI stays on every node.
   ebs_csi_controller_configuration_values = trimspace(file("${path.module}/addon-values/ebs-csi-controller.json"))
 
-  # 서울 환경: G4 Multi-AZ 및 관측성 활성화 (총 5대)
+  # 서울 환경: G4 Multi-AZ 및 관측성 활성화 (서비스 RollingUpdate 여유 포함)
   node_group_configs = {
     platform      = { min_size = 2, max_size = 4, desired_size = 2 }
-    service       = { min_size = 2, max_size = 4, desired_size = 2 }
+    service       = { min_size = 2, max_size = 4, desired_size = 3 }
     observability = { min_size = 1, max_size = 2, desired_size = 1 }
     gitops        = { min_size = 1, max_size = 2, desired_size = 1 }
   }
