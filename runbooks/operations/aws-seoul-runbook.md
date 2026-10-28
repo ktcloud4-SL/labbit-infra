@@ -143,7 +143,7 @@ kubectl get ns labbit || kubectl create namespace labbit
 kubectl get sa backend -n labbit || kubectl create serviceaccount backend -n labbit
 
 # 2) Smoke Pod 및 SecretProviderClass 배포 (프로젝트 루트 기준)
-kubectl apply -f runbooks/aws-secret-csi-smoke.yaml
+kubectl apply -f runbooks/manifests/aws-secret-csi-smoke.yaml
 
 # 3) Pod 기동 및 파일 읽기 성공 확인 ("DSN file readable" 한 줄만 출력되어야 함)
 kubectl wait --for=condition=Ready pod/secret-smoke-test-pod -n labbit --timeout=60s

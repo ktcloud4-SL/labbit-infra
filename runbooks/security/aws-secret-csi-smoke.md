@@ -17,13 +17,13 @@ Driver와 AWS Provider(ASCP), `labbit` 네임스페이스 및 `labbit-app-sa`가
 
 ## 실행
 
-저장소의 [`aws-secret-csi-smoke.yaml`](aws-secret-csi-smoke.yaml)은
+저장소의 [`aws-secret-csi-smoke.yaml`](../manifests/aws-secret-csi-smoke.yaml)은
 SecretProviderClass와 짧게 실행되는 Pod를 정의한다. Pod는 파일이 비어 있지 않고
 읽을 수 있는지만 검사하며 **DSN 원문을 출력하지 않는다**.
 
 ```bash
 kubectl -n labbit get serviceaccount labbit-app-sa
-kubectl apply -f runbooks/aws-secret-csi-smoke.yaml
+kubectl apply -f runbooks/manifests/aws-secret-csi-smoke.yaml
 kubectl -n labbit wait --for=condition=Ready pod/secret-smoke-test-pod --timeout=120s
 kubectl -n labbit logs pod/secret-smoke-test-pod
 ```
@@ -35,7 +35,7 @@ kubectl -n labbit logs pod/secret-smoke-test-pod
 검증 후 두 리소스를 정리한다.
 
 ```bash
-kubectl delete -f runbooks/aws-secret-csi-smoke.yaml
+kubectl delete -f runbooks/manifests/aws-secret-csi-smoke.yaml
 ```
 
 이 스모크는 **허가된 ServiceAccount의 파일 마운트**만 확인한다. 실제 비인가

@@ -61,4 +61,4 @@ Observability에서 Controller가 빠지면 요청량 232Mi와 슬롯 1개가 �
 - 관측 스택 재배포, PVC 새 생성, EBS mount 동작 시험, 수집/저장, HA/DR/Gate 판정 미수행.
 - saved plan/로그는 로컬 private 작업 디렉터리에만 보관하며 공유 파일에 내부 식별자·서명 URL 미포함.
 
-적용/복구 절차: [Seoul EBS CSI Controller 배치](../aws-seoul-ebs-controller-placement.md).
+적용/복구 절차: [Seoul EBS CSI Controller 배치](../operations/aws-seoul-ebs-controller-placement.md).
