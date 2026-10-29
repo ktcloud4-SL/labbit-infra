@@ -1,0 +1,7 @@
+# LBT-193 FinOps 예산 및 알림 환경변수 템플릿
+# 실제 배포 시에는 이 파일을 복사하여 terraform.tfvars를 생성하고 실제 값을 입력하세요.
+
+budget_amount               = "110"
+anomaly_threshold_amount    = "10"
+alert_email                 = "your-team-alert@example.com"
+existing_anomaly_monitor_id = "9137e638-cc05-421d-98bf-c3151aa25b6f"
