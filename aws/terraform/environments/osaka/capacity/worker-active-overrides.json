@@ -1,0 +1,7 @@
+{
+  "backend": {
+    "env": [
+      { "name": "LABBIT_RUNTIME_ROLES", "value": "api,realtime,worker" }
+    ]
+  }
+}

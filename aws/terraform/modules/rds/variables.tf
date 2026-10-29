@@ -1,3 +1,12 @@
+variable "backup_retention_days" {
+  description = "Explicit DR source prerequisite. Default 0 preserves existing callers until an approved change."
+  type        = number
+  default     = 0
+  validation {
+    condition     = var.backup_retention_days >= 0 && var.backup_retention_days <= 35 && floor(var.backup_retention_days) == var.backup_retention_days
+    error_message = "Use 0..35 whole days; DR replica source requires >0."
+  }
+}
 variable "identifier" {
   type        = string
   description = "RDS 인스턴스의 고유 이름"

@@ -1,0 +1,9 @@
+tests\prerequisites.tftest.hcl... in progress
+  run "metadata_only"... pass
+  run "reject_foreign_trust"... pass
+  run "reject_sts_trust"... pass
+  run "explicit_block"... pass
+tests\prerequisites.tftest.hcl... tearing down
+tests\prerequisites.tftest.hcl... pass
+
+Success! 4 passed, 0 failed.

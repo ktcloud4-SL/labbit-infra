@@ -1,3 +1,42 @@
+variable "cluster_admin_role_arns" {
+  description = "Explicit stable bootstrap/admin roles. Empty preserves existing callers."
+  type        = set(string)
+  default     = []
+}
+variable "enable_ebs_csi" {
+  type    = bool
+  default = true
+}
+variable "node_max_pods" {
+  type    = number
+  default = null
+  validation {
+    condition     = var.node_max_pods == null ? true : var.node_max_pods == 17
+    error_message = "Only the reviewed t3.medium 17-Pod profile is supported."
+  }
+}
+variable "system_addon_overrides" {
+  description = "Optional Osaka pinned add-on configuration; empty preserves existing callers."
+  type        = map(object({ addon_version = string, configuration_values = string }))
+  default     = {}
+}
+variable "compute_subnet_ids" {
+  description = "Optional single-AZ worker placement; cluster networking still spans two AZs."
+  type        = list(string)
+  default     = null
+}
+variable "node_instance_types" {
+  type    = object({ platform = list(string), service = list(string), observability = list(string), gitops = list(string) })
+  default = { platform = ["t3.medium", "t3.small"], service = ["t3.small"], observability = ["t3.medium"], gitops = ["t3.medium"] }
+}
+variable "service_capacity_type" {
+  type    = string
+  default = "SPOT"
+  validation {
+    condition     = contains(["SPOT", "ON_DEMAND"], var.service_capacity_type)
+    error_message = "Use SPOT or ON_DEMAND."
+  }
+}
 variable "cluster_name" {
   type        = string
   description = "EKS 클러스터의 이름"
@@ -46,10 +85,10 @@ variable "ebs_csi_controller_configuration_values" {
   }
 }
 
-variable "whitelist_ips" {                                                                                                                                                                              
-    type        = list(string)                                                                                                                                                                            
-    description = "EKS API 서버에 접근 가능한 IP 목록"                                                                                                                                                    
-}       
+variable "whitelist_ips" {
+  type        = list(string)
+  description = "EKS API 서버에 접근 가능한 IP 목록"
+}
 
 variable "node_group_configs" {
   description = "환경별 노드 그룹 크기 설정"
@@ -62,6 +101,6 @@ variable "node_group_configs" {
     platform      = { min_size = 1, max_size = 3, desired_size = 1 }
     service       = { min_size = 1, max_size = 4, desired_size = 1 }
     observability = { min_size = 0, max_size = 2, desired_size = 0 }
-    gitops         = { min_size = 1, max_size = 2, desired_size = 1 }
+    gitops        = { min_size = 1, max_size = 2, desired_size = 1 }
   }
 }

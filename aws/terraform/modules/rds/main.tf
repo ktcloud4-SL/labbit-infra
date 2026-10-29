@@ -10,6 +10,7 @@ module "db" {
   instance_class = "db.t3.micro"      # 예산 보호를 위한 최소 사양
   
   allocated_storage = 20
+  backup_retention_period = var.backup_retention_days
   
   db_name  = "labbit_db"
   username = "labbit_user"

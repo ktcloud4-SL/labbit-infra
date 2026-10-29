@@ -1,0 +1,10 @@
+{
+  "https://aws.github.io/eks-charts/aws-load-balancer-controller@1.8.1": "4aafae35aeff5ecc67971b6aaf0f06609893ef3c4a6096840a3d289b11b2f0e4",
+  "https://argoproj.github.io/argo-helm/argo-cd@10.11.6": "d8f096d87513b41ff754053a7f9604c943bf29c15436a79226fd51595ea67d05",
+  "https://aws.github.io/secrets-store-csi-driver-provider-aws/secrets-store-csi-driver-provider-aws@3.1.4": "09321996a1f4902301f105c8a71913cfb2108c9397256fe8705afbc6ffedee29",
+  "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts/secrets-store-csi-driver@1.6.1": "d312041d5334a1e5b0b9fe602a5cdcc1bfe028e0e9a4a8b3a14a24236497e1b6",
+  "https://istio-release.storage.googleapis.com/charts/gateway@1.30.7": "f8b350a2136ece7a103e479cb67ca9f71e2162ab7bc05100922fe65e681e125f",
+  "https://istio-release.storage.googleapis.com/charts/base@1.30.7": "0c025584cd86f193cdd7bbca8a68b39024f4e5ca800ccb04db4fa316158c72ec",
+  "https://istio-release.storage.googleapis.com/charts/cni@1.30.7": "368eedb1df10bafb7e7692c1dde45960f667bba0f3152a9969057b268dc55cb0",
+  "https://istio-release.storage.googleapis.com/charts/istiod@1.30.7": "d84a9599a2a192858b2fde4a3c3ff6b86fe61fcc83101f98314026a003036404"
+}

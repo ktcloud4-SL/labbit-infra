@@ -1,0 +1,11 @@
+{
+  "deployment_authorized": false,
+  "blockers": [
+    "Provide approved EKS API IPv4 allowlist",
+    "Decision pending: source_backup_change",
+    "Decision pending: capacity_and_budget",
+    "Decision pending: network_and_access",
+    "Decision pending: identity_and_dns",
+    "Seoul source automated backups disabled; replica creation blocked"
+  ]
+}

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: osaka-alb-entry
+description: Osaka-only ALB to Istio; DNS ownership stays outside this chart
+type: application
+version: 0.1.0

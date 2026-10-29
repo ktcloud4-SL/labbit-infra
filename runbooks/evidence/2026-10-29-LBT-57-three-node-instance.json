@@ -1,0 +1,7 @@
+{
+    "type": "t3.medium",
+    "vcpus": 2,
+    "memoryMiB": 4096,
+    "enis": 3,
+    "ipv4PerEni": 6
+}

@@ -41,6 +41,8 @@ runbooks/
 
 ## 2. 상황별 빠른 가이드 (Quick Navigation)
 
+G5 전 Osaka Infra 인수·전환·검증 준비: [LBT-57 Osaka 준비안](operations/aws-osaka-pre-g5.md) (Warm Standby 확정, Infra/Data IaC·로컬 검증 준비, 실제 AWS 검증 전).
+
 | 작업 상황 | 목적 | 권장 런북 |
 | :--- | :--- | :--- |
 | **인프라 전체 배포** | Seoul 리전 01 ➔ 02 ➔ 03 프로비저닝 및 기본 서비스 연계 | [aws-seoul-runbook.md](operations/aws-seoul-runbook.md) |
@@ -77,3 +79,8 @@ runbooks/
 - [aws-seoul-networkpolicy.yaml](manifests/aws-seoul-networkpolicy.yaml): EKS 네임스페이스에 적용되는 4대 VPC CNI NetworkPolicy 정의.
 - [unauthorized-psa-test.yaml](manifests/unauthorized-psa-test.yaml): PSA Restricted 위반(root 권한, 호스트 네임스페이스 등)으로 배포 차단을 유도하는 보안 검증 Pod.
 - [unauthorized-secret-test.yaml](manifests/unauthorized-secret-test.yaml): 비인가 ServiceAccount의 Secret 마운트 시도 차단을 유도하는 보안 검증 Pod.
+
+- [LBT-57 사용자 결정/제공 목록](operations/aws-osaka-user-decisions.md) — AWS 미적용, source backup0 blocker 및 미승인 후보 구성
+- [LBT-57 적용 전 최종 audit](evidence/2026-10-29-LBT-57-prelaunch-audit.md) — 3개 root/Mock/렌더/실제 metadata 조회 구분
+
+- [LBT-57 선택 구성·Spot 비용](operations/aws-osaka-spot-capacity.md) — service Spot/전용관측0, AWS 미적용

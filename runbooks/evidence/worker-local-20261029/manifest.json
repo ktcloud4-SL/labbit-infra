@@ -1,0 +1,47 @@
+{
+  "app_commit": "69a3893ecba5168523be7cfd0de8976bd2aab6fe",
+  "files": [
+    {
+      "path": "active-backend-profile.json",
+      "sha256": "99b2442ec00779d29e2e1e0b5cc7ce1268c176af7dbd752642c5049e62a28dbc",
+      "bytes": 3882
+    },
+    {
+      "path": "measure.py",
+      "sha256": "e2ec703be5b6514531a6205ba8233f17315fbd94306148c79dcb8a1ddbeb3a06",
+      "bytes": 2920
+    },
+    {
+      "path": "osaka_resource_local_test.go",
+      "sha256": "0ba6a13b256428aa2498e263a267f1a5c245d223588c45af95f00957e59327b9",
+      "bytes": 8419
+    },
+    {
+      "path": "README.md",
+      "sha256": "3444120ccef36d5e70c336a687abd9e001be2ae45aacde5ce4811c3d8ccf7a98",
+      "bytes": 4273
+    },
+    {
+      "path": "worker-code-login32.json",
+      "sha256": "1a86659512a4f2e9ef43f2a421049de337e7f5babf8ab9765897a6f6e0b22863",
+      "bytes": 100741
+    },
+    {
+      "path": "worker-code-login32.log",
+      "sha256": "40bd8a1fa4b00b40f734c1b92f27fd857b6715f42ffd0a852f814ebc82324eb6",
+      "bytes": 355
+    }
+  ],
+  "observed_binaries": [
+    {
+      "path": "labbit-server.exe",
+      "sha256": "add597316417d50b202d8d91761239a02f02d12f1a43ddeef970fb95d0a2a20c",
+      "bytes": 33055744
+    },
+    {
+      "path": "resource-test.exe",
+      "sha256": "b9db50f85a8741c075ed13653ebc87f373ce4607dad2d9f64dc85732af41dda4",
+      "bytes": 37234176
+    }
+  ]
+}

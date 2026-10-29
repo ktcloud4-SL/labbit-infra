@@ -93,6 +93,7 @@ module "rds" {
   source = "../../../modules/rds"
 
   identifier             = "labbit-seoul-rds"
+  backup_retention_days  = var.source_backup_retention_days
   db_subnet_group_name   = data.terraform_remote_state.network.outputs.database_subnet_group_name
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
   password               = random_password.db_password.result

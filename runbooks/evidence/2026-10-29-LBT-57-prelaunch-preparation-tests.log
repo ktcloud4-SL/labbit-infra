@@ -1,0 +1,20 @@
+test_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok
+test_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok
+test_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok
+test_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok
+test_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok
+test_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok
+test_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok
+test_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok
+test_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok
+test_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok
+test_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok
+test_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok
+test_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok
+test_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok
+test_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.070s
+
+OK

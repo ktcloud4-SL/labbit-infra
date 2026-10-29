@@ -1,0 +1,351 @@
+{
+  "status": "OFFLINE_REQUEST_BUDGET_PASS_RUNTIME_NOT_VERIFIED",
+  "node_budget": {
+    "pods": 17,
+    "cpu_m": 1930,
+    "memory_mi": 3200
+  },
+  "roles": {
+    "platform": {
+      "steady_pods": 11,
+      "peak_pods_all_surges_hooks": 15,
+      "cpu_request_m": 1295.0,
+      "memory_request_mi": 1536.0,
+      "steady_memory_limits_mi": 2720.0,
+      "peak_memory_limits_mi": 3082.0,
+      "peak_cpu_request_m": 1425.0,
+      "peak_memory_request_mi": 1702.0,
+      "pods": [
+        {
+          "name": "aws-load-balancer-controller",
+          "kind": "Deployment",
+          "budget": [
+            100.0,
+            128.0,
+            192.0
+          ]
+        },
+        {
+          "name": "secrets-provider-aws-secrets-store-csi-driver-provider-aws",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "name": "csi-secrets-store-secrets-store-csi-driver",
+          "kind": "DaemonSet",
+          "budget": [
+            70.0,
+            140.0,
+            328.0
+          ]
+        },
+        {
+          "name": "istio-ingressgateway",
+          "kind": "Deployment",
+          "budget": [
+            100.0,
+            128.0,
+            256.0
+          ]
+        },
+        {
+          "name": "istio-cni-node",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            100.0,
+            160.0
+          ]
+        },
+        {
+          "name": "istiod",
+          "kind": "Deployment",
+          "budget": [
+            500.0,
+            512.0,
+            768.0
+          ]
+        },
+        {
+          "name": "coredns",
+          "kind": "Deployment",
+          "budget": [
+            100.0,
+            70.0,
+            170.0
+          ]
+        },
+        {
+          "name": "coredns",
+          "kind": "Deployment",
+          "budget": [
+            100.0,
+            70.0,
+            170.0
+          ]
+        },
+        {
+          "name": "kube-proxy",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            64.0,
+            128.0
+          ]
+        },
+        {
+          "name": "vpc-cni",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            192.0,
+            384.0
+          ]
+        },
+        {
+          "name": "eks-pod-identity-agent",
+          "kind": "DaemonSet",
+          "budget": [
+            25.0,
+            32.0,
+            64.0
+          ]
+        }
+      ]
+    },
+    "gitops": {
+      "steady_pods": 13,
+      "peak_pods_all_surges_hooks": 17,
+      "cpu_request_m": 685.0,
+      "memory_request_mi": 1524.0,
+      "steady_memory_limits_mi": 2508.0,
+      "peak_memory_limits_mi": 2892.0,
+      "peak_cpu_request_m": 765.0,
+      "peak_memory_request_mi": 1748.0,
+      "pods": [
+        {
+          "name": "argocd-applicationset-controller",
+          "kind": "Deployment",
+          "budget": [
+            50.0,
+            128.0,
+            192.0
+          ]
+        },
+        {
+          "name": "argocd-notifications-controller",
+          "kind": "Deployment",
+          "budget": [
+            20.0,
+            64.0,
+            128.0
+          ]
+        },
+        {
+          "name": "argocd-repo-server",
+          "kind": "Deployment",
+          "budget": [
+            50.0,
+            192.0,
+            256.0
+          ]
+        },
+        {
+          "name": "argocd-server",
+          "kind": "Deployment",
+          "budget": [
+            50.0,
+            128.0,
+            192.0
+          ]
+        },
+        {
+          "name": "argocd-dex-server",
+          "kind": "Deployment",
+          "budget": [
+            20.0,
+            64.0,
+            128.0
+          ]
+        },
+        {
+          "name": "argocd-redis",
+          "kind": "Deployment",
+          "budget": [
+            50.0,
+            128.0,
+            192.0
+          ]
+        },
+        {
+          "name": "argocd-application-controller",
+          "kind": "StatefulSet",
+          "budget": [
+            50.0,
+            192.0,
+            256.0
+          ]
+        },
+        {
+          "name": "secrets-provider-aws-secrets-store-csi-driver-provider-aws",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "name": "csi-secrets-store-secrets-store-csi-driver",
+          "kind": "DaemonSet",
+          "budget": [
+            70.0,
+            140.0,
+            328.0
+          ]
+        },
+        {
+          "name": "istio-cni-node",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            100.0,
+            160.0
+          ]
+        },
+        {
+          "name": "kube-proxy",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            64.0,
+            128.0
+          ]
+        },
+        {
+          "name": "vpc-cni",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            192.0,
+            384.0
+          ]
+        },
+        {
+          "name": "eks-pod-identity-agent",
+          "kind": "DaemonSet",
+          "budget": [
+            25.0,
+            32.0,
+            64.0
+          ]
+        }
+      ]
+    },
+    "service": {
+      "steady_pods": 8,
+      "peak_pods_all_surges_hooks": 12,
+      "cpu_request_m": 1645.0,
+      "memory_request_mi": 1332.0,
+      "steady_memory_limits_mi": 2316.0,
+      "peak_memory_limits_mi": 2892.0,
+      "peak_cpu_request_m": 1825.0,
+      "peak_memory_request_mi": 1620.0,
+      "pods": [
+        {
+          "name": "secrets-provider-aws-secrets-store-csi-driver-provider-aws",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "name": "csi-secrets-store-secrets-store-csi-driver",
+          "kind": "DaemonSet",
+          "budget": [
+            70.0,
+            140.0,
+            328.0
+          ]
+        },
+        {
+          "name": "istio-cni-node",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            100.0,
+            160.0
+          ]
+        },
+        {
+          "name": "kube-proxy",
+          "kind": "DaemonSet",
+          "budget": [
+            100.0,
+            64.0,
+            128.0
+          ]
+        },
+        {
+          "name": "vpc-cni",
+          "kind": "DaemonSet",
+          "budget": [
+            50.0,
+            192.0,
+            384.0
+          ]
+        },
+        {
+          "name": "eks-pod-identity-agent",
+          "kind": "DaemonSet",
+          "budget": [
+            25.0,
+            32.0,
+            64.0
+          ]
+        },
+        {
+          "name": "web",
+          "kind": "Deployment",
+          "budget": [
+            150.0,
+            192.0,
+            384.0
+          ]
+        },
+        {
+          "name": "backend",
+          "kind": "Deployment",
+          "budget": [
+            1100.0,
+            512.0,
+            768.0
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "3200Mi conservative budget below Seoul observed 3293Mi allocatable, not an Osaka measurement",
+    "No load/RSS/OOM/scheduling/node-join test",
+    "Argo init container bounds are planning reserves, not enforced limits",
+    "Managed addon budgets use versioned API schema/config rather than fetched rendered manifests",
+    "Application values are an explicit Delivery capacity contract, not a change to external GitOps sentinel/replicas",
+    "All rendered Deployment surges plus all chart hooks reserved concurrently; add-on manifest defaults and terminating-Pod overlap remain unverified",
+    "Memory limits are caps, not observed usage; unknown init-container consumption and runtime OOM remain unverified",
+    "Kyverno/monitoring/Tailscale/migration excluded; Worker co-located in Backend for active mode, no extra Pod; local Windows load evidence is separate from this budget. Actual injection, Linux quota/OOM and full node runtime unverified."
+  ],
+  "runtime_mode": "active",
+  "negative_tests_passed": [
+    "missing_memory_request",
+    "excess_replicas",
+    "new_pvc",
+    "missing_nodeadm_limit"
+  ]
+}

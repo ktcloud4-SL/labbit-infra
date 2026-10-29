@@ -1,0 +1,30 @@
+test_active_changes_only_backend_roles_and_does_not_mutate_standby (test_osaka_capacity.CapacityTests.test_active_changes_only_backend_roles_and_does_not_mutate_standby) ... ok
+test_init_peak_is_max_not_sum_with_app (test_osaka_capacity.CapacityTests.test_init_peak_is_max_not_sum_with_app) ... ok
+test_request_above_limit_is_rejected (test_osaka_capacity.CapacityTests.test_request_above_limit_is_rejected) ... ok
+test_unbudgeted_main_container_is_not_zero_cost (test_osaka_capacity.CapacityTests.test_unbudgeted_main_container_is_not_zero_cost) ... ok
+test_changed_nat_or_db_model_is_rejected_before_price_reads (test_osaka_cost.CostTests.test_changed_nat_or_db_model_is_rejected_before_price_reads) ... ok
+test_missing_catalog_rate_is_not_silently_zero (test_osaka_cost.CostTests.test_missing_catalog_rate_is_not_silently_zero) ... ok
+test_missing_selected_az_is_not_a_cheap_estimate (test_osaka_cost.CostTests.test_missing_selected_az_is_not_a_cheap_estimate) ... ok
+test_only_selected_azs_and_latest_prices_are_extrapolated (test_osaka_cost.CostTests.test_only_selected_azs_and_latest_prices_are_extrapolated) ... ok
+test_price_az_must_match_actual_compute_placement (test_osaka_cost.CostTests.test_price_az_must_match_actual_compute_placement) ... ok
+test_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok
+test_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok
+test_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok
+test_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok
+test_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok
+test_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok
+test_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok
+test_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok
+test_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok
+test_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok
+test_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok
+test_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok
+test_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok
+test_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok
+test_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.086s
+
+OK
+{"selected_hourly_subtotal_usd_range": [0.62, 0.62], "24h_usd_range_at_observed_rates": [14.88, 14.88], "730h_usd_range_at_observed_rates": [452.6, 452.6], "missing_rates": [], "warning": "Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service."}

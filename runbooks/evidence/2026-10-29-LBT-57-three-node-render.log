@@ -1,0 +1,12 @@
+Success! 6 passed, 0 failed.
+PASS lint/render helm_release.backend_contract: 2 objects
+PASS lint/render helm_release.controllers["alb"]: 13 objects
+PASS lint/render helm_release.controllers["argocd"]: 59 objects
+PASS lint/render helm_release.controllers["ascp"]: 4 objects
+PASS lint/render helm_release.controllers["csi"]: 20 objects
+PASS lint/render helm_release.gateway: 5 objects
+PASS lint/render helm_release.istio_base: 17 objects
+PASS lint/render helm_release.istio_cni: 7 objects
+PASS lint/render helm_release.istiod: 16 objects
+PASS lint/render helm_release.alb_entry[0]: 1 objects
+PASS rendered contracts: Pod Identity, single CSI, no app sync/DNS/credential material/public Service; 8 upstream checksums

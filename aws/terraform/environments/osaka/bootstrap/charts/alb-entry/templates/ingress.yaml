@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: osaka-entry
+  namespace: {{ .Release.Namespace | quote }}
+  annotations:
+    alb.ingress.kubernetes.io/scheme: {{ required "scheme required" .Values.scheme | quote }}
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/subnets: {{ required "subnet_ids required" (join "," .Values.subnet_ids) | quote }}
+    alb.ingress.kubernetes.io/certificate-arn: {{ required "certificate_arn required" .Values.certificate_arn | quote }}
+    alb.ingress.kubernetes.io/wafv2-acl-arn: {{ required "waf_arn required" .Values.waf_arn | quote }}
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+    alb.ingress.kubernetes.io/healthcheck-port: "15021"
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz/ready
+    alb.ingress.kubernetes.io/success-codes: "200"
+spec:
+  ingressClassName: alb
+  rules:
+    - host: {{ required "hostname required" .Values.hostname | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: istio-ingressgateway
+                port:
+                  number: 80

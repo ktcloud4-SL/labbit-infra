@@ -1,0 +1,135 @@
+{
+  "observed_at": "2026-10-29T05:43:07.322441+00:00",
+  "region": "ap-northeast-3",
+  "source": "AWS Pricing GetProducts + EC2 DescribeSpotPriceHistory",
+  "items": {
+    "platform": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.0544,
+          "unit": "Hrs",
+          "description": "$0.0544 per On Demand Linux t3.medium Instance Hour",
+          "usage": "APN3-BoxUsage:t3.medium",
+          "sku": "N6NQ63YATHEBJWXA"
+        }
+      ],
+      "usd_per_hour": 0.0544
+    },
+    "gitops": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.0544,
+          "unit": "Hrs",
+          "description": "$0.0544 per On Demand Linux t3.medium Instance Hour",
+          "usage": "APN3-BoxUsage:t3.medium",
+          "sku": "N6NQ63YATHEBJWXA"
+        }
+      ],
+      "usd_per_hour": 0.0544
+    },
+    "nat": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.062,
+          "unit": "Hrs",
+          "description": "$0.062 per NAT Gateway Hour",
+          "usage": "APN3-NatGateway-Hours",
+          "sku": "GGHWBY8R4JW7BEEP"
+        }
+      ],
+      "usd_per_hour": 0.062
+    },
+    "replica": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.028,
+          "unit": "Hrs",
+          "description": "$ 0.028 per RDS db.t3.micro Single-AZ instance hour (or partial hour) running PostgreSQL",
+          "usage": "APN3-InstanceUsage:db.t3.micro",
+          "sku": "4QMWRMD64579XS7N"
+        },
+        {
+          "usd": 0.028,
+          "unit": "Hrs",
+          "description": "$ 0.028 per RDS db.t3.micro Single-AZ unused capacity reservation hour (or partial hour) for PostgreSQL",
+          "usage": "APN3-UnusedBox:db.t3.micro",
+          "sku": "VSKYJWQAW7HEV6BA"
+        }
+      ],
+      "usd_per_hour": 0.028
+    },
+    "eks_standard": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.1,
+          "unit": "Hours",
+          "description": "Amazon EKS cluster usage in Asia Pacific (Osaka)",
+          "usage": "APN3-AmazonEKS-Hours:perCluster",
+          "sku": "JE67882FWQKE7C24"
+        }
+      ],
+      "usd_per_hour": 0.1
+    },
+    "alb": {
+      "quantity": 1,
+      "rates": [
+        {
+          "usd": 0.0243,
+          "unit": "Hrs",
+          "description": "$0.0243 per Application LoadBalancer-hour (or partial hour)",
+          "usage": "APN3-LoadBalancerUsage",
+          "sku": "ZZJV227QGABY5J4Q"
+        }
+      ],
+      "usd_per_hour": 0.0243
+    }
+  },
+  "service_spot": {
+    "instance_type": "t3.medium",
+    "quantity": 1,
+    "selected_azs": {
+      "ap-northeast-3a": {
+        "usd_per_hour": 0.0225,
+        "effective_since": "2026-10-29T04:00:00+00:00"
+      }
+    },
+    "hourly_usd_range": [
+      0.0225,
+      0.0225
+    ]
+  },
+  "fixed_hourly_subtotal_usd": 0.3231,
+  "selected_hourly_subtotal_usd_range": [
+    0.3456,
+    0.3456
+  ],
+  "24h_usd_range_at_observed_rates": [
+    8.2944,
+    8.2944
+  ],
+  "730h_usd_range_at_observed_rates": [
+    252.288,
+    252.288
+  ],
+  "missing_rates": [],
+  "excluded": [
+    "ALB LCU",
+    "WAF ACL/rules/requests",
+    "node/DB EBS storage and snapshots",
+    "public IPv4",
+    "NAT and cross-region replication data processing/transfer",
+    "KMS/Secrets",
+    "logs/metrics",
+    "extra backup storage",
+    "tax/FX",
+    "T3 Unlimited surplus CPU credits",
+    "surge/temporary resources",
+    "Seoul existing bill"
+  ],
+  "warning": "Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service."
+}

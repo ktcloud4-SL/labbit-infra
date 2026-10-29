@@ -1,0 +1,32 @@
+{
+  "platform": {
+    "steady_pods": 11,
+    "peak_pods_all_surges_hooks": 15,
+    "cpu_request_m": 1295.0,
+    "memory_request_mi": 1536.0,
+    "steady_memory_limits_mi": 2720.0,
+    "peak_memory_limits_mi": 3082.0,
+    "peak_cpu_request_m": 1425.0,
+    "peak_memory_request_mi": 1702.0
+  },
+  "gitops": {
+    "steady_pods": 13,
+    "peak_pods_all_surges_hooks": 17,
+    "cpu_request_m": 685.0,
+    "memory_request_mi": 1524.0,
+    "steady_memory_limits_mi": 2508.0,
+    "peak_memory_limits_mi": 2892.0,
+    "peak_cpu_request_m": 765.0,
+    "peak_memory_request_mi": 1748.0
+  },
+  "service": {
+    "steady_pods": 8,
+    "peak_pods_all_surges_hooks": 13,
+    "cpu_request_m": 745.0,
+    "memory_request_mi": 1076.0,
+    "steady_memory_limits_mi": 2060.0,
+    "peak_memory_limits_mi": 3148.0,
+    "peak_cpu_request_m": 1125.0,
+    "peak_memory_request_mi": 1620.0
+  }
+}

@@ -15,7 +15,7 @@ module "vpc" {
 
   # 실무(Production)에서는 고가용성을 위해 false로 두어 AZ마다 NAT를 만들지만, 
   # 사전 검증 환경에서는 비용 절감을 위해 1개만(single) 만듭니다.
-  single_nat_gateway = true
+  single_nat_gateway = var.single_nat_gateway
 
   # DNS 설정 (EKS와 RDS 통신에 주로 필요함)
   enable_dns_hostnames = true
