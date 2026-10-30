@@ -121,3 +121,11 @@ RDS PostgreSQL Cross-Region Replica는 snapshot 초기화 후 replication slot�
 - [자동 백업 활성화·보존기간 변경 영향](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.Enabling.html)
 
 진희님 추가 기술 검토를 반영했지만 광근님 write freeze/marker/canary 확인, 구체 격리 SG·관리 경로·권한·probe 구현, 실제 RDS 검증은 여전히 남아 있다. 전체 담당자 확인 완료 또는 Single Writer PASS로 표시하지 않는다.
+
+## 8. 2026-10-30 네트워크 격리 코드·운영 입력 준비
+
+후속 준비로 `modules/db-network-fence`와 Seoul03-data의 opt-in 연결 코드를 추가했다. [구현 범위·운영 입력](aws-osaka-db-operations-inputs.md)을 참조한다. 위의 '격리SG 미구현' 기록 중 **Terraform 선언·연결은 준비됨**으로 갱신하며, 실제 SG 생성/적용·전용 관리 실행 위치와 권한·네트워크 probe·세션 종료/차단 실증은 미완료다.
+
+기본 `db_quarantine=null`은 기존 SG 연결을 유지한다. 승인된 non-null 입력에서 전용 admin SG만 허용하는 격리 SG 하나로 RDS의 연결 목록을 교체한다. 선언값은 Single Writer 증거가 아니다. 격리 입력을 빼면 normal 접근이 복구될 수 있으므로 활성 입력 지속 공급·CD동결을 유지하고 승격 후 무심코 재apply하지 않는다.
+
+상세 세션 식별 준비는 [SELECT-only inventory](aws-osaka-db-sessions.sql)로 제공한다. 이 SQL은 소유자를 자동 판단하거나 세션을 종료하지 않는다. 실제 owner 매핑과 종료 직전 PID/backend_start 재검증은 운영자가 수행한다. 광근/진욱 회신, 실제 Output/연결 검증, 실행·독립검증·승인자/손실 기준은 계속 확인 대기다.

@@ -1,0 +1,103 @@
+{
+  "date_kst": "2026-10-30",
+  "base_head": "82b493076d3a922cf7648805c3b1ae18b18e7de7",
+  "aws_accessed": false,
+  "production_db_accessed": false,
+  "hash_basis": "Windows worktree bytes before Git normalization; result file excludes itself",
+  "root_mock_summary": {
+    "status": "pass",
+    "passed": 2,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "consumer_check": {
+    "scope": "MOCK plan, no AWS",
+    "rds_security_group_ids": {
+      "normal_root_attachment": [
+        "sg-11111111"
+      ],
+      "quarantine_root_attachment": [
+        "sg-33333333"
+      ]
+    }
+  },
+  "module_test_log": "tests\\fence.tftest.hcl... in progress\r\n  run \"default_preserves_access\"... pass\r\n  run \"quarantine_replaces_not_appends\"... pass\r\n  run \"reject_workload_admin_overlap\"... pass\r\n  run \"reject_normal_admin_reuse\"... pass\r\n  run \"reject_missing_approval\"... pass\r\n  run \"reject_empty_admin\"... pass\r\n  run \"reject_empty_workload_inventory\"... pass\r\n  run \"reject_bad_identifier\"... pass\r\n  run \"reject_different_vpc\"... pass\r\ntests\\fence.tftest.hcl... tearing down\r\ntests\\fence.tftest.hcl... pass\r\n\r\nSuccess! 9 passed, 0 failed.\r\n",
+  "python_unit_log": "test_incomplete_and_duplicate_rejected (test_db_fence_plan.FencePlanTests.test_incomplete_and_duplicate_rejected) ... ok\r\ntest_normal_sg_appended_to_quarantine_rejected (test_db_fence_plan.FencePlanTests.test_normal_sg_appended_to_quarantine_rejected) ... ok\r\ntest_skipped_or_missing_consumer_rejected (test_db_fence_plan.FencePlanTests.test_skipped_or_missing_consumer_rejected) ... ok\r\ntest_valid_consumers (test_db_fence_plan.FencePlanTests.test_valid_consumers) ... ok\r\ntest_wrong_consumer_rejected (test_db_fence_plan.FencePlanTests.test_wrong_consumer_rejected) ... ok\r\ntest_active_changes_only_backend_roles_and_does_not_mutate_standby (test_osaka_capacity.CapacityTests.test_active_changes_only_backend_roles_and_does_not_mutate_standby) ... ok\r\ntest_init_peak_is_max_not_sum_with_app (test_osaka_capacity.CapacityTests.test_init_peak_is_max_not_sum_with_app) ... ok\r\ntest_request_above_limit_is_rejected (test_osaka_capacity.CapacityTests.test_request_above_limit_is_rejected) ... ok\r\ntest_unbudgeted_main_container_is_not_zero_cost (test_osaka_capacity.CapacityTests.test_unbudgeted_main_container_is_not_zero_cost) ... ok\r\ntest_changed_nat_or_db_model_is_rejected_before_price_reads (test_osaka_cost.CostTests.test_changed_nat_or_db_model_is_rejected_before_price_reads) ... ok\r\ntest_missing_catalog_rate_is_not_silently_zero (test_osaka_cost.CostTests.test_missing_catalog_rate_is_not_silently_zero) ... ok\r\ntest_missing_selected_az_is_not_a_cheap_estimate (test_osaka_cost.CostTests.test_missing_selected_az_is_not_a_cheap_estimate) ... ok\r\ntest_only_selected_azs_and_latest_prices_are_extrapolated (test_osaka_cost.CostTests.test_only_selected_azs_and_latest_prices_are_extrapolated) ... ok\r\ntest_price_az_must_match_actual_compute_placement (test_osaka_cost.CostTests.test_price_az_must_match_actual_compute_placement) ... ok\r\ntest_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok\r\ntest_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok\r\ntest_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok\r\ntest_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok\r\ntest_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok\r\ntest_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok\r\ntest_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok\r\ntest_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok\r\ntest_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok\r\ntest_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok\r\ntest_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok\r\ntest_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok\r\ntest_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok\r\ntest_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok\r\ntest_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 29 tests in 0.112s\r\n\r\nOK\r\n{\"selected_hourly_subtotal_usd_range\": [0.62, 0.62], \"24h_usd_range_at_observed_rates\": [14.88, 14.88], \"730h_usd_range_at_observed_rates\": [452.6, 452.6], \"missing_rates\": [], \"warning\": \"Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service.\"}\r\n",
+  "local_pg": {
+    "server_stopped": true,
+    "listener_55457_absent": true,
+    "query": "aws-osaka-db-sessions.sql",
+    "engine": "16.15 Primary",
+    "scope": "syntax/query execution only, no populated session/permissions proof",
+    "rows": 0,
+    "exit_code": 0
+  },
+  "initial_failures": [
+    "Module test null optionals: 1pass/1fail/7skip; coalesce fixed",
+    "Root unsupported nested module access: 1fail/1skip; output + actual plan consumer check fixed",
+    "Python jsonschema missing: 25pass/1error; documented dependency path supplied then29pass"
+  ],
+  "files": [
+    {
+      "path": "aws/terraform/environments/seoul/03-data/db-network-fence.tf",
+      "sha256": "7c7b20883a1e1109e769124dbe71175b91c99ff4cef0afda87358dd35b27341f",
+      "bytes": 987
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/main.tf",
+      "sha256": "113d4abf45340dc91d3cf4f54d85b560edaa13de9374fa683cee6de415df1a9e",
+      "bytes": 7556
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/tests/db-fence.tftest.hcl",
+      "sha256": "cc26424e2e4c1711e9a3d7b0fb83159046ccad903f9bde655b2271a4845a9f6f",
+      "bytes": 1641
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/.terraform.lock.hcl",
+      "sha256": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+      "bytes": 1407
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/main.tf",
+      "sha256": "73912db61f1dc553aca47cde9a8ef3c29265fcac24891e4ebde5ac5a96c3c27b",
+      "bytes": 3252
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/tests/fence.tftest.hcl",
+      "sha256": "7465c3e2f4713970c4a425c97110368cdda7f537a5b21ba16224d86ff818e63c",
+      "bytes": 3711
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-fence-audit.md",
+      "sha256": "9d2b075166384d71463fbdb2b59f4e53482201d0fb17c548448ce27ff25d946f",
+      "bytes": 6796
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-operations-inputs.md",
+      "sha256": "af71a755c7f0cc91f8f363d17761677ea10c9c85a2baa1f03bd012f67b8f6d7e",
+      "bytes": 7316
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-sessions.sql",
+      "sha256": "7552816b3670b8dfc6cf46a2e3f3a879fcbfdaea3f23a77f0e448ee0a0f36fa0",
+      "bytes": 585
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-transition.md",
+      "sha256": "b4264bbb7c34600f34d366838894c10d86ce6f0df6ad87472e6a2767cf8ec810",
+      "bytes": 21940
+    },
+    {
+      "path": "scripts/check_db_fence_plan.py",
+      "sha256": "7ea65c716f355dc488a1c9dc03b419957995eb6f524c699c889c7150deb15bfd",
+      "bytes": 1969
+    },
+    {
+      "path": "scripts/tests/test_db_fence_plan.py",
+      "sha256": "7605da49fe3867f18c42549c45aa4da9b6241971cc589875761f417a563dd873",
+      "bytes": 2141
+    }
+  ]
+}

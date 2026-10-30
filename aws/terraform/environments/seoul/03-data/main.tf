@@ -95,7 +95,7 @@ module "rds" {
   identifier             = "labbit-seoul-rds"
   backup_retention_days  = var.source_backup_retention_days
   db_subnet_group_name   = data.terraform_remote_state.network.outputs.database_subnet_group_name
-  vpc_security_group_ids = [aws_security_group.rds_sg.id]
+  vpc_security_group_ids = module.db_network_fence.security_group_ids
   password               = random_password.db_password.result
   multi_az               = true # G3/G4 고가용성 테스트 시 true로 변경
 }
