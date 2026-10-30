@@ -50,6 +50,37 @@ class PreparationTests(unittest.TestCase):
         self.config["foundation"]["whitelist_ips"] = ["0.0.0.0/0"]
         self.assertIn("EKS API allowlist cannot be global/IPv6", prepare.blockers(self.config))
 
+    def test_split_global_api_allowlist_is_rejected(self):
+        self.config["foundation"]["whitelist_ips"] = ["0.0.0.0/1", "128.0.0.0/1"]
+        self.assertIn("Combined EKS API allowlist has an Internet-sized address budget", prepare.blockers(self.config))
+
+    def test_block_mode_requires_separate_approval_reference(self):
+        self.config["waf_mode"] = "block"
+        self.assertTrue(any("WAF" in item and "approval" in item for item in prepare.blockers(self.config)))
+        self.config["waf_enforcement_approval_reference"] = "fixture-security-decision"
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = self.assemble(tmp)
+            self.assertEqual(prepare.load(dest / "prerequisites.tfvars.json")["waf_enforcement_approval_reference"], "fixture-security-decision")
+            self.assertIs(prepare.load(dest / "review-status.json")["deployment_authorized"], False)
+
+    def test_omitted_waf_mode_defaults_to_count(self):
+        self.config.pop("waf_mode", None)
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = self.assemble(tmp)
+            self.assertEqual(prepare.load(dest / "prerequisites.tfvars.json")["waf_mode"], "count")
+
+    def test_rds_key_cannot_be_reused_for_backend_secret(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = copy.deepcopy(self.prerequisite)
+            p["backend_secret_kms_key_arn"] = p["replica_kms_key_arn"]
+            with self.assertRaises(ValueError):
+                self.assemble(tmp, prerequisite=p)
+            self.assertFalse((Path(tmp) / ".local/osaka/package").exists())
+
+    def test_reserved_backend_namespace_is_rejected(self):
+        self.config["foundation"]["backend_namespace"] = "kube-public"
+        self.assertTrue(any("namespace" in item for item in prepare.blockers(self.config)))
+
     def test_live_zero_backup_and_failed_reads_remain_blockers(self):
         inv = {"identity": {"account_id": "111111111111"}, "checks": {"source_db": {"backup_days": 0, "encrypted": True, "engine": "postgres"}}, "errors": [{"check": "example"}]}
         findings = prepare.blockers(self.config, inv)

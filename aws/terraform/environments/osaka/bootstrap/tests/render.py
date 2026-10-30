@@ -71,6 +71,9 @@ def main():
     contract = next(d for d in documents if d.get("kind") == "SecretProviderClass")
     assert contract["spec"]["parameters"]["usePodIdentity"] == "true"
     assert "secretObjects" not in contract["spec"], "Backend must consume file; no DSN copy into K8s Secret"
+    driver_roles = [d for d in documents if d.get("kind") == "ClusterRole" and "secrets-store" in d["metadata"]["name"]]
+    assert driver_roles, "Missing CSI RBAC to inspect"
+    assert not any(set(rule.get("resources", [])) & {"secrets", "*"} and set(rule.get("verbs", [])) & {"create", "update", "patch", "delete", "deletecollection", "*"} for role in driver_roles for rule in role.get("rules", [])), "File-only CSI must not obtain Kubernetes Secret write privileges"
     assert not any(d.get("kind") in ("Application", "ApplicationSet") for d in documents), "No application auto-sync in bootstrap"
     assert not any(d.get("kind") == "Service" and d["spec"].get("type") in ("LoadBalancer", "NodePort") for d in documents), "Public service bypasses ALB ownership"
     ingress = next(d for d in documents if d.get("kind") == "Ingress")

@@ -31,9 +31,19 @@ variable "hostname" {
 variable "waf_mode" {
   description = "Seoul count baseline or explicitly approved enforcement. Neither implements Standby admission."
   type        = string
+  default     = "count"
   validation {
     condition     = contains(["count", "block"], var.waf_mode)
     error_message = "Explicit WAF count/block decision required."
+  }
+}
+variable "waf_enforcement_approval_reference" {
+  description = "Review/approval reference required only when changing the initial Count baseline to managed-rule enforcement. Not an approval verifier."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.waf_mode != "block" || length(trimspace(var.waf_enforcement_approval_reference)) > 0
+    error_message = "Keep initial Count mode; Block requires a separate approval reference."
   }
 }
 resource "aws_iam_role" "bootstrap" {

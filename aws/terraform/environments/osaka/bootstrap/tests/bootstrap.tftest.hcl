@@ -45,6 +45,18 @@ run "reject_seoul_endpoint" {
   variables { cluster_endpoint = "https://fixture.ap-northeast-2.eks.amazonaws.com" }
   expect_failures = [var.cluster_endpoint]
 }
+run "file_only_secret_permissions" {
+  command = plan
+  assert {
+    condition     = !yamldecode(helm_release.controllers["csi"].values[0]).syncSecret.enabled && yamldecode(helm_release.controllers["csi"].values[0]).enableSecretRotation
+    error_message = "File-only DSN must not enable Secret sync RBAC; keep file rotation enabled."
+  }
+}
+run "reject_system_backend_namespace" {
+  command = plan
+  variables { backend_namespace = "kube-public" }
+  expect_failures = [var.backend_namespace]
+}
 run "optional_alb_entry" {
   command = plan
   variables {

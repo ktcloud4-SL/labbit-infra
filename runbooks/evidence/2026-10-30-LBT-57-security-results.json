@@ -1,0 +1,723 @@
+{
+  "executed_at": "2026-10-30T05:42:27.714363+00:00",
+  "base": "2b494893bb13fe75f10442868e039739e15648bb",
+  "previous_head": "630f5dfc7f851492f16a9278dd0bae04f71ffcf4",
+  "hash_note": "LF-normalized worktree content; evidence results excludes itself to avoid recursive hash. Existing unchanged baseline audits are historical, not rerun claims.",
+  "scope": "Local Infra security delta; no AWS API/state/DB access or apply",
+  "foundation_mock_summary": {
+    "status": "pass",
+    "passed": 20,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "prerequisites_mock_passed": 6,
+  "bootstrap_mock_passed": 8,
+  "python_unit_passed": 34,
+  "skipped": 0,
+  "validate_roots": [
+    "prerequisites",
+    "warm-standby",
+    "bootstrap"
+  ],
+  "safe_logs": {
+    "prerequisites": "tests\\prerequisites.tftest.hcl... in progress\n  run \"metadata_only\"... pass\n  run \"reject_foreign_trust\"... pass\n  run \"reject_sts_trust\"... pass\n  run \"explicit_block\"... pass\n  run \"reject_unapproved_block\"... pass\n  run \"count_without_enforcement_approval\"... pass\ntests\\prerequisites.tftest.hcl... tearing down\ntests\\prerequisites.tftest.hcl... pass\n\nSuccess! 6 passed, 0 failed.\n",
+    "bootstrap": "tests\\bootstrap.tftest.hcl... in progress\n  run \"bootstrap_contract\"... pass\n  run \"reject_seoul_endpoint\"... pass\n  run \"file_only_secret_permissions\"... pass\n  run \"reject_system_backend_namespace\"... pass\n  run \"optional_alb_entry\"... pass\n  run \"reject_seoul_certificate\"... pass\n  run \"reject_foreign_secret\"... pass\n  run \"reject_shared_namespace\"... pass\ntests\\bootstrap.tftest.hcl... tearing down\ntests\\bootstrap.tftest.hcl... pass\n\nSuccess! 8 passed, 0 failed.\n",
+    "helm_render": "Success! 8 passed, 0 failed.\nPASS lint/render helm_release.backend_contract: 2 objects\nPASS lint/render helm_release.controllers[\"alb\"]: 13 objects\nPASS lint/render helm_release.controllers[\"argocd\"]: 59 objects\nPASS lint/render helm_release.controllers[\"ascp\"]: 4 objects\nPASS lint/render helm_release.controllers[\"csi\"]: 18 objects\nPASS lint/render helm_release.gateway: 5 objects\nPASS lint/render helm_release.istio_base: 17 objects\nPASS lint/render helm_release.istio_cni: 7 objects\nPASS lint/render helm_release.istiod: 16 objects\nPASS lint/render helm_release.alb_entry[0]: 1 objects\nPASS rendered contracts: Pod Identity, single CSI, no app sync/DNS/credential material/public Service; 8 upstream checksums\n",
+    "unit": "test_incomplete_and_duplicate_rejected (test_db_fence_plan.FencePlanTests.test_incomplete_and_duplicate_rejected) ... ok\ntest_normal_sg_appended_to_quarantine_rejected (test_db_fence_plan.FencePlanTests.test_normal_sg_appended_to_quarantine_rejected) ... ok\ntest_skipped_or_missing_consumer_rejected (test_db_fence_plan.FencePlanTests.test_skipped_or_missing_consumer_rejected) ... ok\ntest_valid_consumers (test_db_fence_plan.FencePlanTests.test_valid_consumers) ... ok\ntest_wrong_consumer_rejected (test_db_fence_plan.FencePlanTests.test_wrong_consumer_rejected) ... ok\ntest_active_changes_only_backend_roles_and_does_not_mutate_standby (test_osaka_capacity.CapacityTests.test_active_changes_only_backend_roles_and_does_not_mutate_standby) ... ok\ntest_init_peak_is_max_not_sum_with_app (test_osaka_capacity.CapacityTests.test_init_peak_is_max_not_sum_with_app) ... ok\ntest_request_above_limit_is_rejected (test_osaka_capacity.CapacityTests.test_request_above_limit_is_rejected) ... ok\ntest_unbudgeted_main_container_is_not_zero_cost (test_osaka_capacity.CapacityTests.test_unbudgeted_main_container_is_not_zero_cost) ... ok\ntest_changed_nat_or_db_model_is_rejected_before_price_reads (test_osaka_cost.CostTests.test_changed_nat_or_db_model_is_rejected_before_price_reads) ... ok\ntest_missing_catalog_rate_is_not_silently_zero (test_osaka_cost.CostTests.test_missing_catalog_rate_is_not_silently_zero) ... ok\ntest_missing_selected_az_is_not_a_cheap_estimate (test_osaka_cost.CostTests.test_missing_selected_az_is_not_a_cheap_estimate) ... ok\ntest_only_selected_azs_and_latest_prices_are_extrapolated (test_osaka_cost.CostTests.test_only_selected_azs_and_latest_prices_are_extrapolated) ... ok\ntest_price_az_must_match_actual_compute_placement (test_osaka_cost.CostTests.test_price_az_must_match_actual_compute_placement) ... ok\ntest_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok\ntest_block_mode_requires_separate_approval_reference (test_osaka_prepare.PreparationTests.test_block_mode_requires_separate_approval_reference) ... ok\ntest_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok\ntest_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok\ntest_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok\ntest_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok\ntest_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok\ntest_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok\ntest_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok\ntest_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok\ntest_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok\ntest_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok\ntest_omitted_waf_mode_defaults_to_count (test_osaka_prepare.PreparationTests.test_omitted_waf_mode_defaults_to_count) ... ok\ntest_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok\ntest_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok\ntest_rds_key_cannot_be_reused_for_backend_secret (test_osaka_prepare.PreparationTests.test_rds_key_cannot_be_reused_for_backend_secret) ... ok\ntest_reserved_backend_namespace_is_rejected (test_osaka_prepare.PreparationTests.test_reserved_backend_namespace_is_rejected) ... ok\ntest_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok\ntest_split_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_split_global_api_allowlist_is_rejected) ... ok\ntest_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.345s\n\nOK\n{\"selected_hourly_subtotal_usd_range\": [0.62, 0.62], \"24h_usd_range_at_observed_rates\": [14.88, 14.88], \"730h_usd_range_at_observed_rates\": [452.6, 452.6], \"missing_rates\": [], \"warning\": \"Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service.\"}\n"
+  },
+  "capacity": {
+    "standby": {
+      "status": "OFFLINE_REQUEST_BUDGET_PASS_RUNTIME_NOT_VERIFIED",
+      "node_budget": {
+        "pods": 17,
+        "cpu_m": 1930,
+        "memory_mi": 3200
+      },
+      "limitations": [
+        "3200Mi conservative budget below Seoul observed 3293Mi allocatable, not an Osaka measurement",
+        "No load/RSS/OOM/scheduling/node-join test",
+        "Argo init container bounds are planning reserves, not enforced limits",
+        "Managed addon budgets use versioned API schema/config rather than fetched rendered manifests",
+        "Application values are an explicit Delivery capacity contract, not a change to external GitOps sentinel/replicas",
+        "All rendered Deployment surges plus all chart hooks reserved concurrently; add-on manifest defaults and terminating-Pod overlap remain unverified",
+        "Memory limits are caps, not observed usage; unknown init-container consumption and runtime OOM remain unverified",
+        "Kyverno/monitoring/Tailscale/migration excluded; Worker co-located in Backend for active mode, no extra Pod; local Windows load evidence is separate from this budget. Actual injection, Linux quota/OOM and full node runtime unverified."
+      ],
+      "runtime_mode": "standby",
+      "negative_tests_passed": [
+        "missing_memory_request",
+        "excess_replicas",
+        "new_pvc",
+        "missing_nodeadm_limit"
+      ],
+      "roles": {
+        "platform": {
+          "steady_pods": 11,
+          "peak_pods_all_surges_hooks": 15,
+          "cpu_request_m": 1295.0,
+          "memory_request_mi": 1536.0,
+          "steady_memory_limits_mi": 2720.0,
+          "peak_memory_limits_mi": 3082.0,
+          "peak_cpu_request_m": 1425.0,
+          "peak_memory_request_mi": 1702.0
+        },
+        "gitops": {
+          "steady_pods": 13,
+          "peak_pods_all_surges_hooks": 17,
+          "cpu_request_m": 685.0,
+          "memory_request_mi": 1524.0,
+          "steady_memory_limits_mi": 2508.0,
+          "peak_memory_limits_mi": 2892.0,
+          "peak_cpu_request_m": 765.0,
+          "peak_memory_request_mi": 1748.0
+        },
+        "service": {
+          "steady_pods": 8,
+          "peak_pods_all_surges_hooks": 12,
+          "cpu_request_m": 1645.0,
+          "memory_request_mi": 1332.0,
+          "steady_memory_limits_mi": 2316.0,
+          "peak_memory_limits_mi": 2892.0,
+          "peak_cpu_request_m": 1825.0,
+          "peak_memory_request_mi": 1620.0
+        }
+      }
+    },
+    "active": {
+      "status": "OFFLINE_REQUEST_BUDGET_PASS_RUNTIME_NOT_VERIFIED",
+      "node_budget": {
+        "pods": 17,
+        "cpu_m": 1930,
+        "memory_mi": 3200
+      },
+      "limitations": [
+        "3200Mi conservative budget below Seoul observed 3293Mi allocatable, not an Osaka measurement",
+        "No load/RSS/OOM/scheduling/node-join test",
+        "Argo init container bounds are planning reserves, not enforced limits",
+        "Managed addon budgets use versioned API schema/config rather than fetched rendered manifests",
+        "Application values are an explicit Delivery capacity contract, not a change to external GitOps sentinel/replicas",
+        "All rendered Deployment surges plus all chart hooks reserved concurrently; add-on manifest defaults and terminating-Pod overlap remain unverified",
+        "Memory limits are caps, not observed usage; unknown init-container consumption and runtime OOM remain unverified",
+        "Kyverno/monitoring/Tailscale/migration excluded; Worker co-located in Backend for active mode, no extra Pod; local Windows load evidence is separate from this budget. Actual injection, Linux quota/OOM and full node runtime unverified."
+      ],
+      "runtime_mode": "active",
+      "negative_tests_passed": [
+        "missing_memory_request",
+        "excess_replicas",
+        "new_pvc",
+        "missing_nodeadm_limit"
+      ],
+      "roles": {
+        "platform": {
+          "steady_pods": 11,
+          "peak_pods_all_surges_hooks": 15,
+          "cpu_request_m": 1295.0,
+          "memory_request_mi": 1536.0,
+          "steady_memory_limits_mi": 2720.0,
+          "peak_memory_limits_mi": 3082.0,
+          "peak_cpu_request_m": 1425.0,
+          "peak_memory_request_mi": 1702.0
+        },
+        "gitops": {
+          "steady_pods": 13,
+          "peak_pods_all_surges_hooks": 17,
+          "cpu_request_m": 685.0,
+          "memory_request_mi": 1524.0,
+          "steady_memory_limits_mi": 2508.0,
+          "peak_memory_limits_mi": 2892.0,
+          "peak_cpu_request_m": 765.0,
+          "peak_memory_request_mi": 1748.0
+        },
+        "service": {
+          "steady_pods": 8,
+          "peak_pods_all_surges_hooks": 12,
+          "cpu_request_m": 1645.0,
+          "memory_request_mi": 1332.0,
+          "steady_memory_limits_mi": 2316.0,
+          "peak_memory_limits_mi": 2892.0,
+          "peak_cpu_request_m": 1825.0,
+          "peak_memory_request_mi": 1620.0
+        }
+      }
+    }
+  },
+  "initial_failures": [
+    "Foundation 19 pass/1 fail: new assertion compared object/map; normalized map test then all20 pass",
+    "Windows filter selected zero tests; discarded and reran all foundation tests",
+    "Both capacity initial runs lacked jsonschema PYTHONPATH; configured existing dependency path and reran both successfully"
+  ],
+  "full_pr_file_inventory_excluding_this_result": [
+    {
+      "path": ".gitignore",
+      "sha256_lf_normalized": "31288afd71301a63fd5cb15592bd21c2c68f1503221fef5706acb85c3e0aea18"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/.terraform.lock.hcl",
+      "sha256_lf_normalized": "949aebd308681e586f04a425f4ca9fb1ae679a09876a716d837bf228653451de"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/README.md",
+      "sha256_lf_normalized": "a871b7ee826893c54750a56514dc97464b5000897e22d335d629f1602b9aaed3"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts.lock.json",
+      "sha256_lf_normalized": "2a378e405cdb9c0d52821223bf347cdc37b7045ce9a89a0cf6d95b71d60bdc73"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/Chart.yaml",
+      "sha256_lf_normalized": "b9aa7a27467346ef2d0590d2cf5a21c04381559bee71f7fe8188aae88583a5d7"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/templates/ingress.yaml",
+      "sha256_lf_normalized": "c4386ad254933c4e30433a374981bcf46aa03a0e4d831c7dce64c125517fbf9b"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/values.yaml",
+      "sha256_lf_normalized": "df9ab9e9cd94ceb5b08ba50619fc9f097f594ce87bf92578c8aa9dfd4a1c83f1"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/Chart.yaml",
+      "sha256_lf_normalized": "d5b521bc00bc14b85bd799d6d87b3a1bdf1f10f77d8d908d26e9acee6f86a122"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/templates/contract.yaml",
+      "sha256_lf_normalized": "9084b229e00ead81731b962ad1c09969a64b2cc53cddc1eed6e1a0505aed11c9"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/values.yaml",
+      "sha256_lf_normalized": "0e3023f65ce05db8fd2086ba3e29205ba232dc16b5266d53c2c8789c5441563b"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/iam.tf",
+      "sha256_lf_normalized": "e38967e3fbb0359bf26332c400269493c6b357e9e6dfdedae97361945a721126"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/main.tf",
+      "sha256_lf_normalized": "fd2642afeebc650d84507b1f0bf4df61451deb7dc2ffc85fe23d96cef198e45c"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/outputs.tf",
+      "sha256_lf_normalized": "817257525e6e48186eb3ade3a15c72436d991eb40a9d3f6a203de43f167886a8"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/policies/alb-v2.8.1.json",
+      "sha256_lf_normalized": "d25c6192f7187427d21ecb41109afe29002bf84bdf97f3f3e00684a96d1fe1f1"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/routing.tf",
+      "sha256_lf_normalized": "9c5e83010008f7bbfd1119b1b3b50b3d51555df44f88665cd8d089ca828ac3b3"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/bootstrap.tftest.hcl",
+      "sha256_lf_normalized": "5cfffb4c8aad27209724aef295fa17985a4095235a5c658fdc1cede62f6cf71c"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/render.py",
+      "sha256_lf_normalized": "b8f39e8bcf39e7f6b4e049bf984a72377212f0abfa340c47adf3b67c3f454719"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/variables.tf",
+      "sha256_lf_normalized": "98350d7bcb1831a0a0e467115abf4d7a46cee2c8b945b76bedc2924b265998a3"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/versions.tf",
+      "sha256_lf_normalized": "ef2633bfb734b22bbd4efd43500a728c6a1bef2a1a50965487fab66206c24414"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/README.md",
+      "sha256_lf_normalized": "561171eb1ff9b40d9ca4c2fdfbe0b8fcf566025806f6ebb01cf55a763c0b76bb"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/addons.json",
+      "sha256_lf_normalized": "8e360564721d2c04ab43447c0b21ee2c665df433d6ea92b526ae4a394744afaf"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/coredns-schema.json",
+      "sha256_lf_normalized": "6aa4df21aeffeb4758bcb1bcd2cb0642694fb18bba928d519ba73d4864df9fb4"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/eks-pod-identity-agent-schema.json",
+      "sha256_lf_normalized": "59a917335f0f65910dd280f73b405c65f04f6df0fd211b89b8093c0e6a1f1759"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/kube-proxy-schema.json",
+      "sha256_lf_normalized": "600a3ce1166364587e13ae30d8441e395932a938e335fc19334cdb3214ae518f"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/Chart.yaml",
+      "sha256_lf_normalized": "09465494fdac2b41eb7d6bb771d0923f0c26ca94d3c7661c2871679b98fc911e"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/_helpers.tpl",
+      "sha256_lf_normalized": "eb80a62c6c2c1bf27487d06e306be4d5239ed28a4f6510c28019e4fdd85e87a1"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/deployment.yaml",
+      "sha256_lf_normalized": "67c2321df5ef1b84229fdbc9bc7a835a84bb6a4657ce3e9dafe18a97ba2f6cf2"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/values.yaml",
+      "sha256_lf_normalized": "864ea7a1fb1b8003f548bddbcdcde70eb7b6b3fa5fdb3168ec746e49423f8c72"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/source.json",
+      "sha256_lf_normalized": "3178fddb57a66b95ce82269d2d0136746432a3a63f117173cccc3de5ae0e35cc"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/vpc-cni-schema.json",
+      "sha256_lf_normalized": "9d1b36d06f7cc586a5096f486b9a06db0e65bb0fa7c6783234531e57329f7dd6"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/worker-active-overrides.json",
+      "sha256_lf_normalized": "93ef22ab97de80b25c29c21e6857f46586a570ae1c60e4645039b0dd149049b5"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/workloads.json",
+      "sha256_lf_normalized": "2988457a4035e49916606cd99b02bfc81309654b07dd3a1aebe648306bd51a68"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/README.md",
+      "sha256_lf_normalized": "9718cd539726924d34de8b9c9368c00ca12b43a7fa3769a7b4678d454793f6a5"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/deployment.example.json",
+      "sha256_lf_normalized": "f61de51ba9cf90a278e5584343e261e2dabcd76c3e94c3e0a6b9b1dfb198c19d"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/.terraform.lock.hcl",
+      "sha256_lf_normalized": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/README.md",
+      "sha256_lf_normalized": "f79d12f0ee95fe3c5526ce99a01bdc16f8f2fa0e30c8c5c56e3f7c201917568c"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/main.tf",
+      "sha256_lf_normalized": "fcf4bd8eceae6e5dbc383515ae5da03eb62a48bb87fba672d58326cfb30f145b"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/tests/prerequisites.tftest.hcl",
+      "sha256_lf_normalized": "6c001c315f812a029cb77622622eefbc9e72a4a95174d2d53c1f2cc5a86f61a7"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/.terraform.lock.hcl",
+      "sha256_lf_normalized": "0fa5ad2ceea6505765e75c99589dc10806f3b0ac73ab71d50befe3fadd0dd649"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/README.md",
+      "sha256_lf_normalized": "5220c961de2c98223ac936c479346b41e2e26f193268fcfae1b66c912fd751ee"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/main.tf",
+      "sha256_lf_normalized": "df5e78ab02b4ae4d1ded39ec0a90ae4819ba9eda11c338289a812988b3420ff6"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/network-validation.tf",
+      "sha256_lf_normalized": "6c3743a3e5bd777d94ef662aff856a3fb4c11b9c4a1fc460c9849662aae3085b"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/outputs.tf",
+      "sha256_lf_normalized": "531d92ca928d2ffdc861b46c481a6b65510896c22b795c5e605f5a0e561b54c5"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/capacity.py",
+      "sha256_lf_normalized": "b2bfa51fa3e1c8e1aacbff3b70c30ee4d112995c6672ccc0474e7fba1650d765"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/composition.tftest.hcl",
+      "sha256_lf_normalized": "617f8324ffb89d79c7b7a89ebfad31e9fdc6c8901756307336572ae8ca935f9f"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/standby.tftest.hcl",
+      "sha256_lf_normalized": "22f263ec44e5d5d1468f2e3f7f2f0d2825ff049372b5071f25653977c8ab2f77"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/variables.tf",
+      "sha256_lf_normalized": "887a2e84207817a2a25d8b4be38867e1ddd8bcc6fc4896546eea5c5cbcda0d76"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/versions.tf",
+      "sha256_lf_normalized": "2696a03d570a45e52c56a0982cb56e77f131393ac597365b92cf3a2ecc5d5c2b"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/db-network-fence.tf",
+      "sha256_lf_normalized": "7c7b20883a1e1109e769124dbe71175b91c99ff4cef0afda87358dd35b27341f"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/dr-prerequisites.tf",
+      "sha256_lf_normalized": "505707cd4a129329bf190b7b8d32429e3ce7bd7cbc288bd15b777d0b8d8c5385"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/main.tf",
+      "sha256_lf_normalized": "0dba73de33a1416d2d6432ecb7825ec5040e87e46ad225580f842a5ef31deab0"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/tests/db-fence.tftest.hcl",
+      "sha256_lf_normalized": "cc26424e2e4c1711e9a3d7b0fb83159046ccad903f9bde655b2271a4845a9f6f"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/.terraform.lock.hcl",
+      "sha256_lf_normalized": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/main.tf",
+      "sha256_lf_normalized": "73912db61f1dc553aca47cde9a8ef3c29265fcac24891e4ebde5ac5a96c3c27b"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/tests/fence.tftest.hcl",
+      "sha256_lf_normalized": "7465c3e2f4713970c4a425c97110368cdda7f537a5b21ba16224d86ff818e63c"
+    },
+    {
+      "path": "aws/terraform/modules/eks/main.tf",
+      "sha256_lf_normalized": "a549016deffe1a034f98367914a12d7b9561756d751849fc58a837d39d845695"
+    },
+    {
+      "path": "aws/terraform/modules/eks/outputs.tf",
+      "sha256_lf_normalized": "f6db7ff460218232de0851f5b9a258f805f4a6c3bdad1d1a12b33c9269fa6495"
+    },
+    {
+      "path": "aws/terraform/modules/eks/variables.tf",
+      "sha256_lf_normalized": "b9fac0593600621614e171940c52bf83acfd4eb722ba0c430ba0e06bb740ea39"
+    },
+    {
+      "path": "aws/terraform/modules/rds/main.tf",
+      "sha256_lf_normalized": "1cccc91f9318ad5a6a70782343e04f98c6264711414c43593ca4cb55956b3f60"
+    },
+    {
+      "path": "aws/terraform/modules/rds/variables.tf",
+      "sha256_lf_normalized": "786da6dec79f24bdbd271f24ac721b88e1d3f77a55500c1a391352a99ba7181f"
+    },
+    {
+      "path": "aws/terraform/modules/vpc/main.tf",
+      "sha256_lf_normalized": "436f5c4f3aaeb3d6e11b9082361523d38a975d2fe4463ec23b4e3679dab38a9c"
+    },
+    {
+      "path": "aws/terraform/modules/vpc/variables.tf",
+      "sha256_lf_normalized": "e6ebf37eb1f945dfaabd2e27be4162e270357b020f937d5ef9db222d6b239655"
+    },
+    {
+      "path": "runbooks/README.md",
+      "sha256_lf_normalized": "b9a01592e7e9cb40a570ed98d92ca1f63641ead5a05125c480ec1a14150dbd46"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-audit.md",
+      "sha256_lf_normalized": "0b589c4785a1fe97299e5573e1b9283c4cbb7b3953e322220ce1b68a205f4873"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-mock-tests.log",
+      "sha256_lf_normalized": "764497057e1f71392208bd97784acb30576493a85e9c3731909d6a3ae6b166ca"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-render.log",
+      "sha256_lf_normalized": "c63cd0025d7dd29bb07170287fd14ef4c860889622e5cc5b99a0bfc7c7b37d30"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-validate.log",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-cost-subtotal.json",
+      "sha256_lf_normalized": "6e3656e768b2c7580897d1e4bbd1f86a950875409142eee687602c34e35b36fb"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-checks-local-primary.log",
+      "sha256_lf_normalized": "8296adcdc104987560cbea2277ba0a09c86887c54f5f8ac70d85df5227d38c56"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-audit.md",
+      "sha256_lf_normalized": "a8e26212d4e8143ccbb75874dd011b31e901b1517e5a79ad7c3c555960acbb3c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-manifest.json",
+      "sha256_lf_normalized": "d2e58ad9d533deece36ebed42ae5ccc509b3864ac4f5d8f1cdf9802f311e5adb"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-active.json",
+      "sha256_lf_normalized": "43f5bb8ddbced6cc70712279cea8f3aaf90fa15e70a07e6ace5e3c1b57fab260"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-standby.json",
+      "sha256_lf_normalized": "4529f4f6a252c136a9c5e903d402fcb9778da1a4297a4f7a321ab8bf1d77045c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-draft-audit.md",
+      "sha256_lf_normalized": "6f0522f9ae1f4e828ed0b9cf1edd01296b36f098ec29eeff09d1a0b1778fa01d"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-file-review.md",
+      "sha256_lf_normalized": "619eb07f99ab4234288dc8c095c422890f0a78c234087c54552b136acde8ec71"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-render.log",
+      "sha256_lf_normalized": "03cb338c470e6b0af75f88f46c460895e8152730ecf11aac7e99d9c5f4d72f8c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-test-results.json",
+      "sha256_lf_normalized": "984875aa4c9dbfa9226bc4fa39a8c50a1f409bb0dad2bc431bb6038bcb3f25b6"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-unit.log",
+      "sha256_lf_normalized": "ce4669414143e8f155873cd88a83548bb10068067c4fa4187432df4df6627b52"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-mock-tests.log",
+      "sha256_lf_normalized": "8ee9f3ef0908732954091b40d46e18080cc54a8a239f108b6dbd935cfef7660b"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-pre-g5-audit.md",
+      "sha256_lf_normalized": "062a557c22850404d7f481fb094bb7c56736bfdb146e35b8272e2d51d5a779c9"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-audit.md",
+      "sha256_lf_normalized": "3467f5e7a58f4a408531e86ec764ab54d565d493e0f1b0282c386e83a0205918"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-blockers.json",
+      "sha256_lf_normalized": "344c0ab0523e9d3aa061fc3d5c38c2480e8ece98ffe418220396612260e7228f"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-preparation-tests.log",
+      "sha256_lf_normalized": "824604bde5a9404553f7920a9f31eaa01cd99ef282fbffc70aa7fc31791fb4c9"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-render.log",
+      "sha256_lf_normalized": "f531207a84c177abc344a7d8162fd4f628338b6f91abba4139bd62079985dec3"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-tests.log",
+      "sha256_lf_normalized": "0303faa39a1dc0228f34cdf0e06440b212ee41733be33de128b2048031858eb8"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-validation.log",
+      "sha256_lf_normalized": "8adca9501dea8a7daef59b26d4842e65259d69309e4c9acc3bec60cd8c94f31c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-readonly-inventory.json",
+      "sha256_lf_normalized": "8c7976f6e811fbf8dc774da4a46a5dd2eb272583485c2a546f099db2bfddca66"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-shared-compat.log",
+      "sha256_lf_normalized": "592347afefd61564416b22af5de4e3a90dfc3add275bcbed11e8ce39da4bb8a5"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-source-manifest.json",
+      "sha256_lf_normalized": "cbfd4c0e8330145824e95d3d7c98f2e84660d51ab90004cca3fb84357115f5f0"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-audit.md",
+      "sha256_lf_normalized": "598213a7fc09023371391ffebd79fc513e15bc7fba6186f80fbd26d658810f63"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-capacity-tests.log",
+      "sha256_lf_normalized": "4501f1b8955cc3e2c1244cf0cf5412e4ff59d396652ae2b3702159e788b94b81"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-cost.json",
+      "sha256_lf_normalized": "113915cf2d5c1dc29d125a79feb06c7adf64e44c7ece6bd9bc8095c978774adb"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-unit-tests.log",
+      "sha256_lf_normalized": "e73d61cac1181f903d85e24c0c09b27a236a56ca749d2e16df66ad1f07753920"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-validate.log",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-audit.md",
+      "sha256_lf_normalized": "dc29a4a82aff7de6d4121b262c1e8e9d3747ff7ed3a4de889bd262d5f1221edf"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.json",
+      "sha256_lf_normalized": "849e675fc64d0a32c882cd7f78658542c1a577c13a1d7bbe3518471e3276d768"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.log",
+      "sha256_lf_normalized": "13ae1c6a3a6b9ab812b0d2e90ab8bbf899d8b3b9a9f6eb45a291e190a91152a3"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-cost.json",
+      "sha256_lf_normalized": "e46b1d019dcf8b08518e4ce21da4cc9e03e6c8c1fe9f4588709a8ab09ab8518e"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-foundation.log",
+      "sha256_lf_normalized": "dd95718ba90d9dc529c0640e53cf02a602ce53a9589f6fbf367d2b01eb1828d2"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-instance.json",
+      "sha256_lf_normalized": "97d7d00bfa251363cfee1056ce18a7d3d6d05d9821e3de2d875f546f27892516"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-prerequisites.log",
+      "sha256_lf_normalized": "621f35a989aab281fd47c70819e0c6185acd80d6d8fef58a263bce5f0a99d178"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-render.log",
+      "sha256_lf_normalized": "03cb338c470e6b0af75f88f46c460895e8152730ecf11aac7e99d9c5f4d72f8c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-unit.log",
+      "sha256_lf_normalized": "bf2f4ed7a140c38fcf315deb7eab1934cd14762fca3780da7aa242b89118213d"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-validate.log",
+      "sha256_lf_normalized": "d84301dd4cbd696731117784ccf9b153e720950cb24886aab98c1f4490c770b4"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-validate.log",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-active-capacity.json",
+      "sha256_lf_normalized": "43f5bb8ddbced6cc70712279cea8f3aaf90fa15e70a07e6ace5e3c1b57fab260"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-code-audit.md",
+      "sha256_lf_normalized": "eab17f66e8a08bc9de1538e3f7ec1c4081a878eb362867229158a0bd815372b4"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-standby-capacity.json",
+      "sha256_lf_normalized": "4529f4f6a252c136a9c5e903d402fcb9778da1a4297a4f7a321ab8bf1d77045c"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-fence-audit.md",
+      "sha256_lf_normalized": "9d2b075166384d71463fbdb2b59f4e53482201d0fb17c548448ce27ff25d946f"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-fence-results.json",
+      "sha256_lf_normalized": "affffda71a119760415db0a87357d9762624613b4495f1d1d8a1e219198811dc"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-final-audit.md",
+      "sha256_lf_normalized": "a4ec6b8523841242cd2d39d85cb67c4c6898ef85f24a59e55ba1480289b5d597"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-final-manifest.json",
+      "sha256_lf_normalized": "d06c4760103c9e16db75179923297a0bf9b423c4f8254b44dfa9d6a9b4e256aa"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-owner-review-audit.md",
+      "sha256_lf_normalized": "79cfb344a64a8e0283a6f50119eaf16c08f0800ab9863b51867eb15f50f610d3"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-security-audit.md",
+      "sha256_lf_normalized": "0b567ea5d7564c10dbcebb2d5113a6f55d6bdf78acf45f1fd297b3a0878acf59"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/README.md",
+      "sha256_lf_normalized": "061cc54dd1f1aa7413728e3a27718319fd3b9e7aa7e5fa35b69400b9d2d4b9b3"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/active-backend-profile.json",
+      "sha256_lf_normalized": "5eadbdc91d0dd9cc44e4dc49b76e61fb3b8ba818d1c5055f6160fd99a9f10f7d"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/manifest.json",
+      "sha256_lf_normalized": "e1752bf7d1d7c75288f6a56affac7f988373cfc1ac4fa0a9bb314ba5211be4da"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/measure.py",
+      "sha256_lf_normalized": "e2ec703be5b6514531a6205ba8233f17315fbd94306148c79dcb8a1ddbeb3a06"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/osaka_resource_local_test.go",
+      "sha256_lf_normalized": "0ba6a13b256428aa2498e263a267f1a5c245d223588c45af95f00957e59327b9"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.json",
+      "sha256_lf_normalized": "bf95333294d65c63e8d87f122b406e4cef84ce67e17a4df3a9a6df24de744963"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.log",
+      "sha256_lf_normalized": "bc5d8515275b5eb5ff600a95420723c5217f2f10f2bb5fd6bb8675fb77721bed"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-checks.sql",
+      "sha256_lf_normalized": "d455ece5db82f287612b65990448d7737ba72d2f23455971dc22c65f7e7b7a6a"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-operations-inputs.md",
+      "sha256_lf_normalized": "af71a755c7f0cc91f8f363d17761677ea10c9c85a2baa1f03bd012f67b8f6d7e"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-sessions.sql",
+      "sha256_lf_normalized": "7552816b3670b8dfc6cf46a2e3f3a879fcbfdaea3f23a77f0e448ee0a0f36fa0"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-transition.md",
+      "sha256_lf_normalized": "afc00f17b63541d19e3c7ae8167f34c08d414659dfe6dfb406ab0f091db88dc4"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-pre-g5.md",
+      "sha256_lf_normalized": "797ac971a35b5f710bddbc30fc19e5ab09912fe14f3a56a18ade64cee47c24e5"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-spot-capacity.md",
+      "sha256_lf_normalized": "4375052329091b5085c4b9e1dd80a0e1a45bfe1716280b908eb0a457481fe70d"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-user-decisions.md",
+      "sha256_lf_normalized": "94b4d5ca4452f224a981de2872c16cab432ccb4d74614b0406c94dcdd53c6203"
+    },
+    {
+      "path": "runbooks/security/aws-osaka-security-handoff.md",
+      "sha256_lf_normalized": "596efa5966f3b5de58ded187c09eff91ff7420463b95cc5a1369bb7b5cd79212"
+    },
+    {
+      "path": "scripts/check_db_fence_plan.py",
+      "sha256_lf_normalized": "7ea65c716f355dc488a1c9dc03b419957995eb6f524c699c889c7150deb15bfd"
+    },
+    {
+      "path": "scripts/osaka_capacity.py",
+      "sha256_lf_normalized": "9db43d5bcdcfb31a847ecc18344274daac9834e92f99dbd5be358a32d18507a0"
+    },
+    {
+      "path": "scripts/osaka_cost.py",
+      "sha256_lf_normalized": "b8232a857ca0460c5a88cc837be93d9264c0c1a0c2e1f2e9a68b30a759d6bb77"
+    },
+    {
+      "path": "scripts/osaka_prepare.py",
+      "sha256_lf_normalized": "e1ecb186183e57a21d8de08f5e13a1eaf379215e17359990a0e239c08207e627"
+    },
+    {
+      "path": "scripts/requirements-capacity.txt",
+      "sha256_lf_normalized": "c16d522f6854b2f51ea3acbefd7d6b808eaecbd6757f37bc5adfa7d89f732682"
+    },
+    {
+      "path": "scripts/tests/test_db_fence_plan.py",
+      "sha256_lf_normalized": "7605da49fe3867f18c42549c45aa4da9b6241971cc589875761f417a563dd873"
+    },
+    {
+      "path": "scripts/tests/test_osaka_capacity.py",
+      "sha256_lf_normalized": "346149f99af59530035fa01d16f350775cc0244465abf246eca4b0b2882c98fb"
+    },
+    {
+      "path": "scripts/tests/test_osaka_cost.py",
+      "sha256_lf_normalized": "116a027748b23ff49983fc098271dce92be14bb5780c0fd843e2448d6053982b"
+    },
+    {
+      "path": "scripts/tests/test_osaka_prepare.py",
+      "sha256_lf_normalized": "370dfb19e94212d1f67896fd029853e4f34d8937c72885495531b2412a4ed667"
+    },
+    {
+      "path": "tests/eks-compatibility/.terraform.lock.hcl",
+      "sha256_lf_normalized": "53305d9f69fc0facf169fd2fd6fa63d8f229b4898c532ca1adfebaeab9976119"
+    },
+    {
+      "path": "tests/eks-compatibility/defaults.tftest.hcl",
+      "sha256_lf_normalized": "6d7dd28c17db560671b7b963995e96826f80574dd5814eb565f41865924ec516"
+    },
+    {
+      "path": "tests/eks-compatibility/main.tf",
+      "sha256_lf_normalized": "f0881fe48ea8c1f087ea80e00d8ee99ae0ddb0793518218449b637c4ed462aeb"
+    }
+  ],
+  "independent_review": {
+    "reviewer": "infra_security_review",
+    "scope": "All14 delta files and affected existing boundaries;141 inventory paths/hash matched before final audit conclusion update",
+    "findings": "No additional P1/P2; F-S1 resolved",
+    "independently_rerun": "Python34 PASS/0skip",
+    "verdict": "Infra security preparation audit passed for Draft PR update only; no deployment/merge/G5 approval"
+  }
+}

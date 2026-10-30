@@ -3,7 +3,6 @@ variables {
   account_id                   = "111111111111"
   bootstrap_trusted_principals = ["arn:aws:iam::111111111111:user/fixture"]
   hostname                     = "dr.fixture.example.com"
-  waf_mode                     = "count"
 }
 run "metadata_only" {
   command = plan
@@ -28,9 +27,24 @@ run "reject_sts_trust" {
 }
 run "explicit_block" {
   command = plan
-  variables { waf_mode = "block" }
+  variables {
+    waf_mode                           = "block"
+    waf_enforcement_approval_reference = "fixture-security-review-not-real-approval"
+  }
   assert {
     condition     = length(one(aws_wafv2_web_acl.entry.rule).override_action[0].none) == 1
     error_message = "Block must use managed rule actions, not count override."
+  }
+}
+run "reject_unapproved_block" {
+  command = plan
+  variables { waf_mode = "block" }
+  expect_failures = [var.waf_enforcement_approval_reference]
+}
+run "count_without_enforcement_approval" {
+  command = plan
+  assert {
+    condition     = length(one(aws_wafv2_web_acl.entry.rule).override_action[0].count) == 1 && length(one(aws_wafv2_web_acl.entry.rule).override_action[0].none) == 0
+    error_message = "Initial WAF baseline must remain nonblocking Count."
   }
 }

@@ -50,6 +50,11 @@ variable "whitelist_ips" {
     condition     = length(var.whitelist_ips) > 0 && alltrue([for c in var.whitelist_ips : can(cidrnetmask(c)) && !endswith(c, "/0")])
     error_message = "EKS API requires explicit IPv4 allowlists, never /0."
   }
+  validation {
+    # Upper bound also fails closed for overlapping oversized CIDR collections.
+    condition     = try(sum([for c in var.whitelist_ips : pow(2, 32 - tonumber(split("/", c)[1]))]) < pow(2, 32), false)
+    error_message = "Combined EKS API IPv4 ranges must not cover a whole Internet-sized address budget."
+  }
 }
 variable "kms_key_administrators" {
   type = list(string)
@@ -109,12 +114,16 @@ variable "backend_secret_kms_key_arn" {
     condition     = can(regex("^arn:aws:kms:ap-northeast-3:[0-9]{12}:key/", var.backend_secret_kms_key_arn))
     error_message = "Secret decryption requires the approved Osaka KMS key ARN."
   }
+  validation {
+    condition     = var.backend_secret_kms_key_arn != var.replica_kms_key_arn
+    error_message = "Use distinct Osaka keys for the Backend Secret and RDS replica."
+  }
 }
 variable "backend_namespace" {
   type = string
   validation {
-    condition     = length(var.backend_namespace) <= 63 && can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.backend_namespace))
-    error_message = "Use a valid Kubernetes namespace."
+    condition     = length(var.backend_namespace) <= 63 && can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.backend_namespace)) && !contains(["default", "kube-system", "kube-public", "kube-node-lease", "argocd", "istio-system"], var.backend_namespace)
+    error_message = "Use a dedicated application namespace, never a system/admin namespace."
   }
 }
 variable "backend_service_account" {

@@ -134,6 +134,36 @@ run "reject_open_eks_api" {
   variables { whitelist_ips = ["0.0.0.0/0"] }
   expect_failures = [var.whitelist_ips]
 }
+run "reject_split_global_eks_api" {
+  command = plan
+  variables { whitelist_ips = ["0.0.0.0/1", "128.0.0.0/1"] }
+  expect_failures = [var.whitelist_ips]
+}
+run "reject_shared_rds_secret_key" {
+  command = plan
+  variables { backend_secret_kms_key_arn = "arn:aws:kms:ap-northeast-3:111111111111:key/11111111-1111-1111-1111-111111111111" }
+  expect_failures = [var.backend_secret_kms_key_arn]
+}
+run "reject_system_backend_namespace" {
+  command = plan
+  variables { backend_namespace = "kube-public" }
+  expect_failures = [var.backend_namespace]
+}
+run "backend_secret_permissions_do_not_include_rds" {
+  command = plan
+  assert {
+    condition     = length(jsondecode(aws_iam_role_policy.backend.policy).Statement) == 2 && toset(jsondecode(aws_iam_role_policy.backend.policy).Statement[0].Action) == toset(["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"]) && toset(jsondecode(aws_iam_role_policy.backend.policy).Statement[1].Action) == toset(["kms:Decrypt"])
+    error_message = "Backend must not acquire RDS control-plane or grant-creation permissions."
+  }
+  assert {
+    condition     = tomap(jsondecode(aws_iam_role_policy.backend.policy).Statement[1].Condition.StringEquals) == tomap({ "kms:ViaService" = "secretsmanager.ap-northeast-3.amazonaws.com", "kms:EncryptionContext:SecretARN" = var.backend_secret_arn })
+    error_message = "Decrypt must require Secrets Manager and the exact Secret encryption context."
+  }
+  assert {
+    condition     = jsondecode(aws_iam_role.backend.assume_role_policy).Statement[0].Condition.StringEquals["aws:RequestTag/kubernetes-namespace"] == var.backend_namespace && jsondecode(aws_iam_role.backend.assume_role_policy).Statement[0].Condition.StringEquals["aws:RequestTag/kubernetes-service-account"] == var.backend_service_account && aws_eks_pod_identity_association.backend.namespace == var.backend_namespace && aws_eks_pod_identity_association.backend.service_account == var.backend_service_account
+    error_message = "Trust and association must share the approved Backend namespace/ServiceAccount."
+  }
+}
 run "reject_wrong_region_key" {
   command = plan
   variables { replica_kms_key_arn = "arn:aws:kms:ap-northeast-2:111111111111:key/11111111-1111-1111-1111-111111111111" }

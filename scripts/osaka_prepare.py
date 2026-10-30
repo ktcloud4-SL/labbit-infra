@@ -102,6 +102,18 @@ def blockers(config, observed=None):
                 errors.append("EKS API allowlist cannot be global/IPv6")
         except ValueError:
             errors.append("Malformed EKS API allowlist")
+    try:
+        if sum(ipaddress.ip_network(c).num_addresses for c in f.get("whitelist_ips", [])) >= 2 ** 32:
+            errors.append("Combined EKS API allowlist has an Internet-sized address budget")
+    except ValueError:
+        pass  # Already reported malformed CIDRs above.
+    mode = config.get("waf_mode", "count")
+    if mode not in ("count", "block"):
+        errors.append("Invalid WAF mode")
+    if mode == "block" and not config.get("waf_enforcement_approval_reference", "").strip():
+        errors.append("WAF Block requires a separate approval reference")
+    if f.get("backend_namespace") in ("default", "kube-system", "kube-public", "kube-node-lease", "argocd", "istio-system"):
+        errors.append("Backend requires a dedicated application namespace")
     for key, value in config.get("approvals", {}).items():
         if value is not True:
             errors.append(f"Decision pending: {key}")
@@ -162,7 +174,7 @@ def assemble(config, destination, prerequisite=None, foundation=None):
     if dest.exists() and any(dest.iterdir()):
         raise ValueError("Output directory is not empty; preserve the previous review package")
     pending = blockers(config)
-    files = {"prerequisites.tfvars.json": {"account_id": config["account_id"], "bootstrap_trusted_principals": config["trusted_principals"], "hostname": config["hostname"], "waf_mode": config["waf_mode"]}, "source-backup.tfvars.json": {"source_backup_retention_days": 7}}
+    files = {"prerequisites.tfvars.json": {"account_id": config["account_id"], "bootstrap_trusted_principals": config["trusted_principals"], "hostname": config["hostname"], "waf_mode": config.get("waf_mode", "count"), "waf_enforcement_approval_reference": config.get("waf_enforcement_approval_reference", "")}, "source-backup.tfvars.json": {"source_backup_retention_days": 7}}
     f = config["foundation"].copy()
     f["account_id"] = config["account_id"]
     if prerequisite:
@@ -177,6 +189,8 @@ def assemble(config, destination, prerequisite=None, foundation=None):
                 raise ValueError("Prerequisite ARN region/account mismatch")
             f[key] = p[key]
         f["kms_key_administrators"] = [role]
+        if f["replica_kms_key_arn"] == f["backend_secret_kms_key_arn"]:
+            raise ValueError("RDS replica and Backend Secret must use distinct KMS keys")
         f["cluster_admin_role_arns"] = [role]
         files["warm-standby.tfvars.json"] = f
         if foundation:

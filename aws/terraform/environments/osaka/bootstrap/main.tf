@@ -27,7 +27,7 @@ locals {
     }
     csi = {
       name   = "csi-secrets-store", repo = "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts", chart = "secrets-store-csi-driver", version = "1.6.1", namespace = "kube-system"
-      values = { linux = { registrar = { resources = { limits = { memory = "64Mi" } } }, livenessProbe = { resources = { limits = { memory = "64Mi" } } }, crds = { resources = { requests = { cpu = "10m", memory = "32Mi" }, limits = { memory = "64Mi" } } } }, syncSecret = { enabled = true }, enableSecretRotation = true, rotationPollInterval = "2m", tokenRequests = [{ audience = "sts.amazonaws.com" }, { audience = "pods.eks.amazonaws.com" }] }
+      values = { linux = { registrar = { resources = { limits = { memory = "64Mi" } } }, livenessProbe = { resources = { limits = { memory = "64Mi" } } }, crds = { resources = { requests = { cpu = "10m", memory = "32Mi" }, limits = { memory = "64Mi" } } } }, syncSecret = { enabled = false }, enableSecretRotation = true, rotationPollInterval = "2m", tokenRequests = [{ audience = "sts.amazonaws.com" }, { audience = "pods.eks.amazonaws.com" }] }
     }
     ascp = {
       name   = "secrets-provider-aws", repo = "https://aws.github.io/secrets-store-csi-driver-provider-aws", chart = "secrets-store-csi-driver-provider-aws", version = "3.1.4", namespace = "kube-system"

@@ -45,7 +45,7 @@ variable "backend_namespace" {
   type    = string
   default = "labbit"
   validation {
-    condition     = can(regex("^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$", var.backend_namespace)) && !contains(["kube-system", "argocd", "istio-system", "default"], var.backend_namespace)
+    condition     = can(regex("^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$", var.backend_namespace)) && !contains(["kube-system", "kube-public", "kube-node-lease", "argocd", "istio-system", "default"], var.backend_namespace)
     error_message = "Use a dedicated backend namespace, matching foundation Pod Identity."
   }
 }
