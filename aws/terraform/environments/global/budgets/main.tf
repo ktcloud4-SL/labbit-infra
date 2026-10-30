@@ -3,7 +3,7 @@ data "aws_caller_identity" "current" {}
 # 1. 비용 알림용 SNS 토픽 (저장 중 암호화 적용)
 resource "aws_sns_topic" "cost_alerts" {
   name              = "labbit-cost-alerts-topic"
-  kms_master_key_id = "alias/aws/sns" # AWS 관리형 KMS 키를 통한 전송/저장 중 암호화
+  # kms_master_key_id = "alias/aws/sns" # AWS 관리형 KMS 키를 통한 전송/저장 중 암호화
 }
 
 # 2. SNS 토픽 정책 (Confused Deputy 방지를 위한 aws:SourceAccount 조건 적용)
@@ -22,6 +22,9 @@ resource "aws_sns_topic_policy" "cost_alerts_policy" {
         Condition = {
           StringEquals = {
             "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+          }
+          ArnLike = {
+            "aws:SourceArn" = "arn:aws:budgets::${data.aws_caller_identity.current.account_id}:*"
           }
         }
       },
