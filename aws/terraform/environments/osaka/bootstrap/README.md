@@ -12,7 +12,7 @@
 - 기본 `alb_entry=null`: Controller와 ClusterIP gateway만 준비한다. `alb_entry`를 명시하면 TLS443 ALB → Istio Service80/IP target, health15021 `/healthz/ready` Ingress를 구성한다. 별도 승인한 Osaka ACM/WAF/서브넷을 사용하고 공유 Ingress group, DNS/ACM validation record는 만들지 않는다.
 - Argo는 ClusterIP/TLS, ingress·Root Application·repo credential·app auto-sync 설정 없음. 운영자는 승인된 접근 경로에서 port-forward 등으로 접근한다. 초기 admin credential/회전은 운영 절차에서 처리하고 기록에 원문을 남기지 않는다.
 
-이 단계는 앱/Worker/Fencing·업무 API 차단·실제 서비스 Health를 제공하지 않는다. Istio Gateway/VirtualService의 앱별 host/route, Backend `LABBIT_DATABASE_DSN_FILE`, CSI volume mount, Pod sidecar injection, Web/Backend 평시 replica=1 및 Worker Off는 LBT-59가 연결해야 한다. namespace를 Helm이 생성해도 `istio-injection=enabled` label을 자동 지정하지 않으므로 Delivery는 **Pod annotation `sidecar.istio.io/inject: "true"` 등 명시적 injection 설정**을 인수한다. Backend SA는 여기서 소유하므로 앱 chart의 SA create=false를 사용한다.
+이 단계는 앱/Worker/Fencing·업무 API 차단·실제 서비스 Health를 제공하지 않는다. Istio Gateway/VirtualService의 앱별 host/route, Backend `LABBIT_DATABASE_DSN_FILE`, CSI volume mount, Web/Backend 평시 replica=1 및 Worker Off는 LBT-59가 연결해야 한다. Infra의 별도 `app_namespace` release가 Restricted v1.36·`istio-injection=enabled` 라벨을 가진 Namespace를 먼저 생성하고, backend_contract는 `create_namespace=false`로 뒤따른다. GitOps Namespace 후보는 중복 적용/prune하지 않는다. Delivery의 명시적 Pod injection annotation도 유지하고 실제 주입/admission은 별도 검증한다. Backend SA는 여기서 소유하므로 앱 chart의 SA create=false를 사용한다. [Namespace/Secret/CNI/RDS 4개 인수 계약](../../../../../runbooks/operations/aws-osaka-delivery-infra-readiness.md)을 따른다.
 
 ## 필요한 운영 입력
 
@@ -42,7 +42,7 @@ terraform test
 python tests/render.py --helm helm
 ```
 
-모든 Terraform test는 `command=plan`, AWS/Helm provider Mock이다. render.py는 그 **실제 Mock plan의 values**로 upstream 8개 chart와 로컬 2개 chart를 `helm lint --strict`/`helm template --include-crds`한다. 합성 Kubernetes 1.36 렌더이며 운영 버전의 실제 API 호환성·admission·스케줄링 검증은 아니다. `charts.lock.json`은 QA 다운로드의 upstream tgz SHA256이며 변경되면 실패한다. **helm_release apply가 이 digest를 강제하는 것은 아니므로**, 실제 적용 직전에 같은 검증을 다시 수행하고 원격 artifact가 변경됐다면 중단·검토한다. 최초 원본 검토/승인된 의존성 변경 때만 `--record-lock`으로 갱신한다. 일반 검증에서는 사용하지 않는다. chart 내부 Secret은 webhook/Argo의 chart-generated material일 수 있으므로 렌더 전체를 Evidence에 저장하지 않고 요약만 기록한다.
+모든 Terraform test는 `command=plan`, AWS/Helm provider Mock이다. render.py는 그 **실제 Mock plan의 values**로 upstream 8개 chart와 로컬 3개 chart를 `helm lint --strict`/`helm template --include-crds`한다. 합성 Kubernetes 1.36 렌더이며 운영 버전의 실제 API 호환성·admission·스케줄링 검증은 아니다. `charts.lock.json`은 QA 다운로드의 upstream tgz SHA256이며 변경되면 실패한다. **helm_release apply가 이 digest를 강제하는 것은 아니므로**, 실제 적용 직전에 같은 검증을 다시 수행하고 원격 artifact가 변경됐다면 중단·검토한다. 최초 원본 검토/승인된 의존성 변경 때만 `--record-lock`으로 갱신한다. 일반 검증에서는 사용하지 않는다. chart 내부 Secret은 webhook/Argo의 chart-generated material일 수 있으므로 렌더 전체를 Evidence에 저장하지 않고 요약만 기록한다.
 
 ## G5 후 생성·실패·정리 순서
 

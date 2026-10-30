@@ -15,6 +15,25 @@ output "delivery_handoff" {
     namespace          = var.backend_namespace
     service_account    = var.backend_service_account
     strategy           = "warm-standby"
+    security_contract = {
+      # References/configuration, never evidence of runtime enforcement.
+      namespace_owner = "infra-bootstrap"
+      psa_profile     = "restricted-v1.36"
+      network_policy = {
+        enabled                    = true
+        enforcing_mode             = "standard"
+        startup_default_allow      = true
+        runtime_enforcement_proven = false
+      }
+      database_access = {
+        destination_subnet_cidrs = var.network.database
+        destination_sg_id        = aws_security_group.replica.id
+        source_node_sg_id        = module.cluster.node_security_group_id
+        protocol                 = "TCP"
+        port                     = 5432
+        gitops_egress_approved   = false
+      }
+    }
     capacity_contract = {
       node_max_pods   = 17
       compute_az      = var.network.azs[0]

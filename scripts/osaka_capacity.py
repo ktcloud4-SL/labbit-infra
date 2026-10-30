@@ -79,6 +79,8 @@ def analyze(documents, plan, helm, mode="standby", chart=None):
         configs = [yaml.safe_load(p.get_payload(decode=True)) for p in msg.walk() if p.get_content_type() == "application/node.eks.aws"]
         assert any(c["spec"].get("kubelet", {}).get("config", {}).get("maxPods") == 17 for c in configs)
     addons = json.loads((CAPACITY / "addons.json").read_text())
+    assert addons["vpc-cni"]["configuration"]["enableNetworkPolicy"] == "true"
+    assert addons["vpc-cni"]["configuration"]["env"]["NETWORK_POLICY_ENFORCING_MODE"] == "standard"
     actual_addons = {c["change"]["after"]["addon_name"]: c for c in changes if c["type"] == "aws_eks_addon"}
     assert set(actual_addons) == set(addons)
     for name, addon in addons.items():
@@ -177,7 +179,7 @@ def main():
     result = analyze(copy.deepcopy(documents), plan, args.helm, args.mode, args.chart)
     if args.negative_tests:
         passed = []
-        for case in ("missing_memory_request", "excess_replicas", "new_pvc", "missing_nodeadm_limit"):
+        for case in ("missing_memory_request", "excess_replicas", "new_pvc", "missing_nodeadm_limit", "disabled_network_policy", "wrong_enforcing_mode"):
             bad_docs, bad_plan = copy.deepcopy(documents), copy.deepcopy(plan)
             if case in ("missing_memory_request", "excess_replicas"):
                 target = next(d for d in bad_docs if d.get("kind") == "Deployment" and "argocd-repo-server" in d["metadata"]["name"])
@@ -187,9 +189,17 @@ def main():
                     target["spec"]["replicas"] = 30
             elif case == "new_pvc":
                 bad_docs.append({"kind": "PersistentVolumeClaim", "metadata": {"name": "unreviewed-storage"}})
-            else:
+            elif case == "missing_nodeadm_limit":
                 target = next(c for c in bad_plan["resource_changes"] if c["type"] == "aws_launch_template")
                 target["change"]["after"]["user_data"] = base64.b64encode(b"missing kubelet maxPods").decode()
+            else:
+                target = next(c for c in bad_plan["resource_changes"] if c["type"] == "aws_eks_addon" and c["change"]["after"]["addon_name"] == "vpc-cni")
+                config = json.loads(target["change"]["after"]["configuration_values"])
+                if case == "disabled_network_policy":
+                    config["enableNetworkPolicy"] = "false"
+                else:
+                    config["env"]["NETWORK_POLICY_ENFORCING_MODE"] = "strict"
+                target["change"]["after"]["configuration_values"] = json.dumps(config)
             try:
                 analyze(bad_docs, bad_plan, args.helm, args.mode, args.chart)
             except AssertionError:

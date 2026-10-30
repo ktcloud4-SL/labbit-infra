@@ -45,6 +45,23 @@ run "reject_seoul_endpoint" {
   variables { cluster_endpoint = "https://fixture.ap-northeast-2.eks.amazonaws.com" }
   expect_failures = [var.cluster_endpoint]
 }
+run "namespace_security_and_secret_version_contract" {
+  command = plan
+  assert {
+    condition     = helm_release.app_namespace.namespace == "kube-system" && !helm_release.app_namespace.create_namespace && !helm_release.backend_contract.create_namespace && yamldecode(helm_release.app_namespace.values[0]).name == helm_release.backend_contract.namespace
+    error_message = "Infra owns a separate precreated app Namespace; backend chart must not create an unlabeled namespace."
+  }
+  assert {
+    condition     = output.delivery_handoff.namespace_security.owner == "infra-bootstrap" && !output.delivery_handoff.namespace_security.gitops_namespace_apply && !output.delivery_handoff.namespace_security.admission_proven && output.delivery_handoff.secret_version_contract.stage == "AWSCURRENT" && !output.delivery_handoff.secret_version_contract.value_managed_here && !output.delivery_handoff.secret_version_contract.mount_proven
+    error_message = "Do not conflate the namespace/Secret version handoff with actual admission or a mounted Secret."
+  }
+}
+run "namespace_precedes_backend_contract" {
+  command = plan
+  plan_options {
+    target = [helm_release.backend_contract]
+  }
+}
 run "file_only_secret_permissions" {
   command = plan
   assert {

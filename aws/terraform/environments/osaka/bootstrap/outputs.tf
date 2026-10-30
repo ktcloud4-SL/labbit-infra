@@ -11,5 +11,19 @@ output "delivery_handoff" {
     ingress_enabled       = var.alb_entry != null
     dns_managed           = false
     app_sync_configured   = false
+    namespace_security = {
+      owner                  = "infra-bootstrap"
+      release                = helm_release.app_namespace.name
+      release_namespace      = helm_release.app_namespace.namespace
+      psa_profile            = "restricted-v1.36"
+      admission_proven       = false
+      gitops_namespace_apply = false
+    }
+    secret_version_contract = {
+      stage              = "AWSCURRENT"
+      format             = "raw-postgresql-dsn"
+      value_managed_here = false
+      mount_proven       = false
+    }
   }
 }

@@ -100,9 +100,9 @@ resource "helm_release" "backend_contract" {
   name             = "osaka-backend-contract"
   chart            = "${path.module}/charts/backend-contract"
   namespace        = var.backend_namespace
-  create_namespace = true
+  create_namespace = false
   atomic           = true
   timeout          = 300
   values           = [yamlencode({ serviceAccount = var.backend_service_account, secretArn = var.backend_secret_arn })]
-  depends_on       = [helm_release.controllers, helm_release.istiod]
+  depends_on       = [helm_release.app_namespace, helm_release.controllers, helm_release.istiod]
 }

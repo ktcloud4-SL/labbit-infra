@@ -57,6 +57,14 @@ variables {
 run "full_module_composition" {
   command = plan
   assert {
+    condition     = output.delivery_handoff.security_contract.network_policy.enabled && output.delivery_handoff.security_contract.network_policy.enforcing_mode == "standard" && !output.delivery_handoff.security_contract.network_policy.runtime_enforcement_proven
+    error_message = "Actual CNI configuration and security handoff must agree on standard mode without claiming runtime proof."
+  }
+  assert {
+    condition     = output.delivery_handoff.security_contract.database_access.destination_subnet_cidrs == var.network.database && output.delivery_handoff.security_contract.database_access.port == 5432 && !output.delivery_handoff.security_contract.database_access.gitops_egress_approved
+    error_message = "Expose only declared DB subnet/port references, not unapproved GitOps egress readiness."
+  }
+  assert {
     condition     = output.delivery_handoff.capacity_contract.workloads.backend.resources.requests.cpu == "1000m" && output.delivery_handoff.capacity_contract.workloads.backend.resources.requests.memory == "384Mi" && output.delivery_handoff.capacity_contract.workloads.backend.resources.limits.memory == "512Mi" && output.delivery_handoff.capacity_contract.workloads.backend.deploymentStrategy.type == "Recreate" && output.delivery_handoff.capacity_contract.workloads.backend.env[0].value == "api,realtime" && output.delivery_handoff.capacity_contract.worker_active_overrides.backend.env[0].value == "api,realtime,worker"
     error_message = "Handoff must carry measured Backend resources/Recreate, keep Worker off by default and provide a separate active override."
   }

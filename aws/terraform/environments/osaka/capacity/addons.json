@@ -37,6 +37,9 @@
     "version": "v1.23.2-eksbuild.8",
     "configuration": {
       "enableNetworkPolicy": "true",
+      "env": {
+        "NETWORK_POLICY_ENFORCING_MODE": "standard"
+      },
       "resources": {
         "requests": {
           "cpu": "25m",

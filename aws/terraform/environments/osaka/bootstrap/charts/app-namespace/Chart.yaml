@@ -1,0 +1,5 @@
+apiVersion: v2
+name: osaka-app-namespace
+description: Infra-owned application Namespace with Restricted admission before workloads
+type: application
+version: 0.1.0
