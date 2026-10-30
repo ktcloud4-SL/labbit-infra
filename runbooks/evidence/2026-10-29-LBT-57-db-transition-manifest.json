@@ -1,0 +1,28 @@
+{
+  "base_head": "18af39d8c1ebf52e7c12b9c064891d149b809cc0",
+  "remote_updated": false,
+  "aws_accessed": false,
+  "sql_production_executed": false,
+  "files": [
+    {
+      "path": "runbooks/operations/aws-osaka-db-transition.md",
+      "sha256": "3530a2989122b29893fd0a5c565fc036e60aff168d52d4b0031699b8bbaec920",
+      "bytes": 12787
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-checks.sql",
+      "sha256": "453fb611e8a222d0b64fc85d63bed889abf554bb0a23f366418b1ca003ab76a0",
+      "bytes": 1894
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-checks-local-primary.log",
+      "sha256": "27555243a58946f62e41336798e06c1664768204834465e81d1c72f04b085b59",
+      "bytes": 1003
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-audit.md",
+      "sha256": "540305fe0de6d455fade91e33114faaf42e73ff9fa5adab04bd6810a493ce913",
+      "bytes": 3247
+    }
+  ]
+}
