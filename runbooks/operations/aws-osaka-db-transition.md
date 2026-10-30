@@ -10,6 +10,8 @@
 
 ## 2. 실행 전에 채울 입력 (현재 전부 실물 미확인)
 
+진희님 코드/기술 검토 회신은 아래 §7에 반영했다. 회신 수신과 실제 AWS/DB 검증은 구분하며, 실물 미확인 상태는 유지한다.
+
 - RunID/실행·검증·승인자,UTC/KST시각,시험창/CD동결범위·예산·중단권한.
 - old/new account/region/DB ARN·identifier·DbiResourceId·endpoint·engine/version·복제source/lineage·KMS·snapshot참조. 서울이재생성됐다면새identity로다시작성.
 - 서울 RDS에 붙은 **전체**SG와허용규칙/경유경로(RDSProxy/pooler/VPN/직접연결/배치/migration/admin),실제DB사용role·client주소·Pod/Job소유자. 하나의SG만막아도다른SG가허용하면차단실패.
@@ -69,7 +71,7 @@
 
 ## 6. 근거·담당자 인계
 
-### 2026-10-30 담당자 확인 요청 (답변 대기)
+### 2026-10-30 담당자 확인 요청 (요청 당시 기록; 진희님 회신은 §7, 광근님 확인 대기)
 
 - **진희님:** 현재/재생성 Seoul DB 식별자와 실제 DB role·전체 SG·Proxy/배치 접속 경로를 확인해 주세요. 앱 접속을 모두 제거하면서 전용 DR 관리 경로와 복제를 유지할 격리 방식, 세션 조회/종료 권한, 기존·신규 접속 차단 검증 위치를 서빈과 검토 부탁드립니다. 현재 데이터 보존 필요 여부 및 필요 시 snapshot/KMS·복원 가능성, 다음 생성 시 backup 7일 입력도 확인 부탁드립니다. LBT-57 구현과 증거 정리는 서빈이 담당합니다.
 - **광근님:** API·내부 요청·Worker·Job/migration의 모든 쓰기 중단과 재기동 방지 수단을 확인해 주세요. 기존 lease/reconciliation 재사용 범위와 추가 구현, accepted/UNKNOWN 작업의 Provider 대조·재개 조건, Recreate 종료 중 작업 처리, final commit marker 및 승격 후 app credential canary commit/새 연결 readback·정리 방법을 확인 부탁드립니다. Worker off만으로 전체 쓰기 차단된다고 판정하지 않습니다.
@@ -83,3 +85,39 @@
 - [RDS SG](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html),[PostgreSQL16 administration](https://www.postgresql.org/docs/16/functions-admin.html),[statistics](https://www.postgresql.org/docs/16/monitoring-stats.html)로조회/권한/세션신호의한계확인。
 
 서빈/진희Infra/Data=격리·승격·WAL/SingleWriter증거,광근Backend=업무write/claim/dispatch·reconciliation-only/작업상태,Connector담당=기수락Provider현실,진욱/희철Delivery=Public/내부접근·Recreate/이미지/라우팅/CD,희철Drill=통합증거,운영승인자=GO/HOLD/개방。확인후구현범위를정하며담당자를새로강제지정하지않는다。
+
+## 7. 2026-10-30 진희님 회신 반영·공식 문서 재확인
+
+**검토 회신 수신 / 실제 실행·권한·복제 상태 NOT VERIFIED.** 아래는 §3의 안전 조건을 구체화하며, 실행 명령이나 격리 구현을 추가하지 않는다.
+
+### 복제와 SG
+
+RDS PostgreSQL Cross-Region Replica는 snapshot 초기화 후 replication slot을 구성하고 **WAL streaming**을 수행한다. Aurora와 혼동해 'SG 5432를 전혀 거치지 않는 내부 스토리지 복제망'으로 설명하지 않는다. RDS는 Cross-Region 보안 채널과 필요한 보안 설정을 관리한다. 이 일반 설명만으로 우리 DB의 SG 변경 영향 유무를 단정하지 않는다. 앱 접근 허용 규칙과 관리·복제 관련 경로를 식별하고, 승인된 변경 후 replica 상태·replay 진행·최종 marker를 관측한다. 복제 불명/중단 시 G4 HOLD. 모든 앱 허용은 제거하되 필요한 복제 경로가 있다면 보존한다. 실제 네트워크 구현은 별도 검증 대상이다.
+
+- [AWS PostgreSQL Cross-Region replication 절차](https://aws.amazon.com/blogs/database/best-practices-for-amazon-rds-for-postgresql-cross-region-read-replicas/)
+- [AWS Read Replica 원리·Cross-Region 보안 채널](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html)
+
+### read-only 보조 설정과 세션 종료
+
+`default_transaction_read_only=on`은 트랜잭션의 **기본값**이며 세션/트랜잭션에서 재설정 가능하다. 기존 진행 중 쓰기 트랜잭션의 종료나 악의적/오설정된 앱의 쓰기 금지를 보장하지 않는다. SG 신규 연결 차단 + 식별된 기존 앱 세션 종료 + 재접속 거절/지속 통제를 대체하지 않는다.
+
+`rds_superuser`는 PostgreSQL `SUPERUSER`와 다르다. PostgreSQL16의 `ALTER SYSTEM`은 superuser 또는 해당 parameter의 ALTER SYSTEM 권한을 요구하고 서버 설정 파일을 변경한다. RDS의 공식 설정 관리 방식은 parameter group 및 권한이 허용하는 `ALTER DATABASE`/`ALTER ROLE`/`SET`이다. 따라서 회신의 `ALTER SYSTEM ...; pg_reload_conf()`는 **실행 절차로 채택하지 않는다**. 지원/권한 실증 없이 실행 가능 또는 모든 버전에서 절대 불가라고 단정하지 않는다. read-only 보조 설정을 채택한다면 parameter 지원·scope·적용 방식·원복·Osaka 영향부터 별도 검토한다.
+
+공식 문서는 `rds_superuser`의 `pg_stat_activity` 조회 및 세션 종료 권한을 설명한다. 진희님은 labbit_user의 해당 권한을 회신했으나, 재생성 후 실제 role/접속 권한과 조회 범위는 다시 확인한다. `datname='labbit_db'`만으로 다른 client session을 일괄 종료하면 다른 관리자 연결도 포함된다. 같은 role을 앱과 관리자가 공유할 수 있으므로 source/PID/backend_start·소유자를 대조해 **승인된 앱 대상만** 종료한다. PID 재사용/재접속도 재확인하고, 종료 응답 후 세션·트랜잭션 소멸을 확인한다. 식별 불가/권한 부족이면 HOLD. 현재 점검 SQL은 집계 조회용이며 종료 대상을 자동 산출하거나 종료하지 않는다.
+
+- [RDS rds_superuser 권한과 NOSUPERUSER](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html)
+- [RDS parameter 관리](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.Parameters.html)
+- [PG16 ALTER SYSTEM 권한](https://www.postgresql.org/docs/16/sql-altersystem.html), [트랜잭션 기본값 override](https://www.postgresql.org/docs/16/sql-set-transaction.html), [종료 신호와 완료](https://www.postgresql.org/docs/16/functions-admin.html)
+
+### 데이터 보존·snapshot·다음 생성 시 7일
+
+진희님 회신 기준 현재 데이터는 테스트/모의훈련 데이터로 영구 보존 의무가 없다. **훈련/teardown 직전 수동 snapshot 1회 권고**를 준비 항목으로 수용한다. 실제 실행은 별도 승인 후이며 이번에 만들지 않았다. 예시 ID는 `labbit-seoul-rds-pre-dr-<run-id>`처럼 회차별 고유값을 쓰고 기존 snapshot을 덮어쓰기/삭제하지 않는다. 생성 요청 성공만으로 백업 완료라 하지 말고 정확한 source/region·snapshot ARN·`available`·KMS 접근/복원 입력·보존/삭제 책임을 확인한다. snapshot 존재는 restore 실증과 다르며, snapshot 이후 변경분 보존이나 무손실을 보장하지 않는다. 복구 시 새 DB·endpoint/Secret/SG 정합성과 비용을 재검토한다.
+
+`source_backup_retention_days=7`을 다음 서울 생성 또는 승인된 작업 윈도우의 명시 입력으로 사용한다. 연결은 Seoul root → `backup_retention_days` → RDS `backup_retention_period`이다. 기본값0은 유지하며, 실제 source 보존기간 >0과 백업/복제 준비 상태를 확인한 후 Replica 생성으로 진행한다. 기존 DB 보존과 다음 DB의 백업7일은 별개다. 0↔양수 변경은 I/O 중단 가능성이 있으므로 승인된 윈도우에 영향 확인 후 수행한다.
+
+- [수동 snapshot 생성·available·보존](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html)
+- [삭제 시 백업과 수동 snapshot 보존 구분](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html)
+- [Read Replica 생성 전제](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Create.html)
+- [자동 백업 활성화·보존기간 변경 영향](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.Enabling.html)
+
+진희님 추가 기술 검토를 반영했지만 광근님 write freeze/marker/canary 확인, 구체 격리 SG·관리 경로·권한·probe 구현, 실제 RDS 검증은 여전히 남아 있다. 전체 담당자 확인 완료 또는 Single Writer PASS로 표시하지 않는다.
