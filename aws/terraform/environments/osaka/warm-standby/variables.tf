@@ -128,7 +128,7 @@ variable "backend_namespace" {
 }
 variable "backend_service_account" {
   type    = string
-  default = "osaka-backend"
+  default = "backend"
   validation {
     condition     = length(var.backend_service_account) <= 63 && can(regex("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$", var.backend_service_account))
     error_message = "Use a valid scoped Kubernetes ServiceAccount name."
