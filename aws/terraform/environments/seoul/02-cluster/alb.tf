@@ -184,3 +184,68 @@ resource "aws_eks_pod_identity_association" "alb_controller" {
   service_account = "aws-load-balancer-controller"
   role_arn        = aws_iam_role.alb_controller_role.arn
 }
+
+# 서울 ALB Ingress (ACM 인증서, WAF, Public 서브넷 자동 주입)
+resource "kubernetes_ingress_v1" "labbit_ingress" {
+  metadata {
+    name      = "labbit-ingress"
+    namespace = "istio-system"
+    annotations = {
+      "alb.ingress.kubernetes.io/scheme"             = "internet-facing"
+      "alb.ingress.kubernetes.io/target-type"        = "ip"
+      "alb.ingress.kubernetes.io/load-balancer-name" = "labbit-seoul-alb"
+      "alb.ingress.kubernetes.io/subnets"            = join(",", data.terraform_remote_state.network.outputs.public_subnets)
+      "alb.ingress.kubernetes.io/certificate-arn"    = aws_acm_certificate_validation.cert.certificate_arn
+      "alb.ingress.kubernetes.io/wafv2-acl-arn"      = aws_wafv2_web_acl.alb_waf.arn
+      "alb.ingress.kubernetes.io/listen-ports"       = jsonencode([{ HTTP = 80 }, { HTTPS = 443 }])
+      "alb.ingress.kubernetes.io/ssl-redirect"       = "443"
+      "alb.ingress.kubernetes.io/backend-protocol"   = "HTTP"
+      "alb.ingress.kubernetes.io/healthcheck-port"   = "15021"
+      "alb.ingress.kubernetes.io/healthcheck-path"   = "/healthz/ready"
+      "alb.ingress.kubernetes.io/success-codes"      = "200"
+    }
+  }
+  spec {
+    ingress_class_name = "alb"
+    rule {
+      host = "labbit.jinnythecloud.cloud"
+      http {
+        path {
+          path      = "/"
+          path_type = "Prefix"
+          backend {
+            service {
+              name = "istio-ingressgateway"
+              port {
+                number = 80
+              }
+            }
+          }
+        }
+      }
+    }
+    rule {
+      host = "*.preview.jinnythecloud.cloud"
+      http {
+        path {
+          path      = "/"
+          path_type = "Prefix"
+          backend {
+            service {
+              name = "istio-ingressgateway"
+              port {
+                number = 80
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  depends_on = [
+    helm_release.aws_load_balancer_controller,
+    helm_release.istio_ingressgateway,
+    aws_acm_certificate_validation.cert,
+    aws_wafv2_web_acl.alb_waf
+  ]
+}
