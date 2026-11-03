@@ -18,7 +18,7 @@
 | environments/seoul/02-cluster 및 modules/eks | EKS·addon 구조 | cluster/name/tag, KMS admin, API 접근, node group/Pod 슬롯·surge·CSI·Argo 소유권 결정. Seoul node 기본값과 Argo 설치를 복제하지 않음 |
 | environments/seoul/03-data/main.tf 및 modules/rds | SG·Secret·Pod Identity 패턴 | 현 모듈은 새 Primary 생성용. Cross-Region Replica와 PITR 경로를 분리 설계. Source DB ARN, backup retention, region별 KMS/권한, subnet, encryption, engine 호환성, snapshot 보존 결정 |
 | 각 backend.tf 및 terraform_remote_state | 계층별 state 분리 패턴 | Osaka 고유 key와 source/destination 참조를 명시. state 저장 리전과 resource 리전을 혼동하지 않음. 서울 state 덮어쓰기 금지 |
-| 02-cluster/secrets.tf, 03-data Pod Identity | CSI·SA 연결 방식 | osaka-backend 제안 SA와 실제 namespace/role/SPC/Secret 참조를 Delivery와 확정. Seoul cluster/SA/Secret 이름 재사용 금지 |
+| 02-cluster/secrets.tf, 03-data Pod Identity | CSI·SA 연결 방식 | backend SA는 GitOps가 생성하고 Infra는 같은 namespace/name의 Pod Identity 연결·SPC·Namespace를 관리. 실제 namespace/role/SPC/Secret 참조는 output과 대조. 서울 cluster/Secret ARN·Pod Identity 연결 참조를 Osaka에 잘못 재사용하지 않는다. SA 이름 backend는 양 리전에서 같을 수 있다. |
 | scripts/deploy-seoul.ps1, destroy-seoul.ps1, bind-dns.ps1 | 단계 구분 참고 | 서울 전용·자동 apply/삭제/DNS 명령을 Osaka에 사용하지 않음. DB Promote·DNS Cutover는 별도 승인 절차 |
 
 ## LBT-59와 LBT-60에 전달할 입력표

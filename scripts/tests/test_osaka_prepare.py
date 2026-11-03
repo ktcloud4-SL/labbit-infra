@@ -22,7 +22,7 @@ class PreparationTests(unittest.TestCase):
             "backend_secret_kms_key_arn": "arn:aws:kms:ap-northeast-3:111111111111:key/fixture-secret",
             "backend_secret_arn": "arn:aws:secretsmanager:ap-northeast-3:111111111111:secret:fixture-abcdef",
         }
-        self.handoff = {"cluster_name": "labbit-osaka-cluster", "region": "ap-northeast-3", "namespace": "labbit", "service_account": "osaka-backend", "backend_secret_arn": self.prerequisite["backend_secret_arn"], "cluster_endpoint": "https://fixture.ap-northeast-3.eks.amazonaws.com", "cluster_ca_data": "fixture", "vpc_id": "vpc-0123456789abcdef0"}
+        self.handoff = {"cluster_name": "labbit-osaka-cluster", "region": "ap-northeast-3", "namespace": "labbit", "service_account": "backend", "backend_secret_arn": self.prerequisite["backend_secret_arn"], "cluster_endpoint": "https://fixture.ap-northeast-3.eks.amazonaws.com", "cluster_ca_data": "fixture", "vpc_id": "vpc-0123456789abcdef0"}
 
     def test_aws_write_and_secret_value_apis_are_rejected(self):
         for service, operation in (("rds", "modify-db-instance"), ("secretsmanager", "get-secret-value"), ("eks", "create-cluster")):
@@ -120,6 +120,8 @@ class PreparationTests(unittest.TestCase):
             dest = self.assemble(tmp)
             foundation = prepare.load(dest / "warm-standby.tfvars.json")
             bootstrap = prepare.load(dest / "bootstrap.tfvars.json")
+            self.assertEqual(foundation["backend_service_account"], "backend")
+            self.assertEqual(bootstrap["backend_service_account"], "backend")
             self.assertEqual(foundation["cluster_admin_role_arns"], [bootstrap["bootstrap_role_arn"]])
             self.assertEqual(foundation["backend_secret_arn"], bootstrap["backend_secret_arn"])
             self.assertIsNone(bootstrap["alb_entry"])
@@ -130,7 +132,7 @@ class PreparationTests(unittest.TestCase):
     def test_service_account_mismatch_rejects_bootstrap_package(self):
         with tempfile.TemporaryDirectory() as tmp:
             handoff = copy.deepcopy(self.handoff)
-            handoff["service_account"] = "backend"
+            handoff["service_account"] = "osaka-backend"
             with self.assertRaises(ValueError):
                 self.assemble(tmp, handoff=handoff)
             self.assertFalse((Path(tmp) / ".local/osaka/package").exists())

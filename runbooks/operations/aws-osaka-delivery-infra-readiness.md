@@ -1,11 +1,11 @@
 # Osaka Delivery 인수를 위한 Infra 선행조건
 
-2026-10-30. 희철 요청 4항목에 대한 코드 기준 계약. Warm Standby·medium3대·AWS 적용 보류 유지. GitOps PR89 `f68c9d30155f7c23e9201ae62c7e14d3fbcd01d7`의 비배포 후보를 읽기 전용으로 대조했다. 이 문서와 output은 승인·실물 동작 증거가 아니다.
+2026-11-03 소유권 갱신: SA는 GitOps, Pod Identity·SPC·Namespace는 Infra. 나머지 아래 네트워크/PR89 기록은 2026-10-30 당시 후보이며 현재 실환경 상태를 뜻하지 않는다. 희철 요청 4항목에 대한 코드 기준 계약. Warm Standby·medium3대·AWS 적용 보류 유지. GitOps PR89 `f68c9d30155f7c23e9201ae62c7e14d3fbcd01d7`의 비배포 후보를 읽기 전용으로 대조했다. 이 문서와 output은 승인·실물 동작 증거가 아니다.
 
 ## 1. Namespace 최초 생성과 PSA 순서
 
 - **생성·라벨 단일 소유자: Infra bootstrap.** `helm_release.app_namespace`는 release record를 기존 `kube-system`에 두고, 대상 `backend_namespace`를 enforce/warn/audit 모두 Restricted v1.36, `istio-injection=enabled`, `name=<namespace>` 라벨과 함께 한 Namespace 객체로 생성한다. 시스템 namespace에는 앱 Restricted를 적용하지 않는다.
-- `helm_release.backend_contract.create_namespace=false`, `depends_on=[app_namespace,...]`. Namespace release 성공 후 같은 namespace의 Backend SA/SPC를 설치한다. 첫 앱 Pod는 이 bootstrap 뒤 별도 Delivery 승인/Activation에서만 만든다. Terraform target backend_contract의 dependency closure에 Namespace가 포함되는 Mock plan도 검사한다.
+- `helm_release.backend_contract.create_namespace=false`, `depends_on=[app_namespace,...]`. Namespace release 성공 후 같은 namespace의 SPC를 설치한다. Backend SA는 별도 GitOps chart가 생성한다. 첫 앱 Pod는 이 bootstrap 뒤 별도 Delivery 승인/Activation에서만 만든다. Terraform target backend_contract의 dependency closure에 Namespace가 포함되는 Mock plan도 검사한다.
 - GitOps의 `namespace-osaka-proposal.yaml`은 **동일 라벨 대조용 후보만** 유지하며 Argo에서 적용/prune하거나 CreateNamespace/managedNamespaceMetadata로 중복 소유하지 않는다. 희철은 Activation 변경에서 실제 대상 namespace=foundation/bootstrap output인지 확인한다. 별도 Job/마이그레이션/ephemeral 컨테이너도 admission 범위에서 검토한다.
 - `prevent_destroy`와 Namespace `helm.sh/resource-policy:keep`로 우발적 uninstall/destroy의 연쇄 삭제를 방어한다. keep는 완전한 접근 통제나 rollback 보장이 아니다. 실패한 release record/남은 Namespace는 실제 state·Helm ownership·라벨/사용 중 객체를 확인하고 승인된 import/adoption/복구 절차로 처리한다. 기존 Namespace 무단 채택, label 강제 덮어쓰기, release-name 변경, 입력 namespace rename은 금지하고 별도 소유권 이전 변경으로 검토한다. Helm 값 변경으로 rename하는 경우 prevent_destroy만으로 막히지 않는다.
 - cleanup은 앱/Sync 중지→앱·SPC·SA·외부자원 정리 확인→Namespace 내부 Secret/다른 workload 잔존 확인 후 별도 승인된 Namespace 폐기 순서다. keep로 남는 Namespace는 자동 정리됐다고 보고하지 않는다.
@@ -15,7 +15,7 @@
 
 | 비민감 인수 입력 | 제공/확인 주체 | 수용 조건 |
 |---|---|---|
-| account/region/cluster·namespace·SA·Backend role ARN/association | 서빈, foundation output | 같은 Osaka cluster. 기본 labbit/osaka-backend, trust tags/association/실제 Pod SA 일치. GitOps SA create:false |
+| account/region/cluster·namespace·SA·Backend role ARN/association | 서빈, foundation output | 같은 Osaka cluster. 기본 labbit/backend, trust tags/association/GitOps SA/실제 Pod SA 일치. GitOps SA create:true, Infra Backend SA 생성 없음 |
 | Secret ARN·Secret CMK ARN | 서빈, prerequisites/foundation | 정확한 Osaka Secret과 별도 CMK. Backend는 Secret Get/Describe 및 ViaService/SecretARN context 조건 Decrypt만. RDS control plane/grant 권한과 별개 |
 | AWSCURRENT의 비민감 VersionId·주입 시각·주입 담당/승인 기록 | 서빈+광근, 승인된 비밀 관리 경로 | 실제 version 존재와 올바른 DB endpoint/권한/TLS 계약 확인. **원문은 채팅·Git·tfvars·Evidence에 넣지 않음** |
 | SPC·alias·mount·env | Infra와 희철 | labbit-db-secret-provider / db-dsn / readOnly / `/var/secrets/labbit/db-dsn` / LABBIT_DATABASE_DSN_FILE |
@@ -24,7 +24,7 @@ SPC는 `objectVersionLabel:AWSCURRENT`를 명시하며 VersionId를 pin하지 �
 
 CSI/ASCP는 kube-system에서 동작한다. 앱 namespace의 NetworkPolicy와 노드/driver/ASCP/Pod Identity Agent의 실제 호출 주체를 구분한다. 앱에 추측한 link-local/Secrets Manager 허용을 일괄 추가하지 않고 실제 token/Agent/EKS Auth·STS/Secrets Manager/KMS 경로를 계층별로 확인한다.
 
-**현재 실제 Argo는 여전히 inert values(0 replicas, 기존 SA/CSI 값)를 참조한다.** 후보의 정적 SA·파일 경로 일치는 실제 Argo 연결·Secret 읽기·Pod Ready를 뜻하지 않는다.
+**확인한 공식 GitOps #96 후보는 replicas0, SA create:true/name backend와 file-only CSI 값을 가진다. 실제 Argo 연결 상태는 조회하지 않았다.** 후보의 정적 SA·파일 경로 일치는 실제 Argo 연결·Secret 읽기·Pod Ready를 뜻하지 않는다.
 
 ## 3. VPC CNI 집행 설정
 
@@ -48,7 +48,7 @@ foundation `delivery_handoff.security_contract.database_access`에 선언된 DB 
 
 ## 로컬 검증 재현·후속
 
-bootstrap/foundation validate 및 Mock test, bootstrap `tests/render.py`의 Namespace label/target dependency·SPC AWSCURRENT 검사, capacity script의 실제 Mock addon configuration/schema 대조로 검증한다. render의 `--gitops-root <읽기전용 snapshot>`은 PR89 Namespace와 Backend SA/CSI 후보를 대조하며 namespace downgrade4개 및 SA/파일/쓰기/replica 반례4개를 거절한다. snapshot은 위 GitOps commit의 networking Namespace와 handoff-candidates/backend 값을 `git show <commit>:<path>`로 Git 밖에 저장한다. GitOps checkout/원격 변경·Argo wiring을 수행하지 않는다.
+bootstrap/foundation validate 및 Mock test, bootstrap `tests/render.py`의 Namespace label/target dependency·SPC AWSCURRENT 검사, capacity script의 실제 Mock addon configuration/schema 대조로 검증한다. render의 `--gitops-root <읽기전용 checkout>`은 공식 #96의 apps/aws-osaka/backend.yaml과 environments/aws-osaka/apps/backend-values.yaml을 읽고 실제 charts/common-app을 렌더한다. Infra Backend SA0/SPC1, GitOps SA1·Pod SA/namespace/name, Namespace·SPC 중복 생성 금지와 create:true·file-only CSI를 검사한다. namespace downgrade4개 및 SA이름/create:false/파일/쓰기/replica 반례5개를 거절한다. 구 PR89 proposal 경로도 읽되 create:false 후보는 최신 합의 위반으로 실패한다. chart를 포함한 고정 commit checkout이 필요하다. GitOps checkout/원격 변경·Argo wiring을 수행하지 않는다.
 
 후속 담당: **서빈** Namespace/PodIdentity·Secret version 인수/CNI·RDS Infra, **희철** 단일 Namespace 소유권 반영·Delivery 후보/DB egress·Activation 연결, **주희** PSA/VAP/NetworkPolicy 실집행 및 standard 초기허용 수용 검토, **진욱** Chart Recreate·Web 포트/서울 회귀, **광근** DSN/DB 권한·업무 freeze/Worker/Reconciliation. G5 승인자/실행창·비용 승인과 실 Output 인수 후에만 실환경 검증한다.
 

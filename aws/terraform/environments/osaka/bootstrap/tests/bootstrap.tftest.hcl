@@ -40,6 +40,21 @@ run "bootstrap_contract" {
     error_message = "The CSI contract must refer to the foundation-authorized Secret."
   }
 }
+run "backend_handoff_default" {
+  command = plan
+  assert {
+    condition     = var.backend_service_account == "backend" && output.delivery_handoff.service_account == "backend" && output.delivery_handoff.namespace == helm_release.backend_contract.namespace && yamldecode(helm_release.backend_contract.values[0]).serviceAccount == output.delivery_handoff.service_account
+    error_message = "Backend handoff and render inputs must retain the backend SA name; GitOps creates the SA."
+  }
+}
+run "backend_handoff_explicit" {
+  command = plan
+  variables { backend_service_account = "fixture-backend" }
+  assert {
+    condition     = output.delivery_handoff.service_account == "fixture-backend" && yamldecode(helm_release.backend_contract.values[0]).serviceAccount == "fixture-backend"
+    error_message = "Explicit approved SA identity must be preserved without changing ownership."
+  }
+}
 run "reject_seoul_endpoint" {
   command = plan
   variables { cluster_endpoint = "https://fixture.ap-northeast-2.eks.amazonaws.com" }

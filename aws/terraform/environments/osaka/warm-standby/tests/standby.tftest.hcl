@@ -164,6 +164,21 @@ run "backend_secret_permissions_do_not_include_rds" {
     error_message = "Trust and association must share the approved Backend namespace/ServiceAccount."
   }
 }
+run "backend_identity_default" {
+  command = plan
+  assert {
+    condition     = var.backend_service_account == "backend" && aws_eks_pod_identity_association.backend.service_account == "backend" && output.delivery_handoff.service_account == "backend" && output.delivery_handoff.namespace == aws_eks_pod_identity_association.backend.namespace
+    error_message = "Infra Pod Identity and handoff must use the GitOps-created backend SA."
+  }
+}
+run "backend_identity_explicit" {
+  command = plan
+  variables { backend_service_account = "fixture-backend" }
+  assert {
+    condition     = jsondecode(aws_iam_role.backend.assume_role_policy).Statement[0].Condition.StringEquals["aws:RequestTag/kubernetes-service-account"] == "fixture-backend" && aws_eks_pod_identity_association.backend.service_account == "fixture-backend" && output.delivery_handoff.service_account == "fixture-backend"
+    error_message = "Trust, association and handoff must preserve the explicit approved SA."
+  }
+}
 run "reject_wrong_region_key" {
   command = plan
   variables { replica_kms_key_arn = "arn:aws:kms:ap-northeast-2:111111111111:key/11111111-1111-1111-1111-111111111111" }

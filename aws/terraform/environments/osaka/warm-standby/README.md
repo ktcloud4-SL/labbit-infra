@@ -24,9 +24,9 @@ App·Worker·DNS·Promote는 이 root가 실행하지 않는다. Warm Standby We
 | replica_instance_class, replica_multi_az, replica_kms_key_arn | Osaka의 해당 engine/class 가용성·비용, 목적지 KMS key policy와 source 암호화 권한 |
 | backup_retention_days, final_snapshot_identifier | 백업 1..35일, 실제 폐기 시 충돌하지 않을 유일한 최종 snapshot ID, 보존 비용/책임자 |
 | backend_secret_arn, backend_secret_kms_key_arn | 실제 Replica endpoint/자격에 맞는 Osaka DSN Secret을 승인된 별도 절차로 준비. 소스 credential 일치, Secrets Manager/KMS 접근 검증 |
-| backend_namespace, backend_service_account | Delivery와 확정한 namespace/SA. 기본 SA osaka-backend는 인계 제안이며 SPC/CSI와 맞춰야 함 |
+| backend_namespace, backend_service_account | Delivery와 확정한 namespace/SA. 기본 SA backend. GitOps가 생성하고 Infra는 같은 namespace/name의 Pod Identity 연결을 관리하며 SPC/CSI·Pod SA와 맞춰야 함 |
 
-LBC/ALB·Istio·Argo·Secrets Store CSI/ASCP·SPC·Namespace/SA는 별도 [bootstrap root](../bootstrap/README.md)에 구현했다. foundation이 생성한 cluster/name/endpoint/CA/VPC와 Secret/SA 참조를 인계한 뒤 실행한다. 별도 [prerequisites root](../prerequisites/README.md)가 관리자 역할·Osaka KMS·Secret metadata·ACM·WAF 생성을 준비한다. Secret 원문·DNS/기존 Hosted Zone은 소유하지 않는다. 실제 조회에서 서울 source backup=0일이 확인돼, 승인 후 `seoul/03-data`의 `source_backup_retention_days=7`로 활성화하는 opt-in을 준비했다. 기본값 0은 기존 상태를 유지한다. [사용자 결정 목록](../../../../../runbooks/operations/aws-osaka-user-decisions.md)을 따른다. PITR 대체·역복제는 별도 복구 절차이며 이 root의 자동화 범위가 아니다.
+LBC/ALB·Istio·Argo·Secrets Store CSI/ASCP·SPC·Namespace는 별도 [bootstrap root](../bootstrap/README.md)에 구현했다. foundation이 생성한 cluster/name/endpoint/CA/VPC와 Secret/SA 참조를 인계한 뒤 실행한다. 별도 [prerequisites root](../prerequisites/README.md)가 관리자 역할·Osaka KMS·Secret metadata·ACM·WAF 생성을 준비한다. Secret 원문·DNS/기존 Hosted Zone은 소유하지 않는다. 실제 조회에서 서울 source backup=0일이 확인돼, 승인 후 `seoul/03-data`의 `source_backup_retention_days=7`로 활성화하는 opt-in을 준비했다. 기본값 0은 기존 상태를 유지한다. [사용자 결정 목록](../../../../../runbooks/operations/aws-osaka-user-decisions.md)을 따른다. PITR 대체·역복제는 별도 복구 절차이며 이 root의 자동화 범위가 아니다.
 
 ## AWS 생성 없이 실행하는 검증
 

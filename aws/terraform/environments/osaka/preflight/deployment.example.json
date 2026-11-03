@@ -77,7 +77,7 @@
     "backup_retention_days": 7,
     "final_snapshot_identifier": "labbit-osaka-decommission-replace-with-approved-id",
     "backend_namespace": "labbit",
-    "backend_service_account": "osaka-backend"
+    "backend_service_account": "backend"
   },
   "external_network_cidrs": [],
   "approvals": {
