@@ -43,6 +43,8 @@ runbooks/
 
 G5 전 Osaka Infra 인수·전환·검증 준비: [LBT-57 Osaka 준비안](operations/aws-osaka-pre-g5.md) (Warm Standby 확정, Infra/Data IaC·로컬 검증 준비, 실제 AWS 검증 전).
 
+서울 재배포 Source와 DR 관리: [재배포](operations/aws-seoul-dr-redeploy.md) · [Migration/합성 데이터 EKS Job](operations/aws-seoul-db-jobs.md) · [전용 사설 EC2+SSM](operations/aws-seoul-db-management.md) (로컬 준비, AWS 미적용).
+
 | 작업 상황 | 목적 | 권장 런북 |
 | :--- | :--- | :--- |
 | **인프라 전체 배포** | Seoul 리전 01 ➔ 02 ➔ 03 프로비저닝 및 기본 서비스 연계 | [aws-seoul-runbook.md](operations/aws-seoul-runbook.md) |

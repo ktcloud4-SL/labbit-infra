@@ -39,3 +39,28 @@ variable "engine_version" {
   description = "PostgreSQL 엔진 버전 (기본값 16.9)"
   default     = "16.9"
 }
+
+variable "deletion_protection" {
+  type    = bool
+  default = false
+}
+
+variable "storage_type" {
+  type    = string
+  default = null
+}
+
+variable "skip_final_snapshot" {
+  type    = bool
+  default = true
+}
+
+variable "final_snapshot_identifier_prefix" {
+  type    = string
+  default = null
+}
+
+variable "auto_minor_version_upgrade" {
+  type    = bool
+  default = true
+}

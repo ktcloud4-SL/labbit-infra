@@ -1,0 +1,12 @@
+{
+  "source_dr_enabled": true,
+  "source_deletion_protection": true,
+  "source_engine_version": "16.15",
+  "source_storage_type": "gp3",
+  "source_backup_retention_days": 7,
+  "source_final_snapshot_prefix": "labbit-seoul-rds-synthetic-20261104-final",
+  "db_quarantine": null,
+  "db_management_enabled": true,
+  "db_management_ami_id": null,
+  "db_management_termination_protection": true
+}

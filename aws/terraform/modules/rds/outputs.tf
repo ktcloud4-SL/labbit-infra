@@ -8,3 +8,11 @@ output "db_instance_address" {
   description = "RDS 호스트 주소"
   value       = module.db.db_instance_address
 }
+
+output "db_instance_arn" {
+  value = module.db.db_instance_arn
+}
+
+output "db_instance_resource_id" {
+  value = module.db.db_instance_resource_id
+}

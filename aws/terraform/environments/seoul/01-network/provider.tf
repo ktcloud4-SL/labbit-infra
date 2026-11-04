@@ -9,7 +9,8 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-northeast-2"
+  region              = "ap-northeast-2"
+  allowed_account_ids = ["299311846289"]
   default_tags {
     tags = {
       Project     = "labbit"
