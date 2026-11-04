@@ -7,17 +7,50 @@ data "terraform_remote_state" "network" {
   }
 }
 
+data "terraform_remote_state" "cluster" {
+  backend = "s3"
+  config = {
+    bucket = "labbit-tfstate-ktcloud4-sl"
+    key    = "seoul/02-cluster/terraform.tfstate"
+    region = "ap-northeast-2"
+  }
+}
+
+data "aws_security_group" "source_nodes" {
+  id = data.terraform_remote_state.cluster.outputs.node_security_group_id
+  lifecycle {
+    postcondition {
+      condition     = self.vpc_id == data.terraform_remote_state.network.outputs.vpc_id
+      error_message = "Seoul node SG must belong to the network state's VPC; refresh 01/02 before planning 03."
+    }
+  }
+}
+
+resource "aws_security_group" "rds_management" {
+  name        = "labbit-seoul-rds-management"
+  description = "Attach only to the approved private DB management relay; no inbound rules"
+  vpc_id      = data.terraform_remote_state.network.outputs.vpc_id
+}
+
+resource "aws_vpc_security_group_egress_rule" "management_db" {
+  security_group_id            = aws_security_group.rds_management.id
+  referenced_security_group_id = one(module.db_network_fence.security_group_ids)
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+}
+
 resource "aws_security_group" "rds_sg" {
   name        = "labbit-rds-sg"
   description = "Security group for PostgreSQL RDS"
   vpc_id      = data.terraform_remote_state.network.outputs.vpc_id
 
   ingress {
-    description = "PostgreSQL from internal VPC"
-    from_port   = 5432
-    to_port     = 5432
-    protocol    = "tcp"
-    cidr_blocks = ["10.0.0.0/16"] # VPC 전체 대역
+    description     = "PostgreSQL from approved EKS nodes and private management relay"
+    from_port       = 5432
+    to_port         = 5432
+    protocol        = "tcp"
+    security_groups = [data.aws_security_group.source_nodes.id, aws_security_group.rds_management.id]
   }
 
   egress {
@@ -47,8 +80,8 @@ resource "random_password" "db_password" {
 }
 
 resource "aws_secretsmanager_secret" "db_secret" {
-  name        = "labbit/seoul/rds-password" 
-  description = "PostgreSQL Admin Password"
+  name                    = "labbit/seoul/rds-password"
+  description             = "PostgreSQL Admin Password"
   recovery_window_in_days = 0
 }
 
@@ -58,8 +91,8 @@ resource "aws_secretsmanager_secret_version" "db_secret_val" {
 }
 
 resource "aws_secretsmanager_secret" "db_dsn" {
-  name        = "labbit/seoul/rds-dsn"
-  description = "PostgreSQL Full DSN Connection String"
+  name                    = "labbit/seoul/rds-dsn"
+  description             = "PostgreSQL Full DSN Connection String"
   recovery_window_in_days = 0
 }
 resource "aws_secretsmanager_secret_version" "db_dsn_val" {
@@ -75,13 +108,13 @@ resource "aws_iam_policy" "secret_read_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Effect   = "Allow"
-        Action   = [
+        Effect = "Allow"
+        Action = [
           "secretsmanager:GetSecretValue",
           "secretsmanager:DescribeSecret"
         ]
         # 최소 권한 원칙
-       Resource = [
+        Resource = [
           aws_secretsmanager_secret.db_dsn.arn
         ]
       }
@@ -92,11 +125,19 @@ resource "aws_iam_policy" "secret_read_policy" {
 module "rds" {
   source = "../../../modules/rds"
 
-  identifier             = "labbit-seoul-rds"
-  db_subnet_group_name   = data.terraform_remote_state.network.outputs.database_subnet_group_name
-  vpc_security_group_ids = [aws_security_group.rds_sg.id]
-  password               = random_password.db_password.result
-  multi_az               = true # G3/G4 고가용성 테스트 시 true로 변경
+  identifier                       = "labbit-seoul-rds"
+  backup_retention_days            = var.source_backup_retention_days
+  engine_version                   = var.source_engine_version
+  storage_type                     = var.source_storage_type
+  db_subnet_group_name             = data.terraform_remote_state.network.outputs.database_subnet_group_name
+  vpc_security_group_ids           = module.db_network_fence.security_group_ids
+  password                         = random_password.db_password.result
+  multi_az                         = true
+  deletion_protection              = var.source_dr_enabled && var.source_deletion_protection
+  skip_final_snapshot              = !var.source_dr_enabled
+  final_snapshot_identifier_prefix = var.source_final_snapshot_prefix
+  auto_minor_version_upgrade       = !var.source_dr_enabled
+  depends_on                       = [terraform_data.source_dr_guard]
 }
 
 
@@ -131,14 +172,14 @@ resource "aws_iam_role_policy_attachment" "secret_reader_attach" {
 # 3. EKS 클러스터 - 네임스페이스 - ServiceAccount를 Role과 1:1 바인딩
 resource "aws_eks_pod_identity_association" "secret_reader" {
   cluster_name    = "labbit-seoul-cluster"
-  namespace       = "labbit"          # 추후 네임스페이스와 맞춤
-  service_account = "backend"    # 추후 생성할 ServiceAccount 이름
+  namespace       = "labbit"  # 추후 네임스페이스와 맞춤
+  service_account = "backend" # 추후 생성할 ServiceAccount 이름
   role_arn        = aws_iam_role.secret_reader_role.arn
 }
 
 # Loki 로그 장기 저장용 S3 버킷
 module "loki_s3" {
-  source = "../../../modules/s3"
+  source            = "../../../modules/s3"
   bucket_name       = "labbit-seoul-loki-ktcloud4-sl"
   enable_versioning = false # 로그 데이터 중복 과금 방지
   force_destroy     = true  # 테스트 종료 후 terraform destroy 시 내부 로그까지 한 번에 정리
@@ -146,7 +187,7 @@ module "loki_s3" {
 
 # Tempo 트레이스 저장용 S3 버킷
 module "tempo_s3" {
-  source = "../../../modules/s3"
+  source            = "../../../modules/s3"
   bucket_name       = "labbit-seoul-tempo-ktcloud4-sl"
   enable_versioning = false
   force_destroy     = true

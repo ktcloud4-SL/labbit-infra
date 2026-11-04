@@ -1,0 +1,164 @@
+{
+  "observed_at": "2026-10-29T01:41:22.922935+00:00",
+  "request": {
+    "account_id": "299311846289",
+    "region": "ap-northeast-3",
+    "source_db_identifier": "labbit-seoul-rds",
+    "replica_instance_class": "db.t3.micro",
+    "cluster_version": "1.36",
+    "backend": {
+      "bucket": "labbit-tfstate-ktcloud4-sl",
+      "region": "ap-northeast-2"
+    }
+  },
+  "identity": {
+    "account_id": "299311846289",
+    "principal": "arn:aws:iam::299311846289:user/admin3"
+  },
+  "checks": {
+    "source_db": {
+      "id": "labbit-seoul-rds",
+      "arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+      "engine": "postgres",
+      "version": "16.9",
+      "backup_days": 0,
+      "encrypted": true,
+      "multi_az": true,
+      "status": "available",
+      "kms": "arn:aws:kms:ap-northeast-2:299311846289:key/acc6570f-dacd-4462-995a-4a1f8f284eac"
+    },
+    "seoul_cluster": {
+      "name": "labbit-seoul-cluster",
+      "version": "1.36",
+      "status": "ACTIVE",
+      "vpc": "vpc-05fec9ced1c934159"
+    },
+    "seoul_vpcs": [
+      {
+        "id": "vpc-05fec9ced1c934159",
+        "cidr": "10.0.0.0/16"
+      },
+      {
+        "id": "vpc-071c3b1ae623715af",
+        "cidr": "172.31.0.0/16"
+      }
+    ],
+    "osaka_vpcs": [
+      {
+        "id": "vpc-059fa47373c2fac7c",
+        "cidr": "172.16.10.0/24"
+      },
+      {
+        "id": "vpc-03d013c701bf50a3f",
+        "cidr": "172.31.0.0/16"
+      }
+    ],
+    "osaka_clusters": [],
+    "osaka_azs": [
+      {
+        "name": "ap-northeast-3a",
+        "id": "apne3-az3"
+      },
+      {
+        "name": "ap-northeast-3b",
+        "id": "apne3-az1"
+      },
+      {
+        "name": "ap-northeast-3c",
+        "id": "apne3-az2"
+      }
+    ],
+    "eks_versions": [
+      {
+        "version": "1.36",
+        "status": "STANDARD_SUPPORT"
+      }
+    ],
+    "instance_offerings": [
+      {
+        "type": "t3.medium",
+        "az": "ap-northeast-3b"
+      },
+      {
+        "type": "t3.small",
+        "az": "ap-northeast-3b"
+      },
+      {
+        "type": "t3.medium",
+        "az": "ap-northeast-3c"
+      },
+      {
+        "type": "t3.medium",
+        "az": "ap-northeast-3a"
+      },
+      {
+        "type": "t3.small",
+        "az": "ap-northeast-3a"
+      },
+      {
+        "type": "t3.small",
+        "az": "ap-northeast-3c"
+      }
+    ],
+    "certificates": [],
+    "wafs": [],
+    "secret_metadata": [],
+    "key_aliases": [],
+    "state_location": "ap-northeast-2",
+    "state_encryption": [
+      "AES256"
+    ],
+    "state_versioning": "Enabled",
+    "replica_offerings": [
+      {
+        "class": "db.t3.micro",
+        "version": "16.9",
+        "replica": true,
+        "encrypted": true,
+        "storage": "gp2",
+        "azs": [
+          "ap-northeast-3a",
+          "ap-northeast-3b",
+          "ap-northeast-3c"
+        ]
+      },
+      {
+        "class": "db.t3.micro",
+        "version": "16.9",
+        "replica": true,
+        "encrypted": true,
+        "storage": "gp3",
+        "azs": [
+          "ap-northeast-3a",
+          "ap-northeast-3b",
+          "ap-northeast-3c"
+        ]
+      },
+      {
+        "class": "db.t3.micro",
+        "version": "16.9",
+        "replica": true,
+        "encrypted": true,
+        "storage": "io1",
+        "azs": [
+          "ap-northeast-3a",
+          "ap-northeast-3b",
+          "ap-northeast-3c"
+        ]
+      },
+      {
+        "class": "db.t3.micro",
+        "version": "16.9",
+        "replica": true,
+        "encrypted": true,
+        "storage": "io2",
+        "azs": [
+          "ap-northeast-3a",
+          "ap-northeast-3b",
+          "ap-northeast-3c"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

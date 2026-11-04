@@ -1,0 +1,45 @@
+{
+  "final-bootstrap": {
+    "status": "pass",
+    "passed": 6,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "final-eks-compatibility": {
+    "status": "pass",
+    "passed": 1,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "final-prerequisites": {
+    "status": "pass",
+    "passed": 4,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "final-warm-standby": {
+    "status": "pass",
+    "passed": 16,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "validation": {
+    "roots": [
+      "prerequisites",
+      "warm-standby",
+      "bootstrap",
+      "tests/eks-compatibility"
+    ],
+    "fmt": "PASS after formatting 2 test files",
+    "validate": "PASS",
+    "bootstrap_lint_render": "10 charts,8 upstream checksums PASS",
+    "infra_unit": "24 PASS",
+    "capacity": "standby/active PASS;4 negative scenarios each",
+    "aws_apply": false,
+    "initial_failure": "recursive fmt: composition/standby tests formatting. diff display unavailable because Windows diff binary missing; formatting fixed and checks rerun."
+  }
+}

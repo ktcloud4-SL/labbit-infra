@@ -1,4 +1,7 @@
 # Local .terraform directories
+.local/
+__pycache__/
+*.pyc
 **/.terraform/*
 
 # .tfstate files

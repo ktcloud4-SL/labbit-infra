@@ -1,0 +1,1 @@
+PASS actual Mock plan: platform 2 x t3.medium ON_DEMAND; service 1 x t3.medium SPOT; observability/gitops desired=0; config matches

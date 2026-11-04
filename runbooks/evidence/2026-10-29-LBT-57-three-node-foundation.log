@@ -1,0 +1,50 @@
+  "full_module_composition"... in progress
+  "full_module_composition"... pass
+Warning: Deprecated value used
+Warning: Deprecated value used
+Warning: Deprecated value used
+Warning: Deprecated value used
+  "replica_and_least_privilege"... in progress
+  "replica_and_least_privilege"... pass
+  "reject_foreign_admin"... in progress
+  "reject_foreign_admin"... pass
+Error: Invalid value for variable
+  "reject_sts_admin"... in progress
+  "reject_sts_admin"... pass
+Error: Invalid value for variable
+  "reject_missing_admin"... in progress
+  "reject_missing_admin"... pass
+Error: Invalid value for variable
+  "accept_name_boundary"... in progress
+  "accept_name_boundary"... pass
+  "reject_long_name"... in progress
+  "reject_long_name"... pass
+Error: Invalid value for variable
+  "reject_overlapping_subnets"... in progress
+  "reject_overlapping_subnets"... pass
+Error: Resource precondition failed
+  "reject_outside_vpc"... in progress
+  "reject_outside_vpc"... pass
+Error: Resource precondition failed
+  "reject_open_eks_api"... in progress
+  "reject_open_eks_api"... pass
+Error: Invalid value for variable
+  "reject_wrong_region_key"... in progress
+  "reject_wrong_region_key"... pass
+Error: Invalid value for variable
+  "reject_foreign_secret"... in progress
+  "reject_foreign_secret"... pass
+Error: Resource precondition failed
+  "reject_source_without_backups"... in progress
+  "reject_source_without_backups"... pass
+Error: Resource precondition failed
+  "reject_unencrypted_source"... in progress
+  "reject_unencrypted_source"... pass
+Error: Resource precondition failed
+  "reject_cold_service_capacity"... in progress
+  "reject_cold_service_capacity"... pass
+Error: Invalid value for variable
+  "reject_cold_gitops"... in progress
+  "reject_cold_gitops"... pass
+Error: Invalid value for variable
+Success! 16 passed, 0 failed.

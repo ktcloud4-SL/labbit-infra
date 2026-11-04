@@ -1,0 +1,38 @@
+{
+  "base_head": "18af39d8c1ebf52e7c12b9c064891d149b809cc0",
+  "hash_basis": "pre-stage Windows worktree bytes; Git may normalize CRLF",
+  "aws_accessed": false,
+  "production_sql_executed": false,
+  "files": [
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-checks-local-primary.log",
+      "sha256": "27555243a58946f62e41336798e06c1664768204834465e81d1c72f04b085b59",
+      "bytes": 1003
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-audit.md",
+      "sha256": "540305fe0de6d455fade91e33114faaf42e73ff9fa5adab04bd6810a493ce913",
+      "bytes": 3247
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-manifest.json",
+      "sha256": "0636047fd6db66642086673df475c0ac6acbbfaacee170ca974e0101a2abc5da",
+      "bytes": 946
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-final-audit.md",
+      "sha256": "a4ec6b8523841242cd2d39d85cb67c4c6898ef85f24a59e55ba1480289b5d597",
+      "bytes": 5437
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-checks.sql",
+      "sha256": "453fb611e8a222d0b64fc85d63bed889abf554bb0a23f366418b1ca003ab76a0",
+      "bytes": 1894
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-transition.md",
+      "sha256": "3a61533c7f5c93912b0480028523a009a41925be946890bfc99feb6c164c8dd3",
+      "bytes": 14427
+    }
+  ]
+}

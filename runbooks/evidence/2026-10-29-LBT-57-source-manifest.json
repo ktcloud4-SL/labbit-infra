@@ -1,0 +1,608 @@
+{
+  "base_and_head": "2b494893bb13fe75f10442868e039739e15648bb",
+  "branch": "feat/LBT-57-osaka-pre-g5",
+  "uncommitted": true,
+  "scope": "Full Draft PR diff at base2b49489 including final Worker evidence; pending owner reviews; no AWS apply",
+  "source_count": 71,
+  "sources": [
+    {
+      "path": ".gitignore",
+      "sha256": "06253fe5b0d0675a31f615aa9c67cac8dd347496b6fdfb8e0fbb7108af717b9c",
+      "bytes": 958
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/.terraform.lock.hcl",
+      "sha256": "949aebd308681e586f04a425f4ca9fb1ae679a09876a716d837bf228653451de",
+      "bytes": 2485
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/README.md",
+      "sha256": "0cab54de69563b5c75663ac33b2f74aa2ecabd8cc64da7e86682b6fd4632c79b",
+      "bytes": 11636
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts.lock.json",
+      "sha256": "73a50f467563a46ff0c40e24ce4d7f6111a7c85ad9fbc477f7f94ee439534add",
+      "bytes": 1179
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/Chart.yaml",
+      "sha256": "b9aa7a27467346ef2d0590d2cf5a21c04381559bee71f7fe8188aae88583a5d7",
+      "bytes": 147
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/templates/ingress.yaml",
+      "sha256": "c4386ad254933c4e30433a374981bcf46aa03a0e4d831c7dce64c125517fbf9b",
+      "bytes": 1304
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/values.yaml",
+      "sha256": "df9ab9e9cd94ceb5b08ba50619fc9f097f594ce87bf92578c8aa9dfd4a1c83f1",
+      "bytes": 71
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/Chart.yaml",
+      "sha256": "d5b521bc00bc14b85bd799d6d87b3a1bdf1f10f77d8d908d26e9acee6f86a122",
+      "bytes": 189
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/templates/contract.yaml",
+      "sha256": "9084b229e00ead81731b962ad1c09969a64b2cc53cddc1eed6e1a0505aed11c9",
+      "bytes": 584
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/values.yaml",
+      "sha256": "0e3023f65ce05db8fd2086ba3e29205ba232dc16b5266d53c2c8789c5441563b",
+      "bytes": 44
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/iam.tf",
+      "sha256": "e38967e3fbb0359bf26332c400269493c6b357e9e6dfdedae97361945a721126",
+      "bytes": 1845
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/main.tf",
+      "sha256": "31cbba1f12c43dc9fb0941e0587683e30179b9b8ad97edb67f3064d622a9e876",
+      "bytes": 6467
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/outputs.tf",
+      "sha256": "817257525e6e48186eb3ade3a15c72436d991eb40a9d3f6a203de43f167886a8",
+      "bytes": 602
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/policies/alb-v2.8.1.json",
+      "sha256": "d25c6192f7187427d21ecb41109afe29002bf84bdf97f3f3e00684a96d1fe1f1",
+      "bytes": 8446
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/routing.tf",
+      "sha256": "9c5e83010008f7bbfd1119b1b3b50b3d51555df44f88665cd8d089ca828ac3b3",
+      "bytes": 1429
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/bootstrap.tftest.hcl",
+      "sha256": "10d25683b10d152537a42bc3f489baa7294c7b23e2581e9288ab5b9ea69c965f",
+      "bytes": 4653
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/render.py",
+      "sha256": "0cfa65931c1e711ea71d3c322b3310433cd3c83217e4950c4ef14b1bb941309e",
+      "bytes": 5867
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/variables.tf",
+      "sha256": "db0f799a1903b5af54bb2ffc6b80ad456004004dc47c0eca2246d348ae1ac6a0",
+      "bytes": 2525
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/versions.tf",
+      "sha256": "ef2633bfb734b22bbd4efd43500a728c6a1bef2a1a50965487fab66206c24414",
+      "bytes": 765
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/README.md",
+      "sha256": "5aa658bba16814d808f0091df57a3b988405aea2e62d97879502bc0c82cc0540",
+      "bytes": 7349
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/addons.json",
+      "sha256": "69e0f86e5dba4cfdfa984adefda51038ed14615aee4cd826bf96929a040053ae",
+      "bytes": 1770
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/coredns-schema.json",
+      "sha256": "dc4b33ebb0dea930f0046c01ae06b958c40aa31c30ed600be09242d31edf7e3b",
+      "bytes": 3971
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/eks-pod-identity-agent-schema.json",
+      "sha256": "498d41b04b28361770e8f2acec45c85d9aa9eb5b562b2a9d0adb5fc7752d020c",
+      "bytes": 3097
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/kube-proxy-schema.json",
+      "sha256": "0d676b8fb6db8d52929eefbbc24137c23a220e42b355c11201f54cfe874c9e7c",
+      "bytes": 1115
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/Chart.yaml",
+      "sha256": "09465494fdac2b41eb7d6bb771d0923f0c26ca94d3c7661c2871679b98fc911e",
+      "bytes": 161
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/_helpers.tpl",
+      "sha256": "eb80a62c6c2c1bf27487d06e306be4d5239ed28a4f6510c28019e4fdd85e87a1",
+      "bytes": 1441
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/deployment.yaml",
+      "sha256": "67c2321df5ef1b84229fdbc9bc7a835a84bb6a4657ce3e9dafe18a97ba2f6cf2",
+      "bytes": 4894
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/values.yaml",
+      "sha256": "864ea7a1fb1b8003f548bddbcdcde70eb7b6b3fa5fdb3168ec746e49423f8c72",
+      "bytes": 1950
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/source.json",
+      "sha256": "b5df08485f5da2706f86ce00beb600c3ebe945f1b3ed01854bf5580f8fad3d80",
+      "bytes": 1419
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/vpc-cni-schema.json",
+      "sha256": "dab31732bb8662bdfb9ccfa9610f870e980b0366b496122dc8fbe0b1cfd553e0",
+      "bytes": 6875
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/worker-active-overrides.json",
+      "sha256": "93ef22ab97de80b25c29c21e6857f46586a570ae1c60e4645039b0dd149049b5",
+      "bytes": 115
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/workloads.json",
+      "sha256": "d3e619a4bb06dbde42c6218fde50f9459bdf027c3ca9b70c59275f7339254409",
+      "bytes": 1329
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/README.md",
+      "sha256": "673aa8f2b8da9ffe676cf17e2bc1fb561eb1575537fdc86e0b9dd866fe75497d",
+      "bytes": 2990
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/deployment.example.json",
+      "sha256": "bee2f7787b7b014fbe99c11f8501fe26813e4e95b2b57d7b3ae90d11f95fa69f",
+      "bytes": 2468
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/.terraform.lock.hcl",
+      "sha256": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+      "bytes": 1407
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/README.md",
+      "sha256": "095444f936e5881a7a5282582bcc7011cc9b4b078ac97380a821d5d49f4f0f6a",
+      "bytes": 3699
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/main.tf",
+      "sha256": "5695cb2a9aa7c71a7287c40ff6baa873485b5b4e6f07613059fa49e8501102f7",
+      "bytes": 4932
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/tests/prerequisites.tftest.hcl",
+      "sha256": "686b8a346514f384c69900db40d06f94598be6d323d0b18fd5185d8f8b3869e6",
+      "bytes": 1642
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/.terraform.lock.hcl",
+      "sha256": "0fa5ad2ceea6505765e75c99589dc10806f3b0ac73ab71d50befe3fadd0dd649",
+      "bytes": 6058
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/README.md",
+      "sha256": "f2ee83e6bf7582101f58c9be08e136b7f04a961d8e5203866efb4908b3221ccc",
+      "bytes": 8899
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/main.tf",
+      "sha256": "6d25b4cb9c3ada255f7b58e827454ec228437529784816f1f5e116ed6d3e3240",
+      "bytes": 5349
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/network-validation.tf",
+      "sha256": "58157cfa2e4526126da7f91363cf054434aeebd1d266b841eeecce79cecb2721",
+      "bytes": 1099
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/outputs.tf",
+      "sha256": "c51cea9c174bf8b9db659a52f4f10fdc5fb2094ab80db967b0aba34a711f9600",
+      "bytes": 1527
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/capacity.py",
+      "sha256": "3a6ddf3dd97870c01aca7a3dd83f4b40662a32f4fae60e3dedc3189d8865043b",
+      "bytes": 1778
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/composition.tftest.hcl",
+      "sha256": "87b3a14ae4b3561ee7ffdfee1caec348fc466a73159e9881a28300a8d0d36598",
+      "bytes": 4709
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/standby.tftest.hcl",
+      "sha256": "f436cde2092baafcf33d044075fb248e4f9c9c4f0ed7415269f355fb8632c40e",
+      "bytes": 7824
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/variables.tf",
+      "sha256": "6c3ee0096a69a301ec180790851765f41784f84d9fb0c09fd25d9b7550afebc5",
+      "bytes": 5733
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/versions.tf",
+      "sha256": "e2609432901e0d46e8b267b5e8e3260413f472afc5449e1199de3ebbef420cae",
+      "bytes": 628
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/dr-prerequisites.tf",
+      "sha256": "505707cd4a129329bf190b7b8d32429e3ce7bd7cbc288bd15b777d0b8d8c5385",
+      "bytes": 492
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/main.tf",
+      "sha256": "01bd89ef21f33276d244595c389137b0d12fa4a20bd556da6294e40ccac17a5e",
+      "bytes": 7544
+    },
+    {
+      "path": "aws/terraform/modules/eks/main.tf",
+      "sha256": "f919be2813b7d3290051e40b47a463d9eec1f76ad9e5b835657e9d2666b1825f",
+      "bytes": 7170
+    },
+    {
+      "path": "aws/terraform/modules/eks/outputs.tf",
+      "sha256": "3a61d676a1712ee01a3f7e643f202ef2b427c8ee31fbaf58af8ce878f49a2765",
+      "bytes": 1092
+    },
+    {
+      "path": "aws/terraform/modules/eks/variables.tf",
+      "sha256": "21949a4ed8928d983329e74aa0de98463ea01ba31fdd8b33e778b231a8883984",
+      "bytes": 3633
+    },
+    {
+      "path": "aws/terraform/modules/rds/main.tf",
+      "sha256": "5ba4bacf4359b50c7433b7321fd58ec4c270c44e6f683a6cfca33c1be6dba0ac",
+      "bytes": 1124
+    },
+    {
+      "path": "aws/terraform/modules/rds/variables.tf",
+      "sha256": "81a7b65faab2bf94abc13c3094d2c0527359a464eb0c756d939193c244f616ee",
+      "bytes": 1319
+    },
+    {
+      "path": "aws/terraform/modules/vpc/main.tf",
+      "sha256": "b91aef88bed79e55b5bda3a97c7e2fb486a2db377298d596b74036f9e577c62d",
+      "bytes": 1079
+    },
+    {
+      "path": "aws/terraform/modules/vpc/variables.tf",
+      "sha256": "ed74ff66458f75d2e1cf1c66933421a2851a508952b8f562fa257576146d8b6a",
+      "bytes": 810
+    },
+    {
+      "path": "runbooks/README.md",
+      "sha256": "4c4a6082527caece7c0315037175ae96b1de14a87706b728b0bc65f0b02d859d",
+      "bytes": 6811
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-pre-g5.md",
+      "sha256": "5985021a41f4e54857f7b0090448ba3cfd9b82af4ca40a38263a804fca478f1c",
+      "bytes": 9595
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-spot-capacity.md",
+      "sha256": "53148de1eb80f2ebd34370ab312b9a72afcac3aed966785963e260e9cfe22d27",
+      "bytes": 2139
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-user-decisions.md",
+      "sha256": "9b6f9d2d6df996abb40d3d3614fa5f1e3b7a538963b8182cbfcacd9743fd9baa",
+      "bytes": 4775
+    },
+    {
+      "path": "scripts/osaka_capacity.py",
+      "sha256": "a50d3bd9180978ea71f49fb1f1c0202cc5745d82e7ca30ca651fe881168a7ef2",
+      "bytes": 13724
+    },
+    {
+      "path": "scripts/osaka_cost.py",
+      "sha256": "ef90407eec02662d765186bd11fccaf81edd038a1cf06fb640455ac96078eea1",
+      "bytes": 7106
+    },
+    {
+      "path": "scripts/osaka_prepare.py",
+      "sha256": "742362d821e20b3b15e5fd54e3d1cce957d8ff0a057321c4c9f631e3777cf292",
+      "bytes": 15863
+    },
+    {
+      "path": "scripts/requirements-capacity.txt",
+      "sha256": "c16d522f6854b2f51ea3acbefd7d6b808eaecbd6757f37bc5adfa7d89f732682",
+      "bytes": 35
+    },
+    {
+      "path": "scripts/tests/test_osaka_capacity.py",
+      "sha256": "346149f99af59530035fa01d16f350775cc0244465abf246eca4b0b2882c98fb",
+      "bytes": 1618
+    },
+    {
+      "path": "scripts/tests/test_osaka_cost.py",
+      "sha256": "4403553870885ee1db981df90b4be7899eb90a4bcf08dc5eb14d38487b868110",
+      "bytes": 4318
+    },
+    {
+      "path": "scripts/tests/test_osaka_prepare.py",
+      "sha256": "32f1179edd125b4e7d96e030a4a10cacb0a074c581c024425c32222e0a374eac",
+      "bytes": 7585
+    },
+    {
+      "path": "tests/eks-compatibility/.terraform.lock.hcl",
+      "sha256": "53305d9f69fc0facf169fd2fd6fa63d8f229b4898c532ca1adfebaeab9976119",
+      "bytes": 6047
+    },
+    {
+      "path": "tests/eks-compatibility/defaults.tftest.hcl",
+      "sha256": "6d7dd28c17db560671b7b963995e96826f80574dd5814eb565f41865924ec516",
+      "bytes": 1231
+    },
+    {
+      "path": "tests/eks-compatibility/main.tf",
+      "sha256": "f0881fe48ea8c1f087ea80e00d8ee99ae0ddb0793518218449b637c4ed462aeb",
+      "bytes": 791
+    }
+  ],
+  "evidence_count": 48,
+  "evidence": [
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-audit.md",
+      "sha256": "74245dc300c0b474a7c29945e2b6f2266c9256a1afec7c2c59d4dd0959281641",
+      "bytes": 14719
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-mock-tests.log",
+      "sha256": "764497057e1f71392208bd97784acb30576493a85e9c3731909d6a3ae6b166ca",
+      "bytes": 377
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-render.log",
+      "sha256": "69f67e685eff6a4583fbd0c4d79a159bd416c9677bdf0c7215512cba295ff477",
+      "bytes": 726
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-validate.log",
+      "sha256": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "bytes": 38
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-cost-subtotal.json",
+      "sha256": "35185b5f6f07a8365295905bcef472e8a355a7f5b5e652cc0c466144c2455c44",
+      "bytes": 3104
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-active.json",
+      "sha256": "0566c91cccbcb7197afa239d07a4ed5be658bfe85d8b231f132829e40047d39a",
+      "bytes": 8578
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-standby.json",
+      "sha256": "aebb459a555b95d081e482085742117f7e01747c5590cdf2ebe1521a8551fb55",
+      "bytes": 8579
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-draft-audit.md",
+      "sha256": "57ccb6c23f488b33ae40d091224c4888edb27e9bdf1bffb9d3cc2d3ee24c15e2",
+      "bytes": 8747
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-render.log",
+      "sha256": "af93994749efacbae446849c040d6c64d1e5116317fac867160eabd38f506988",
+      "bytes": 726
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-test-results.json",
+      "sha256": "2ceabe37ebce1a0aace1a9527f549fda44057623c44595dba369f578d40cb3e5",
+      "bytes": 1115
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-unit.log",
+      "sha256": "1c97ce3ec62e9ce6db82681ccadfdb5d52feb1acf9aa8f88b0d9a8f6cd860f8c",
+      "bytes": 3958
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-mock-tests.log",
+      "sha256": "8ee9f3ef0908732954091b40d46e18080cc54a8a239f108b6dbd935cfef7660b",
+      "bytes": 1144
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-pre-g5-audit.md",
+      "sha256": "8b00032e53059b57140230313d48942f11b970fc6b6c27eddda2135a666dd91b",
+      "bytes": 8502
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-audit.md",
+      "sha256": "ca5e71ec052c5d3230f95f70b1d5a6a9a39858c67e3c9346b763d3e9923027c2",
+      "bytes": 11536
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-blockers.json",
+      "sha256": "d71aa30e1d3a78a9094afee4705a969986cc6a0413f78fc03306bb3a9ad34736",
+      "bytes": 365
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-preparation-tests.log",
+      "sha256": "452330d482ab4d7b8008709841a5baa733cd3b1c8e3c7b112a2f791278ccd667",
+      "bytes": 2224
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-render.log",
+      "sha256": "a963d0c65085548f14455fefa16ba184c594f2f28d4910dbc0dfa17c78eb635f",
+      "bytes": 726
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-tests.log",
+      "sha256": "eaa22013a149b94a8b8d2e4318152abefd2abe3db2b9a360e0a2386bd574060a",
+      "bytes": 2210
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-validation.log",
+      "sha256": "6a18948562a59fb82a49eb6389951a24e4ddc16a92b8972bfea4199c46f23a4d",
+      "bytes": 213
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-readonly-inventory.json",
+      "sha256": "8c414fe83ab762105eee659ee3dc961dde0c3de29968e0994338fca708b2c746",
+      "bytes": 3829
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-shared-compat.log",
+      "sha256": "6eaedb58c0d6a928e4070e8287e2c9ed9294f6f799e6bf61edf96985e5f0519b",
+      "bytes": 227
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-audit.md",
+      "sha256": "bc1a81ef05167ecaeaa4dfa6d94e913f69bce3ae448ea75b5aafbafdbb44b7fa",
+      "bytes": 7350
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-capacity-tests.log",
+      "sha256": "16425e7bb46a047c3746c2ab26f420d726646f6d12350e89f0e5c42b6478773a",
+      "bytes": 133
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-cost.json",
+      "sha256": "3b36405ea1815516ee5b87cb26817db56361d7b22509f60c40e7125f560f00c2",
+      "bytes": 3558
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-unit-tests.log",
+      "sha256": "586b8b9922bef23b5485efcd7939589ec60ce7e4454ddc0c51819a91a4002928",
+      "bytes": 3254
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-validate.log",
+      "sha256": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "bytes": 38
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-audit.md",
+      "sha256": "e1e6ea96f66b59a3269025e0ed7dea1379253544dc83c9586505427b46d1716c",
+      "bytes": 9206
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.json",
+      "sha256": "17dd30679f20f2ec0055847a806f7b0108e834fb6f1fe6b79e524e453f2c6d1b",
+      "bytes": 8476
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.log",
+      "sha256": "00ff7892a1eb720bcf7aefadf12770e60b79022cdd916458133c42411b419844",
+      "bytes": 901
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-cost.json",
+      "sha256": "604e46e336509dd0b80f26c6c83c4fcae5f29d229a19c78d0a78eaf4629658ed",
+      "bytes": 3826
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-foundation.log",
+      "sha256": "4592e82f98a3eb170a9ef95bc91350ad567b743133eedfb32040585a023cc902",
+      "bytes": 1882
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-instance.json",
+      "sha256": "29ff43fda980e281ab90fb88a0dd20db375b8af1802f8fc0cd7ad63fd87d3577",
+      "bytes": 110
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-prerequisites.log",
+      "sha256": "621f35a989aab281fd47c70819e0c6185acd80d6d8fef58a263bce5f0a99d178",
+      "bytes": 293
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-render.log",
+      "sha256": "af93994749efacbae446849c040d6c64d1e5116317fac867160eabd38f506988",
+      "bytes": 726
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-unit.log",
+      "sha256": "929d30acdb28e912af49fa9acca688825b760f24878fac4c648e2cef8e1abb9c",
+      "bytes": 3780
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-validate.log",
+      "sha256": "04ee85f6bfa530c79bf7a57063911d5a99819db8fe857582c2ba7f678cde8d35",
+      "bytes": 158
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-validate.log",
+      "sha256": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "bytes": 38
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-active-capacity.json",
+      "sha256": "0566c91cccbcb7197afa239d07a4ed5be658bfe85d8b231f132829e40047d39a",
+      "bytes": 8578
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-code-audit.md",
+      "sha256": "6c5bead5b2055ece688e124bef69420c7227fc9308767955ec94c8187bd37c23",
+      "bytes": 10000
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-standby-capacity.json",
+      "sha256": "aebb459a555b95d081e482085742117f7e01747c5590cdf2ebe1521a8551fb55",
+      "bytes": 8579
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/active-backend-profile.json",
+      "sha256": "99b2442ec00779d29e2e1e0b5cc7ce1268c176af7dbd752642c5049e62a28dbc",
+      "bytes": 3882
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/manifest.json",
+      "sha256": "b1c59e82a5f844d38a63df516aefbe714c0a5ba3b0c621c494302e02373a4b4f",
+      "bytes": 1400
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/measure.py",
+      "sha256": "e2ec703be5b6514531a6205ba8233f17315fbd94306148c79dcb8a1ddbeb3a06",
+      "bytes": 2920
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/osaka_resource_local_test.go",
+      "sha256": "0ba6a13b256428aa2498e263a267f1a5c245d223588c45af95f00957e59327b9",
+      "bytes": 8419
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/README.md",
+      "sha256": "3444120ccef36d5e70c336a687abd9e001be2ae45aacde5ce4811c3d8ccf7a98",
+      "bytes": 4273
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.json",
+      "sha256": "1a86659512a4f2e9ef43f2a421049de337e7f5babf8ab9765897a6f6e0b22863",
+      "bytes": 100741
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.log",
+      "sha256": "40bd8a1fa4b00b40f734c1b92f27fd857b6715f42ffd0a852f814ebc82324eb6",
+      "bytes": 355
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-file-review.md",
+      "sha256": "2de0a7c4447e4733f150986b24477a1c89b3670fd64094dc687815e800c3df5f",
+      "bytes": 15834
+    }
+  ],
+  "hash_basis": "SHA256 of Windows working-tree bytes; line-ending normalization may differ on Git checkout"
+}

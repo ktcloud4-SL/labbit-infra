@@ -1,0 +1,89 @@
+# 기본 레플리카 수
+replicaCount: 1
+
+# Local patch matching the opt-in implementation in the GitOps delivery branch.
+deploymentStrategy: {}
+
+# 컨테이너 이미지 설정
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "alpine"
+
+# 서비스 계정 (ServiceAccount)
+serviceAccount:
+  create: true
+  name: ""
+  # 애플리케이션 Pod는 기본적으로 Kubernetes API를 호출하지 않으므로 자동 토큰 마운트를 끈다.
+  automountServiceAccountToken: false
+
+# Pod와 앱 컨테이너 권한. 워크로드별 values에서 명시적으로 설정한다.
+podSecurityContext: {}
+securityContext: {}
+
+# 환경변수 리스트
+env: []
+
+# Pod 템플릿 주석. 값을 바꾸면 새 Pod가 배포된다.
+podAnnotations: {}
+
+# Scheduling is opt-in. Environment-specific values choose existing node labels.
+nodeSelector: {}
+affinity: {}
+tolerations: []
+
+# 일반 설정 파일 주입 (ConfigMap)
+config:
+  enabled: false
+  mountPath: /etc/config
+  data: {}
+
+# K8s Service 설정
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+# Application admin listener metrics. Disabled by default so workloads that do
+# not expose Prometheus metrics are unaffected.
+metrics:
+  enabled: false
+  port: 9090
+  path: /metrics
+  interval: 30s
+  serviceMonitor:
+    enabled: false
+    additionalLabels: {}
+
+# 리소스 요청/제한 기본값
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+# 헬스체크 프로브
+probes:
+  liveness:
+    enabled: true
+    path: /
+    port: 8080
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readiness:
+    enabled: true
+    path: /
+    port: 8080
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+# Secret 파일 마운트 (Local K8s Secret / AWS CSI 겸용)
+secretFileMounts: []
+
+# Optional literal Kubernetes lists; no templating or workload-specific behavior.
+extraEnv: []
+extraVolumes: []
+extraVolumeMounts: []
+extraInitContainers: []
+extraObjects: []

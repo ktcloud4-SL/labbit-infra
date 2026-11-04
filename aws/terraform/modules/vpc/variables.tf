@@ -27,3 +27,8 @@ variable "database_subnets" {
   description = "RDS용 Database Subnet CIDR 목록"
   type        = list(string)
 }
+variable "single_nat_gateway" {
+  description = "Single NAT cost/availability choice; existing callers preserve their behavior."
+  type        = bool
+  default     = true
+}

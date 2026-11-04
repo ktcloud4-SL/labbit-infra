@@ -1,0 +1,31 @@
+tests\composition.tftest.hcl... in progress
+  run "full_module_composition"... pass
+
+Warning: Deprecated value used
+
+  on .terraform\modules\cluster.eks\outputs.tf line 218, in output "cluster_addons":
+ 218:   value       = merge(aws_eks_addon.this, aws_eks_addon.before_compute)
+
+  The deprecation originates from module.cluster.module.eks.aws_eks_addon.this["aws-ebs-csi-driver"].resolve_conflicts
+
+Deprecated resource attribute "resolve_conflicts" used. Refer to the provider
+documentation for details.
+
+(and 2 more similar warnings elsewhere)
+
+tests\composition.tftest.hcl... tearing down
+tests\composition.tftest.hcl... pass
+tests\standby.tftest.hcl... in progress
+  run "replica_and_least_privilege"... pass
+  run "reject_overlapping_subnets"... pass
+  run "reject_outside_vpc"... pass
+  run "reject_open_eks_api"... pass
+  run "reject_wrong_region_key"... pass
+  run "reject_foreign_secret"... pass
+  run "reject_source_without_backups"... pass
+  run "reject_unencrypted_source"... pass
+  run "reject_cold_service_capacity"... pass
+tests\standby.tftest.hcl... tearing down
+tests\standby.tftest.hcl... pass
+
+Success! 10 passed, 0 failed.

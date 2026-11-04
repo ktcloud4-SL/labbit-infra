@@ -1,0 +1,4 @@
+# Preserve sealed DR Evidence bytes on both add and checkout.
+/runbooks/evidence/dr/LBT-60/** -text -ident -filter -working-tree-encoding
+# Candidate SHA256 binds exact reviewed bytes across Windows/Linux handoff.
+/runbooks/inputs/seoul-dr-product-candidate.json -text -ident -filter -working-tree-encoding

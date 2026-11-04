@@ -20,3 +20,8 @@ output "eks_kms_admin_role_arn" {
   description = "Team role for Seoul EKS KMS administration; assumes MFA and membership in infra-admin-group at the last apply."
   value       = aws_iam_role.eks_kms_admin.arn
 }
+
+output "node_security_group_id" {
+  description = "Actual Seoul node SG consumed by03-data; not the cluster/control-plane SG."
+  value       = module.eks_cluster.node_security_group_id
+}

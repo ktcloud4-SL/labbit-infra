@@ -1,0 +1,7 @@
+=== RUN   TestOsakaLocalResource
+OSAKA_PROFILE strategy=Recreate cpu_request=1000m memory_request=384Mi memory_limit=512Mi roles=api,realtime,worker
+OSAKA_BACKEND_PID=36344
+OSAKA_LOAD_START
+OSAKA_RESULT completed_items=72 succeeded_operations=24 max_worker_inflight=4 get_ok=3497 login_ok=1888 errors=0
+--- PASS: TestOsakaLocalResource (61.12s)
+PASS

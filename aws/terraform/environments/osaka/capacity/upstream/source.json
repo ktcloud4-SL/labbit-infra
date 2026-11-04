@@ -1,0 +1,28 @@
+{
+  "repository": "ktcloud4-SL/labbit-gitops",
+  "ref": "8f53ed9",
+  "purpose": "Deployment-only render fixture; not external Delivery deployment",
+  "files": {
+    "charts/common-app/Chart.yaml": {
+      "blob_sha": "cb24ccf45bc7b846c43dcc5e9a09dfd6fff34efe",
+      "url": "https://github.com/ktcloud4-SL/labbit-gitops/blob/8f53ed9/charts/common-app/Chart.yaml"
+    },
+    "charts/common-app/values.yaml": {
+      "blob_sha": "3cfed95f5794046a427de3b6ae55193c9f9fbed7",
+      "url": "https://github.com/ktcloud4-SL/labbit-gitops/blob/8f53ed9/charts/common-app/values.yaml"
+    },
+    "charts/common-app/templates/deployment.yaml": {
+      "blob_sha": "049a920cb5fb404798cbc13ded9b155c70d7a045",
+      "url": "https://github.com/ktcloud4-SL/labbit-gitops/blob/8f53ed9/charts/common-app/templates/deployment.yaml"
+    },
+    "charts/common-app/templates/_helpers.tpl": {
+      "blob_sha": "681c486cdff2dbe8a59467f4c6cfd995a82029ef",
+      "url": "https://github.com/ktcloud4-SL/labbit-gitops/blob/8f53ed9/charts/common-app/templates/_helpers.tpl"
+    }
+  },
+  "local_patches": {
+    "templates/deployment.yaml": "Opt-in deploymentStrategy, identical to local GitOps branch change; original blob_sha above describes unmodified upstream",
+    "values.yaml": "Empty deploymentStrategy default; preserves existing callers"
+  },
+  "delivery_base_ref": "9d04649df2176e11b61421c70860b96c2da41e89"
+}

@@ -1,0 +1,57 @@
+{
+  "web": {
+    "replicaCount": 1,
+    "nodeSelector": {
+      "labbit.io/node-role": "service"
+    },
+    "podAnnotations": {
+      "sidecar.istio.io/inject": "true",
+      "sidecar.istio.io/proxyCPU": "100m",
+      "sidecar.istio.io/proxyMemory": "128Mi",
+      "sidecar.istio.io/proxyMemoryLimit": "256Mi"
+    },
+    "resources": {
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      },
+      "limits": {
+        "memory": "128Mi"
+      }
+    },
+    "extraInitContainers": [],
+    "extraVolumes": [],
+    "extraObjects": []
+  },
+  "backend": {
+    "replicaCount": 1,
+    "deploymentStrategy": { "type": "Recreate" },
+    "nodeSelector": {
+      "labbit.io/node-role": "service"
+    },
+    "podAnnotations": {
+      "sidecar.istio.io/inject": "true",
+      "sidecar.istio.io/proxyCPU": "100m",
+      "sidecar.istio.io/proxyMemory": "128Mi",
+      "sidecar.istio.io/proxyMemoryLimit": "256Mi"
+    },
+    "resources": {
+      "requests": {
+        "cpu": "1000m",
+        "memory": "384Mi"
+      },
+      "limits": {
+        "memory": "512Mi"
+      }
+    },
+    "extraInitContainers": [],
+    "extraVolumes": [],
+    "extraObjects": [],
+    "env": [
+      {
+        "name": "LABBIT_RUNTIME_ROLES",
+        "value": "api,realtime"
+      }
+    ]
+  }
+}

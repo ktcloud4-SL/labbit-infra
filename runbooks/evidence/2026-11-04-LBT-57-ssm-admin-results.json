@@ -1,0 +1,1637 @@
+{
+  "recorded_at_utc": "2026-11-04T04:05:48.396757+00:00",
+  "scope": "LOCAL_DEDICATED_SEOUL_EC2_SSM_PREPARATION_OFFLINE_ONLY",
+  "base": "2b494893bb13fe75f10442868e039739e15648bb",
+  "head": "233ee3ed3041782e370b0df67cd4780d642eb7e3",
+  "branch": "codex/LBT-57-seoul-redeploy",
+  "latest_remote_main_observed": "ca66c4de14d9f66d9b14a99b0a8416005cdf4a82",
+  "remote_pr38": {
+    "state": "open",
+    "draft": true,
+    "head": "233ee3ed3041782e370b0df67cd4780d642eb7e3",
+    "local_changes_pushed": false
+  },
+  "full_candidate_count": 197,
+  "base_to_head_count": 152,
+  "local_delta_count_including_this_report": 51,
+  "full_candidate_files": [
+    {
+      "path": ".gitattributes",
+      "purpose": "Byte preservation for original evidence; inherited storage regression",
+      "sha256_bytes": "62f508d6c2d0c0a1aa217418ff6dbc27f7bb9961677d87d3ade464d0f708b77c",
+      "sha256_lf_normalized": "62f508d6c2d0c0a1aa217418ff6dbc27f7bb9961677d87d3ade464d0f708b77c",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": ".gitignore",
+      "purpose": "Repository artifact exclusion and integration guidance",
+      "sha256_bytes": "06253fe5b0d0675a31f615aa9c67cac8dd347496b6fdfb8e0fbb7108af717b9c",
+      "sha256_lf_normalized": "31288afd71301a63fd5cb15592bd21c2c68f1503221fef5706acb85c3e0aea18",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/.terraform.lock.hcl",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "74cb596cf7c678c5eeb4e3f25d9805911e65f74500fce9534dc8938d8dc64f82",
+      "sha256_lf_normalized": "949aebd308681e586f04a425f4ca9fb1ae679a09876a716d837bf228653451de",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/README.md",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "064d3e7e6786d2cf16319840f96b2f5e494fbf96f2f1ed376c28554f82551e0d",
+      "sha256_lf_normalized": "e4981d7dfaf013924e9c75401d069ccd3b0796645ab4d0170895bb085291e852",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts.lock.json",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "73a50f467563a46ff0c40e24ce4d7f6111a7c85ad9fbc477f7f94ee439534add",
+      "sha256_lf_normalized": "2a378e405cdb9c0d52821223bf347cdc37b7045ce9a89a0cf6d95b71d60bdc73",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/Chart.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "7c2787efbf33c1e37ca39a9cacb9f50f58e44fcb73a4f26d931ceaf2c2259a94",
+      "sha256_lf_normalized": "b9aa7a27467346ef2d0590d2cf5a21c04381559bee71f7fe8188aae88583a5d7",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/templates/ingress.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "489ab448448bed621d10ae9016bcb8c94fca2edb01c0a0c53c4218f355061626",
+      "sha256_lf_normalized": "c4386ad254933c4e30433a374981bcf46aa03a0e4d831c7dce64c125517fbf9b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/alb-entry/values.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "25897846c2fb9dd0f4c406c4ed1f8c0280f7e1ceaca94eb9ad363d316ae17239",
+      "sha256_lf_normalized": "df9ab9e9cd94ceb5b08ba50619fc9f097f594ce87bf92578c8aa9dfd4a1c83f1",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/app-namespace/Chart.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "4a53ce28078bd0dc72db1abd70b7e6e41919b9ef5cfb38a6fad2a9b69a6417fb",
+      "sha256_lf_normalized": "9af8d7b181e2727ab4dfe2c8a8232da8c725a7b3e99587c99010d3b54e945532",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/app-namespace/templates/namespace.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "febb9cac8f574b8a7e87963148191ec7b1d018c1fdc33fe18271ebd91f6ff707",
+      "sha256_lf_normalized": "d0f42219e7a09c56c0248f1252262e217c3da3a28ca0f6a6d6f6f510a2eb8142",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/app-namespace/values.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "b2cc760c49121ab2b9cd68b2a967fd944859443c6f0c94ac815f31bc25bf4daa",
+      "sha256_lf_normalized": "39c8720ac1375c9e08948680596ef4bfe570645ea135cfbad12499ab93be560e",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/Chart.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "84d6239e92c93edbffda1f7b643e5675de9af0c9aff876598217374e5671e42e",
+      "sha256_lf_normalized": "d5b521bc00bc14b85bd799d6d87b3a1bdf1f10f77d8d908d26e9acee6f86a122",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/templates/contract.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "a76586e8e67e3a349fe051f9ea3010aed10b9d38ac6a496ed8cfb13cfab81431",
+      "sha256_lf_normalized": "82f6e78986faee09dceaaa3dd365b178628424d86a40ea53b2630dae17842c1b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/charts/backend-contract/values.yaml",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "f8523b4179d9e04049725c01a288bb63168d752e94836b763e4a5c00c3440dbc",
+      "sha256_lf_normalized": "0e3023f65ce05db8fd2086ba3e29205ba232dc16b5266d53c2c8789c5441563b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/iam.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "09e53428fb0291cc9aa5b522e63e5c334a274c1f8e9cacc184a2d7c134d821f9",
+      "sha256_lf_normalized": "e38967e3fbb0359bf26332c400269493c6b357e9e6dfdedae97361945a721126",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/main.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "4f1edcff7a419995d4599b411c0ef48e66f94590057614bac9be525e908fb8f9",
+      "sha256_lf_normalized": "e2af0d7926356fb8f8d50171958f4e22e2cf7c138a437726da11779d5bd0774c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/namespace.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "2c68f48a6db83ce69f7b8d952c6b9904604f468e4f64eeca51a294ddffe96730",
+      "sha256_lf_normalized": "eeca591b9e826cd870b821e0fc2fb95eaca7ec249919be9a1a9d3b5abbcca3f8",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/outputs.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "ef822c3b25edb3ceb0e4237fa945e2dea92029ce5b3867a76ab8f9cc8c241390",
+      "sha256_lf_normalized": "2090b2d653e480c01d16239e76b3ccee01eb017f61d8338650cb57567ed5bdbf",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/policies/alb-v2.8.1.json",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "ef38ce727e448486e4033e557ca9b8b65c0f32bd83c98b449bd717f0424cd3fa",
+      "sha256_lf_normalized": "d25c6192f7187427d21ecb41109afe29002bf84bdf97f3f3e00684a96d1fe1f1",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/routing.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "eaa8b0b1828db309fcc9c0b1e4ff78cb848926c0429c52352f983050276bd726",
+      "sha256_lf_normalized": "9c5e83010008f7bbfd1119b1b3b50b3d51555df44f88665cd8d089ca828ac3b3",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/bootstrap.tftest.hcl",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "2b7c7f1a689514714749b9c8ccee6f3a2719f51188c012e5b56d2c86a3157d08",
+      "sha256_lf_normalized": "4db3e2841fd73ed858db13302ba168f602aeb6d662d64a13c88aa38bbfb339ed",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/tests/render.py",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "183507e4c41458a5221a2fab680621c0b21cf91506ca9f03a12e67aa2bce2a03",
+      "sha256_lf_normalized": "3ca89f376cf093464a13f548099ac8014854e9dbaba74c8e5d7c48860c11a6a1",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/variables.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "b8faf8f36ee3742d4de486abf42c23b1b038df04cf683dc2252c671317f328c4",
+      "sha256_lf_normalized": "9a9d73cadf66abd3e65f850966ce2a2c8257f444676b65a0d5003c08b2b877d2",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/bootstrap/versions.tf",
+      "purpose": "Namespace/SPC/controller lifecycle and no app sync; GitOps Backend SA consumer contract",
+      "sha256_bytes": "d090ad662105589d812b44390057e087b89f65e2c4ef5078f2b32b4c9b06f724",
+      "sha256_lf_normalized": "ef2633bfb734b22bbd4efd43500a728c6a1bef2a1a50965487fab66206c24414",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/README.md",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "5aa658bba16814d808f0091df57a3b988405aea2e62d97879502bc0c82cc0540",
+      "sha256_lf_normalized": "561171eb1ff9b40d9ca4c2fdfbe0b8fcf566025806f6ebb01cf55a763c0b76bb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/addons.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "a2e44a0de4523fb511ea736f3ecaa3535700ff96ae7aa82618382a5a3eddbde0",
+      "sha256_lf_normalized": "dbc12c55d3b6164d418bc96405221bfcdb5a2fb8d3cdf31c2b20a66c3bfb79cc",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/coredns-schema.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "dc4b33ebb0dea930f0046c01ae06b958c40aa31c30ed600be09242d31edf7e3b",
+      "sha256_lf_normalized": "6aa4df21aeffeb4758bcb1bcd2cb0642694fb18bba928d519ba73d4864df9fb4",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/eks-pod-identity-agent-schema.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "498d41b04b28361770e8f2acec45c85d9aa9eb5b562b2a9d0adb5fc7752d020c",
+      "sha256_lf_normalized": "59a917335f0f65910dd280f73b405c65f04f6df0fd211b89b8093c0e6a1f1759",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/kube-proxy-schema.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "0d676b8fb6db8d52929eefbbc24137c23a220e42b355c11201f54cfe874c9e7c",
+      "sha256_lf_normalized": "600a3ce1166364587e13ae30d8441e395932a938e335fc19334cdb3214ae518f",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/Chart.yaml",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "1e682acdf9eecced3b66187338127af25b7b5a9d0d5127834ea3f67731b6b729",
+      "sha256_lf_normalized": "09465494fdac2b41eb7d6bb771d0923f0c26ca94d3c7661c2871679b98fc911e",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/_helpers.tpl",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "7cc2d154d55afc928fc1d2e6f33b86d50d6af504bd680b025e7c7a5cec028f55",
+      "sha256_lf_normalized": "eb80a62c6c2c1bf27487d06e306be4d5239ed28a4f6510c28019e4fdd85e87a1",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/templates/deployment.yaml",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "0a4f37404771d017ccff9187b7be1782ac4544f67288fc3b1791e694e2dbe739",
+      "sha256_lf_normalized": "67c2321df5ef1b84229fdbc9bc7a835a84bb6a4657ce3e9dafe18a97ba2f6cf2",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/charts/common-app/values.yaml",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "48a7bbe503d6fdbd49a518be59157926a5996da00a3acca18c854a4f26d2a522",
+      "sha256_lf_normalized": "864ea7a1fb1b8003f548bddbcdcde70eb7b6b3fa5fdb3168ec746e49423f8c72",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/upstream/source.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "b5df08485f5da2706f86ce00beb600c3ebe945f1b3ed01854bf5580f8fad3d80",
+      "sha256_lf_normalized": "3178fddb57a66b95ce82269d2d0136746432a3a63f117173cccc3de5ae0e35cc",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/vpc-cni-schema.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "dab31732bb8662bdfb9ccfa9610f870e980b0366b496122dc8fbe0b1cfd553e0",
+      "sha256_lf_normalized": "9d1b36d06f7cc586a5096f486b9a06db0e65bb0fa7c6783234531e57329f7dd6",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/worker-active-overrides.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "c45eec43aaddfe28d16fc42d1fb54e65d511352084481d16427be7c2497fff58",
+      "sha256_lf_normalized": "93ef22ab97de80b25c29c21e6857f46586a570ae1c60e4645039b0dd149049b5",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/capacity/workloads.json",
+      "purpose": "Pinned static resource/Worker/capacity profiles; not actual runtime load evidence",
+      "sha256_bytes": "d3e619a4bb06dbde42c6218fde50f9459bdf027c3ca9b70c59275f7339254409",
+      "sha256_lf_normalized": "2988457a4035e49916606cd99b02bfc81309654b07dd3a1aebe648306bd51a68",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/README.md",
+      "purpose": "Review-only input and state/identity/approval boundaries",
+      "sha256_bytes": "673aa8f2b8da9ffe676cf17e2bc1fb561eb1575537fdc86e0b9dd866fe75497d",
+      "sha256_lf_normalized": "9718cd539726924d34de8b9c9368c00ca12b43a7fa3769a7b4678d454793f6a5",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/preflight/deployment.example.json",
+      "purpose": "Review-only input and state/identity/approval boundaries",
+      "sha256_bytes": "227c8471f4b6259ea66ca89157aa02e870173e48e26f7909e299a84a2509d4ec",
+      "sha256_lf_normalized": "24404b52424a4fa26f4c369985af4ad82ae14ca93418813a97f6e9f11020251a",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/.terraform.lock.hcl",
+      "purpose": "Separate IAM/KMS/Secret metadata/ACM/WAF root; no SecretValue",
+      "sha256_bytes": "bb45cd135b8b96bf8af81c1a4b3f0a02e0bd441d33c10fb809628a87aaf6014c",
+      "sha256_lf_normalized": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/README.md",
+      "purpose": "Separate IAM/KMS/Secret metadata/ACM/WAF root; no SecretValue",
+      "sha256_bytes": "8a1d03ebee39636f6a9bd0a30b100761967b665c03902226d8d4c75f04f8b434",
+      "sha256_lf_normalized": "f79d12f0ee95fe3c5526ce99a01bdc16f8f2fa0e30c8c5c56e3f7c201917568c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/main.tf",
+      "purpose": "Separate IAM/KMS/Secret metadata/ACM/WAF root; no SecretValue",
+      "sha256_bytes": "d4fa089b0055cbd2ec5c9e18a42a2b4ca09656a731ba95952aa6d1ab2120005d",
+      "sha256_lf_normalized": "fcf4bd8eceae6e5dbc383515ae5da03eb62a48bb87fba672d58326cfb30f145b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/prerequisites/tests/prerequisites.tftest.hcl",
+      "purpose": "Separate IAM/KMS/Secret metadata/ACM/WAF root; no SecretValue",
+      "sha256_bytes": "6b41486b06a928015a477e3ab463f40deb18755cbdf315f51bb392591a133f51",
+      "sha256_lf_normalized": "6c001c315f812a029cb77622622eefbc9e72a4a95174d2d53c1f2cc5a86f61a7",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/.terraform.lock.hcl",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "177deb8c39ef303208033e9ce39ca292995e20262c9d8b1197ab8819b7ccf719",
+      "sha256_lf_normalized": "0fa5ad2ceea6505765e75c99589dc10806f3b0ac73ab71d50befe3fadd0dd649",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/README.md",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "e289ccba80e831ed3b690bffcba46d641b883379ef526fa1921f830c4d0ead2c",
+      "sha256_lf_normalized": "e77fc7e649da3ce747e435c34c5b97f132079cc9e1a8ca742191b9f3f7642b32",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/main.tf",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "6d25b4cb9c3ada255f7b58e827454ec228437529784816f1f5e116ed6d3e3240",
+      "sha256_lf_normalized": "df5e78ab02b4ae4d1ded39ec0a90ae4819ba9eda11c338289a812988b3420ff6",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/network-validation.tf",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "58157cfa2e4526126da7f91363cf054434aeebd1d266b841eeecce79cecb2721",
+      "sha256_lf_normalized": "6c3743a3e5bd777d94ef662aff856a3fb4c11b9c4a1fc460c9849662aae3085b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/outputs.tf",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "ce5488530655ad913874362e0f99e31578b99058661c8bea80142b84065c6690",
+      "sha256_lf_normalized": "51f9a92faa55c203abe7f937756a880adafdd26d9a4fc6efed57eb3b93375830",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/capacity.py",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "3a6ddf3dd97870c01aca7a3dd83f4b40662a32f4fae60e3dedc3189d8865043b",
+      "sha256_lf_normalized": "b2bfa51fa3e1c8e1aacbff3b70c30ee4d112995c6672ccc0474e7fba1650d765",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/composition.tftest.hcl",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "2a1b066be4f2d36ec6bcc80164640ca7e5fb475d225a988e0d7848d189f431e5",
+      "sha256_lf_normalized": "b93bd6487bd983c50077f5288ce790484e8e1ed0aa90fe83d498f9472c811cbd",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/tests/standby.tftest.hcl",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "93ec69dcffb44a93101f69f7d62dd7d8f81871a95a39cff135c75b2ae8559967",
+      "sha256_lf_normalized": "adc2f2085516801150e3c1f2fa48defb83bdb731740959a186d5848b61088d5d",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/variables.tf",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "f19843283ecf9ad83d71c2a1017b318559bc660f7d6531539b2f5c2e6522e4e8",
+      "sha256_lf_normalized": "fb3a3373fff39178344ee149eab31ff4109b4001aaab04805b617e4855f442a9",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/warm-standby/versions.tf",
+      "purpose": "Osaka VPC/EKS/private Replica, scoped Pod Identity and handoff; no automatic promotion",
+      "sha256_bytes": "e2609432901e0d46e8b267b5e8e3260413f472afc5449e1199de3ebbef420cae",
+      "sha256_lf_normalized": "2696a03d570a45e52c56a0982cb56e77f131393ac597365b92cf3a2ecc5d5c2b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/01-network/provider.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "5c300b79c6ae5605a72ebbf53e68497aa75a156532e0f08e14a1f7f06b4df741",
+      "sha256_lf_normalized": "f1e9615090a6941c825b903f5d4304a711d569a25a10c360d9fd66ad088a39e8",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/02-cluster/alb.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "7a6c22682fed5533e138b15b2a45e680d11fe30847481438823bbf7419a9b408",
+      "sha256_lf_normalized": "7a6c22682fed5533e138b15b2a45e680d11fe30847481438823bbf7419a9b408",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/02-cluster/outputs.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "a0f7a52a0cc59fb78eeb15fd86af05e956a4460c0fc037aeb55c24b18f659800",
+      "sha256_lf_normalized": "ebb47a592a5d7e48359da98fcec1d24b7a54850900f5f9d0b817cf7812b5391b",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/02-cluster/provider.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "feebefbbd35e5b07112f33ff369b66a49fe797b3b1076d4c9d9ad5ca364ff071",
+      "sha256_lf_normalized": "553052863ca3696472947d1b5031b2cb8fb953acdd91feba6f6e753e9080534c",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/db-management.tf",
+      "purpose": "Dedicated private EC2/SSM IAM/network/lifecycle contract or management regression/runbook",
+      "sha256_bytes": "1cd1b5eed63f71483accc84643e12a4f2ae2b39965c6b36da26e7c11b882d53e",
+      "sha256_lf_normalized": "1cd1b5eed63f71483accc84643e12a4f2ae2b39965c6b36da26e7c11b882d53e",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/db-network-fence.tf",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "fd5c72072e4d60dd708f9f6954518168aa2508c57ee84bcfc32ec5436a81775b",
+      "sha256_lf_normalized": "7c7b20883a1e1109e769124dbe71175b91c99ff4cef0afda87358dd35b27341f",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/dr-prerequisites.tf",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "9b1971cd460d91d9097e8f1c951f8d0ef9a25ae3b240dba120706fe1af6544c0",
+      "sha256_lf_normalized": "335b0b8d92c919c3398f7ece996a7c11421daf373fa796bd6172f87fcd191843",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/dr-source.example.json",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "0c27690e423bdd5eeccdc3a00abcdabe01a9041f189dd4e13098253e2720fd50",
+      "sha256_lf_normalized": "921fe44b2f28b5f452fafdd3b14f503ea38e66620c8157bc600f9edcc2bd14a2",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/main.tf",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "2126cca56725d264a2eebf668f2510f55323cdbf316c1ca8d1e0b716f317a7e1",
+      "sha256_lf_normalized": "48b38416e310ce980d12a60a0549d1b22c5c3883f45e1696f435f528215ddc20",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/outputs.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "26c6bbd6587ba24d8494dd23d12268fb905ab4076d4e742f3f391fc2dc83f181",
+      "sha256_lf_normalized": "7909581d0a3705a40b1a53e09119f3ed84b35816f3909ecbdda8026b4e4c99f5",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/provider.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "5c300b79c6ae5605a72ebbf53e68497aa75a156532e0f08e14a1f7f06b4df741",
+      "sha256_lf_normalized": "f1e9615090a6941c825b903f5d4304a711d569a25a10c360d9fd66ad088a39e8",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/tests/db-fence.tftest.hcl",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "bd16736adf155819d0ea768b3a716d3fc962308d6b6ab00295bff622db216b6c",
+      "sha256_lf_normalized": "3e9e874a7737744018945cb4b2b74c7651520d610f174a534f4fa5dea439c4ac",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/tests/db-management.tftest.hcl",
+      "purpose": "Dedicated private EC2/SSM IAM/network/lifecycle contract or management regression/runbook",
+      "sha256_bytes": "7f45d5d7fb081cf764a911b3d082524c3f1a428e2011db5368b29bb0a8a8daac",
+      "sha256_lf_normalized": "7f45d5d7fb081cf764a911b3d082524c3f1a428e2011db5368b29bb0a8a8daac",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "aws/terraform/environments/seoul/03-data/tests/dr-source.tftest.hcl",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "29d86b88af15fec9ec3416d10f27d253a3f337cf7dfb15f2dd1b9a5cb37b983d",
+      "sha256_lf_normalized": "4ff994e933c167c1977085834ce39b2b76c5c642531dad4b1c8ff2cae85a6d3b",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/.terraform.lock.hcl",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "bb45cd135b8b96bf8af81c1a4b3f0a02e0bd441d33c10fb809628a87aaf6014c",
+      "sha256_lf_normalized": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/main.tf",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "9157599eb3db5fd35b0e87a2fa45031c7e063545bcbbb59d6aad1c60d2960f34",
+      "sha256_lf_normalized": "73912db61f1dc553aca47cde9a8ef3c29265fcac24891e4ebde5ac5a96c3c27b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/db-network-fence/tests/fence.tftest.hcl",
+      "purpose": "Explicit source backup opt-in/quarantine/fencing and preservation; no activation",
+      "sha256_bytes": "e96d6fca3a09ead76fccc9654d45bc24335b865c4ac586063384f6a1b2793936",
+      "sha256_lf_normalized": "7465c3e2f4713970c4a425c97110368cdda7f537a5b21ba16224d86ff818e63c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/eks/main.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "f919be2813b7d3290051e40b47a463d9eec1f76ad9e5b835657e9d2666b1825f",
+      "sha256_lf_normalized": "a549016deffe1a034f98367914a12d7b9561756d751849fc58a837d39d845695",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/eks/outputs.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "3a61d676a1712ee01a3f7e643f202ef2b427c8ee31fbaf58af8ce878f49a2765",
+      "sha256_lf_normalized": "f6db7ff460218232de0851f5b9a258f805f4a6c3bdad1d1a12b33c9269fa6495",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/eks/variables.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "21949a4ed8928d983329e74aa0de98463ea01ba31fdd8b33e778b231a8883984",
+      "sha256_lf_normalized": "b9fac0593600621614e171940c52bf83acfd4eb722ba0c430ba0e06bb740ea39",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/rds/main.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "4573d477a2fbad2e4a05e1c043726db304ec200c18f470e928635a0a3516c9c0",
+      "sha256_lf_normalized": "af5e2f1c8f802db8907ec3056e9b9eac7d989201b8cc9d26f0b6544216d33409",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/modules/rds/outputs.tf",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "270c7b521d560001c81745c2bad55a411c7d12a8bbb6734d351a5a73556aca58",
+      "sha256_lf_normalized": "8808d29092f2e976f059a23f8393a37dbb22324a2283d40f332f7f089f0eabd7",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/modules/rds/variables.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "57e396b7cca9d0677d355959ecd9148d566a00687929fc82a59de9b2ab4e0985",
+      "sha256_lf_normalized": "c63755ef3ffcdba001a0bbc62cd391303bd1e3f0aa65fc6dd13f9ac7f7ecf279",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "aws/terraform/modules/vpc/main.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "b91aef88bed79e55b5bda3a97c7e2fb486a2db377298d596b74036f9e577c62d",
+      "sha256_lf_normalized": "436f5c4f3aaeb3d6e11b9082361523d38a975d2fe4463ec23b4e3679dab38a9c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "aws/terraform/modules/vpc/variables.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "60bc0ff64180b19bcae77ef8feaf0b5e98de563ecf540120ff4f6c25e1f71f28",
+      "sha256_lf_normalized": "e6ebf37eb1f945dfaabd2e27be4162e270357b020f937d5ef9db222d6b239655",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/README.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "a3ed7c59a529068f81e96937b5d8ec9fd86611e075b2b03b7731920731eacca6",
+      "sha256_lf_normalized": "713967071a2888a84d954de732fa4133649dcfdee78548ebeccb647e22db5dc8",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "74245dc300c0b474a7c29945e2b6f2266c9256a1afec7c2c59d4dd0959281641",
+      "sha256_lf_normalized": "0b589c4785a1fe97299e5573e1b9283c4cbb7b3953e322220ce1b68a205f4873",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-mock-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "68f8dd39d0cdf64968cdfe8c524f0b846467c695071759b2d484a71bfa5e3816",
+      "sha256_lf_normalized": "764497057e1f71392208bd97784acb30576493a85e9c3731909d6a3ae6b166ca",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-render.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "69f67e685eff6a4583fbd0c4d79a159bd416c9677bdf0c7215512cba295ff477",
+      "sha256_lf_normalized": "c63cd0025d7dd29bb07170287fd14ef4c860889622e5cc5b99a0bfc7c7b37d30",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-bootstrap-validate.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-cost-subtotal.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "35185b5f6f07a8365295905bcef472e8a355a7f5b5e652cc0c466144c2455c44",
+      "sha256_lf_normalized": "6e3656e768b2c7580897d1e4bbd1f86a950875409142eee687602c34e35b36fb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-checks-local-primary.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "27555243a58946f62e41336798e06c1664768204834465e81d1c72f04b085b59",
+      "sha256_lf_normalized": "8296adcdc104987560cbea2277ba0a09c86887c54f5f8ac70d85df5227d38c56",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "540305fe0de6d455fade91e33114faaf42e73ff9fa5adab04bd6810a493ce913",
+      "sha256_lf_normalized": "a8e26212d4e8143ccbb75874dd011b31e901b1517e5a79ad7c3c555960acbb3c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-db-transition-manifest.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "0636047fd6db66642086673df475c0ac6acbbfaacee170ca974e0101a2abc5da",
+      "sha256_lf_normalized": "d2e58ad9d533deece36ebed42ae5ccc509b3864ac4f5d8f1cdf9802f311e5adb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-active.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "0566c91cccbcb7197afa239d07a4ed5be658bfe85d8b231f132829e40047d39a",
+      "sha256_lf_normalized": "43f5bb8ddbced6cc70712279cea8f3aaf90fa15e70a07e6ace5e3c1b57fab260",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-capacity-standby.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "aebb459a555b95d081e482085742117f7e01747c5590cdf2ebe1521a8551fb55",
+      "sha256_lf_normalized": "4529f4f6a252c136a9c5e903d402fcb9778da1a4297a4f7a321ab8bf1d77045c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-draft-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "57ccb6c23f488b33ae40d091224c4888edb27e9bdf1bffb9d3cc2d3ee24c15e2",
+      "sha256_lf_normalized": "6f0522f9ae1f4e828ed0b9cf1edd01296b36f098ec29eeff09d1a0b1778fa01d",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-file-review.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "2de0a7c4447e4733f150986b24477a1c89b3670fd64094dc687815e800c3df5f",
+      "sha256_lf_normalized": "619eb07f99ab4234288dc8c095c422890f0a78c234087c54552b136acde8ec71",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-render.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "af93994749efacbae446849c040d6c64d1e5116317fac867160eabd38f506988",
+      "sha256_lf_normalized": "03cb338c470e6b0af75f88f46c460895e8152730ecf11aac7e99d9c5f4d72f8c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-test-results.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "2ceabe37ebce1a0aace1a9527f549fda44057623c44595dba369f578d40cb3e5",
+      "sha256_lf_normalized": "984875aa4c9dbfa9226bc4fa39a8c50a1f409bb0dad2bc431bb6038bcb3f25b6",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-final-unit.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "1c97ce3ec62e9ce6db82681ccadfdb5d52feb1acf9aa8f88b0d9a8f6cd860f8c",
+      "sha256_lf_normalized": "ce4669414143e8f155873cd88a83548bb10068067c4fa4187432df4df6627b52",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-mock-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "3c5935fcd18e7da086cf5f2654279d8627842aaa4af1abbe094e539d2142e5e6",
+      "sha256_lf_normalized": "8ee9f3ef0908732954091b40d46e18080cc54a8a239f108b6dbd935cfef7660b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-pre-g5-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "8b00032e53059b57140230313d48942f11b970fc6b6c27eddda2135a666dd91b",
+      "sha256_lf_normalized": "062a557c22850404d7f481fb094bb7c56736bfdb146e35b8272e2d51d5a779c9",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "ca5e71ec052c5d3230f95f70b1d5a6a9a39858c67e3c9346b763d3e9923027c2",
+      "sha256_lf_normalized": "3467f5e7a58f4a408531e86ec764ab54d565d493e0f1b0282c386e83a0205918",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-blockers.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "d71aa30e1d3a78a9094afee4705a969986cc6a0413f78fc03306bb3a9ad34736",
+      "sha256_lf_normalized": "344c0ab0523e9d3aa061fc3d5c38c2480e8ece98ffe418220396612260e7228f",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-preparation-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "452330d482ab4d7b8008709841a5baa733cd3b1c8e3c7b112a2f791278ccd667",
+      "sha256_lf_normalized": "824604bde5a9404553f7920a9f31eaa01cd99ef282fbffc70aa7fc31791fb4c9",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-render.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "a963d0c65085548f14455fefa16ba184c594f2f28d4910dbc0dfa17c78eb635f",
+      "sha256_lf_normalized": "f531207a84c177abc344a7d8162fd4f628338b6f91abba4139bd62079985dec3",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "eaa22013a149b94a8b8d2e4318152abefd2abe3db2b9a360e0a2386bd574060a",
+      "sha256_lf_normalized": "0303faa39a1dc0228f34cdf0e06440b212ee41733be33de128b2048031858eb8",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-prelaunch-validation.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "6a18948562a59fb82a49eb6389951a24e4ddc16a92b8972bfea4199c46f23a4d",
+      "sha256_lf_normalized": "8adca9501dea8a7daef59b26d4842e65259d69309e4c9acc3bec60cd8c94f31c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-readonly-inventory.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "8c414fe83ab762105eee659ee3dc961dde0c3de29968e0994338fca708b2c746",
+      "sha256_lf_normalized": "8c7976f6e811fbf8dc774da4a46a5dd2eb272583485c2a546f099db2bfddca66",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-shared-compat.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "6eaedb58c0d6a928e4070e8287e2c9ed9294f6f799e6bf61edf96985e5f0519b",
+      "sha256_lf_normalized": "592347afefd61564416b22af5de4e3a90dfc3add275bcbed11e8ce39da4bb8a5",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-source-manifest.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "0f866e506760dc00f6771e2ac8861369f8bc90daa69cfb465d580802a980666a",
+      "sha256_lf_normalized": "cbfd4c0e8330145824e95d3d7c98f2e84660d51ab90004cca3fb84357115f5f0",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "bc1a81ef05167ecaeaa4dfa6d94e913f69bce3ae448ea75b5aafbafdbb44b7fa",
+      "sha256_lf_normalized": "598213a7fc09023371391ffebd79fc513e15bc7fba6186f80fbd26d658810f63",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-capacity-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "16425e7bb46a047c3746c2ab26f420d726646f6d12350e89f0e5c42b6478773a",
+      "sha256_lf_normalized": "4501f1b8955cc3e2c1244cf0cf5412e4ff59d396652ae2b3702159e788b94b81",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-cost.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "3b36405ea1815516ee5b87cb26817db56361d7b22509f60c40e7125f560f00c2",
+      "sha256_lf_normalized": "113915cf2d5c1dc29d125a79feb06c7adf64e44c7ece6bd9bc8095c978774adb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-unit-tests.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "586b8b9922bef23b5485efcd7939589ec60ce7e4454ddc0c51819a91a4002928",
+      "sha256_lf_normalized": "e73d61cac1181f903d85e24c0c09b27a236a56ca749d2e16df66ad1f07753920",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-spot-validate.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "e1e6ea96f66b59a3269025e0ed7dea1379253544dc83c9586505427b46d1716c",
+      "sha256_lf_normalized": "dc29a4a82aff7de6d4121b262c1e8e9d3747ff7ed3a4de889bd262d5f1221edf",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "17dd30679f20f2ec0055847a806f7b0108e834fb6f1fe6b79e524e453f2c6d1b",
+      "sha256_lf_normalized": "849e675fc64d0a32c882cd7f78658542c1a577c13a1d7bbe3518471e3276d768",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-capacity.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "00ff7892a1eb720bcf7aefadf12770e60b79022cdd916458133c42411b419844",
+      "sha256_lf_normalized": "13ae1c6a3a6b9ab812b0d2e90ab8bbf899d8b3b9a9f6eb45a291e190a91152a3",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-cost.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "604e46e336509dd0b80f26c6c83c4fcae5f29d229a19c78d0a78eaf4629658ed",
+      "sha256_lf_normalized": "e46b1d019dcf8b08518e4ce21da4cc9e03e6c8c1fe9f4588709a8ab09ab8518e",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-foundation.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "4592e82f98a3eb170a9ef95bc91350ad567b743133eedfb32040585a023cc902",
+      "sha256_lf_normalized": "dd95718ba90d9dc529c0640e53cf02a602ce53a9589f6fbf367d2b01eb1828d2",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-instance.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "29ff43fda980e281ab90fb88a0dd20db375b8af1802f8fc0cd7ad63fd87d3577",
+      "sha256_lf_normalized": "97d7d00bfa251363cfee1056ce18a7d3d6d05d9821e3de2d875f546f27892516",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-prerequisites.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "bf97ceedd00a79da464cd8db464e469a730c91fc535bcdadaf6b1e05769f4887",
+      "sha256_lf_normalized": "621f35a989aab281fd47c70819e0c6185acd80d6d8fef58a263bce5f0a99d178",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-render.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "af93994749efacbae446849c040d6c64d1e5116317fac867160eabd38f506988",
+      "sha256_lf_normalized": "03cb338c470e6b0af75f88f46c460895e8152730ecf11aac7e99d9c5f4d72f8c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-unit.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "929d30acdb28e912af49fa9acca688825b760f24878fac4c648e2cef8e1abb9c",
+      "sha256_lf_normalized": "bf2f4ed7a140c38fcf315deb7eab1934cd14762fca3780da7aa242b89118213d",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-three-node-validate.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "04ee85f6bfa530c79bf7a57063911d5a99819db8fe857582c2ba7f678cde8d35",
+      "sha256_lf_normalized": "d84301dd4cbd696731117784ccf9b153e720950cb24886aab98c1f4490c770b4",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-validate.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "933ab06a1b6e69161bbc44f02242ef793194f4537737f1ba2ed52c0ee473deb7",
+      "sha256_lf_normalized": "8c2da36b055dadd87820511dda88d1c148debd142526dc41c74945c7cf693099",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-active-capacity.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "0566c91cccbcb7197afa239d07a4ed5be658bfe85d8b231f132829e40047d39a",
+      "sha256_lf_normalized": "43f5bb8ddbced6cc70712279cea8f3aaf90fa15e70a07e6ace5e3c1b57fab260",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-code-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "6c5bead5b2055ece688e124bef69420c7227fc9308767955ec94c8187bd37c23",
+      "sha256_lf_normalized": "eab17f66e8a08bc9de1538e3f7ec1c4081a878eb362867229158a0bd815372b4",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-29-LBT-57-worker-standby-capacity.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "aebb459a555b95d081e482085742117f7e01747c5590cdf2ebe1521a8551fb55",
+      "sha256_lf_normalized": "4529f4f6a252c136a9c5e903d402fcb9778da1a4297a4f7a321ab8bf1d77045c",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-fence-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "893f1b009c895dd9aedbf3756cd08f29306fb0ac6c18b6ea78a5768f5f5d599f",
+      "sha256_lf_normalized": "9d2b075166384d71463fbdb2b59f4e53482201d0fb17c548448ce27ff25d946f",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-fence-results.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "2f3dfadf72cc312923f0ebc2b4e6c7460cee16f2a42a5fcb66c152d75c52368a",
+      "sha256_lf_normalized": "affffda71a119760415db0a87357d9762624613b4495f1d1d8a1e219198811dc",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-final-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "7f1f5e4409bac379c18e1e951eb84331fe68a10b5095bc6e28c4362923ff5fc5",
+      "sha256_lf_normalized": "a4ec6b8523841242cd2d39d85cb67c4c6898ef85f24a59e55ba1480289b5d597",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-final-manifest.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "014924ff415172b3405e66ef4c4ea7b4b8d0fe2a0823454d4d1cb1bafbce84e4",
+      "sha256_lf_normalized": "d06c4760103c9e16db75179923297a0bf9b423c4f8254b44dfa9d6a9b4e256aa",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-db-owner-review-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "b8010eabca4e585615790b7b32bb9493401dcd994e9618f0ed8e54b2c9e0a7aa",
+      "sha256_lf_normalized": "79cfb344a64a8e0283a6f50119eaf16c08f0800ab9863b51867eb15f50f610d3",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-delivery-infra-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "a92c1cf74062afc51f0157035aaea80d769286ff7f13923c4b851e874e6cd77b",
+      "sha256_lf_normalized": "9d98abd1eeb4dd700d9b9943f3a9e1ed4cd3cf791fee1f77f23ee6e4cb3e21fb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-delivery-infra-results.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "775c92651ee09305e73b82e1681b88f3d86004ebc45fb77e1b5a4517985b4989",
+      "sha256_lf_normalized": "ab52387c3026043babaacd79d59ea590459d2ab72e7d710cf9949c43f0bb8ba9",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-security-audit.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "3e684c210068d77ef5017198fc94be8147a6246233cc67d6e84880397cfa65be",
+      "sha256_lf_normalized": "0b567ea5d7564c10dbcebb2d5113a6f55d6bdf78acf45f1fd297b3a0878acf59",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-10-30-LBT-57-security-results.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "16fd2daa1dbc5fb36403e43cb4724de51a6a0a4fb16f846c33b6d0ca297ce35d",
+      "sha256_lf_normalized": "d8667fe2d42aa43ba38e5bdf32937b83cab289768937819b083fe1aed2552768",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-sa-render-publish-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "1642943e64fd932a4dc99878fcb49657fe0b31b1f0e24eb7ebd2c7aea05bca56",
+      "sha256_lf_normalized": "123a7abc80fc600cf5711b589aaf1492177bf4b1c30546fb2b58695f4d890f1b",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-sa-render-publish-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "6bc97fc5687b22309823465bd342c6605a5e9dba3cc2bbbe2bc2560e61ba2aa9",
+      "sha256_lf_normalized": "c8ebf1d711aaf09cbb69990f8ed75c5cc242c3972959c3c9e588d27838b4b47f",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-seoul-redeploy-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "de1fd1633977d79005358c88004411f27acb3689d3dad1d6ceabfbb2e4d020b6",
+      "sha256_lf_normalized": "e5e8bd619403ead192f9e13eccc07c64cbdcfc4f5a31181a95261540dbc9224e",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-seoul-redeploy-findings.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "e6b7bc6f7f28d461dad991849c590b1bb4f2d858c93ddd30bc6d3184c0b5de18",
+      "sha256_lf_normalized": "bc7173549295eaa77bc876cad4db0cce8228077d03f21d8ad9e88b96b5f2937a",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-seoul-redeploy-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "9de5ec6dbad89977323fe50455d9daf0d97b24ea42eae26b6d58b097d7172398",
+      "sha256_lf_normalized": "dd2673b753e0aa721ec56f05b953a93e9fe4d16f67440ce0bd3161b4ad9d0e4e",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-synthetic-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "6fa3acfc7feb74e65d3881b3596bbe98f53454544875ceabfd75a8dc31cdc0c9",
+      "sha256_lf_normalized": "6fa3acfc7feb74e65d3881b3596bbe98f53454544875ceabfd75a8dc31cdc0c9",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-synthetic-findings.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "255b0b1233b9b9a7edb8324d9a161576794189ba07266a97f7990f8287e53ed2",
+      "sha256_lf_normalized": "255b0b1233b9b9a7edb8324d9a161576794189ba07266a97f7990f8287e53ed2",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-03-LBT-57-synthetic-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "0a039531c00c542c101ce980d4c62ae98e6329b6548acc40b262383ca974353f",
+      "sha256_lf_normalized": "60f7beab4f1cbdaf6cce5799a779b5ef778fcad259013fb2dae0a9962744e5e1",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "4250ef15ff0f775d91961530e60e8225a0370a70f04fb1252879140de385bf92",
+      "sha256_lf_normalized": "4250ef15ff0f775d91961530e60e8225a0370a70f04fb1252879140de385bf92",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-findings.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "bdd34c2634d1761eb99986c895411c89da22f1366370d0a7725bf0e85aefeaaa",
+      "sha256_lf_normalized": "bdd34c2634d1761eb99986c895411c89da22f1366370d0a7725bf0e85aefeaaa",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "3ddf1fcf435d3e2b4a4f22771f87646114d724a7609d2461f8e41459b4e407c5",
+      "sha256_lf_normalized": "34b791796f8e2bb7a2617c3f45bc83799ff9598e850edfcc752be9cd9591e9b5",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-storage-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "af1f7027861d7c4220df7a0d5ad18e4e81ec195f29d3f3ca580bb462b54dddc3",
+      "sha256_lf_normalized": "af1f7027861d7c4220df7a0d5ad18e4e81ec195f29d3f3ca580bb462b54dddc3",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-storage-findings.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "cf0046426843e3ea3422199832bdd4009ef93e135b77e5ef03594ab6b9e5cb68",
+      "sha256_lf_normalized": "cf0046426843e3ea3422199832bdd4009ef93e135b77e5ef03594ab6b9e5cb68",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ledger-storage-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "04cf04b00418c03193a6bd633dc48562751bca8a8c763be8c71a0f37a38185c1",
+      "sha256_lf_normalized": "9133f69cc672723415b85688557f713a4bc19eba637c66e3042aaafb52afd21e",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-audit.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "review": "current audit/report directly reviewed; excluded only from self-referential hashing"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-findings.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "244969f5f6249cd878a290184f8613ade09df27b18a41e069e8cafde34945d7d",
+      "sha256_lf_normalized": "244969f5f6249cd878a290184f8613ade09df27b18a41e069e8cafde34945d7d",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-results.json",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "review": "current audit/report directly reviewed; excluded only from self-referential hashing"
+    },
+    {
+      "path": "runbooks/evidence/dr/LBT-60/README.md",
+      "purpose": "Historical/synthetic execution evidence or audit traceability; never live AWS approval",
+      "sha256_bytes": "532b36f8e651626bfe5b1c3c5d63e2240462438241d3f7282498698dda52f9b1",
+      "sha256_lf_normalized": "532b36f8e651626bfe5b1c3c5d63e2240462438241d3f7282498698dda52f9b1",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/README.md",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "3444120ccef36d5e70c336a687abd9e001be2ae45aacde5ce4811c3d8ccf7a98",
+      "sha256_lf_normalized": "061cc54dd1f1aa7413728e3a27718319fd3b9e7aa7e5fa35b69400b9d2d4b9b3",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/active-backend-profile.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "99b2442ec00779d29e2e1e0b5cc7ce1268c176af7dbd752642c5049e62a28dbc",
+      "sha256_lf_normalized": "5eadbdc91d0dd9cc44e4dc49b76e61fb3b8ba818d1c5055f6160fd99a9f10f7d",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/manifest.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "b1c59e82a5f844d38a63df516aefbe714c0a5ba3b0c621c494302e02373a4b4f",
+      "sha256_lf_normalized": "e1752bf7d1d7c75288f6a56affac7f988373cfc1ac4fa0a9bb314ba5211be4da",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/measure.py",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "2806310673586235f0ee848e05c5bdaf83ba777a9ee89378cfa6f03ed47349e5",
+      "sha256_lf_normalized": "e2ec703be5b6514531a6205ba8233f17315fbd94306148c79dcb8a1ddbeb3a06",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/osaka_resource_local_test.go",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "cf86f3682ab9de754a6dac3669e41c7dca3106708fc396bc990c4a0ab1c48b28",
+      "sha256_lf_normalized": "0ba6a13b256428aa2498e263a267f1a5c245d223588c45af95f00957e59327b9",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.json",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "1a86659512a4f2e9ef43f2a421049de337e7f5babf8ab9765897a6f6e0b22863",
+      "sha256_lf_normalized": "bf95333294d65c63e8d87f122b406e4cef84ce67e17a4df3a9a6df24de744963",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/evidence/worker-local-20261029/worker-code-login32.log",
+      "purpose": "Historical evidence/audit provenance; execution and current-source claims separated",
+      "sha256_bytes": "40bd8a1fa4b00b40f734c1b92f27fd857b6715f42ffd0a852f814ebc82324eb6",
+      "sha256_lf_normalized": "bc5d8515275b5eb5ff600a95420723c5217f2f10f2bb5fd6bb8675fb77721bed",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-checks.sql",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "453fb611e8a222d0b64fc85d63bed889abf554bb0a23f366418b1ca003ab76a0",
+      "sha256_lf_normalized": "d455ece5db82f287612b65990448d7737ba72d2f23455971dc22c65f7e7b7a6a",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-operations-inputs.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "93866641aba5ed14e88a51e3b0cd4ce55917e7aa464076092a811c2056fb4d71",
+      "sha256_lf_normalized": "af71a755c7f0cc91f8f363d17761677ea10c9c85a2baa1f03bd012f67b8f6d7e",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-sessions.sql",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "3e740ea4c96efb197e6e0872d3d9014c8c7a56767c47fa722c240314bfb5cf09",
+      "sha256_lf_normalized": "7552816b3670b8dfc6cf46a2e3f3a879fcbfdaea3f23a77f0e448ee0a0f36fa0",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-db-transition.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "b4264bbb7c34600f34d366838894c10d86ce6f0df6ad87472e6a2767cf8ec810",
+      "sha256_lf_normalized": "afc00f17b63541d19e3c7ae8167f34c08d414659dfe6dfb406ab0f091db88dc4",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-delivery-infra-readiness.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "2b6bbaedf4b7ab0cdef48c055e7fb676803a1b8627bd7dbdd149e686d5c95a24",
+      "sha256_lf_normalized": "45c3e02d3db064089cb6ae74d92c982d70268ca60c291a7b4a123206bb376bab",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-dr-ledger.md",
+      "purpose": "External ACK/UNKNOWN ledger, recovery comparison and restricted evidence handoff",
+      "sha256_bytes": "9aec62926028fe4a156a593afb533ad1b107064624aea8423c1a4d1b882be77d",
+      "sha256_lf_normalized": "9aec62926028fe4a156a593afb533ad1b107064624aea8423c1a4d1b882be77d",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-pre-g5.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "e67cf5e28703aea6a79498022aa33495b297e634bdba3e51418f449bd5ecf910",
+      "sha256_lf_normalized": "9c3a206a7d552dc113678eef186a361bc468d9a1a7a8ba629ca63e922f640794",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-spot-capacity.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "53148de1eb80f2ebd34370ab312b9a72afcac3aed966785963e260e9cfe22d27",
+      "sha256_lf_normalized": "4375052329091b5085c4b9e1dd80a0e1a45bfe1716280b908eb0a457481fe70d",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-synthetic-data.md",
+      "purpose": "Canonical synthetic fixture generation/readback/cleanup; not deleted original-data RPO",
+      "sha256_bytes": "10a2b0577a2310f662f48704828cffbc22adbeb46a81d316ba0e3959c7e42c35",
+      "sha256_lf_normalized": "10a2b0577a2310f662f48704828cffbc22adbeb46a81d316ba0e3959c7e42c35",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "runbooks/operations/aws-osaka-user-decisions.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "9b6f9d2d6df996abb40d3d3614fa5f1e3b7a538963b8182cbfcacd9743fd9baa",
+      "sha256_lf_normalized": "94b4d5ca4452f224a981de2872c16cab432ccb4d74614b0406c94dcdd53c6203",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "runbooks/operations/aws-seoul-db-jobs.md",
+      "purpose": "Existing EKS migration/seed execution boundary, credential handling and real-host TLS",
+      "sha256_bytes": "8c1a0d03cbe716e2eb196e8b358b0fa9bd4f03f16028794d71dc9f055d6a8a5d",
+      "sha256_lf_normalized": "8c1a0d03cbe716e2eb196e8b358b0fa9bd4f03f16028794d71dc9f055d6a8a5d",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/operations/aws-seoul-db-management.md",
+      "purpose": "Dedicated private EC2/SSM IAM/network/lifecycle contract or management regression/runbook",
+      "sha256_bytes": "ffc9bf9df3bce13212cc7a5b49dc42e5205aa0e5b4bcd161bfe0746c059ee6fa",
+      "sha256_lf_normalized": "ffc9bf9df3bce13212cc7a5b49dc42e5205aa0e5b4bcd161bfe0746c059ee6fa",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/operations/aws-seoul-dr-redeploy.md",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "c79a0b5012a87f7430ee13184d550f8be09fe747b1f43649507347b4db320663",
+      "sha256_lf_normalized": "c79a0b5012a87f7430ee13184d550f8be09fe747b1f43649507347b4db320663",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "runbooks/security/aws-osaka-security-handoff.md",
+      "purpose": "Operational ownership, stop/approval/cleanup and known unverified boundaries",
+      "sha256_bytes": "4ad826022ed903988db538d9e635ecf543854d84f099b882206c3b7cace9fb93",
+      "sha256_lf_normalized": "ab12a8f19625d2bf9b24a8e08047dc4245916ff0bfbb1c4d0c4354c4b1ee83ec",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/check_db_fence_plan.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "a769c7da1d523fc7c49eefdfdbdd78d4bb69ed2bbc20c65147e0f4c24423b011",
+      "sha256_lf_normalized": "7ea65c716f355dc488a1c9dc03b419957995eb6f524c699c889c7150deb15bfd",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/check_seoul_source_plan.py",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "7b4b6cc7910c0cad1da2d11bdb6eb7e9bdefc8bb5ae5a890987e27ce3c2dfe6d",
+      "sha256_lf_normalized": "7b4b6cc7910c0cad1da2d11bdb6eb7e9bdefc8bb5ae5a890987e27ce3c2dfe6d",
+      "review": "current implementation/consumer or evidence directly reviewed; latest SSM decision"
+    },
+    {
+      "path": "scripts/generate_osaka_synthetic.py",
+      "purpose": "Canonical synthetic fixture generation/readback/cleanup; not deleted original-data RPO",
+      "sha256_bytes": "5a6d971f8c927f4d7e493b2da1278bdebc9d17b4a9022ad8d117d3e1eb776278",
+      "sha256_lf_normalized": "5a6d971f8c927f4d7e493b2da1278bdebc9d17b4a9022ad8d117d3e1eb776278",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/osaka_capacity.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "5d1605743f5663815c9877aad30d6e896a33a3b0d3260396295e182287768bfb",
+      "sha256_lf_normalized": "6b36d13bb9f8d3aa614cf6ec4c5200ad9a6179e725b9ea8ad9b577b3297d96f1",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/osaka_cost.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "ef90407eec02662d765186bd11fccaf81edd038a1cf06fb640455ac96078eea1",
+      "sha256_lf_normalized": "b8232a857ca0460c5a88cc837be93d9264c0c1a0c2e1f2e9a68b30a759d6bb77",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/osaka_dr_ledger.py",
+      "purpose": "External ACK/UNKNOWN ledger, recovery comparison and restricted evidence handoff",
+      "sha256_bytes": "ba7517fb6013aeec8c309ad229db91966834bbc378fc2c34bd11d2fb3387dcf6",
+      "sha256_lf_normalized": "ba7517fb6013aeec8c309ad229db91966834bbc378fc2c34bd11d2fb3387dcf6",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/osaka_prepare.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "76b6e6c78d659c0796c3eb777e8ed361c3d09377edc97f29949ed193327f8b0c",
+      "sha256_lf_normalized": "e1ecb186183e57a21d8de08f5e13a1eaf379215e17359990a0e239c08207e627",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/prepare-seoul-dr.ps1",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "465104abd9c2322ac725b4350a899db851c752f472ff01e96114a58c0ea6541a",
+      "sha256_lf_normalized": "465104abd9c2322ac725b4350a899db851c752f472ff01e96114a58c0ea6541a",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/prepare_eks_db_connection.py",
+      "purpose": "Existing EKS migration/seed execution boundary, credential handling and real-host TLS",
+      "sha256_bytes": "3778b24e043f86035225137c8475b46ac2e81a332f5e0cf953d0088f58164327",
+      "sha256_lf_normalized": "3778b24e043f86035225137c8475b46ac2e81a332f5e0cf953d0088f58164327",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/prepare_seoul_db_jobs.py",
+      "purpose": "Existing EKS migration/seed execution boundary, credential handling and real-host TLS",
+      "sha256_bytes": "d668ad9c7982b7726d8527c61a79b8e0d90040618e0967404e281ac79fc37443",
+      "sha256_lf_normalized": "d668ad9c7982b7726d8527c61a79b8e0d90040618e0967404e281ac79fc37443",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/requirements-capacity.txt",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "4f82a837bb912de2857579088af6be6317206cede3374a5004838492ed6a7135",
+      "sha256_lf_normalized": "c16d522f6854b2f51ea3acbefd7d6b808eaecbd6757f37bc5adfa7d89f732682",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/check_osaka_ledger_local.py",
+      "purpose": "Repository integration/consumer boundary and associated audit evidence",
+      "sha256_bytes": "5a6333b0de674b285d2bf406bfcdd22a9f49ea1caaca802964e3751b4505ea68",
+      "sha256_lf_normalized": "5a6333b0de674b285d2bf406bfcdd22a9f49ea1caaca802964e3751b4505ea68",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/tests/check_osaka_synthetic_local.py",
+      "purpose": "Canonical synthetic fixture generation/readback/cleanup; not deleted original-data RPO",
+      "sha256_bytes": "0ca9be80c70c2f68466a2d71ebd7e63a1d1197ba8da8fd7b13b07d814cc0aaab",
+      "sha256_lf_normalized": "0ca9be80c70c2f68466a2d71ebd7e63a1d1197ba8da8fd7b13b07d814cc0aaab",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/tests/test_db_fence_plan.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "6ddd4b42508bf245b8ca9103ffac5dbcfd22036c3b82e9b2b558b35c07d1a859",
+      "sha256_lf_normalized": "7605da49fe3867f18c42549c45aa4da9b6241971cc589875761f417a563dd873",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/test_generate_osaka_synthetic.py",
+      "purpose": "Canonical synthetic fixture generation/readback/cleanup; not deleted original-data RPO",
+      "sha256_bytes": "3f893c4488ef578bc25dfca9c4e1c545c9a3913b261f10957b49f42d43b8b830",
+      "sha256_lf_normalized": "3f893c4488ef578bc25dfca9c4e1c545c9a3913b261f10957b49f42d43b8b830",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/tests/test_osaka_backend_contract.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "b17451855fa11bb1ae32de2db5ded8aa0d8e6b3713560020cfd271356773cdaa",
+      "sha256_lf_normalized": "f436a184622ae198b253fb825f76b4d9104e4a5c3a1124231705dbca41a8d7da",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/test_osaka_capacity.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "072cfa435bc845ed4e2303df1d732f3b1ceb0ac55f34b43d0dc9d134934c7e6f",
+      "sha256_lf_normalized": "346149f99af59530035fa01d16f350775cc0244465abf246eca4b0b2882c98fb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/test_osaka_cost.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "4403553870885ee1db981df90b4be7899eb90a4bcf08dc5eb14d38487b868110",
+      "sha256_lf_normalized": "116a027748b23ff49983fc098271dce92be14bb5780c0fd843e2448d6053982b",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/test_osaka_dr_ledger.py",
+      "purpose": "External ACK/UNKNOWN ledger, recovery comparison and restricted evidence handoff",
+      "sha256_bytes": "329223717c6e3cc4c78643649cb23f5a14e0011feb71c7933a83ffc5dd1adb99",
+      "sha256_lf_normalized": "329223717c6e3cc4c78643649cb23f5a14e0011feb71c7933a83ffc5dd1adb99",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/tests/test_osaka_prepare.py",
+      "purpose": "Offline preparation/capacity/cost/fencing validators and negative regressions",
+      "sha256_bytes": "325bdb57b99da0385a5f05ee3b2a3d31122ce8389a3d597e4e9e930fbf13fefe",
+      "sha256_lf_normalized": "bf83bf74901b79dcc748b4cbea3491669a9593ff0bc4dcb33bf77ac94bf04da4",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "scripts/tests/test_prepare_seoul_db_jobs.py",
+      "purpose": "Existing EKS migration/seed execution boundary, credential handling and real-host TLS",
+      "sha256_bytes": "1990401353690bde6fcbdf072df43af37ee33b233f5e99480f90a5e2984aed6c",
+      "sha256_lf_normalized": "1990401353690bde6fcbdf072df43af37ee33b233f5e99480f90a5e2984aed6c",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "scripts/tests/test_prepare_seoul_dr.ps1",
+      "purpose": "Existing Seoul source deployment safety, RDS protection and offline/stub preparation",
+      "sha256_bytes": "1b9ec02831017b949ba0c232b08abdef4d4c254576a89004ac72a252355c9e05",
+      "sha256_lf_normalized": "567c5a5d1c7386cd480f409cdf69963aa98c045029c9a24d5939e1a7812bc2d8",
+      "review": "unchanged from current-turn snapshot; prior Seoul/synthetic/ledger/Job review inherited; current regression as applicable"
+    },
+    {
+      "path": "tests/eks-compatibility/.terraform.lock.hcl",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "759f2fae4b66effb00b003e4f1b082e62b2277adb39f999b63593c130eafaa5a",
+      "sha256_lf_normalized": "53305d9f69fc0facf169fd2fd6fa63d8f229b4898c532ca1adfebaeab9976119",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "tests/eks-compatibility/defaults.tftest.hcl",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "c79a40029a1d6c21deed471a4f39891b90d48e57e7001e51eca614229467dd71",
+      "sha256_lf_normalized": "6d7dd28c17db560671b7b963995e96826f80574dd5814eb565f41865924ec516",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    },
+    {
+      "path": "tests/eks-compatibility/main.tf",
+      "purpose": "Shared Seoul/Osaka module compatibility, moved addresses and opt-in configuration",
+      "sha256_bytes": "f1d7d4f61a94464d2ac83800057b007b5d3a5710c6698a9974bb217c4e9addc2",
+      "sha256_lf_normalized": "f0881fe48ea8c1f087ea80e00d8ee99ae0ddb0793518218449b637c4ed462aeb",
+      "review": "published audit hash verified; inherited review and historical execution limits"
+    }
+  ],
+  "manifest_hash_exclusions": [
+    "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-audit.md",
+    "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-results.json"
+  ],
+  "published_audit_inheritance": {
+    "source": "2026-11-03-LBT-57-sa-render-publish-results.json",
+    "hash_matched": 144,
+    "changed_direct_review": [
+      "aws/terraform/environments/seoul/03-data/dr-prerequisites.tf",
+      "aws/terraform/environments/seoul/03-data/main.tf",
+      "aws/terraform/environments/seoul/03-data/tests/db-fence.tftest.hcl",
+      "aws/terraform/modules/rds/main.tf",
+      "aws/terraform/modules/rds/variables.tf",
+      "runbooks/README.md"
+    ]
+  },
+  "current_turn_delta": [
+    "aws/terraform/environments/seoul/03-data/db-management.tf",
+    "aws/terraform/environments/seoul/03-data/dr-source.example.json",
+    "aws/terraform/environments/seoul/03-data/outputs.tf",
+    "aws/terraform/environments/seoul/03-data/tests/db-management.tftest.hcl",
+    "runbooks/README.md",
+    "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-audit.md",
+    "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-findings.md",
+    "runbooks/evidence/2026-11-04-LBT-57-ssm-admin-results.json",
+    "runbooks/operations/aws-osaka-dr-ledger.md",
+    "runbooks/operations/aws-seoul-db-jobs.md",
+    "runbooks/operations/aws-seoul-db-management.md",
+    "runbooks/operations/aws-seoul-dr-redeploy.md",
+    "scripts/check_seoul_source_plan.py"
+  ],
+  "removed_untracked_superseded_runbook": "runbooks/operations/aws-seoul-db-admin-without-relay.md",
+  "tests": {
+    "terraform_mock_and_compiled": {
+      "status": "PASS",
+      "kind": "MOCK_PLAN_ONLY",
+      "summary": {
+        "status": "pass",
+        "passed": 26,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "compiled_rds_contracts": [
+        "existing_defaults_preserved",
+        "reviewed_synthetic_candidate",
+        "cleanup_keeps_backups_and_final_snapshot",
+        "normal_root_attachment",
+        "quarantine_root_attachment"
+      ],
+      "compiled_management_contracts": [
+        "disabled_creates_no_management_compute_or_iam",
+        "private_ssm_host_without_public_or_ssh_access",
+        "reviewed_management_source_candidate",
+        "forwarding_is_fixed_to_source_rds_with_no_shell_or_host_parameter",
+        "quarantine_keeps_only_management_access_and_tracks_db_egress"
+      ],
+      "diagnostics": [
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource precondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Resource postcondition failed"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid value for variable"
+        }
+      ]
+    },
+    "python_unittest": {
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "FAKE_FILES_AND_LOCAL_GIT_BASH_NOT_AWS"
+    },
+    "powershell": {
+      "status": "PASS",
+      "kind": "CLI_STUB_ONLY",
+      "passed": 16,
+      "cases": [
+        "validate uses only backend-disabled init/validate/mock tests",
+        "nondefault env workspace rejected before any CLI",
+        "argument injection rejected even in validate",
+        "alternate Terraform data dir rejected",
+        "local nondefault workspace rejected before any CLI",
+        "cluster requires admin CIDRs",
+        "cluster rejects public wildcard",
+        "cluster rejects malformed address",
+        "plans outside ignored tree rejected",
+        "wrong AWS account stops before Terraform",
+        "absent remote state stops before backend init",
+        "init failure cannot proceed to plan",
+        "network accepts detailed plan exit2 without apply",
+        "plan failure is propagated",
+        "data forwards reviewed candidate and never applies",
+        "cluster forwards explicit restricted CIDRs"
+      ]
+    },
+    "terraform_validate": {
+      "01-network": "PASS",
+      "02-cluster": "PASS",
+      "03-data": "PASS"
+    },
+    "fmt_check_03": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "test_environment": {
+    "os": "Windows",
+    "terraform": "1.15.8",
+    "aws_provider": "5.100.0",
+    "python": "3.12.14",
+    "vpc_module": "5.21.0",
+    "eks_module": "20.37.2",
+    "kms_module": "2.1.0",
+    "rds_module": "6.13.1"
+  },
+  "reviewer": {
+    "agent": "/root/pr38_fencing_readiness_review",
+    "finding": "SSM-01 P1 missing LocalPortForwarding type",
+    "status": "RESOLVED_CODE_AND_OFFLINE_REGRESSION",
+    "independent_retest": "26mock+RDS5+management5+03validate PASS",
+    "tested_sha256_bytes": {
+      "aws/terraform/environments/seoul/03-data/db-management.tf": "1cd1b5eed63f71483accc84643e12a4f2ae2b39965c6b36da26e7c11b882d53e",
+      "aws/terraform/environments/seoul/03-data/tests/db-management.tftest.hcl": "7f45d5d7fb081cf764a911b3d082524c3f1a428e2011db5368b29bb0a8a8daac",
+      "scripts/check_seoul_source_plan.py": "7b4b6cc7910c0cad1da2d11bdb6eb7e9bdefc8bb5ae5a890987e27ce3c2dfe6d",
+      "runbooks/operations/aws-seoul-db-management.md": "ffc9bf9df3bce13212cc7a5b49dc42e5205aa0e5b4bcd161bfe0746c059ee6fa"
+    },
+    "limitations": "Prior147 manifest146 unchanged+README direct; not freshly all152; latest Jira/Confluence supplied by parent; no AWS/DB"
+  },
+  "findings": {
+    "ADM-01": "RESOLVED_OFFLINE",
+    "ADM-02": "RESOLVED_OFFLINE",
+    "ADM-03": "RESOLVED_OFFLINE",
+    "ADM-04": "RESOLVED_OFFLINE",
+    "ADM-05": "RESOLVED_OFFLINE",
+    "SSM-01": "RESOLVED_OFFLINE_NOT_LIVE"
+  },
+  "initial_non_successes": [
+    "filter slash mismatch executed0 tests; not accepted",
+    "initial mock15pass2fail8skip: computedkey/crossmoduletest setup; corrected25 then26PASS",
+    "mock26 priorSSM01 missed plugin transport contract; fixed and rerun26",
+    "stubwrapper exit2 from successful fixtureplan exit2; JSONstatus16PASS then explicit wrapper exit0",
+    "inventoryhelper cp949 read error; UTF8 retry",
+    "checker session ARN assertion typo fixed beforefirstexecution"
+  ],
+  "not_performed": [
+    "AWS paid resource creation/apply/destroy",
+    "real state-backed locked AWS plan",
+    "actual AMI discovery/pinning",
+    "operator policy attachment/effective permission deny tests",
+    "SSM document API acceptance/Agent Online/actual local15432 listener",
+    "actual DB TLS/SQL/ENI ownership/fencing",
+    "Osaka private management path",
+    "Promote/Failback/re-protection",
+    "remote push/PR/merge/external messages"
+  ],
+  "not_completed": [
+    "full LBT-57",
+    "G5/G6 GO",
+    "original deleted-data RPO"
+  ],
+  "conclusion": "LOCAL_IAC_OFFLINE_VERIFIED; live gates and team/cost approval outstanding; not deployment authorization",
+  "logs_private": [
+    {
+      "path": ".local/ssm-admin-audit/powershell-final.log",
+      "sha256_bytes": "53d8fd957cb3df618e6397d0fd200c58cd33586b988d401c50169a5e9e1a8d33"
+    },
+    {
+      "path": ".local/ssm-admin-audit/python-final.log",
+      "sha256_bytes": "adc28c8cd678ce69a61e4ce267c8559ca0550a6302fb4d7b4dc86dd79e2fe4d5"
+    },
+    {
+      "path": ".local/ssm-admin-audit/terraform-all-initial.log",
+      "sha256_bytes": "589aaaf6915bb61ab2e49b5c30d2889d3686cd671f4267e66b469ca1e08dd636"
+    },
+    {
+      "path": ".local/ssm-admin-audit/terraform-all-second.log",
+      "sha256_bytes": "5e0c29f52b237d29162cb17e0ad15e0ca7907eef683bdb9a52739db515fe540f"
+    },
+    {
+      "path": ".local/ssm-admin-audit/terraform-all-third.log",
+      "sha256_bytes": "8ec98b269aa1e9972dc617df7052fbcd9303cab34cda3a5e8705cc4380015767"
+    },
+    {
+      "path": ".local/ssm-admin-audit/terraform-management.log",
+      "sha256_bytes": "2b248ebc8d290d5a31c125ac5f4608053e12594a5eb2dc769501d13f2b778f8a"
+    }
+  ],
+  "helper": {
+    "path": ".local/ssm-admin-audit/finalize.py",
+    "sha256_bytes": "f867667cd039c645a7b5ac40f974336ae2d64d57e17ad162942b0b68d75fe933"
+  }
+}

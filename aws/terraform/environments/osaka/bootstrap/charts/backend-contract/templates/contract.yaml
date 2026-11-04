@@ -1,0 +1,15 @@
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: labbit-db-secret-provider
+  namespace: {{ .Release.Namespace | quote }}
+spec:
+  provider: aws
+  parameters:
+    region: ap-northeast-3
+    usePodIdentity: "true"
+    objects: |
+      - objectName: {{ required "secretArn required" .Values.secretArn | quote }}
+        objectType: secretsmanager
+        objectAlias: db-dsn
+        objectVersionLabel: AWSCURRENT

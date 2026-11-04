@@ -1,0 +1,90 @@
+{
+  "coredns": {
+    "version": "v1.14.7-eksbuild.22",
+    "configuration": {
+      "replicaCount": 2,
+      "nodeSelector": {
+        "labbit.io/node-role": "platform"
+      },
+      "affinity": {},
+      "topologySpreadConstraints": [],
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "70Mi"
+        },
+        "limits": {
+          "memory": "170Mi"
+        }
+      }
+    }
+  },
+  "kube-proxy": {
+    "version": "v1.36.0-eksbuild.58",
+    "configuration": {
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "64Mi"
+        },
+        "limits": {
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "vpc-cni": {
+    "version": "v1.23.2-eksbuild.8",
+    "configuration": {
+      "enableNetworkPolicy": "true",
+      "env": {
+        "NETWORK_POLICY_ENFORCING_MODE": "standard"
+      },
+      "resources": {
+        "requests": {
+          "cpu": "25m",
+          "memory": "128Mi"
+        },
+        "limits": {
+          "memory": "256Mi"
+        }
+      },
+      "nodeAgent": {
+        "resources": {
+          "requests": {
+            "cpu": "25m",
+            "memory": "64Mi"
+          },
+          "limits": {
+            "memory": "128Mi"
+          }
+        }
+      },
+      "init": {
+        "resources": {
+          "requests": {
+            "cpu": "25m",
+            "memory": "64Mi"
+          },
+          "limits": {
+            "memory": "128Mi"
+          }
+        }
+      }
+    }
+  },
+  "eks-pod-identity-agent": {
+    "version": "v1.4.1-eksbuild.3",
+    "configuration": {
+      "resources": {
+        "requests": {
+          "cpu": "25m",
+          "memory": "32Mi"
+        },
+        "limits": {
+          "memory": "64Mi"
+        }
+      }
+    }
+  }
+}

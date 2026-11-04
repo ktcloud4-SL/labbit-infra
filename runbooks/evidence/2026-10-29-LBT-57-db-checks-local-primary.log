@@ -1,0 +1,18 @@
+          observed_at          | database_name | connection_role | server_address | server_port | in_recovery | default_read_only | session_read_only 
+-------------------------------+---------------+-----------------+----------------+-------------+-------------+-------------------+-------------------
+ 2026-10-29 17:49:09.592646+09 | postgres      | postgres        | 127.0.0.1      |       55457 | f           | off               | off
+(1 row)
+
+          observed_at          | primary_flush_lsn | last_receive_lsn | last_replay_lsn 
+-------------------------------+-------------------+------------------+-----------------
+ 2026-10-29 17:49:09.593232+09 | 0/3285DA8         |                  | 
+(1 row)
+
+ datname | usename | client_addr | state | client_sessions | sessions_in_transaction 
+---------+---------+-------------+-------+-----------------+-------------------------
+(0 rows)
+
+ database | owner | prepared_transactions 
+----------+-------+-----------------------
+(0 rows)
+

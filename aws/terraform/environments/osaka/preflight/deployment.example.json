@@ -1,0 +1,89 @@
+{
+  "status": "PROPOSAL_NOT_APPROVED",
+  "capacity_decision": {
+    "status": "USER_SELECTED_NOT_DEPLOYMENT_APPROVAL",
+    "platform": "1 x t3.medium ON_DEMAND",
+    "service": "1 x t3.medium SPOT",
+    "dedicated_observability_nodes": 0,
+    "dedicated_gitops_nodes": 1,
+    "observability_stack": "not deployed in Osaka",
+    "spot_interruption": "Service may be unavailable until replacement Spot capacity is obtained; no automatic On-Demand fallback",
+    "gitops": "1 x t3.medium ON_DEMAND",
+    "node_max_pods": 17,
+    "compute_az": "ap-northeast-3a",
+    "ebs_csi": "disabled: no PVC"
+  },
+  "profile": "labbit-admin3",
+  "account_id": "299311846289",
+  "region": "ap-northeast-3",
+  "trusted_principals": [
+    "arn:aws:iam::299311846289:user/admin3"
+  ],
+  "hostname": "labbit.jinnythecloud.cloud",
+  "waf_mode": "count",
+  "backend": {
+    "bucket": "labbit-tfstate-ktcloud4-sl",
+    "region": "ap-northeast-2"
+  },
+  "foundation": {
+    "name": "labbit-osaka",
+    "network": {
+      "cidr": "10.20.0.0/16",
+      "azs": [
+        "ap-northeast-3a",
+        "ap-northeast-3c"
+      ],
+      "public": [
+        "10.20.0.0/24",
+        "10.20.1.0/24"
+      ],
+      "private": [
+        "10.20.16.0/20",
+        "10.20.32.0/20"
+      ],
+      "database": [
+        "10.20.200.0/24",
+        "10.20.201.0/24"
+      ]
+    },
+    "single_nat_gateway": true,
+    "cluster_version": "1.36",
+    "whitelist_ips": [],
+    "node_group_configs": {
+      "platform": {
+        "min_size": 1,
+        "desired_size": 1,
+        "max_size": 2
+      },
+      "service": {
+        "min_size": 1,
+        "desired_size": 1,
+        "max_size": 2
+      },
+      "observability": {
+        "min_size": 0,
+        "desired_size": 0,
+        "max_size": 1
+      },
+      "gitops": {
+        "min_size": 1,
+        "desired_size": 1,
+        "max_size": 2
+      }
+    },
+    "source_db_identifier": "labbit-seoul-rds",
+    "replica_instance_class": "db.t3.micro",
+    "replica_multi_az": false,
+    "backup_retention_days": 7,
+    "final_snapshot_identifier": "labbit-osaka-decommission-replace-with-approved-id",
+    "backend_namespace": "labbit",
+    "backend_service_account": "backend"
+  },
+  "external_network_cidrs": [],
+  "approvals": {
+    "source_backup_change": false,
+    "capacity_and_budget": false,
+    "network_and_access": false,
+    "identity_and_dns": false
+  }
+}

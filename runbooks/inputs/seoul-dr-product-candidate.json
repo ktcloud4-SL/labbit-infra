@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE",
+  "execution_authorized": false,
+  "app_revision": "4d74a4a83307a9b55d7c1d644ee440da06b696b9",
+  "backend_digest": "ghcr.io/ktcloud4-sl/backend@sha256:4af8640bd65076de65348bba7f53ec92fcd189575f29ee51a80a08b262869c65",
+  "backend_tag_observed": "sha-4d74a4a",
+  "digest_kind": "OCI_IMAGE_INDEX_FROM_SUCCESSFUL_BUILD_PUSH_LOG",
+  "migration_command": [
+    "/app/labbit-migrate",
+    "up"
+  ],
+  "migrations": [
+    {
+      "version": 1,
+      "name": "000001_identity_and_class.sql",
+      "checksum": "0b8cb401fbdb207ac37b307c04609003486445e801c45ef409e233dcecfc8bee"
+    },
+    {
+      "version": 2,
+      "name": "000002_connector_and_provider.sql",
+      "checksum": "5a935031b9fc628dee93ff85ec218d149b687089fa824219633e8406a3a92caa"
+    },
+    {
+      "version": 3,
+      "name": "000003_lab_spec.sql",
+      "checksum": "3e896e71e2f6832771bf740e82b5caeeabdf52b3131f42cdb724dd4430bf45a0"
+    },
+    {
+      "version": 4,
+      "name": "000004_execution_operation_resource.sql",
+      "checksum": "c4aad8cfe251b197339bc1f11ed2c45530d58f8aa8dc6343d0e1b14f5c951b60"
+    },
+    {
+      "version": 5,
+      "name": "000005_realtime_sessions.sql",
+      "checksum": "04ce7a1ad056d9eacc44c173e80c21740427cf9d1b4adab5d0f22b805f74f6c9"
+    },
+    {
+      "version": 6,
+      "name": "000006_operation_trace_context.sql",
+      "checksum": "dee411aa1ef2a546965102bde2f052ad19c350935ea95c8c97fc628ccc88640f"
+    },
+    {
+      "version": 7,
+      "name": "000007_operation_updated_at.sql",
+      "checksum": "0e65408c679e85d3550593eedbf1f9558ed51dabf87519e2018f8840b638cf88"
+    },
+    {
+      "version": 8,
+      "name": "000008_operation_dispatch_deferral.sql",
+      "checksum": "7ce2fcc05b6a678f61e835466b955f69b506c7df509490ab45b0d1de60a28512"
+    },
+    {
+      "version": 9,
+      "name": "000009_mutation_previous_status.sql",
+      "checksum": "56471aa1d273c1b5c84b720cf914f11728e4be9a3d721ac3f298de4a39501d2e"
+    },
+    {
+      "version": 10,
+      "name": "000010_connector_enrollment_tokens.sql",
+      "checksum": "8be5cd16dc8c7df022b537c430177056b6c1af5de876f4b83fb77c514a8244d6"
+    }
+  ],
+  "evidence": {
+    "app_commit": "https://github.com/ktcloud4-SL/labbit-app/commit/4d74a4a83307a9b55d7c1d644ee440da06b696b9",
+    "backend_build": "https://github.com/ktcloud4-SL/labbit-app/actions/runs/41768655703",
+    "backend_build_job": "https://github.com/ktcloud4-SL/labbit-app/actions/runs/41768655703/job/126372921760",
+    "migration_source": "https://github.com/ktcloud4-SL/labbit-app/tree/4d74a4a83307a9b55d7c1d644ee440da06b696b9/db/migrations",
+    "gitops_seoul_migration_observed": "https://github.com/ktcloud4-SL/labbit-gitops/blob/5b2885b4c576e23ef10a5a159e9b64ac933bb1b7/environments/aws-seoul/apps/migration-job.yaml"
+  },
+  "verification_limits": [
+    "Input equality is not registry attestation or PM G5 approval.",
+    "Registry pull, image filesystem/platform compatibility and EKS/RDS execution not verified.",
+    "Successful Backend delivery does not mean all App CI passed; Security Scan at this revision failed.",
+    "GitOps PR96 conflict and older Osaka image remain Delivery Owner acceptance items.",
+    "Unmerged App PR172 migration 000011 is excluded; a changed candidate requires a new fixture package."
+  ]
+}
