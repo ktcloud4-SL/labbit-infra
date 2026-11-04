@@ -12,6 +12,8 @@ import re
 import subprocess
 import uuid
 
+import dr_product_baseline as product
+
 
 TABLES = {
     "organizations": {"id": "uuid", "name": "text", "created_at": "timestamptz"},
@@ -194,11 +196,19 @@ def sql_package(document, action):
     return sql + f"SELECT pg_catalog.pg_advisory_unlock({MIGRATION_LOCK});\n"
 
 
-def generate(app_root, output, run_id, students, fixture_time, backend_digest=None):
+def generate(app_root, output, run_id, students, fixture_time, backend_digest=None, product_baseline=None):
+    candidate, baseline_sha = product.load(product_baseline) if product_baseline is not None else (None, None)
+    if candidate is not None:
+        if backend_digest is not None and backend_digest != candidate["backend_digest"]:
+            raise ValueError("Explicit Backend digest differs from the product candidate")
+        backend_digest = candidate["backend_digest"]
     if backend_digest and not re.fullmatch(r"ghcr\.io/ktcloud4-sl/backend@sha256:[0-9a-f]{64}", backend_digest):
         raise ValueError("Expected immutable ghcr.io/ktcloud4-sl/backend@sha256:<64 hex>")
     document = fixture(run_id, students, fixture_time)
     document["app_revision"], document["migrations"] = migration_baseline(app_root)
+    if candidate is not None:
+        product.match(candidate, document["app_revision"], backend_digest, document["migrations"])
+        document["product_baseline_sha256"] = baseline_sha
     document.update(backend_digest=backend_digest, baseline_status="CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE")
     files = {action + ".sql": sql_package(document, action).encode("utf-8")
              for action in ("seed", "verify", "cleanup")}
@@ -220,11 +230,13 @@ def main():
     parser.add_argument("--students", type=int, default=3)
     parser.add_argument("--fixture-time", default=datetime.now(timezone.utc).isoformat())
     parser.add_argument("--backend-digest")
+    parser.add_argument("--product-baseline", type=Path,
+                        help="Bind App checkout and digest to the reviewed candidate; required for deployment Jobs")
     args = parser.parse_args()
     try:
         document = generate(args.app_root, args.output, args.run_id, args.students,
-                            args.fixture_time, args.backend_digest)
-    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                            args.fixture_time, args.backend_digest, args.product_baseline)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Generation failed ({type(error).__name__}); output is not execution evidence.\n")
     print(json.dumps({"output": str(args.output), "run_id": document["run_id"],
                       "counts": document["counts"], "database_contacted": False,

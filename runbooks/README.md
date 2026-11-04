@@ -86,3 +86,5 @@ G5 전 Osaka Infra 인수·전환·검증 준비: [LBT-57 Osaka 준비안](opera
 - [LBT-57 적용 전 최종 audit](evidence/2026-10-29-LBT-57-prelaunch-audit.md) — 3개 root/Mock/렌더/실제 metadata 조회 구분
 
 - [LBT-57 선택 구성·Spot 비용](operations/aws-osaka-spot-capacity.md) — service Spot/전용관측0, AWS 미적용
+
+배포 제품 후보: [App revision·Backend digest·Migration 전체 checksum](inputs/seoul-dr-product-candidate.json). Fixture와 EKS Job 생성기가 같은 후보를 재대조하며, 최종 실행 승인·실환경 검증과 구분합니다.

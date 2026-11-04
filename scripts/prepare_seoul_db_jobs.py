@@ -8,6 +8,7 @@ import ssl
 import uuid
 
 import osaka_dr_ledger as ledger
+import dr_product_baseline as product
 
 
 SEED_SCRIPT = '''#!/bin/sh
@@ -49,10 +50,15 @@ def pinned(image, prefix):
     return image
 
 
-def generate(fixture_dir, output, expected_host, ca_path, python_image, postgres_image):
+def generate(fixture_dir, output, expected_host, ca_path, python_image, postgres_image,
+             product_baseline=product.DEFAULT_BASELINE):
     folder, output = Path(fixture_dir), Path(output)
     document = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     ledger.validate_fixture(document)
+    candidate, baseline_sha = product.load(product_baseline)
+    product.match(candidate, document["app_revision"], document.get("backend_digest"), document["migrations"])
+    if document.get("product_baseline_sha256") != baseline_sha:
+        raise ValueError("Regenerate the fixture using the reviewed product candidate bytes")
     backend = pinned(document.get("backend_digest") or "", "ghcr.io/ktcloud4-sl/backend")
     python_image = pinned(python_image, "docker.io/library/python:3.12-alpine")
     postgres_image = pinned(postgres_image, "docker.io/library/postgres:16-alpine")
@@ -124,12 +130,15 @@ def generate(fixture_dir, output, expected_host, ca_path, python_image, postgres
         jobs[action] = {"apiVersion": "batch/v1", "kind": "Job",
             "metadata": {"name": stem + "-" + action, "namespace": "labbit",
                          "annotations": {"labbit.io/app-revision": document["app_revision"],
-                                         "labbit.io/run-id": document["run_id"]}},
+                                         "labbit.io/run-id": document["run_id"],
+                                         "labbit.io/product-baseline-sha256": baseline_sha}},
             "spec": {"backoffLimit": 0, "parallelism": 1, "completions": 1, "activeDeadlineSeconds": 600,
                      "template": {"metadata": {"labels": {"app.kubernetes.io/name": "dr-db-job",
                                                             "labbit.io/run-id": document["run_id"]},
                                                "annotations": {"sidecar.istio.io/inject": "false"}}, "spec": spec}}}
     record = {"run_id": document["run_id"], "app_revision": document["app_revision"], "backend_digest": backend,
+              "product_baseline_sha256": baseline_sha, "baseline_status": candidate["status"],
+              "migrations": candidate["migrations"], "migration_command": candidate["migration_command"],
               "python_image": python_image, "postgres_image": postgres_image,
               "ca_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
               "expected_host": expected_host, "execution_authorized": False,
@@ -152,10 +161,11 @@ def main():
     parser.add_argument("--rds-ca", required=True)
     parser.add_argument("--python-image", required=True)
     parser.add_argument("--postgres-image", required=True)
+    parser.add_argument("--product-baseline", type=Path, default=product.DEFAULT_BASELINE)
     args = parser.parse_args()
     try:
         result = generate(args.fixture_dir, args.output, args.expected_host, args.rds_ca,
-                          args.python_image, args.postgres_image)
+                          args.python_image, args.postgres_image, args.product_baseline)
     except (ValueError, KeyError, TypeError, OSError, ssl.SSLError):
         parser.exit(1, "Job preparation failed; no resources were applied.\n")
     print(json.dumps({key: result[key] for key in ("run_id", "database_contacted", "actual_cluster_verified")}))

@@ -7,7 +7,7 @@
 ## 배포 전 인수
 
 - 계정299311846289, Seoul EKS `labbit-seoul-cluster`, 실제 RDS ARN/resource ID/Endpoint·DB `labbit_db` 확인. 실제 Endpoint가 생기기 전 최종 실행 패키지를 만들었다고 하지 않는다.
-- 광근님이 확정한 Backend **digest**와 받은 Migration의 App commit을 연결해 기존 Synthetic 패키지를 다시 생성한다. 임의 digest를 채워 실행하지 않는다. 코드상 image와 commit 문자열 연결만 검사하며 registry provenance/PM 승인 증명은 아니다.
+- 확인된 [제품 배포 후보 입력](../inputs/seoul-dr-product-candidate.json)을 사용한다. App `4d74a4a83307a9b55d7c1d644ee440da06b696b9`, Backend `ghcr.io/ktcloud4-sl/backend@sha256:4af8640bd65076de65348bba7f53ec92fcd189575f29ee51a80a08b262869c65`, Migration **000001~000010 전체 파일명·Git blob SHA256**를 연결했다. `/app/labbit-migrate up`은 같은 Backend 이미지에서 실행한다. 미병합 #172의 000011은 포함하지 않는다. [실제 build/push Job](https://github.com/ktcloud4-SL/labbit-app/actions/runs/41768655703/job/126372921760)의 OCI index digest이며 플랫폼 child digest와 구분한다. 입력 동일성 검사는 registry attestation·PM 최종 freeze/G5 GO를 뜻하지 않는다. 해당 App revision의 Security Scan 실패와 GitOps #96의 구버전/충돌은 담당 Owner의 별도 인수 대상이다.
 - 별도 Python3.12-alpine init 이미지와 PostgreSQL16-alpine client 이미지도 실제 registry digest로 고정한다. 승인된 이미지 Pull·내부 도구 허용 여부를 확인한다. 런타임 `apk`/`pip` 설치, 새로운 자체 이미지 push는 없다.
 - AWS [공식 RDS CA bundle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)을 검증·다운로드하고 hash를 기록한다. generator는 실제 CA 파싱을 확인하고 Job에 `verify-full`을 강제한다. CA 파싱 성공은 실제 RDS TLS 성공이 아니다.
 - 진욱님이 **기존 자동 Migration hook과 이 수동 Job의 중복 실행을 막고**, Backend rollout/업무 쓰기를 보류한다. SA/SPC/CSI/Pull Secret은 먼저 준비하고, migration 완료 및 seed readback 인수 후 rollout한다. 기존 hooks를 임의 삭제하거나 Argo를 자동 Sync하지 않는다.
@@ -15,13 +15,20 @@
 
 ## 지금: credential 없는 JSON 패키지 생성
 
-저장소 루트에서 아래를 실행한다. 최종 digest/실Endpoint는 후속 실제 인수값을 사용한다. JSON은 Kubernetes가 받는 manifest이며 폴더 전체를 한 번에 apply하지 않는다.
+저장소 루트에서 아래를 실행한다. App checkout은 후보의 정확한 commit으로 준비하고 SQL 파일을 수정하지 않는다. 먼저 현재 후보를 사용한 Fixture를 생성한다. 기존 다른 revision의 Fixture는 재사용하지 않는다. 제품 기준선 변경 시 후보 JSON 리뷰 후 **새 RUN_ID·새 출력 폴더**로 재생성한다. 후보 JSON은 Windows/Linux에서 byte 변환을 금지한다.
 
 ```powershell
-python scripts/prepare_seoul_db_jobs.py --fixture-dir '<최종 Synthetic 패키지>' --output '.local/seoul-db-jobs/<RUN_ID>' --expected-host '<실제 Seoul RDS Endpoint>' --rds-ca '<공식 CA 파일>' --python-image 'docker.io/library/python:3.12-alpine@sha256:<실제64hex>' --postgres-image 'docker.io/library/postgres:16-alpine@sha256:<실제64hex>'
+$baseline = 'runbooks/inputs/seoul-dr-product-candidate.json'
+python scripts/generate_osaka_synthetic.py --app-root '<App 4d74a4a checkout>' --product-baseline $baseline --run-id '<새 UUID>' --output '.local/synthetic/<RUN_ID>'
 ```
 
-출력은 ConfigMap, Migration Job, seed Job, read-only verify Job, package metadata 5파일이다. SQL bytes hash와 canonical generator 내용을 모두 검사하고 잘못된 host/region·기준선·CA·mutable image·기존 출력 덮어쓰기를 거부한다. ConfigMap에는 합성 SQL·CA·helper만 들어가며 실제 DSN/비밀번호는 생성 단계에 읽지 않는다. Init container가 CSI URI의 host/port/user/DB를 대조한 뒤 메모리 volume에만 mode0600 libpq 서비스·passfile·migration DSN을 만든다. DSN 원문은 argv/env/일반 로그에 넣지 않는다. 비루트 UID100/GID101, cap ALL drop, seccomp RuntimeDefault, read-only rootfs 및 제한 자원을 사용한다.
+실제 Endpoint·공식 CA·도구 이미지 digest는 구축/인수 후 채운다. 후보 입력이 있다는 것과 실제 실행용 Job 패키지가 준비됐다는 것을 구분한다. JSON은 Kubernetes가 받는 manifest이며 폴더 전체를 한 번에 apply하지 않는다.
+
+```powershell
+python scripts/prepare_seoul_db_jobs.py --product-baseline $baseline --fixture-dir '.local/synthetic/<RUN_ID>' --output '.local/seoul-db-jobs/<RUN_ID>' --expected-host '<실제 Seoul RDS Endpoint>' --rds-ca '<공식 CA 파일>' --python-image 'docker.io/library/python:3.12-alpine@sha256:<실제64hex>' --postgres-image 'docker.io/library/postgres:16-alpine@sha256:<실제64hex>'
+```
+
+출력은 ConfigMap, Migration Job, seed Job, read-only verify Job, package metadata 5파일이다. 두 생성기에서 App revision·Backend digest·전체 Migration 이름/번호/checksum을 후보와 대조한다. Job 생성기는 독립적으로 후보를 다시 읽고 Fixture의 후보 파일 SHA256까지 확인한다. `package.json`에 후보 SHA256·전체 Migration·명령을 남기며 Job에도 후보 SHA256 annotation을 연결한다. SQL bytes hash와 canonical generator 내용을 모두 검사하고 잘못된 host/region·기준선·CA·mutable image·기존 출력 덮어쓰기를 거부한다. ConfigMap에는 합성 SQL·CA·helper만 들어가며 실제 DSN/비밀번호는 생성 단계에 읽지 않는다. Init container가 CSI URI의 host/port/user/DB를 대조한 뒤 메모리 volume에만 mode0600 libpq 서비스·passfile·migration DSN을 만든다. DSN 원문은 argv/env/일반 로그에 넣지 않는다. 비루트 UID100/GID101, cap ALL drop, seccomp RuntimeDefault, read-only rootfs 및 제한 자원을 사용한다.
 
 ## 11/05 실제 실행 — 순서별 수동 확인
 

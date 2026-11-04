@@ -1,4 +1,5 @@
 import hashlib
+import copy
 import importlib.util
 import json
 import os
@@ -36,6 +37,12 @@ class JobPreparationTests(unittest.TestCase):
                              migrations=[{"version": 1, "name": "000001_test.sql", "checksum": "e" * 64}],
                              backend_digest="ghcr.io/ktcloud4-sl/backend@sha256:" + "a" * 64,
                              baseline_status="CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE")
+        self.baseline = self.folder / "candidate.json"
+        self.candidate = {key: self.document[key] for key in ("app_revision", "backend_digest", "migrations")}
+        self.candidate.update(schema_version=1, status="CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE",
+                              execution_authorized=False, migration_command=["/app/labbit-migrate", "up"])
+        self.baseline.write_text(json.dumps(self.candidate))
+        self.document["product_baseline_sha256"] = hashlib.sha256(self.baseline.read_bytes()).hexdigest()
         self.write_fixture()
 
     def write_fixture(self):
@@ -49,12 +56,16 @@ class JobPreparationTests(unittest.TestCase):
 
     def generate(self, host=HOST, python_image=PYTHON, postgres_image=POSTGRES):
         with patch.object(ssl, "create_default_context"):
-            return jobs.generate(self.fixture, self.folder / "output", host, self.ca, python_image, postgres_image)
+            return jobs.generate(self.fixture, self.folder / "output", host, self.ca, python_image, postgres_image,
+                                 self.baseline)
 
     def test_separate_jobs_keep_runtime_secret_psa_and_manual_lifecycle(self):
         record = self.generate()
         self.assertFalse(record["database_contacted"])
         self.assertFalse(record["actual_cluster_verified"])
+        self.assertEqual(record["migrations"], self.candidate["migrations"])
+        self.assertEqual(record["migration_command"], ["/app/labbit-migrate", "up"])
+        self.assertEqual(record["product_baseline_sha256"], self.document["product_baseline_sha256"])
         output = self.folder / "output"
         self.assertEqual(len(list(output.iterdir())), 5)
         for action, filename in (("migration", "10-migration-job.json"), ("seed", "20-seed-job.json"),
@@ -63,6 +74,8 @@ class JobPreparationTests(unittest.TestCase):
             self.assertEqual(job["spec"]["backoffLimit"], 0)
             self.assertNotIn("ttlSecondsAfterFinished", job["spec"])
             self.assertNotIn("argocd.argoproj.io/hook", job["metadata"]["annotations"])
+            self.assertEqual(job["metadata"]["annotations"]["labbit.io/product-baseline-sha256"],
+                             record["product_baseline_sha256"])
             pod = job["spec"]["template"]["spec"]
             self.assertEqual(pod["serviceAccountName"], "backend")
             self.assertFalse(pod["automountServiceAccountToken"])
@@ -103,6 +116,30 @@ class JobPreparationTests(unittest.TestCase):
             self.generate()
         self.assertFalse((self.folder / "output").exists())
 
+    def test_self_consistent_fixture_cannot_replace_independent_candidate(self):
+        original = copy.deepcopy(self.document)
+        variants = [
+            {"app_revision": "f" * 40},
+            {"backend_digest": "ghcr.io/ktcloud4-sl/backend@sha256:" + "f" * 64},
+            {"migrations": [{"version": 1, "name": "000001_other.sql", "checksum": "e" * 64}]},
+            {"migrations": [{"version": 1, "name": "000001_test.sql", "checksum": "f" * 64}]},
+            {"migrations": original["migrations"] + [{"version": 2, "name": "000002_extra.sql", "checksum": "e" * 64}]},
+            {"product_baseline_sha256": "f" * 64},
+        ]
+        for changes in variants:
+            self.document = {**copy.deepcopy(original), **changes}
+            self.write_fixture()  # Recompute valid canonical SQL + hashes: that alone must not suffice.
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.generate()
+            self.assertFalse((self.folder / "output").exists())
+
+    def test_default_candidate_rejects_generic_unbound_fixture(self):
+        self.document.pop("product_baseline_sha256")
+        self.write_fixture()
+        with self.assertRaises(ValueError):
+            jobs.generate(self.fixture, self.folder / "output", HOST, self.ca, PYTHON, POSTGRES)
+        self.assertFalse((self.folder / "output").exists())
+
     def test_private_credentials_are_decoded_and_never_part_of_public_service(self):
         dsn = self.folder / "dsn"
         dsn.write_text(f"postgresql://labbit_user:pass%3Aword%5Cspecial@{HOST}:5432/labbit_db?sslmode=disable")
@@ -131,7 +168,7 @@ class JobPreparationTests(unittest.TestCase):
 
     def test_invalid_ca_is_rejected_without_output(self):
         with self.assertRaises(ssl.SSLError):
-            jobs.generate(self.fixture, self.folder / "output", HOST, self.ca, PYTHON, POSTGRES)
+            jobs.generate(self.fixture, self.folder / "output", HOST, self.ca, PYTHON, POSTGRES, self.baseline)
         self.assertFalse((self.folder / "output").exists())
 
     def test_ssm_tunnel_keeps_rds_hostname_and_uses_local_port_in_passfile(self):
