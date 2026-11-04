@@ -4,12 +4,12 @@ data "aws_route53_zone" "main" {
 }
 
 resource "aws_acm_certificate" "cert" {
-  domain_name = "jinnythecloud.cloud"
+  domain_name               = "jinnythecloud.cloud"
   subject_alternative_names = [
     "*.jinnythecloud.cloud",
-    "*.preview.jinnythecloud.cloud" #  2단계 서브도메인 프리뷰 와일드카드
+    "*.preview.jinnythecloud.cloud"   #  2단계 서브도메인 프리뷰 와일드카드
   ]
-  validation_method = "DNS"
+  validation_method         = "DNS"
 
   # ALB 리스너가 인증서를 물고 있을 때 삭제 실패(ResourceInUse)를 방지하는 무중단 설정
   lifecycle {
