@@ -61,18 +61,6 @@ resource "aws_security_group" "rds_sg" {
   }
 }
 
-
-
-resource "aws_ecr_repository" "app_repo" {
-  name                 = "labbit-app"
-  image_tag_mutability = "MUTABLE"
-
-  image_scanning_configuration {
-    scan_on_push = true
-  }
-}
-
-
 resource "random_password" "db_password" {
   length           = 16
   special          = true
