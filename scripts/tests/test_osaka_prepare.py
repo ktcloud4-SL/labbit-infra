@@ -2,6 +2,8 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -41,6 +43,45 @@ class PreparationTests(unittest.TestCase):
         findings = prepare.blockers(self.config)
         self.assertIn("Provide approved EKS API IPv4 allowlist", findings)
         self.assertEqual(sum(x.startswith("Decision pending") for x in findings), 4)
+
+    def test_check_requires_nonempty_inventory_even_with_approved_config(self):
+        self.config["foundation"]["whitelist_ips"] = ["192.0.2.1/32"]
+        self.config["approvals"] = {key: True for key in self.config["approvals"]}
+        f = self.config["foundation"]
+        valid = {
+            "observed_at": prepare.datetime.now(prepare.timezone.utc).isoformat(),
+            "request": prepare.inventory_request(self.config),
+            "identity": {"account_id": self.config["account_id"]}, "errors": [],
+            "checks": {
+                "source_db": {"id": f["source_db_identifier"],
+                              "arn": f'arn:aws:rds:ap-northeast-2:{self.config["account_id"]}:db:{f["source_db_identifier"]}',
+                              "backup_days": 7, "encrypted": True, "engine": "postgres", "version": "16.15"},
+                "state_location": self.config["backend"]["region"],
+                "state_versioning": "Enabled", "state_encryption": ["AES256"],
+                "eks_versions": [{"version": f["cluster_version"], "status": "STANDARD_SUPPORT"}],
+                "replica_offerings": [{"class": f["replica_instance_class"], "version": "16.15", "replica": True, "encrypted": True}],
+                "osaka_azs": [{"name": name} for name in f["network"]["azs"]],
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            config_path, inventory_path = Path(tmp) / "config.json", Path(tmp) / "inventory.json"
+            prepare.write(config_path, self.config)
+            cases = [("omitted", None), ("empty_object", {}), ("null", None),
+                     ("empty_list", []), ("empty_string", ""), ("valid", valid)]
+            for name, value in cases:
+                with self.subTest(inventory=name):
+                    command = [sys.executable, str(prepare.ROOT / "scripts/osaka_prepare.py"), "check", "--config", str(config_path)]
+                    if name != "omitted":
+                        prepare.write(inventory_path, value)
+                        command += ["--inventory", str(inventory_path)]
+                    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=15)
+                    self.assertEqual(result.returncode, 0 if name == "valid" else 1, result.stderr)
+                    report = json.loads(result.stdout)
+                    self.assertIs(report["deployment_authorized"], False)
+                    if name == "valid":
+                        self.assertEqual(report["blockers"], [])
+                    else:
+                        self.assertTrue(any("non-empty AWS inventory" in item for item in report["blockers"]))
 
     def test_customer_overlap_is_rejected(self):
         self.config["external_network_cidrs"] = ["10.20.8.0/24"]

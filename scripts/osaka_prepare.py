@@ -244,7 +244,11 @@ def main():
         print(json.dumps({"read_only": True, "failed_reads": len(result["errors"]), "observed_at": result["observed_at"]}))
         return 1 if result["errors"] else 0
     if args.command == "check":
-        findings = blockers(config, load(args.inventory) if args.inventory else None)
+        observed = load(args.inventory) if args.inventory else None
+        if not isinstance(observed, dict) or not observed:
+            findings = blockers(config) + ["Provide a non-empty AWS inventory via --inventory; run inventory first"]
+        else:
+            findings = blockers(config, observed)
         print(json.dumps({"deployment_authorized": False, "blockers": findings}, ensure_ascii=False, indent=2))
         return 1 if findings else 0
     if not args.output:
