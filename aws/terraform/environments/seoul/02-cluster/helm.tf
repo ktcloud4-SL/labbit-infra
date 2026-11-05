@@ -8,7 +8,7 @@ provider "helm" {
 
     exec {
       api_version = "client.authentication.k8s.io/v1beta1"
-      args        = ["eks", "get-token", "--cluster-name", module.eks_cluster.cluster_name]
+      args        = ["eks", "get-token", "--cluster-name", module.eks_cluster.cluster_name, "--region", "ap-northeast-2"]
       command     = "aws"
     }
   }
@@ -57,6 +57,10 @@ resource "helm_release" "istio_base" {
   namespace        = "istio-system"
   create_namespace = true
   version          = "1.30.6" # 클러스터 istiod와 버전 일치
+
+  depends_on = [
+    module.eks_cluster
+  ]
 }
 
 # 4. [피드백 반영] istio-cni 릴리즈 추가
