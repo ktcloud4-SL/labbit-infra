@@ -1,0 +1,56 @@
+{
+  "kind": "REDACTED_EVIDENCE_SUMMARY",
+  "run_id": "bf948580-46b1-48d0-a739-7dcd69a46b47",
+  "seoul_jobs": [
+    {
+      "role": "migration",
+      "job_name": "labbit-db-migration",
+      "completed_at_utc": "2026-11-05T01:14:55Z",
+      "succeeded": 1,
+      "condition": "Complete",
+      "images": [
+        "ghcr.io/ktcloud4-sl/backend:sha-44e187c"
+      ]
+    },
+    {
+      "role": "seed",
+      "job_name": "dr57-bf94858046b148d0a7397dcd69a46b47-seed",
+      "completed_at_utc": "2026-11-05T01:21:46Z",
+      "succeeded": 1,
+      "condition": "Complete",
+      "images": [
+        "docker.io/library/postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      ]
+    },
+    {
+      "role": "verify",
+      "job_name": "dr57-bf94858046b148d0a7397dcd69a46b47-verify",
+      "completed_at_utc": "2026-11-05T01:21:54Z",
+      "succeeded": 1,
+      "condition": "Complete",
+      "images": [
+        "docker.io/library/postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+      ]
+    }
+  ],
+  "osaka_readback": {
+    "observed_at_utc": "2026-11-05T02:01:04.267250Z",
+    "sql_exit": 0,
+    "in_recovery": true,
+    "migration_baseline": "Canonical verify SQL exact version/name/checksum comparison PASS for 000001..000010",
+    "synthetic_rows_equal_source": true,
+    "counts": {
+      "class_memberships": 4,
+      "classes": 1,
+      "organizations": 1,
+      "users": 4
+    },
+    "total_synthetic_rows": 10,
+    "original_data_rpo": "NOT_MEASURED"
+  },
+  "source_records": {
+    "seoul-jobs-observed.json": "bb5e9c62f38b4fb3e037ee0660c624fbd859ce401bb10b2c7cfb865366aaa816",
+    "osaka-db-identity-and-readonly-verification.json": "b5988de6cca2fb009d5f6fe6543b87d293f865f1b1148c5199c7684400074366"
+  },
+  "scope": "Migration metadata and synthetic fixture readback comparison"
+}
