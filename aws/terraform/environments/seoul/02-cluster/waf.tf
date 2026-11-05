@@ -33,6 +33,45 @@ resource "aws_wafv2_web_acl" "alb_waf" {
     }
   }
 
+   # 우선순위 2: 동일 IP 기준 5분(300초) 내 /api/ 경로 1,000회 초과 시 모니터링 (초기 Count 모드)
+  rule {
+    name     = "LabbitRateBasedRule"
+    priority = 2
+
+    action {
+      count {}
+    }
+
+    statement {
+      rate_based_statement {
+        limit                 = 1000
+        aggregate_key_type    = "IP"
+        evaluation_window_sec = 300
+
+        # 정적 파일(.js, .css) 및 WebSocket 제외, 백엔드 API(/api/*)만 한정 집계
+        scope_down_statement {
+          byte_match_statement {
+            field_to_match {
+              uri_path {}
+            }
+            positional_constraint = "STARTS_WITH"
+            search_string         = "/api/"
+            text_transformation {
+              priority = 0
+              type     = "NONE"
+            }
+          }
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "LabbitRateBasedRuleMetric"
+      sampled_requests_enabled   = true
+    }
+  }
+
   visibility_config {
     cloudwatch_metrics_enabled = true
     metric_name                = "labbit-seoul-alb-waf-metric"
@@ -45,3 +84,26 @@ resource "aws_wafv2_web_acl" "alb_waf" {
     Stage       = "G4"
   }
 }
+
+
+# WAF 이상 트래픽 감지 시 관리자 인지용 CloudWatch Alarm
+
+resource "aws_cloudwatch_metric_alarm" "waf_rate_limit_alarm" {
+  alarm_name          = "labbit-seoul-waf-rate-limit-detected"
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  evaluation_periods  = 1
+  metric_name         = "CountedRequests"
+  namespace           = "AWS/WAFV2"
+  period              = 300
+  statistic           = "Sum"
+  threshold           = 100
+  alarm_description   = "WAF Rate Limit 이상 감지: 5분 내 특정 IP에서 100회 이상 카운트 발생 시 경보"
+
+  dimensions = {
+    Rule   = "LabbitRateBasedRule"
+    WebACL = aws_wafv2_web_acl.alb_waf.name
+    Region = "ap-northeast-2"
+  }
+}
+
+
