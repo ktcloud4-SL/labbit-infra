@@ -1,0 +1,39 @@
+{
+  "db_query_samples": [
+    {
+      "uncertainty_half_bracket_ms": 131.5,
+      "bracket_ms": 263,
+      "db_minus_pc_midpoint_ms": 212.5,
+      "prepared_xacts": 0,
+      "writer": true,
+      "observed_at_utc": "2026-11-06T03:26:02.2700000+00:00",
+      "tls": "TLSv1.3",
+      "db_minus_pc_upper_ms": 344,
+      "db_minus_pc_lower_ms": 81
+    },
+    {
+      "uncertainty_half_bracket_ms": 125.5,
+      "bracket_ms": 251,
+      "db_minus_pc_midpoint_ms": 206.5,
+      "prepared_xacts": 0,
+      "writer": true,
+      "observed_at_utc": "2026-11-06T03:26:02.5280000+00:00",
+      "tls": "TLSv1.3",
+      "db_minus_pc_upper_ms": 332,
+      "db_minus_pc_lower_ms": 81
+    },
+    {
+      "uncertainty_half_bracket_ms": 100.0,
+      "bracket_ms": 200,
+      "db_minus_pc_midpoint_ms": 181.0,
+      "prepared_xacts": 0,
+      "writer": true,
+      "observed_at_utc": "2026-11-06T03:26:02.7280000+00:00",
+      "tls": "TLSv1.3",
+      "db_minus_pc_upper_ms": 281,
+      "db_minus_pc_lower_ms": 81
+    }
+  ],
+  "collector_ntp_reference": "See separate clock preflight. No time-based RPO verdict.",
+  "db_clock_definition": "DB clock_timestamp minus midpoint of the local request bracket, with half-bracket uncertainty"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETE",
+  "ack_count": 10,
+  "run_sha256": "a8ca3779b859637194649798e08c47970ea0ba73d62120d9ee3d1d430fb9ea43",
+  "events_sha256": "1b9f6b75b7bae0087140dc74dc909e84290519116ff0da37b2c485fd63791221",
+  "rpo_seconds": null,
+  "original_data_rpo": "NOT_MEASURED"
+}
