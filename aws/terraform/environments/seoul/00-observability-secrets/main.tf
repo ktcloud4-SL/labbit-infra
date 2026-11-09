@@ -43,3 +43,15 @@ output "grafana_admin_secret_arn" {
   description = "Metadata only; not a password or evidence of an initialized AWSCURRENT value"
   value       = aws_secretsmanager_secret.grafana_admin.arn
 }
+
+# Network configuration is persistent too; Terraform never overwrites an approved update.
+resource "aws_ssm_parameter" "grafana_access_cidrs" {
+  name        = "/labbit/seoul/grafana-access-cidrs"
+  description = "Approved Grafana public IPv4 /32 allowlist as JSON; [] means disabled"
+  type        = "String"
+  value       = "[]"
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [value]
+  }
+}

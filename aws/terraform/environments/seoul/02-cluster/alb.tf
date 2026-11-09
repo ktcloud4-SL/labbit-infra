@@ -4,12 +4,12 @@ data "aws_route53_zone" "main" {
 }
 
 resource "aws_acm_certificate" "cert" {
-  domain_name               = "jinnythecloud.cloud"
+  domain_name = "jinnythecloud.cloud"
   subject_alternative_names = [
     "*.jinnythecloud.cloud",
-    "*.preview.jinnythecloud.cloud"   #  2단계 서브도메인 프리뷰 와일드카드
+    "*.preview.jinnythecloud.cloud" #  2단계 서브도메인 프리뷰 와일드카드
   ]
-  validation_method         = "DNS"
+  validation_method = "DNS"
 
   # ALB 리스너가 인증서를 물고 있을 때 삭제 실패(ResourceInUse)를 방지하는 무중단 설정
   lifecycle {
@@ -190,7 +190,7 @@ resource "kubernetes_ingress_v1" "labbit_ingress" {
   metadata {
     name      = "labbit-ingress"
     namespace = "istio-system"
-    annotations = {
+    annotations = merge({
       "alb.ingress.kubernetes.io/scheme"             = "internet-facing"
       "alb.ingress.kubernetes.io/target-type"        = "ip"
       "alb.ingress.kubernetes.io/load-balancer-name" = "labbit-seoul-alb"
@@ -203,7 +203,7 @@ resource "kubernetes_ingress_v1" "labbit_ingress" {
       "alb.ingress.kubernetes.io/healthcheck-port"   = "15021"
       "alb.ingress.kubernetes.io/healthcheck-path"   = "/healthz/ready"
       "alb.ingress.kubernetes.io/success-codes"      = "200"
-    }
+    }, module.grafana_alb_access.annotations)
   }
   spec {
     ingress_class_name = "alb"
@@ -235,6 +235,24 @@ resource "kubernetes_ingress_v1" "labbit_ingress" {
               name = "istio-ingressgateway"
               port {
                 number = 80
+              }
+            }
+          }
+        }
+      }
+    }
+    dynamic "rule" {
+      for_each = module.grafana_alb_access.enabled ? [true] : []
+      content {
+        host = module.grafana_alb_access.host
+        http {
+          path {
+            path      = "/"
+            path_type = "Prefix"
+            backend {
+              service {
+                name = module.grafana_alb_access.action_service_name
+                port { name = "use-annotation" }
               }
             }
           }
