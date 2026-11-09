@@ -87,3 +87,25 @@ resource "kubernetes_secret" "argocd_repo_secret" {
 
   depends_on = [module.eks_cluster]
 }
+
+# ------------------------------------------------------------------
+# 5. Backend 애플리케이션 및 마이그레이션 전용 ServiceAccount 생성
+# ------------------------------------------------------------------
+# AWS Secrets Manager Pod Identity Association(03-data)과 1:1 바인딩되는 사전 필수 SA
+resource "kubernetes_service_account" "backend" {
+  metadata {
+    name      = "backend"
+    namespace = kubernetes_namespace.labbit.metadata[0].name
+    labels = {
+      "app.kubernetes.io/name"      = "backend"
+      "app.kubernetes.io/component" = "api"
+    }
+  }
+
+  lifecycle {
+    # Argo CD가 추적 어노테이션을 부여하더라도 Terraform diff가 발생하지 않도록 보호
+    ignore_changes = [metadata[0].annotations["argocd.argoproj.io/tracking-id"]]
+  }
+
+  depends_on = [kubernetes_namespace.labbit]
+}
