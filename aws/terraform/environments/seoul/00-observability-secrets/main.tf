@@ -1,0 +1,45 @@
+# Persistent credentials have their own state, outside disposable EKS/RDS stacks.
+terraform {
+  required_version = "~> 1.15.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+  backend "s3" {
+    bucket       = "labbit-tfstate-ktcloud4-sl"
+    key          = "seoul/00-observability-secrets/terraform.tfstate"
+    region       = "ap-northeast-2"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+
+provider "aws" {
+  region              = "ap-northeast-2"
+  allowed_account_ids = ["299311846289"]
+  default_tags {
+    tags = {
+      Project     = "labbit"
+      Environment = "seoul"
+      Lifecycle   = "persistent-observability-credentials"
+    }
+  }
+}
+
+# Intentionally no secret_version/password variable/random_password resource.
+# Seed AWSCURRENT once using bootstrap_grafana_secret.py; Terraform never reads it.
+resource "aws_secretsmanager_secret" "grafana_admin" {
+  name                    = "labbit/seoul/grafana-admin"
+  description             = "Persistent Grafana admin password; JSON key admin-password; populated outside Terraform"
+  recovery_window_in_days = 30
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+output "grafana_admin_secret_arn" {
+  description = "Metadata only; not a password or evidence of an initialized AWSCURRENT value"
+  value       = aws_secretsmanager_secret.grafana_admin.arn
+}
