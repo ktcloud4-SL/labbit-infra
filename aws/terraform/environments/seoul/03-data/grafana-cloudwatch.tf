@@ -68,5 +68,8 @@ resource "aws_eks_pod_identity_association" "grafana_cloudwatch" {
   service_account = "kube-prometheus-stack-grafana"
   role_arn        = aws_iam_role.grafana_cloudwatch.arn
 
-  depends_on = [aws_iam_role_policy_attachment.grafana_cloudwatch]
+  depends_on = [
+    aws_iam_role_policy_attachment.grafana_cloudwatch,
+    aws_iam_role_policy_attachment.grafana_admin_secret,
+  ]
 }
