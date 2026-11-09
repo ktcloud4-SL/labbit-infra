@@ -1,0 +1,26 @@
+name: Grafana ALB Access
+on:
+  pull_request:
+    paths:
+      - aws/terraform/modules/grafana-alb-access/**
+      - aws/terraform/environments/seoul/02-cluster/grafana-access.tf
+      - aws/terraform/environments/seoul/02-cluster/alb.tf
+      - .github/workflows/grafana-alb-access.yml
+permissions:
+  contents: read
+jobs:
+  access-contract:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aws/terraform/modules/grafana-alb-access
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.15.0
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - run: terraform test

@@ -23,3 +23,9 @@ LBT-51 재구축 자동 복구용. EKS/RDS의 일시적 `03-data` state와 분�
 ## 검증
 
 `python3 -m unittest discover -s . -p 'test_*.py' -v` (AWS 호출을 mock하며 실제 Secret 생성·권한 적용은 하지 않음).
+
+## 외부 Grafana IP 설정 보존
+
+`/labbit/seoul/grafana-access-cidrs` SSM String은 승인된 IPv4 /32 목록을 JSON 배열로 보관한다. 최초 값[]는 공개 경로 비활성이다. 이 값은 자격증명이 아니지만 실제 IP는 Git에 넣지 않는다. Terraform은 메타데이터/초기 빈 값만 만들며 value의 승인된 변경은 ignore_changes로 보존한다. EKS API whitelist와 별개이며 실제 접속 장비의 공인IP를 확인해 승인 목록에 넣는다.
+
+`02-cluster`의 ALB Ingress는 이 값을 읽어 Grafana host에만 source-IP 조건을 추가한다. 최대3개(IP·host·path 합산 ALB 평가 한도), IPv4 /32만 허용한다. 값이 비었거나 형식이 잘못되면 공개 경로를 열지 않는다. 기존 팀원 항목을 임의로 덮어쓰지 말고 변경 전 버전/값을 확인한다. EKS teardown 시 이 SSM과 보존 state도 유지한다.
