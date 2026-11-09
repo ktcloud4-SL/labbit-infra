@@ -1,0 +1,157 @@
+{
+  "runId": "d3d10dbe-8c9b-4691-9f2d-0a782f389f95",
+  "osakaObservedUtc": "2026-11-06T16:32:45.62769+09:00",
+  "seoulObservedUtc": "2026-11-06T16:32:53.492212+09:00",
+  "scope": "all public application tables and migration history, after Osaka fence and before Seoul app startup",
+  "method": "row count and salted SHA-256 of sorted canonical row digests; fingerprints and original data omitted",
+  "tableCount": 24,
+  "matchedTables": 24,
+  "seoulRows": 71.0,
+  "mismatchCount": 0,
+  "tables": [
+    {
+      "table": "auth_sessions",
+      "osaka": 22,
+      "seoul": 22,
+      "match": true
+    },
+    {
+      "table": "class_memberships",
+      "osaka": 8,
+      "seoul": 8,
+      "match": true
+    },
+    {
+      "table": "classes",
+      "osaka": 13,
+      "seoul": 13,
+      "match": true
+    },
+    {
+      "table": "connector_credentials",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "connector_enrollment_tokens",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "connectors",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "creation_snapshots",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "lab_executions",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "lab_instances",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "lab_spec_vm_roles",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "lab_specs",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "labbit_schema_migration_guard",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "labbit_schema_migrations",
+      "osaka": 10,
+      "seoul": 10,
+      "match": true
+    },
+    {
+      "table": "live_sessions",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "local_accounts",
+      "osaka": 3,
+      "seoul": 3,
+      "match": true
+    },
+    {
+      "table": "operation_items",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "operations",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "organizations",
+      "osaka": 2,
+      "seoul": 2,
+      "match": true
+    },
+    {
+      "table": "provider_connections",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "provider_flavor_mappings",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "provider_image_mappings",
+      "osaka": 1,
+      "seoul": 1,
+      "match": true
+    },
+    {
+      "table": "provider_resources",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "terminal_sessions",
+      "osaka": 0,
+      "seoul": 0,
+      "match": true
+    },
+    {
+      "table": "users",
+      "osaka": 7,
+      "seoul": 7,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "format": "LBT57_DB_LEDGER_V1",
+  "prepared_at_utc": "2026-11-06T03:22:35.923389+00:00",
+  "fixture": {
+    "run_id": "bf948580-46b1-48d0-a739-7dcd69a46b47",
+    "fixture_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+    "rows": {
+      "organizations": [
+        {
+          "id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "name": "LBT57_SYNTHETIC_bf948580-46b1-48d0-a739-7dcd69a46b47",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        }
+      ],
+      "users": [
+        {
+          "id": "0a1ffc80-3776-579b-a522-962f84335249",
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "organization_role": "MEMBER",
+          "created_at": "2026-11-05T01:04:20.912954+00:00",
+          "disabled_at": null
+        },
+        {
+          "id": "4ffa29fa-55e2-5d3e-8df9-33b8026e9b39",
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "organization_role": "MEMBER",
+          "created_at": "2026-11-05T01:04:20.912954+00:00",
+          "disabled_at": null
+        },
+        {
+          "id": "9b1892b2-5dee-5262-8e0f-6ef40e91fce7",
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "organization_role": "MEMBER",
+          "created_at": "2026-11-05T01:04:20.912954+00:00",
+          "disabled_at": null
+        },
+        {
+          "id": "2f2d562d-d3c0-5472-8893-1eff2031b762",
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "organization_role": "MEMBER",
+          "created_at": "2026-11-05T01:04:20.912954+00:00",
+          "disabled_at": null
+        }
+      ],
+      "classes": [
+        {
+          "id": "c18189b9-dd11-592f-bc9f-0329e2aa81ae",
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "name": "LBT57_SYNTHETIC_CLASS_bf948580-46b1-48d0-a739-7dcd69a46b47",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        }
+      ],
+      "class_memberships": [
+        {
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "class_id": "c18189b9-dd11-592f-bc9f-0329e2aa81ae",
+          "user_id": "0a1ffc80-3776-579b-a522-962f84335249",
+          "role": "INSTRUCTOR",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        },
+        {
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "class_id": "c18189b9-dd11-592f-bc9f-0329e2aa81ae",
+          "user_id": "4ffa29fa-55e2-5d3e-8df9-33b8026e9b39",
+          "role": "STUDENT",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        },
+        {
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "class_id": "c18189b9-dd11-592f-bc9f-0329e2aa81ae",
+          "user_id": "9b1892b2-5dee-5262-8e0f-6ef40e91fce7",
+          "role": "STUDENT",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        },
+        {
+          "organization_id": "766599f4-25a5-57ed-8024-3edc92c26726",
+          "class_id": "c18189b9-dd11-592f-bc9f-0329e2aa81ae",
+          "user_id": "2f2d562d-d3c0-5472-8893-1eff2031b762",
+          "role": "STUDENT",
+          "created_at": "2026-11-05T01:04:20.912954+00:00"
+        }
+      ]
+    },
+    "synthetic_only": true,
+    "original_data_rpo": "NOT_MEASURED",
+    "scope": "DB_BASE_RELATIONS_ONLY_NO_AUTH_OR_PROVIDER_OPERATIONS",
+    "counts": {
+      "organizations": 1,
+      "users": 4,
+      "classes": 1,
+      "class_memberships": 4
+    },
+    "app_revision": "4d74a4a83307a9b55d7c1d644ee440da06b696b9",
+    "migrations": [
+      {
+        "version": 1,
+        "name": "000001_identity_and_class.sql",
+        "checksum": "0b8cb401fbdb207ac37b307c04609003486445e801c45ef409e233dcecfc8bee"
+      },
+      {
+        "version": 2,
+        "name": "000002_connector_and_provider.sql",
+        "checksum": "5a935031b9fc628dee93ff85ec218d149b687089fa824219633e8406a3a92caa"
+      },
+      {
+        "version": 3,
+        "name": "000003_lab_spec.sql",
+        "checksum": "3e896e71e2f6832771bf740e82b5caeeabdf52b3131f42cdb724dd4430bf45a0"
+      },
+      {
+        "version": 4,
+        "name": "000004_execution_operation_resource.sql",
+        "checksum": "c4aad8cfe251b197339bc1f11ed2c45530d58f8aa8dc6343d0e1b14f5c951b60"
+      },
+      {
+        "version": 5,
+        "name": "000005_realtime_sessions.sql",
+        "checksum": "04ce7a1ad056d9eacc44c173e80c21740427cf9d1b4adab5d0f22b805f74f6c9"
+      },
+      {
+        "version": 6,
+        "name": "000006_operation_trace_context.sql",
+        "checksum": "dee411aa1ef2a546965102bde2f052ad19c350935ea95c8c97fc628ccc88640f"
+      },
+      {
+        "version": 7,
+        "name": "000007_operation_updated_at.sql",
+        "checksum": "0e65408c679e85d3550593eedbf1f9558ed51dabf87519e2018f8840b638cf88"
+      },
+      {
+        "version": 8,
+        "name": "000008_operation_dispatch_deferral.sql",
+        "checksum": "7ce2fcc05b6a678f61e835466b955f69b506c7df509490ab45b0d1de60a28512"
+      },
+      {
+        "version": 9,
+        "name": "000009_mutation_previous_status.sql",
+        "checksum": "56471aa1d273c1b5c84b720cf914f11728e4be9a3d721ac3f298de4a39501d2e"
+      },
+      {
+        "version": 10,
+        "name": "000010_connector_enrollment_tokens.sql",
+        "checksum": "8be5cd16dc8c7df022b537c430177056b6c1af5de876f4b83fb77c514a8244d6"
+      }
+    ],
+    "product_baseline_sha256": "849c9668ceda451e78e991b55837a4144ee079abd9901bfb72769dbe7eeb532f",
+    "backend_digest": "ghcr.io/ktcloud4-sl/backend@sha256:79bc379cbec708cf4c7c6a921dcf0116713342b6b55113186d49ea5bce015aaf",
+    "baseline_status": "CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE",
+    "sql_sha256": {
+      "seed.sql": "2d6cdd232a499a8021cc8cbaf8b1a4a3a1888c4eb559abbb20604d9251be110a",
+      "verify.sql": "21a90e310297933387a92e64a2c1d6be106a0856280eb6de373daa500a0fa70d",
+      "cleanup.sql": "f28a577ff78378726f38ef005218e038f83f1f232aa7b5e7f1c90a42af0d8d53"
+    }
+  },
+  "count": 10,
+  "interval_seconds": 1.0,
+  "max_duration_seconds": 60,
+  "owner": "seobin",
+  "verifier": "heechul",
+  "measurement": "SYNTHETIC_DB_PROTOCOL_COMMIT_ACK_ONLY",
+  "original_data_rpo": "NOT_MEASURED",
+  "rpo_seconds": null,
+  "server_success_ack_at_utc": null,
+  "clock_evidence": "NOT_YET_ATTACHED",
+  "shared_storage_root": null,
+  "shared_storage_acl_verified": false,
+  "external_upload_verified": false,
+  "schedule_status": "CANDIDATE_NOT_TEAM_AGREEMENT",
+  "run_id": "d3d10dbe-8c9b-4691-9f2d-0a782f389f95"
+}
