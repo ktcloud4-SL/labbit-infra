@@ -19,11 +19,14 @@ ZIP SHA256: `e3032d5337bbf4182e1964bd41b29608c189969235fb3ce07a45e3aa7ea5fc2a`.
 - `replica_verdict.py`: 신선하고 필수 메타데이터가 확인된 lag가 명시적 정책을 초과하면,
   RDS 조회가 실패했더라도 확인된 FAIL을 보존한다. 회귀 시험은 `test_replica_metadata.py`에 있다.
 
-Lambda ZIP에는 이 폴더의 `__init__.py`, `read_only_verdict.py`, `replica_verdict.py`가 들어간다.
+Lambda ZIP에는 이 폴더의 `__init__.py`, `read_only_verdict.py`, `replica_verdict.py`, `delivery_verdict.py`가 들어간다.
 `dr_precheck.identity_adapter`가 `judge_target_identity(plan, observations)`를 호출하고,
 공통 Target 7필드·RUN·관측 시각·Evidence를 별도로 연결한다. 4필드 Target을 만드는
 기존 `build_target_identity_check`는 실행기에서 호출하지 않는다.
 `dr_precheck.replica_metadata`는 `judge_osaka_replica`에 조회 결과와 명시적 replica_policy를 연결한다.
+`dr_precheck.delivery_adapter`는 같은 RUN에 보관한 입력과 별도 기대 계획을 검사한 뒤
+`judge_osaka_delivery`에 연결한다. source/repository 일치, 문맥·TTL은 Adapter에서 추가 확인한다.
+원본 `delivery_verdict.py`는 변경하지 않았다. active Pod/Secret 결속 증명은 아직 없으므로 NOT_VERIFIED다.
 
 나머지 모듈은 오프라인 참고·회귀 시험용이다. 형제 모듈의 기존 import를 유지했으므로
 README처럼 이 디렉터리에서 실행한다. `preflight_contract.review`, `offline_runner`,

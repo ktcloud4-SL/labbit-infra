@@ -60,10 +60,11 @@ import sys,json
 sys.path.insert(0,sys.argv[1])
 import boto3,botocore
 from dr_precheck.handlers import check_handler
-from dr_precheck import replica_metadata
+from dr_precheck import replica_metadata, delivery_adapter
 assert boto3.__version__=='1.43.127' and botocore.__version__=='1.43.127'
 assert boto3.__file__.startswith(sys.argv[1]) and botocore.__file__.startswith(sys.argv[1])
 assert callable(check_handler) and callable(replica_metadata.collect_replica_metadata)
+assert callable(delivery_adapter.collect_and_judge)
 print('VENDORED_SDK_IMPORT_OK')
 '''
         process = subprocess.run([sys.executable, '-I', '-c', script, result['archive']],

@@ -52,6 +52,8 @@ S3 bucket 정책·KMS 정책·차단/보존/버전 관리와 서울 장애 중 �
 
 VPC/NAT, 상시 EC2, SSM은 만들지 않는다. 현재 함수는 공개 AWS API만 조회하고 DB에 접속하지 않는다.
 Argo/Kubernetes 조회 도구는 로컬 별도 도구이며 이 Lambda의 네트워크/RBAC 연결은 아직 없다.
+Delivery Adapter는 전용 Evidence prefix 안의 RUN별 보관 입력만 읽는다. 추가 Kubernetes 권한은 부여하지 않는다.
+입력 등록·별도 기대 계획·hash/TTL과 active 제한은 [운영 문서](../../../../../runbooks/operations/aws-dr-precheck-executor.md)의 Delivery 연결 절을 따른다.
 비용은 호출 수·Standard 상태 전이·Lambda 실행시간·S3/로그 저장량에 따라 발생한다.
 예산·알람·Evidence 보존 기간은 배포 전에 합의한다. 이 구성은 비용 견적이나 운영 승인 문서가 아니다.
 

@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "aws/lambda"))
 from dr_precheck import contract as c
+from dr_precheck.delivery_adapter import context, INPUT_SCHEMA
 
 ROLES = ("backend", "web")
 REPO_URLS = ("git@github.com:ktcloud4-SL/labbit-gitops.git", "https://github.com/ktcloud4-SL/labbit-gitops.git")
@@ -137,7 +138,7 @@ def prepare(repo, request, *, reader=None, clock=c.utcnow):
                     if match:digests.append(match.group(1))
         observed["running_image_digests"] = sorted(set(digests))
         observations["apps"][role] = observed
-    return {**request, "schema_version": "labbit.dr.delivery-input-preparation.v0.1-proposal",
+    return {**request, "schema_version": INPUT_SCHEMA, "requested_context": context(target),
             "delivery_plan": plan, "observations": observations, "queries": queries, "git_source_sha256": sources,
             "collected_at_utc": c.stamp(clock()), "execution_gate": "HOLD", "recovery_authorized": False,
             "runtime_adapter_connected": False, "secret_mount_verified": False}

@@ -8,7 +8,8 @@
 사용자 제공 ZIP에서 판정 코드를 인수했다. [출처와 변경 내역](../../scripts/dr_preflight_contract/HANDOFF.md)을 참고한다.
 기본 `SIMULATION`은 계속 합성 시험 전용이고, 명시적 `READ_ONLY`에서만 실제 조회 함수를 호출한다.
 복제 조회는 명시적 `replica_policy`가 있어야 호출한다. 없으면 NOT_VERIFIED다.
-DELIVERY_CONFIG는 입력 준비 도구까지이며 런타임 연결 전이므로 계속 NOT_VERIFIED다.
+DELIVERY_CONFIG는 같은 RUN의 보관 입력 → Adapter → 희철님 판정 → Evidence에 연결했다.
+Lambda가 Argo/Kubernetes를 직접 조회하지는 않는다. 별도 기대 계획과 해시로 고정한 입력이 없으면 NOT_VERIFIED다.
 `contract.py`는 실행기 측 Wire 검사, 희철님의 `judge_target_identity`는 리소스 조건 판정이다.
 실제 AWS API·S3·Lambda·Step Functions 실행은 이번 로컬 시험에서 호출/배포하지 않았다.
 
@@ -23,7 +24,7 @@ Step Functions Standard                   Lambda Handler
   DeliveryConfig ----------------------> check_handler(DELIVERY_CONFIG)
     READ_ONLY TARGET_IDENTITY: STS/RDS/EKS 조회 → Adapter → 희철님 판정
     READ_ONLY OSAKA_REPLICA_METADATA: STS/RDS/CloudWatch → 판정 → Evidence
-    READ_ONLY DELIVERY_CONFIG: NOT_VERIFIED / READ_ONLY_PROBE_NOT_IMPLEMENTED
+    READ_ONLY DELIVERY_CONFIG: RUN별 보관 입력 → Adapter → 판정 → Evidence
     SIMULATION 각 점검: 합성 Probe
     결과/허용 필드만 남긴 관측 원본 → S3 생성·재조회
   FinalizeRun -------------------------> finalize_handler
@@ -34,7 +35,7 @@ Step Functions Standard                   Lambda Handler
 ```
 
 모든 경우 `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false`다.
-`READY_FOR_HUMAN_REVIEW`도 실제 DR 승인/안전 PASS가 아니다. 현재 READ_ONLY는 미구현 점검 때문에 이 상태에 도달하지 않는다.
+`READY_FOR_HUMAN_REVIEW`도 실제 DR 승인/안전 PASS가 아니다. 세 점검이 모두 PASS인 합성 READ_ONLY 시험에서도 최종 HOLD를 유지한다.
 `LOCAL_BYTES_MATCH_CLAIMS_ONLY`도 원본 진위·서명·실제 클라우드 조회를 증명하지 않는다.
 이전 골격의 `PRECHECK_COMPLETE`는 이 구분으로 교체했다.
 
@@ -53,7 +54,8 @@ Lambda마다 실행 환경이 달라도 S3에 기록한 RUN을 다시 읽는다.
 | `target_identity.py` | STS·RDS·EKS 읽기 전용 관측값과 안전한 조회 오류. 판정 전 입력 |
 | `identity_adapter.py` | 조회 문맥·허용 필드·시각 검사, 희철님 판정 입력 매핑, 공통 7필드 결과 생성·최종 재판정 |
 | `replica_metadata.py` | 오사카 RDS/CloudWatch 조회·정책/문맥 검사, 순수 Replica 판정과 원본 재검토 |
-| `scripts/dr_delivery_inputs.py` | 고정 GitOps commit + 선택적 kubectl GET 입력 준비, 런타임 Adapter 아님 |
+| `scripts/dr_delivery_inputs.py` | 고정 GitOps commit + 선택적 kubectl GET 입력 준비, 런타임 조회와 분리 |
+| `delivery_adapter.py` | RUN별 입력 해시·기대 계획·조회 문맥/시각 검사, Delivery 판정·Evidence·최종 재검토 |
 | `scripts/dr_preflight_contract/read_only_verdict.py` | 인수한 순수 TARGET_IDENTITY 업무 조건 판정 |
 | `runbooks/automation/dr-precheck.asl.json` | 순서·timeout·예외 분기. Worker ARN 치환 필요 |
 | `scripts/dr_precheck_executor.py` | 같은 Lambda 작업 코드를 호출하는 로컬 시험 드라이버 |
@@ -122,7 +124,7 @@ CLI exit0도 복구 승인이 아니라 합성 검토 준비를 뜻한다. 미�
 
 ZIP 기본 위치는 `.local/dr-precheck-lambda.zip`이다. 이미 있으면 덮어쓰지 않는다.
 새 파일이 필요하면 `--output .local/dr-precheck-lambda-r2.zip`처럼 지정한다.
-코드 ZIP은 `dr_precheck/` 8개 모듈과 `dr_preflight_contract/` 3개 모듈을 넣는다.
+코드 ZIP은 `dr_precheck/` 9개 모듈과 `dr_preflight_contract/` 4개 모듈을 넣는다.
 배포 ZIP은 여기에 `--sdk-dir .local/lambda-sdk`로 고정 SDK와 순수 Python 의존성을 포함한다.
 오프라인 CLI·다른 판정기·테스트·fixture·인증정보는 넣지 않는다.
 압축 ZIP 자체를 별도 프로세스에서 import하고 Handler를 호출하는 회귀 테스트가 있다.
@@ -198,13 +200,14 @@ RUN별 artifact는 담당자가 보존 정책에 따라 관리한다. 자동 삭
 제한된 테스트 실행기로 연결한 통합, ZIP import까지다. AWS 서비스의 ASL validation/runtime을 대체하지 않는다.
 실제 AWS/RDS/Argo/EKS/CloudWatch 조회·S3 접근·Step Functions 배포·Lambda Linux 런타임 시험은 미실행이다.
 
-다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험과 배포 조회 Adapter 연결이다.
+다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험과 active 배포 증명 수집이다.
 Fencing/Single Writer·승격/DNS/Connector/VM·Failback/재보호·공식 RTO/RPO는 이번 범위가 아니다.
 기존 `...dr-precheck-executor-audit.md`/`.validation.json`은 이전 로컬 골격 시점 기록이다.
 위 Lambda Audit는 조회 함수 추가 전의 역사 기록이다. 이번 조회 함수와 전체 변경 재검토는
 `2026-11-10-LBT-60-target-identity-audit.md`와 `.validation.json`은 조회 함수 단독 구현 시점 기록이다.
 인수·identity Adapter 연결 시점 기록은 `2026-11-10-LBT-60-identity-adapter-audit.md`와 `.validation.json`이다.
-현재 확장은 `2026-11-10-LBT-60-preflight-expansion-audit.md`와 `.validation.json`을 따른다.
+복제/배포 준비 확장은 `2026-11-10-LBT-60-preflight-expansion-audit.md`와 `.validation.json`을 따른다.
+현재 Delivery 연결 검토는 `2026-11-10-LBT-60-delivery-adapter-audit.md`와 `.validation.json`을 따른다.
 
 ## TARGET_IDENTITY 조회 함수와 독립 진입점
 
@@ -319,12 +322,81 @@ prepared=0, active>=1을 구분하며 다른 프로필이나 Helm overrides는 �
 Target의 account/cluster로 만든 명시적 EKS context에서 Application, Deployment, Pod만 GET한다.
 Secret 값 조회·kubeconfig 변경·sync/apply/exec는 없다. 실패는 안전한 조회 오류/미수집 필드로 남긴다.
 Secret 참조는 존재/마운트 증명이 아니며, 수집한 Pod digest도 소유 Deployment/ReplicaSet/Ready와 결속한 검증 전이다.
-SecretProviderClass 실존·마운트/주입, 기대 digest 공급·소유 Pod 검증, 승인된 배포 계획 공급과
-희철님 delivery 판정→공통 Evidence→실행기 Adapter 연결은 후속이다. 출력은 항상 HOLD/adapter 미연결이다.
+SecretProviderClass 실존·마운트/주입, 기대 digest 공급·소유 Pod 검증과 승인된 배포 계획 공급 경로는 후속이다.
+입력 준비 도구 자체의 출력은 항상 HOLD/adapter 미연결 표시다. 런타임 연결 여부나 판정 결과를 미리 주장하지 않는다.
 
 고정 GitOps `d73cf9a3d251dace10a6befc18147d4ccfc79ce0`의 입력 준비는 실제 Git bytes로 시험했다.
 Backend/Web 선언 replica 0, 이미지 `sha-5e4147a`/`sha-2d8f000`, 참조 이름을 확인했다.
 계정/DB/EKS는 합성 식별자를 사용했으며 live 조회는 요청하지 않았다. 이 소스 선언은 실제 Pod 수를 증명하지 않는다.
+
+## DELIVERY_CONFIG 보관 입력 연결
+
+Lambda는 Git/kubectl을 실행하지 않고 구성된 저장소의 `<RUN_ID>/inputs/delivery.json`만 읽는다.
+입력은 준비 도구의 `labbit.dr.delivery-input-preparation.v0.2-proposal` 형식이며,
+`requested_context`에 대상 account/cluster의 오사카 EKS ARN이 있어야 한다.
+기존 v0.1 입력은 자동 변환하지 않는다. 새 RUN으로 다시 수집·등록한다.
+
+연결 순서:
+
+1. 운영자가 고정 Revision·이미지 repository/tag·replicas·필수 Secret 참조 이름을 포함한
+   별도 `delivery_plan`을 검토한다. 준비 도구가 생성한 기대값만으로 운영 승인됐다고 판단하지 않는다.
+2. 같은 RUN/Target/plan_ref로 입력을 수집한다. `--kubectl` 미사용이면 live 데이터가 없어 NOT_VERIFIED다.
+   파일을 구성된 FileStore/S3Store의 `put_once`로 `<RUN_ID>/inputs/delivery.json`에 생성 전용 등록한다.
+   이번 작업에서 실제 S3 업로드·kubectl 조회는 수행하지 않았다.
+3. READ_ONLY 시작 요청에 검토한 `delivery_plan`과 `delivery_input={ref, sha256}`를 함께 넣는다.
+   ref는 구성된 store의 위 RUN 경로와 정확히 일치하고 sha256은 업로드한 원본 바이트 해시여야 한다.
+   입력 raw JSON·kubeconfig·인증정보는 Step Functions 입력에 넣지 않는다.
+4. Adapter가 원본 해시, 공통 Target 7필드, plan_ref, 기대 계획, Git 파일 해시 4개,
+   대상 context와 Application/Deployment/Pod 조회 6개의 문맥·시각·조회 상태를 확인한다.
+   정규화한 허용 필드만 희철님 `judge_osaka_delivery`와 Evidence에 연결한다.
+5. Finalize에서도 같은 원본을 재조회하고 해시·판정·TTL을 재검토한다.
+   해시 불일치는 FAIL, 입력 소실/조회 실패/시각 미검증은 NOT_VERIFIED다. 확인된 FAIL을 낮추지 않는다.
+
+시작 요청의 추가 필드 모양은 다음과 같다. 합성 예시이며 경로·해시·계획을 실제 값으로 바꿔야 한다.
+
+```json
+{
+  "delivery_plan": {
+    "account_id": "000000000000", "region": "ap-northeast-3",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "stage": "prepared",
+    "workloads": {
+      "backend": {"image_repository": "ghcr.io/ktcloud4-sl/labbit-backend", "image_tag": "sha-123abcd", "replicas": 0, "secret_refs": ["db-provider", "ghcr-secret"]},
+      "web": {"image_repository": "ghcr.io/ktcloud4-sl/labbit-web", "image_tag": "sha-123abcd", "replicas": 0, "secret_refs": ["db-provider", "ghcr-secret"]}
+    }
+  },
+  "delivery_input": {
+    "ref": "s3://synthetic-dr-evidence/precheck/synthetic-run-01/inputs/delivery.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
+
+로컬 등록에 사용하는 같은 API의 예시(네트워크 호출 없음):
+
+```python
+from pathlib import Path
+from dr_precheck.contract import digest
+from dr_precheck.storage import FileStore
+store = FileStore('.local/delivery-check')
+raw = Path('.local/delivery-input.json').read_bytes()
+key = 'synthetic-run-01/inputs/delivery.json'
+store.put_once(key, raw)
+delivery_input = {'ref': store.uri(key), 'sha256': digest(raw)}
+```
+
+prepared 단계는 replica 0과 Secret **참조 선언**을 검사하며 실제 Secret 존재·mount·서비스 정상화를 증명하지 않는다.
+Adapter는 Argo source 일치 여부와 전체 이미지 repository도 별도로 확인한다.
+active 단계의 bare `secret_mount_verified`/digest 주장은 신뢰하지 않는다. 소유 Deployment/ReplicaSet/Ready Pod와
+digest·mount 결속을 수집/검증하는 기능이 추가되기 전에는 active PASS를 내지 않는다.
+현재 준비 도구가 만든 active 계획에는 기대 digest도 없으므로 그대로 시작 입력으로 사용할 수 없다.
+
+원본 입력을 등록하기 전에도 민감값 포함 여부를 확인한다. Adapter는 추가 필드를 Evidence로 복사하지 않지만,
+등록한 원본 자체를 수정·삭제하지 않는다. Git 파일 해시와 입력 sha256은 바이트 결속이며 진위/서명/승인 증명이 아니다.
+신뢰할 수 있는 수집·등록 주체, 저장소 IAM/보존·서울 장애 중 접근성과 운영 Plan 승인은 별도 검증해야 한다.
+모든 PASS에도 `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false`를 유지한다.
+
+오프라인 재현은 전체 테스트 설정 후 `python -m unittest discover -s scripts/tests -p test_delivery_adapter.py -v`다.
+실제 고정 Git fixture, Fake AWS/S3, 제한 ASL 실행기 및 분리 ZIP Handler로 검증하며 실서비스 E2E를 대신하지 않는다.
 
 ## 현재 검증 경계
 

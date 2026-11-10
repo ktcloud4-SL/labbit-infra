@@ -1,5 +1,5 @@
 {
-  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY. TARGET_IDENTITY and explicitly configured replica_policy use read-only collectors; DELIVERY stays NOT_VERIFIED. No recovery mutations; all outcomes HOLD.",
+  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY. Identity and configured replica checks use read-only collectors; configured Delivery validates RUN-bound archived input. No recovery mutations; all outcomes HOLD.",
   "StartAt": "BeginRun",
   "TimeoutSeconds": 900,
   "States": {
