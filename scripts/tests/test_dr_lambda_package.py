@@ -20,6 +20,13 @@ class PackageTests(unittest.TestCase):
         self.folder = ROOT / '.local/package-regression' / uuid.uuid4().hex
         self.addCleanup(lambda: shutil.rmtree(self.folder, ignore_errors=True))
 
+    def test_ci_workflow_parses_and_run_commands_are_strings(self):
+        import yaml
+        workflow = yaml.safe_load((ROOT / '.github/workflows/dr-preflight-contract-offline.yml').read_bytes())
+        self.assertIn('pull_request', workflow['on'])
+        steps = workflow['jobs']['offline-contract']['steps']
+        self.assertTrue(all(isinstance(step['run'], str) for step in steps if 'run' in step))
+
     def test_manifest_hashes_exact_zip_bytes_even_if_source_changes(self):
         original = Path.read_bytes
         reads = {}

@@ -1,0 +1,394 @@
+{
+  "recorded_at_utc": "2026-11-10T07:28:52.762123+00:00",
+  "repository": "ktcloud4-SL/labbit-infra",
+  "base_commit": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "tested_start_head": "bfd6bdec7650bd0383a01fc2cccc5a423fb5dd9e",
+  "tested_source": "HEAD plus file_inventory hashes; only workflow/test added; audit after tests",
+  "file_inventory": {
+    ".gitattributes": {
+      "sha256": "ab5bad043fae124f52b0fb98e9274fe5eea46a8ba6b17daf57433edf992d5d85",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    },
+    ".github/workflows/dr-preflight-contract-offline.yml": {
+      "sha256": "6ada72186d006e1111fe205678ed37bed40217690ba3721281efd83a2bd54c79",
+      "purpose": "offline 150+138/examples CI, no cloud credentials; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/__init__.py": {
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/contract.py": {
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/handlers.py": {
+      "sha256": "1a4a5af70e3c84675959f871c4955bb9998d6f6101f5cc622a6f0227d097df89",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/identity_adapter.py": {
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "purpose": "canonical mapping, evidence sanitation, TTL and re-verdict; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/replica_metadata.py": {
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "purpose": "Scoped RDS/CloudWatch collector, exact context/timing, verdict and stored Evidence rederivation"
+    },
+    "aws/lambda/dr_precheck/storage.py": {
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/target_identity.py": {
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/lambda/dr_precheck/workflow.py": {
+      "sha256": "8f029b877d3342d5abab359d0fee90cacd149d12444682354e3646e39c42bda3",
+      "purpose": "Lambda task input/storage/collector/workflow contract; cumulative review repeated"
+    },
+    "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl": {
+      "sha256": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+      "purpose": "Undeployed Osaka Lambda/IAM/Standard/log/timeout configuration or offline mock validation"
+    },
+    "aws/terraform/environments/osaka/dr-precheck/README.md": {
+      "sha256": "d485deb7c14cee134837349dfee761d78f3bb7bd5fa7fd079e30666d5bc3d263",
+      "purpose": "Undeployed Osaka Lambda/IAM/Standard/log/timeout configuration or offline mock validation"
+    },
+    "aws/terraform/environments/osaka/dr-precheck/main.tf": {
+      "sha256": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+      "purpose": "Undeployed Osaka Lambda/IAM/Standard/log/timeout configuration or offline mock validation"
+    },
+    "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl": {
+      "sha256": "0d007ee72cecfa5099d81da02f9843ddfa9f009e7b21a49589c77c96a9493b00",
+      "purpose": "Undeployed Osaka Lambda/IAM/Standard/log/timeout configuration or offline mock validation"
+    },
+    "runbooks/automation/dr-precheck.asl.json": {
+      "sha256": "a4190dec771e59084c04049faf6afee59da7544936312948f471764152918630",
+      "purpose": "ASL wiring, safe example input or current operations documentation; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-ci-yaml-audit.md": {
+      "sha256": "6055a26266252c22a72dd287bfe59bd50002c0268e4580d1456742718e40dc5c",
+      "purpose": "Followup CI YAML audit; no runtime change"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md": {
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json": {
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md": {
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json": {
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md": {
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md": {
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "purpose": "current adapter audit; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json": {
+      "sha256": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+      "purpose": "Current pre-merge audit record generated after executed tests"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md": {
+      "sha256": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+      "purpose": "Current pre-merge audit record generated after executed tests"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json": {
+      "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+      "purpose": "Followup CI YAML audit; no runtime change"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md": {
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json": {
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "purpose": "preserved historical PR audit/evidence; cumulative review repeated"
+    },
+    "runbooks/inputs/dr-precheck-read-only.example.json": {
+      "sha256": "99cc1cc8a418b7313b4f4fd615dd9b8d45c997c746921aa236ba407c832632ba",
+      "purpose": "ASL wiring, safe example input or current operations documentation; cumulative review repeated"
+    },
+    "runbooks/inputs/dr-precheck-wire.example.json": {
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "purpose": "ASL wiring, safe example input or current operations documentation; cumulative review repeated"
+    },
+    "runbooks/inputs/target-identity-request.example.json": {
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "purpose": "ASL wiring, safe example input or current operations documentation; cumulative review repeated"
+    },
+    "runbooks/operations/aws-dr-precheck-executor.md": {
+      "sha256": "9cdf1abcc056eec7b31b074b046574f1b1e147bdc83bd12f5b40610923e5fe49",
+      "purpose": "ASL wiring, safe example input or current operations documentation; cumulative review repeated"
+    },
+    "scripts/dr_delivery_inputs.py": {
+      "sha256": "9d619a4eda387ff0f54d1caf7e383b0e5d8b69a6f2ca86edcc68c6e0829ebb9f",
+      "purpose": "Pinned Git + optional GET-only Kubernetes input preparation, not runtime approval"
+    },
+    "scripts/dr_precheck_executor.py": {
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/HANDOFF.md": {
+      "sha256": "77217cc0dafd58a781611590be5c1bb82277198629d22e56239c7a63287b16ca",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/README.md": {
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/__init__.py": {
+      "sha256": "a58b34dc5adbfc3302251c63d5b9834fdb1325ef5404cd1d4ac848a3f12c68e4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/assemble_preflight.py": {
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/delivery_verdict.py": {
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/evidence_bundle.py": {
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/evidence_missing.expected.json": {
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/evidence_missing.input.json": {
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json": {
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/identity_unavailable.input.json": {
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/prepared.expected.json": {
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/prepared.input.json": {
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/source_mismatch.expected.json": {
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/examples/source_mismatch.input.json": {
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/handoff-source.sha256.json": {
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/offline_runner.py": {
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/osaka_snapshot_adapter.py": {
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/preflight_contract.py": {
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/read_only_verdict.py": {
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/replica_verdict.py": {
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/sample_preflight_input.json": {
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_assemble_preflight.py": {
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_delivery_verdict.py": {
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_evidence_bundle.py": {
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_offline_runner.py": {
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py": {
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_preflight_contract.py": {
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_read_only_verdict.py": {
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/test_replica_verdict.py": {
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/dr_preflight_contract/verify_examples.py": {
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged; cumulative review repeated"
+    },
+    "scripts/package_dr_precheck.py": {
+      "sha256": "0b44816a0e0a25370f90cddbc953d2a9647b548c1eae06a7ba01d3522d55944c",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    },
+    "scripts/requirements-dr-lambda.txt": {
+      "sha256": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0",
+      "purpose": "Pinned pure-Python deployment SDK and transitive dependencies"
+    },
+    "scripts/requirements-dr-precheck.txt": {
+      "sha256": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    },
+    "scripts/tests/test_dr_delivery_inputs.py": {
+      "sha256": "6b6a3e2a4cfdf1f74eedff82e03a0f42f396b1a37e997d446ec08965349cf012",
+      "purpose": "Offline failure/safety/integration/package regressions; no live AWS"
+    },
+    "scripts/tests/test_dr_lambda_package.py": {
+      "sha256": "772b9fa0e0de1ece153335df1192e76b3845b3ef357a390a168984362e44b352",
+      "purpose": "Offline failure/safety/integration/package regressions; no live AWS"
+    },
+    "scripts/tests/test_dr_precheck_executor.py": {
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    },
+    "scripts/tests/test_identity_adapter.py": {
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "purpose": "collector/predicate/canonical result integration and failure regression; cumulative review repeated"
+    },
+    "scripts/tests/test_replica_metadata.py": {
+      "sha256": "7500e4c03ab1c99163b9f7f040dbe440e7402b112ccb4b66b3267bc046bbca80",
+      "purpose": "Offline failure/safety/integration/package regressions; no live AWS"
+    },
+    "scripts/tests/test_target_identity.py": {
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes; cumulative review repeated"
+    }
+  },
+  "historical_evidence_unchanged": {
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+    "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+    "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+    "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+    "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+    "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197"
+  },
+  "runtime_terraform_unchanged_from_expansion": {
+    "aws/lambda/dr_precheck/__init__.py": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+    "aws/lambda/dr_precheck/contract.py": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+    "aws/lambda/dr_precheck/handlers.py": "1a4a5af70e3c84675959f871c4955bb9998d6f6101f5cc622a6f0227d097df89",
+    "aws/lambda/dr_precheck/identity_adapter.py": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+    "aws/lambda/dr_precheck/replica_metadata.py": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+    "aws/lambda/dr_precheck/storage.py": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+    "aws/lambda/dr_precheck/target_identity.py": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+    "aws/lambda/dr_precheck/workflow.py": "8f029b877d3342d5abab359d0fee90cacd149d12444682354e3646e39c42bda3",
+    "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl": "6c4d28a195e36fd3194ec9a9b4c1b7366e42aee81a05aa01e296f34b2cac9792",
+    "aws/terraform/environments/osaka/dr-precheck/README.md": "d485deb7c14cee134837349dfee761d78f3bb7bd5fa7fd079e30666d5bc3d263",
+    "aws/terraform/environments/osaka/dr-precheck/main.tf": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+    "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl": "0d007ee72cecfa5099d81da02f9843ddfa9f009e7b21a49589c77c96a9493b00",
+    "runbooks/automation/dr-precheck.asl.json": "a4190dec771e59084c04049faf6afee59da7544936312948f471764152918630",
+    "scripts/dr_delivery_inputs.py": "9d619a4eda387ff0f54d1caf7e383b0e5d8b69a6f2ca86edcc68c6e0829ebb9f",
+    "scripts/package_dr_precheck.py": "0b44816a0e0a25370f90cddbc953d2a9647b548c1eae06a7ba01d3522d55944c"
+  },
+  "requirements": {
+    "confluence": "60850179",
+    "version": 9,
+    "created_at": "2026-11-10T05:46:27.622Z",
+    "jira": "LBT-60",
+    "updated": "2026-11-10T16:02:28.530+0900",
+    "latest_comment": "11179",
+    "decision": "D-24 / 6815749 v13"
+  },
+  "prior_validation": {
+    "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json",
+    "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3"
+  },
+  "finding": {
+    "id": "R6",
+    "severity": "P2",
+    "file": ".github/workflows/dr-preflight-contract-offline.yml",
+    "line": 34,
+    "cause": "colon-space inside unquoted plain scalar in run command",
+    "reproduced": "PyYAML ScannerError line34",
+    "prior_ci_run": "https://github.com/ktcloud4-SL/labbit-infra/actions/runs/42775350309",
+    "prior_ci_result": "failure before jobs",
+    "fix": "block scalar run; exact install command preserved",
+    "regression": "test_ci_workflow_parses_and_run_commands_are_strings"
+  },
+  "test_result": {
+    "command": "python -m unittest discover -s scripts/tests -p 'test_*.py' -q",
+    "environment": {
+      "system": "Windows",
+      "python": "3.12.14",
+      "terraform": "1.15.8",
+      "aws_provider": "5.100.0",
+      "dependencies": "requirements-dr-precheck.txt + requirements-capacity.txt + requirements-dr-lambda.txt",
+      "sdk_fixture": ".local/lambda-sdk; installed from pinned requirements; ignored and reproducible"
+    },
+    "result": {
+      "chunk_id": "d002a4",
+      "wall_time_seconds": 1.14e-05,
+      "exit_code": 0,
+      "original_token_count": 143,
+      "output": "----------------------------------------------------------------------\r\nRan 177 tests in 18.107s\r\n\r\nOK\r\n{\"selected_hourly_subtotal_usd_range\": [0.62, 0.62], \"24h_usd_range_at_observed_rates\": [14.88, 14.88], \"730h_usd_range_at_observed_rates\": [452.6, 452.6], \"missing_rates\": [], \"warning\": \"Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service.\"}\r\n"
+    },
+    "passed": 177,
+    "skipped": 0
+  },
+  "unchanged_source_prior_results": {
+    "handoff": 138,
+    "examples": 4,
+    "terraform_mock": 3,
+    "source_comparison": "see runtime_terraform_unchanged_from_expansion; no repeat claimed"
+  },
+  "independent_review": {
+    "agent": "/root/review_target_identity",
+    "workflow_before_failure_reproduced": true,
+    "workflow_after_parse": "PASS",
+    "package_tests": 4,
+    "skipped": 0,
+    "runtime_terraform_changes": false,
+    "remaining_confirmed_finding": false
+  },
+  "boundary": {
+    "aws_reads": "NOT RUN",
+    "deployment": "NOT RUN",
+    "live_argo_kubernetes": "NOT RUN",
+    "execution_gate": "HOLD",
+    "recovery_authorized": false
+  }
+}
