@@ -1,0 +1,59 @@
+# DR 사전점검 배포 준비 — 아직 미배포
+
+Step Functions Standard와 Lambda 4개(begin/check/finalize/hold)를 위한 독립 Terraform root다.
+오사카 고정, Python 3.12, 메모리 256MB, 함수별 동시 실행 1개로 제한한다.
+DB 승격·DNS 변경·Fencing·SSM 실행 권한이나 복구 단계는 없다. 모두 PASS여도 HOLD다.
+
+## 로컬 검증
+
+저장소 루트에서 SDK와 테스트 의존성을 준비한다. Python 3.12/Terraform 1.15.8을 사용한다.
+
+```sh
+python -m pip install -r scripts/requirements-dr-precheck.txt -r scripts/requirements-capacity.txt
+python -m pip install --only-binary=:all: --no-compile -r scripts/requirements-dr-lambda.txt --target .local/lambda-sdk
+python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip
+python scripts/package_dr_precheck.py --output .local/deployment-code-only.zip
+python -m unittest discover -s scripts/tests -p 'test_*.py' -v
+cd aws/terraform/environments/osaka/dr-precheck
+terraform init -backend=false -input=false -lockfile=readonly
+terraform fmt -check -recursive
+terraform validate
+terraform test -no-color
+```
+
+패키지는 생성 전용이다. 같은 파일명을 재사용하면 거부하므로 새 이름을 사용한다.
+Mock 테스트는 3가지(정상 구성, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부)를 검사한다.
+`terraform test`는 mock provider만 사용하며 실제 AWS 리소스를 생성하거나 조회하지 않는다.
+ZIP sidecar는 ZIP 해시·각 member 해시·SDK 버전을 기록한다. 서명/승인 증명은 아니다.
+테스트 ZIP의 Windows import 성공은 Lambda Linux 실환경 검증을 대신하지 않는다.
+
+## 배포 전 입력·경계
+
+현재 배포하지 않는다. 실제 배포 전 별도 state/backend와 운영 승인, 아래 입력을 확정해야 한다.
+민감값이 포함될 수 있는 tfvars와 state는 커밋하지 않는다. AWS 자격 증명은 역할/기존 profile에서 공급한다.
+
+| 입력 | 의미 |
+| --- | --- |
+| account_id | 실제 12자리 계정, provider allowed_account_ids에도 적용 |
+| deployment_name | 별도 `labbit-dr-` 이름, 기존 서비스와 분리 |
+| evidence_bucket / evidence_prefix | 기존 오사카 bucket의 전용 prefix, GET/PUT만 허용 |
+| evidence_kms_key_arn | SSE-KMS일 때 선택, 키 정책과 실제 사용 권한도 확인 |
+| db_instance_id / eks_cluster_name | 정확한 오사카 대상, IAM 리소스 제한 |
+| lambda_zip_path | SDK를 포함한 ZIP과 같은 경로의 `.manifest.json` |
+| log_retention_days | 명시적 1~90일 허용 목록 |
+
+읽기 권한은 RDS DescribeDBInstances·EKS DescribeCluster의 정확한 ARN,
+CloudWatch GetMetricStatistics(리소스 수준 제한 미지원, RequestedRegion=오사카)다.
+Evidence GET/PUT, 해당 함수 로그 쓰기는 별도 허용한다. STS GetCallerIdentity는 추가 Allow가 필요 없다.
+S3 bucket 정책·KMS 정책·차단/보존/버전 관리와 서울 장애 중 접근성은 운영 검증이 필요하다.
+지역이 오사카라는 사실만으로 독립 접근성이나 불변 Evidence가 입증되지는 않는다.
+
+VPC/NAT, 상시 EC2, SSM은 만들지 않는다. 현재 함수는 공개 AWS API만 조회하고 DB에 접속하지 않는다.
+Argo/Kubernetes 조회 도구는 로컬 별도 도구이며 이 Lambda의 네트워크/RBAC 연결은 아직 없다.
+비용은 호출 수·Standard 상태 전이·Lambda 실행시간·S3/로그 저장량에 따라 발생한다.
+예산·알람·Evidence 보존 기간은 배포 전에 합의한다. 이 구성은 비용 견적이나 운영 승인 문서가 아니다.
+
+Lambda timeout 45/150/75/45초, ASL task 60/180/90/60초(각 check 180초), 전체 900초다.
+운영 RTO 목표가 아니며 실제 API 지연·권한·오류 복구와 Lambda Linux 런타임을 시험한 뒤 조정한다.
+IAM 배포 권한, Lambda Invoke/StartExecution 권한과 승인된 Plan 공급 경로는 별도로 통제해야 한다.
+검증 결과 PASS는 Plan 승인이나 DR 전환 승인으로 사용하지 않는다.

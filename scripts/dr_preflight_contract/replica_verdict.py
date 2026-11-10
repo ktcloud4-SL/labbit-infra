@@ -126,6 +126,11 @@ def judge_osaka_replica(plan: dict, observations: dict, *, now_utc: str) -> dict
     # Proven contradictions are FAIL even if another read-only query timed out.
     if conflict:
         return result("FAIL", "REPLICA_IDENTITY_OR_STATE_MISMATCH", checked)
+    metric_complete = all(field in checked for field in (
+        "metric_name", "metric_namespace", "metric_dimension_db", "metric_unit",
+        "lag_observation_fresh", "lag_value_nonnegative"))
+    if metric_complete and lag > max_lag:
+        return result("FAIL", "LAG_EXCEEDS_EXPLICIT_POLICY", checked)
     if missing:
         return result("NOT_VERIFIED", "REPLICA_OBSERVATION_INCOMPLETE", checked)
     if lag is None:

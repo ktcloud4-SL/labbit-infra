@@ -1,0 +1,53 @@
+mock_provider "aws" {
+  override_during = plan
+  mock_data "aws_s3_bucket" { defaults = { region = "ap-northeast-3" } }
+  mock_resource "aws_iam_role" { defaults = { arn = "arn:aws:iam::000000000000:role/synthetic-dr" } }
+  mock_resource "aws_cloudwatch_log_group" { defaults = { arn = "arn:aws:logs:ap-northeast-3:000000000000:log-group:synthetic" } }
+  mock_resource "aws_lambda_function" { defaults = { arn = "arn:aws:lambda:ap-northeast-3:000000000000:function:synthetic" } }
+}
+
+variables {
+  account_id         = "000000000000"
+  deployment_name    = "labbit-dr-offline"
+  evidence_bucket    = "synthetic-dr-evidence"
+  evidence_prefix    = "precheck"
+  db_instance_id     = "synthetic-osaka-replica"
+  eks_cluster_name   = "synthetic-osaka-eks"
+  lambda_zip_path    = "../../../../../.local/deployment-sdk.zip"
+  log_retention_days = 7
+}
+
+run "read_only_deployment" {
+  command = plan
+  assert {
+    condition     = length(aws_lambda_function.task) == 4 && aws_lambda_function.task["check"].timeout == 150 && aws_lambda_function.task["check"].runtime == "python3.12"
+    error_message = "Four bounded Python task functions are required."
+  }
+  assert {
+    condition     = local.package.sdk_vendored && filesha256(var.lambda_zip_path) == local.package.sha256
+    error_message = "Deployment requires the SDK-vendored package."
+  }
+  assert {
+    condition     = jsondecode(aws_iam_role_policy.check_reads.policy).Statement[2].Action == ["cloudwatch:GetMetricStatistics"] && jsondecode(aws_iam_role_policy.check_reads.policy).Statement[0].Resource == "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica"
+    error_message = "Only scoped Osaka RDS/EKS and regional CloudWatch reads are allowed."
+  }
+  assert {
+    condition     = aws_sfn_state_machine.precheck.type == "STANDARD" && jsondecode(aws_sfn_state_machine.precheck.definition).States.Held.Type == "Succeed"
+    error_message = "Standard workflow must finish at human-review/HOLD only."
+  }
+}
+
+run "code_only_package_is_rejected" {
+  command = plan
+  variables { lambda_zip_path = "../../../../../.local/deployment-code-only.zip" }
+  expect_failures = [aws_lambda_function.task]
+}
+
+run "foreign_bucket_region_is_rejected" {
+  command = plan
+  override_data {
+    target = data.aws_s3_bucket.evidence
+    values = { region = "ap-northeast-2" }
+  }
+  expect_failures = [aws_lambda_function.task]
+}

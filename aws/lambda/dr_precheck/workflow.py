@@ -34,7 +34,7 @@ def manifest_for(handle, store):
 
 def begin(request, execution_id, store, *, now=None):
     now = now or utcnow()
-    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario", "mode"}
+    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario", "mode", "replica_policy"}
     if (not isinstance(request, dict) or set(request) - allowed
             or not valid_run_id(request.get("run_id")) or not valid_target(request.get("target"))):
         raise ValueError("INVALID_RUN_REQUEST")
@@ -54,12 +54,18 @@ def begin(request, execution_id, store, *, now=None):
         raise ValueError("INVALID_MODE")
     if mode == "READ_ONLY" and ("scenario" in request or plan_ref is None or not valid_ttl(ttl)):
         raise ValueError("READ_ONLY_PLAN_AND_TTL_REQUIRED_NO_SCENARIO")
+    replica_policy = request.get("replica_policy")
+    if replica_policy is not None:
+        from .replica_metadata import valid_policy
+        if mode != "READ_ONLY" or not valid_policy(replica_policy):
+            raise ValueError("INVALID_REPLICA_POLICY")
     owner = digest(execution_id.encode("utf-8"))
     planned = {"run_id": request["run_id"], "target": copy.deepcopy(request["target"]),
                "owner": owner, "scenario": scenario, "max_age_seconds": ttl,
                "extensions": {"schema_version": "labbit.dr.preflight.v0.1-proposal",
                               "plan_ref": plan_ref, "policy_version": "EXPLICIT_PREFLIGHT_ONLY" if mode == "READ_ONLY" else "UNAPPROVED_SIMULATION"},
-               "mode": mode, "execution_gate": "HOLD", "recovery_authorized": False}
+               "mode": mode, "replica_policy": copy.deepcopy(replica_policy),
+               "execution_gate": "HOLD", "recovery_authorized": False}
     key = request["run_id"] + "/manifest.json"
     existing = load_json(store, key)
     if existing is None:
@@ -91,7 +97,7 @@ def synthetic_probe(check_id, manifest, now):
             "observed_at_utc": at}, raw
 
 
-def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_collector=None):
+def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_collector=None, replica_collector=None):
     clock = utcnow if now is None else lambda: now
     now = now or utcnow()
     if not isinstance(check_id, str) or check_id not in CHECKS:
@@ -112,6 +118,9 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_
             if check_id == "TARGET_IDENTITY":
                 from .identity_adapter import collect_and_judge
                 value, raw = collect_and_judge(manifest, now=clock, collector=identity_collector, clock=clock)
+            elif check_id == "OSAKA_REPLICA_METADATA" and manifest.get("replica_policy") is not None:
+                from .replica_metadata import collect_and_judge
+                value, raw = collect_and_judge(manifest, now=clock, collector=replica_collector, clock=clock)
             else:
                 value, raw = unavailable_probe(check_id, manifest)
         else:
@@ -129,9 +138,8 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_
         observed = stamp(parse_time(value.get("observed_at_utc")))
     except (TypeError, ValueError, OverflowError):
         observed = None
-    if real and not issues and check_id == "TARGET_IDENTITY":
-        from .identity_adapter import review_bytes
-        expected = review_bytes(raw, manifest, now=clock())
+    if real and not issues:
+        expected = review_read_only(check_id, raw, manifest, clock())
         expected_raw = raw
     elif real:
         expected, expected_raw = unavailable_probe(check_id, manifest)
@@ -163,13 +171,16 @@ def unavailable_probe(check_id, manifest):
     """Explicit negative evidence for unimplemented live checks; never a fixture PASS."""
     value = {"check_id": check_id, "run_id": manifest["run_id"], "target": copy.deepcopy(manifest["target"]),
              "source": SOURCES[check_id], "status": "NOT_VERIFIED",
-             "reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED", "observed_at_utc": None}
+             "reason_code": "REPLICA_POLICY_REQUIRED" if check_id == "OSAKA_REPLICA_METADATA" else "READ_ONLY_PROBE_NOT_IMPLEMENTED", "observed_at_utc": None}
     return value, encoded({**value, "mode": "READ_ONLY", "query_state": "NOT_QUERIED"})
 
 
 def review_read_only(check_id, raw, manifest, now):
     if check_id == "TARGET_IDENTITY":
         from .identity_adapter import review_bytes
+        return review_bytes(raw, manifest, now=now)
+    if check_id == "OSAKA_REPLICA_METADATA" and manifest.get("replica_policy") is not None:
+        from .replica_metadata import review_bytes
         return review_bytes(raw, manifest, now=now)
     value, expected = unavailable_probe(check_id, manifest)
     if raw != expected:

@@ -4,10 +4,11 @@
 §11~15, [D-24 v13](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6815749),
 [LBT-60](https://samsunglions.atlassian.net/browse/LBT-60).
 
-**TARGET_IDENTITY 읽기 조회 → 희철님 판정 → 공통 결과·Evidence → 최종 HOLD를 연결했다.**
+**TARGET_IDENTITY와 OSAKA_REPLICA_METADATA의 읽기 조회 → 희철님 판정 → 공통 결과·Evidence → 최종 HOLD를 연결했다.**
 사용자 제공 ZIP에서 판정 코드를 인수했다. [출처와 변경 내역](../../scripts/dr_preflight_contract/HANDOFF.md)을 참고한다.
 기본 `SIMULATION`은 계속 합성 시험 전용이고, 명시적 `READ_ONLY`에서만 실제 조회 함수를 호출한다.
-RDS 복제·Argo 실제 조회는 후속이며 READ_ONLY에서 두 점검은 항상 NOT_VERIFIED다.
+복제 조회는 명시적 `replica_policy`가 있어야 호출한다. 없으면 NOT_VERIFIED다.
+DELIVERY_CONFIG는 입력 준비 도구까지이며 런타임 연결 전이므로 계속 NOT_VERIFIED다.
 `contract.py`는 실행기 측 Wire 검사, 희철님의 `judge_target_identity`는 리소스 조건 판정이다.
 실제 AWS API·S3·Lambda·Step Functions 실행은 이번 로컬 시험에서 호출/배포하지 않았다.
 
@@ -21,7 +22,8 @@ Step Functions Standard                   Lambda Handler
   OsakaReplicaMetadata ----------------> check_handler(OSAKA_REPLICA_METADATA)
   DeliveryConfig ----------------------> check_handler(DELIVERY_CONFIG)
     READ_ONLY TARGET_IDENTITY: STS/RDS/EKS 조회 → Adapter → 희철님 판정
-    READ_ONLY 나머지 점검: NOT_VERIFIED / READ_ONLY_PROBE_NOT_IMPLEMENTED
+    READ_ONLY OSAKA_REPLICA_METADATA: STS/RDS/CloudWatch → 판정 → Evidence
+    READ_ONLY DELIVERY_CONFIG: NOT_VERIFIED / READ_ONLY_PROBE_NOT_IMPLEMENTED
     SIMULATION 각 점검: 합성 Probe
     결과/허용 필드만 남긴 관측 원본 → S3 생성·재조회
   FinalizeRun -------------------------> finalize_handler
@@ -50,6 +52,8 @@ Lambda마다 실행 환경이 달라도 S3에 기록한 RUN을 다시 읽는다.
 | `storage.py` | S3 생성 전용 저장/재조회, 로컬 시험용 FileStore |
 | `target_identity.py` | STS·RDS·EKS 읽기 전용 관측값과 안전한 조회 오류. 판정 전 입력 |
 | `identity_adapter.py` | 조회 문맥·허용 필드·시각 검사, 희철님 판정 입력 매핑, 공통 7필드 결과 생성·최종 재판정 |
+| `replica_metadata.py` | 오사카 RDS/CloudWatch 조회·정책/문맥 검사, 순수 Replica 판정과 원본 재검토 |
+| `scripts/dr_delivery_inputs.py` | 고정 GitOps commit + 선택적 kubectl GET 입력 준비, 런타임 Adapter 아님 |
 | `scripts/dr_preflight_contract/read_only_verdict.py` | 인수한 순수 TARGET_IDENTITY 업무 조건 판정 |
 | `runbooks/automation/dr-precheck.asl.json` | 순서·timeout·예외 분기. Worker ARN 치환 필요 |
 | `scripts/dr_precheck_executor.py` | 같은 Lambda 작업 코드를 호출하는 로컬 시험 드라이버 |
@@ -97,7 +101,8 @@ TTL이 없으면 NOT_VERIFIED다. 샘플 300초·코드 상한·합성 source �
 
 ## 로컬 실행·Lambda 패키징
 
-Python 3.10 이상. 실행기 표준 라이브러리만 필요하며 로컬 EKS/DB나 AWS 로그인은 불필요하다.
+Python 3.12를 사용한다. 합성 실행기에는 표준 라이브러리만 필요하며 로컬 EKS/DB나 AWS 로그인은 불필요하다.
+전체 시험 전 테스트 의존성과 `.local/lambda-sdk`를 준비한다. [배포 준비 문서](../../aws/terraform/environments/osaka/dr-precheck/README.md)의 명령을 따른다.
 로컬 드라이버는 **Lambda에서 사용할 같은 작업 코드**를 시험한다.
 
 ```sh
@@ -117,7 +122,8 @@ CLI exit0도 복구 승인이 아니라 합성 검토 준비를 뜻한다. 미�
 
 ZIP 기본 위치는 `.local/dr-precheck-lambda.zip`이다. 이미 있으면 덮어쓰지 않는다.
 새 파일이 필요하면 `--output .local/dr-precheck-lambda-r2.zip`처럼 지정한다.
-ZIP 루트에 `dr_precheck/` 7개 모듈과 `dr_preflight_contract/`의 `__init__.py`, `read_only_verdict.py`만 넣는다.
+코드 ZIP은 `dr_precheck/` 8개 모듈과 `dr_preflight_contract/` 3개 모듈을 넣는다.
+배포 ZIP은 여기에 `--sdk-dir .local/lambda-sdk`로 고정 SDK와 순수 Python 의존성을 포함한다.
 오프라인 CLI·다른 판정기·테스트·fixture·인증정보는 넣지 않는다.
 압축 ZIP 자체를 별도 프로세스에서 import하고 Handler를 호출하는 회귀 테스트가 있다.
 
@@ -135,12 +141,12 @@ ZIP 루트에 `dr_precheck/` 7개 모듈과 `dr_preflight_contract/`의 `__init_
 환경 변수 `DR_EVIDENCE_BUCKET`, `DR_EVIDENCE_PREFIX`를 승인된 버킷/전용 prefix로 지정한다.
 미설정이면 오류로 종료하며 로컬 디스크로 대체하지 않는다. S3 bucket/prefix 생성은 자동으로 하지 않는다.
 S3 연결은 Lambda 런타임의 Boto3/Botocore를 지연 import한다.
-SDK를 ZIP에 vendoring하지 않았으므로 실제 배포 시 SDK의 `IfNoneMatch` 지원과 버전을 확인하고 고정할 필요가 있다.
+배포 구성은 고정 SDK를 포함한 ZIP과 해시 sidecar가 일치해야 허용한다. SDK 없는 ZIP은 로컬 시험 전용이다.
 권장 시험 런타임은 로컬 시험과 같은 Python 3.12다. AWS 런타임에서의 실제 실행은 아직 미검증이다.
 
 Step Functions에는 해당 네 Lambda의 `lambda:InvokeFunction`, Lambda에는 전용 prefix의
 `s3:GetObject`·`s3:PutObject`가 필요하다. 로깅 및 선택한 KMS 설정의 권한은 별도 구성한다.
-READ_ONLY Check Lambda에는 대상 RDS DescribeDBInstances·EKS DescribeCluster 읽기 권한과 Osaka endpoint 접근도 필요하다.
+READ_ONLY Check Lambda에는 대상 RDS DescribeDBInstances·EKS DescribeCluster·CloudWatch GetMetricStatistics와 Osaka endpoint 접근도 필요하다.
 리소스 승격/삭제/DNS/SSM/OpenStack 변경 권한은 사용하지 않는다.
 S3 쓰기는 `IfNoneMatch="*"`로 기존 객체를 덮어쓰지 않으며 같은 바이트의 재전달만 허용한다.
 삭제 마커/관리자 삭제 이후 재사용까지 막는 WORM/Seal/서명 보장은 없으므로 bucket 정책·보존은 별도 설계한다.
@@ -192,12 +198,13 @@ RUN별 artifact는 담당자가 보존 정책에 따라 관리한다. 자동 삭
 제한된 테스트 실행기로 연결한 통합, ZIP import까지다. AWS 서비스의 ASL validation/runtime을 대체하지 않는다.
 실제 AWS/RDS/Argo/EKS/CloudWatch 조회·S3 접근·Step Functions 배포·Lambda Linux 런타임 시험은 미실행이다.
 
-다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험, 이후 복제/배포 조회 Adapter 연결이다.
+다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험과 배포 조회 Adapter 연결이다.
 Fencing/Single Writer·승격/DNS/Connector/VM·Failback/재보호·공식 RTO/RPO는 이번 범위가 아니다.
 기존 `...dr-precheck-executor-audit.md`/`.validation.json`은 이전 로컬 골격 시점 기록이다.
 위 Lambda Audit는 조회 함수 추가 전의 역사 기록이다. 이번 조회 함수와 전체 변경 재검토는
 `2026-11-10-LBT-60-target-identity-audit.md`와 `.validation.json`은 조회 함수 단독 구현 시점 기록이다.
-현재 인수·Adapter 연결은 `2026-11-10-LBT-60-identity-adapter-audit.md`와 `.validation.json`을 따른다.
+인수·identity Adapter 연결 시점 기록은 `2026-11-10-LBT-60-identity-adapter-audit.md`와 `.validation.json`이다.
+현재 확장은 `2026-11-10-LBT-60-preflight-expansion-audit.md`와 `.validation.json`을 따른다.
 
 ## TARGET_IDENTITY 조회 함수와 독립 진입점
 
@@ -242,8 +249,9 @@ python -m unittest discover -s scripts/tests -p test_target_identity.py -v
 python -m unittest discover -s scripts/tests -p test_identity_adapter.py -v
 ```
 
-실제 조회를 호출할 때는 `PYTHONPATH`에 `aws/lambda`를 추가한 Python에서 다음처럼 호출한다.
-Windows PowerShell은 `$env:PYTHONPATH = (Resolve-Path aws/lambda).Path`로 설정한다.
+실제 조회를 호출할 때는 `PYTHONPATH`에 `aws/lambda`와 `scripts`를 추가한 Python에서 다음처럼 호출한다.
+Windows PowerShell은 `$env:PYTHONPATH = (Resolve-Path aws/lambda).Path + ';' + (Resolve-Path scripts).Path`로 설정한다.
+SDK를 별도 경로에 설치했다면 해당 경로도 추가한다. macOS/Linux의 경로 구분자는 `:`다.
 로컬 named profile은 필요한 경우 `$env:AWS_PROFILE = '<기존 프로필>'`로 지정하며 Lambda에서는 실행 역할을 사용한다.
 Secret/프로필/endpoint를 이벤트에 전달하지 않는다.
 
@@ -257,8 +265,8 @@ observation = collect_target_identity(request)
 ```
 
 새 독립 Lambda는 동일 ZIP의 `dr_precheck.handlers.target_identity_handler`를 사용한다.
-SDK는 시험한 Boto3/Botocore 1.43.127을 기록했으며 ZIP에는 아직 포함하지 않는다.
-배포 환경에서도 SDK 호환성/고정, Invoke IAM, 읽기 권한·네트워크·timeout을 확인해야 한다.
+SDK는 Boto3/Botocore 1.43.127로 고정하며 배포 ZIP에 포함한다.
+배포 환경에서도 Invoke IAM, 읽기 권한·네트워크·timeout을 확인해야 한다.
 RDS `rds:DescribeDBInstances`와 EKS `eks:DescribeCluster`를 대상 범위로 제한한다.
 STS GetCallerIdentity는 명시적 Allow 권한 없이도 호출 가능한 API이므로 일반적인 추가 IAM Allow를 요구하지 않는다.
 STS identity 가드만으로 IAM 권한이나 Single Writer 안전성을 보장하지 않는다.
@@ -274,6 +282,56 @@ SDK 연결 3초/읽기 5초, API별 총 시도 1회다. HTTPS Osaka endpoint를 
 
 이 구현의 실환경 API 호출·Lambda 배포·실제 IAM/네트워크 검증은 미실행이다.
 로컬 AWS 프로필 존재만으로 실행 계획의 승인·현재 세션 유효성·대상 리소스 존재를 확인한 것으로 간주하지 않는다.
+
+## OSAKA_REPLICA_METADATA — 조회와 최종 재검토
+
+READ_ONLY 실행 입력에 `replica_policy.max_lag_seconds`와 `max_observation_age_seconds`를 명시한다.
+[예시](../inputs/dr-precheck-read-only.example.json)의 15초/180초/공통 TTL 300초는 합성 시험값이며 운영 목표가 아니다.
+정책은 RUN manifest에 고정되고 누락되면 `REPLICA_POLICY_REQUIRED`/NOT_VERIFIED다.
+
+1. 오사카 STS에서 계정·ARN을 확인한 뒤에만 RDS/CloudWatch를 조회한다.
+2. 정확한 DB ID로 DescribeDBInstances를 호출해 대상 ID/ARN, 원본 ARN, 엔진, 상태만 남긴다.
+3. AWS/RDS ReplicaLag를 DBInstanceIdentifier dimension, Seconds, 60초 Maximum으로 조회한다.
+   조회 창은 관측 TTL+120초(최대 1시간)다. 최신 timestamp의 point만 사용한다.
+   최신값이 잘못됐다고 이전 정상값으로 대체하지 않는다. 중복 최신 시각은 미검증이다.
+4. 희철님 `judge_osaka_replica`에 매핑하고, 응답/지표 시각을 구분해 공통 TTL과 지표 TTL을 검사한다.
+   source/state/engine/metric 불일치나 신선한 값의 명시적 lag 초과는 다른 조회 실패가 있어도 FAIL을 보존한다.
+   조회 실패·누락·음수/NaN·만료/미래 시각은 NOT_VERIFIED다. Finalize에서 원본 바이트로 재판정한다.
+
+CloudWatch endpoint는 `https://monitoring.ap-northeast-3.amazonaws.com`이다.
+리전·입력 인자·RUN/Plan/7필드 Target/정책이 원본과 맞아야 한다. 응답은 원자적 snapshot이 아니다.
+RDS 원본 필드가 실제로 ARN인지, 지표 발행·필요 권한·실환경 지연은 아직 확인하지 못했다.
+Source 필드가 다른 형태면 추정해 PASS하지 않고 계약을 합의한 뒤 Adapter를 보완한다.
+Lag=0이나 available은 Single Writer/Fencing/WAL/Client ACK/RPO 증명이 아니다.
+
+## DELIVERY_CONFIG — 고정 소스와 조회 입력 준비
+
+```sh
+python scripts/dr_delivery_inputs.py --repo .local/delivery-gitops --request .local/delivery-request.json --output .local/delivery-inputs.json
+```
+
+요청은 identity 독립 요청과 같은 `run_id/target/plan_ref`다. GitOps 저장소는 사전에 읽기 전용으로 준비한다.
+`git show <target.gitops_revision>:<고정 경로>`로 Backend/Web의 values/Application 4개를 읽는다.
+working tree나 움직이는 main을 기대값으로 읽지 않는다. 값/파일 해시·image tag/repository·replicas·Secret 참조 이름만 남긴다.
+prepared=0, active>=1을 구분하며 다른 프로필이나 Helm overrides는 명시적 계획 검토를 요구한다.
+
+선택적 `--kubectl <경로>`는 실행 환경에 인증된 kubeconfig와 GET RBAC가 준비된 때만 사용한다.
+Target의 account/cluster로 만든 명시적 EKS context에서 Application, Deployment, Pod만 GET한다.
+Secret 값 조회·kubeconfig 변경·sync/apply/exec는 없다. 실패는 안전한 조회 오류/미수집 필드로 남긴다.
+Secret 참조는 존재/마운트 증명이 아니며, 수집한 Pod digest도 소유 Deployment/ReplicaSet/Ready와 결속한 검증 전이다.
+SecretProviderClass 실존·마운트/주입, 기대 digest 공급·소유 Pod 검증, 승인된 배포 계획 공급과
+희철님 delivery 판정→공통 Evidence→실행기 Adapter 연결은 후속이다. 출력은 항상 HOLD/adapter 미연결이다.
+
+고정 GitOps `d73cf9a3d251dace10a6befc18147d4ccfc79ce0`의 입력 준비는 실제 Git bytes로 시험했다.
+Backend/Web 선언 replica 0, 이미지 `sha-5e4147a`/`sha-2d8f000`, 참조 이름을 확인했다.
+계정/DB/EKS는 합성 식별자를 사용했으며 live 조회는 요청하지 않았다. 이 소스 선언은 실제 Pod 수를 증명하지 않는다.
+
+## 현재 검증 경계
+
+사용자 요청으로 AWS 실제 조회를 보류했다. 기존 Windows 세션 만료 후 재인증되지 않은 상태다.
+현재 시험은 로컬 Fake/SDK Stubber, 독립 ZIP import, Terraform mock provider와 실제 고정 Git 소스 읽기다.
+실제 RDS/CloudWatch/Argo/Kubernetes/IAM/S3/Lambda/Step Functions 검증·배포·DR 전환은 수행하지 않았다.
+Windows 작업 PC에서 계속 구현하며, Mac의 로그인은 Windows 자격 증명 캐시를 갱신하지 않는다.
 
 공식 SDK 참고: [STS](https://docs.aws.amazon.com/boto3/latest/reference/services/sts/client/get_caller_identity.html),
 [RDS](https://docs.aws.amazon.com/boto3/latest/reference/services/rds/client/describe_db_instances.html),

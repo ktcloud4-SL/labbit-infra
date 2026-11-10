@@ -24,11 +24,11 @@ def aws_client(service, region):
     """Use the AWS provider chain (Lambda role); never accept keys/endpoints in input."""
     import boto3
     from botocore.config import Config
-    if service not in OPERATIONS or region != REGION:
+    if service not in (*OPERATIONS, "cloudwatch") or region != REGION:
         raise ValueError("INVALID_QUERY_SCOPE")
     return boto3.Session(region_name=region).client(
         service, region_name=region,
-        endpoint_url=f"https://{service}.{region}.amazonaws.com",
+        endpoint_url=f"https://{'monitoring' if service == 'cloudwatch' else service}.{region}.amazonaws.com",
         config=Config(connect_timeout=3, read_timeout=5,
                       retries={"mode": "standard", "total_max_attempts": 1},
                       ignore_configured_endpoint_urls=True),

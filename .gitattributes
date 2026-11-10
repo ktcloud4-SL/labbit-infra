@@ -7,6 +7,12 @@
 /aws/lambda/dr_precheck/*.py text eol=lf
 /scripts/dr_precheck_executor.py text eol=lf
 /scripts/package_dr_precheck.py text eol=lf
+/scripts/dr_delivery_inputs.py text eol=lf
+/scripts/requirements-dr-lambda.txt text eol=lf
+/scripts/tests/test_replica_metadata.py text eol=lf
+/scripts/tests/test_dr_delivery_inputs.py text eol=lf
+/scripts/tests/test_dr_lambda_package.py text eol=lf
+/aws/terraform/environments/osaka/dr-precheck/** text eol=lf
 /scripts/requirements-dr-precheck.txt text eol=lf
 /scripts/tests/test_dr_precheck_executor.py text eol=lf
 /scripts/tests/test_target_identity.py text eol=lf

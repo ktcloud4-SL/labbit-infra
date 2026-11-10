@@ -3,6 +3,10 @@
   "run_id": "synthetic-read-only-01",
   "plan_ref": "synthetic-plan-r1",
   "max_age_seconds": 300,
+  "replica_policy": {
+    "max_lag_seconds": 15,
+    "max_observation_age_seconds": 180
+  },
   "target": {
     "account_id": "000000000000",
     "region": "ap-northeast-3",

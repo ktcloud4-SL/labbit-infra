@@ -1,12 +1,12 @@
 {
-  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY wiring. READ_ONLY runs TARGET_IDENTITY; other live probes stay NOT_VERIFIED. Requires ARN substitution, IAM and S3. No recovery mutations; all outcomes HOLD.",
+  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY. TARGET_IDENTITY and explicitly configured replica_policy use read-only collectors; DELIVERY stays NOT_VERIFIED. No recovery mutations; all outcomes HOLD.",
   "StartAt": "BeginRun",
-  "TimeoutSeconds": 300,
+  "TimeoutSeconds": 900,
   "States": {
     "BeginRun": {
       "Type": "Task", "Resource": "${BeginRunArn}",
       "Parameters": {"request.$": "$", "execution_id.$": "$$.Execution.Id"},
-      "TimeoutSeconds": 15, "ResultPath": "$",
+      "TimeoutSeconds": 60, "ResultPath": "$",
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "EvidenceRecordingFailed"}],
       "Next": "TargetIdentity"
     },
@@ -20,21 +20,21 @@
     "OsakaReplicaMetadata": {
       "Type": "Task", "Resource": "${CheckAndRecordArn}",
       "Parameters": {"run.$": "$.run", "check_id": "OSAKA_REPLICA_METADATA"},
-      "TimeoutSeconds": 45, "ResultPath": null,
+      "TimeoutSeconds": 180, "ResultPath": null,
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
       "Next": "DeliveryConfig"
     },
     "DeliveryConfig": {
       "Type": "Task", "Resource": "${CheckAndRecordArn}",
       "Parameters": {"run.$": "$.run", "check_id": "DELIVERY_CONFIG"},
-      "TimeoutSeconds": 45, "ResultPath": null,
+      "TimeoutSeconds": 180, "ResultPath": null,
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
       "Next": "FinalizeRun"
     },
     "FinalizeRun": {
       "Type": "Task", "Resource": "${FinalizeRunArn}",
       "Parameters": {"run.$": "$.run"},
-      "TimeoutSeconds": 30, "ResultPath": "$.summary",
+      "TimeoutSeconds": 90, "ResultPath": "$.summary",
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
       "Next": "CheckRecordedOutcome"
     },
@@ -51,7 +51,7 @@
     "RecordHold": {
       "Type": "Task", "Resource": "${RecordHoldArn}",
       "Parameters": {"run.$": "$.run"},
-      "TimeoutSeconds": 15, "ResultPath": "$.summary",
+      "TimeoutSeconds": 60, "ResultPath": "$.summary",
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "EvidenceRecordingFailed"}],
       "Next": "Held"
     },

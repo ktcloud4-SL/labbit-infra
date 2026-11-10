@@ -16,11 +16,14 @@ ZIP SHA256: `e3032d5337bbf4182e1964bd41b29608c189969235fb3ce07a45e3aa7ea5fc2a`.
 - `__init__.py`: Lambda에서 package로 import할 수 있게 추가했다.
 - 이 문서·원본 해시 manifest를 추가했다. 기존 오프라인 README와 예제는 보존했다.
 - `.github/workflows/dr-preflight-contract-offline.yml`: 실행기·Adapter 시험도 실행하도록 확장했다.
+- `replica_verdict.py`: 신선하고 필수 메타데이터가 확인된 lag가 명시적 정책을 초과하면,
+  RDS 조회가 실패했더라도 확인된 FAIL을 보존한다. 회귀 시험은 `test_replica_metadata.py`에 있다.
 
-Lambda ZIP에는 이 폴더의 `__init__.py`, `read_only_verdict.py`만 들어간다.
+Lambda ZIP에는 이 폴더의 `__init__.py`, `read_only_verdict.py`, `replica_verdict.py`가 들어간다.
 `dr_precheck.identity_adapter`가 `judge_target_identity(plan, observations)`를 호출하고,
 공통 Target 7필드·RUN·관측 시각·Evidence를 별도로 연결한다. 4필드 Target을 만드는
 기존 `build_target_identity_check`는 실행기에서 호출하지 않는다.
+`dr_precheck.replica_metadata`는 `judge_osaka_replica`에 조회 결과와 명시적 replica_policy를 연결한다.
 
 나머지 모듈은 오프라인 참고·회귀 시험용이다. 형제 모듈의 기존 import를 유지했으므로
 README처럼 이 디렉터리에서 실행한다. `preflight_contract.review`, `offline_runner`,

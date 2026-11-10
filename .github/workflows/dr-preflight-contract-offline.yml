@@ -6,6 +6,9 @@ name: DR preflight contract offline CI
       - 'aws/lambda/dr_precheck/**'
       - 'scripts/tests/**'
       - 'scripts/package_dr_precheck.py'
+      - 'scripts/dr_delivery_inputs.py'
+      - 'scripts/requirements-dr-lambda.txt'
+      - 'aws/terraform/environments/osaka/dr-precheck/**'
       - 'scripts/dr_precheck_executor.py'
       - 'scripts/requirements-dr-precheck.txt'
       - 'scripts/requirements-capacity.txt'
@@ -17,7 +20,7 @@ permissions:
 jobs:
   offline-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +30,8 @@ jobs:
           python-version: '3.12'
       - name: Install offline test dependencies
         run: python -m pip install -r scripts/requirements-dr-precheck.txt -r scripts/requirements-capacity.txt
+      - name: Install pinned pure-Python Lambda SDK fixture
+        run: python -m pip install --only-binary=:all: --no-compile -r scripts/requirements-dr-lambda.txt --target .local/lambda-sdk
       - name: Test executor, collector, adapter and Lambda ZIP offline
         run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
       - name: Test synthetic contract and committed samples
@@ -35,3 +40,18 @@ jobs:
           python -m unittest discover -s . -p 'test_*.py' -v
           python verify_examples.py
           python -m compileall -q .
+      - name: Build deployment test packages
+        run: |
+          python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip
+          python scripts/package_dr_precheck.py --output .local/deployment-code-only.zip
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.15.8'
+          terraform_wrapper: false
+      - name: Validate deployment configuration with mock provider only
+        working-directory: aws/terraform/environments/osaka/dr-precheck
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
+          terraform test -no-color
