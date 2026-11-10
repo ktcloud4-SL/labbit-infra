@@ -1,5 +1,5 @@
 {
-  "Comment": "Standard phase-1 SIMULATION Lambda wiring. Requires ARN substitution, IAM and approved S3 storage. No recovery mutations. All outcomes retain execution_gate HOLD.",
+  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY wiring. READ_ONLY runs TARGET_IDENTITY; other live probes stay NOT_VERIFIED. Requires ARN substitution, IAM and S3. No recovery mutations; all outcomes HOLD.",
   "StartAt": "BeginRun",
   "TimeoutSeconds": 300,
   "States": {
@@ -13,7 +13,7 @@
     "TargetIdentity": {
       "Type": "Task", "Resource": "${CheckAndRecordArn}",
       "Parameters": {"run.$": "$.run", "check_id": "TARGET_IDENTITY"},
-      "TimeoutSeconds": 45, "ResultPath": null,
+      "TimeoutSeconds": 180, "ResultPath": null,
       "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
       "Next": "OsakaReplicaMetadata"
     },

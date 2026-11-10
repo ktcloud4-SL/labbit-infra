@@ -34,7 +34,7 @@ def manifest_for(handle, store):
 
 def begin(request, execution_id, store, *, now=None):
     now = now or utcnow()
-    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario"}
+    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario", "mode"}
     if (not isinstance(request, dict) or set(request) - allowed
             or not valid_run_id(request.get("run_id")) or not valid_target(request.get("target"))):
         raise ValueError("INVALID_RUN_REQUEST")
@@ -49,12 +49,17 @@ def begin(request, execution_id, store, *, now=None):
     ttl = request.get("max_age_seconds")
     if ttl is not None and not valid_ttl(ttl):
         raise ValueError("INVALID_TTL")
+    mode = request.get("mode", "SIMULATION")
+    if mode not in ("SIMULATION", "READ_ONLY"):
+        raise ValueError("INVALID_MODE")
+    if mode == "READ_ONLY" and ("scenario" in request or plan_ref is None or not valid_ttl(ttl)):
+        raise ValueError("READ_ONLY_PLAN_AND_TTL_REQUIRED_NO_SCENARIO")
     owner = digest(execution_id.encode("utf-8"))
     planned = {"run_id": request["run_id"], "target": copy.deepcopy(request["target"]),
                "owner": owner, "scenario": scenario, "max_age_seconds": ttl,
                "extensions": {"schema_version": "labbit.dr.preflight.v0.1-proposal",
-                              "plan_ref": plan_ref, "policy_version": "UNAPPROVED_SIMULATION"},
-               "mode": "SIMULATION", "execution_gate": "HOLD", "recovery_authorized": False}
+                              "plan_ref": plan_ref, "policy_version": "EXPLICIT_PREFLIGHT_ONLY" if mode == "READ_ONLY" else "UNAPPROVED_SIMULATION"},
+               "mode": mode, "execution_gate": "HOLD", "recovery_authorized": False}
     key = request["run_id"] + "/manifest.json"
     existing = load_json(store, key)
     if existing is None:
@@ -69,11 +74,7 @@ def begin(request, execution_id, store, *, now=None):
 
 
 def synthetic_probe(check_id, manifest, now):
-    """Temporary substitute for read-only probe -> Heecheol predicate adapter.
-
-    Never interprets a real resource response. No API calls. Real predicates and
-    provider-response redaction require a separate adapter implementation/review.
-    """
+    """SIMULATION-only fixture. READ_ONLY never uses this result or its evidence."""
     scenario = manifest["scenario"]
     if check_id == CHECKS[1] and scenario == "timeout":
         raise TimeoutError()
@@ -90,11 +91,15 @@ def synthetic_probe(check_id, manifest, now):
             "observed_at_utc": at}, raw
 
 
-def check_and_record(handle, check_id, store, *, now=None, probe=None):
+def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_collector=None):
+    clock = utcnow if now is None else lambda: now
     now = now or utcnow()
     if not isinstance(check_id, str) or check_id not in CHECKS:
         raise ValueError("UNKNOWN_CHECK")
     manifest = manifest_for(handle, store)
+    real = manifest["mode"] == "READ_ONLY"
+    if real and probe is not None:
+        raise ValueError("READ_ONLY_CUSTOM_PROBE_FORBIDDEN")
     key = manifest["run_id"] + "/checks/" + check_id + ".json"
     existing = load_json(store, key)
     if existing is not None:
@@ -103,7 +108,14 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None):
     issues = []
     value = {}
     try:
-        value, raw = (probe or synthetic_probe)(check_id, copy.deepcopy(manifest), now)
+        if real:
+            if check_id == "TARGET_IDENTITY":
+                from .identity_adapter import collect_and_judge
+                value, raw = collect_and_judge(manifest, now=clock, collector=identity_collector, clock=clock)
+            else:
+                value, raw = unavailable_probe(check_id, manifest)
+        else:
+            value, raw = (probe or synthetic_probe)(check_id, copy.deepcopy(manifest), now)
         if not isinstance(value, dict):
             raise ValueError("INVALID_PROBE_RESPONSE")
     except TimeoutError:
@@ -117,8 +129,14 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None):
         observed = stamp(parse_time(value.get("observed_at_utc")))
     except (TypeError, ValueError, OverflowError):
         observed = None
-    # Only reviewed synthetic bytes are permitted by this skeleton's storage path.
-    expected, expected_raw = synthetic_probe_for_comparison(check_id, manifest, now)
+    if real and not issues and check_id == "TARGET_IDENTITY":
+        from .identity_adapter import review_bytes
+        expected = review_bytes(raw, manifest, now=clock())
+        expected_raw = raw
+    elif real:
+        expected, expected_raw = unavailable_probe(check_id, manifest)
+    else:
+        expected, expected_raw = synthetic_probe_for_comparison(check_id, manifest, now)
     if not issues and (raw != expected_raw or value.get("status") != expected["status"]):
         issues.append("UNREVIEWED_OR_CONTRADICTORY_EVIDENCE")
     if not issues and any(value.get(k) != expected[k] for k in ("check_id", "run_id", "target", "source", "observed_at_utc")):
@@ -136,9 +154,27 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None):
         evidence_key = manifest["run_id"] + "/evidence/" + check_id + ".json"
         store.put_once(evidence_key, raw)
         claim["evidence"] = {"ref": store.uri(evidence_key), "sha256": digest(raw)}
-    record = {"claim": claim, "executor_issues": issues, "collected_at_utc": stamp(now)}
+    record = {"claim": claim, "executor_issues": issues, "collected_at_utc": stamp(clock())}
     store.put_once(key, encoded(record))
     return claim
+
+
+def unavailable_probe(check_id, manifest):
+    """Explicit negative evidence for unimplemented live checks; never a fixture PASS."""
+    value = {"check_id": check_id, "run_id": manifest["run_id"], "target": copy.deepcopy(manifest["target"]),
+             "source": SOURCES[check_id], "status": "NOT_VERIFIED",
+             "reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED", "observed_at_utc": None}
+    return value, encoded({**value, "mode": "READ_ONLY", "query_state": "NOT_QUERIED"})
+
+
+def review_read_only(check_id, raw, manifest, now):
+    if check_id == "TARGET_IDENTITY":
+        from .identity_adapter import review_bytes
+        return review_bytes(raw, manifest, now=now)
+    value, expected = unavailable_probe(check_id, manifest)
+    if raw != expected:
+        raise ValueError("UNIMPLEMENTED_PROBE_EVIDENCE_MISMATCH")
+    return value
 
 
 def synthetic_probe_for_comparison(check_id, manifest, now):
@@ -178,7 +214,15 @@ def finalize(handle, store, *, now=None):
                     state, reason = "FAIL", "EVIDENCE_HASH_MISMATCH"
                 else:
                     state, reason = "PASS", "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+                    if manifest["mode"] == "READ_ONLY":
+                        verified = review_read_only(check_id, raw, manifest, now)
+                        if any(claim.get(k) != verified[k] for k in verified):
+                            state = "FAIL" if verified["status"] == "FAIL" else "NOT_VERIFIED"
+                            reason = "READ_ONLY_VERDICT_OR_METADATA_MISMATCH"
+                            ledger["status"] = "FAIL" if verified["status"] == "FAIL" or ledger["status"] == "FAIL" else "NOT_VERIFIED"
+                            ledger["reason_code"] = reason
         except Exception:
+            state = "NOT_VERIFIED"
             reason = "EVIDENCE_READ_FAILED"
         issues = record.get("executor_issues", [])
         if issues or state != "PASS":
@@ -191,7 +235,7 @@ def finalize(handle, store, *, now=None):
     result.update(review_status="CLAIMS_COMPLETE_FOR_HUMAN_REVIEW" if claims_complete else "HOLD",
                   evidence_review="LOCAL_BYTES_MATCH_CLAIMS_ONLY" if bytes_complete and contract_complete else "HOLD",
                   precheck_status="READY_FOR_HUMAN_REVIEW" if claims_complete and bytes_complete else "HOLD",
-                  evidence_checks=byte_results, mode="SIMULATION", reviewed_at_utc=stamp(now),
+                  evidence_checks=byte_results, mode=manifest["mode"], reviewed_at_utc=stamp(now),
                   extensions=manifest["extensions"])
     return record_report(manifest, result, store)
 
@@ -206,6 +250,6 @@ def record_report(manifest, report, store):
 def hold(handle, store, *, now=None):
     manifest = manifest_for(handle, store)
     report = {"run_id": manifest["run_id"], "precheck_status": "HOLD", "execution_gate": "HOLD",
-              "recovery_authorized": False, "cloud_verified": False, "mode": "SIMULATION",
+              "recovery_authorized": False, "cloud_verified": False, "mode": manifest["mode"],
               "reason_code": "WORKFLOW_TASK_FAILED", "reviewed_at_utc": stamp(now or utcnow())}
     return record_report(manifest, report, store)

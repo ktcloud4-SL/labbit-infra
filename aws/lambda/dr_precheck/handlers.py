@@ -42,5 +42,5 @@ def hold_handler(event, context):
 
 @safe_task
 def target_identity_handler(event, context):
-    """Standalone read-only collector; predicate/Evidence workflow not connected yet."""
+    """Standalone observations only. Use check_handler for verdict/Evidence wiring."""
     return collect_target_identity(event)

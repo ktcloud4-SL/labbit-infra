@@ -329,7 +329,8 @@ class LambdaAndStorageTests(unittest.TestCase):
         self.addCleanup(lambda: shutil.rmtree(folder, ignore_errors=True))
         built = packager.build(folder / "lambda.zip")
         with zipfile.ZipFile(built["archive"]) as archive:
-            self.assertEqual(sorted(archive.namelist()), sorted("dr_precheck/" + x for x in packager.FILES))
+            self.assertEqual(sorted(archive.namelist()), sorted(["dr_precheck/" + x for x in packager.FILES]
+                                                              + ["dr_preflight_contract/" + x for x in packager.PREDICATE_FILES]))
         script = "import sys; sys.path.insert(0,sys.argv[1]); from dr_precheck.handlers import begin_handler; from unittest.mock import patch; from pathlib import Path; from dr_precheck.storage import FileStore; import json; request=json.loads(sys.argv[2]); p=patch('dr_precheck.handlers.configured_store',return_value=FileStore(sys.argv[3])); p.start(); print(json.dumps(begin_handler({'request':request,'execution_id':'zip-test'},None)))"
         result = subprocess.run([sys.executable, "-I", "-c", script, built["archive"], json.dumps(self.request), str(folder / "records")], capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)

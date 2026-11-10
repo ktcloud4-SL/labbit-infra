@@ -1,7 +1,7 @@
 """Executor-side wire checks for Confluence 60850179 sections 11-14.
 
-This is not Heecheol's business predicate implementation. His private draft could
-not be fetched; actual resource predicates plug into workflow.check_and_record.
+This checks executor-side metadata. Heecheol's imported business predicate is
+connected separately through identity_adapter, then checked against this wire.
 """
 from datetime import datetime, timezone
 import hashlib
@@ -58,6 +58,7 @@ def valid_target(target):
         and re.fullmatch(r"[A-Za-z][A-Za-z0-9-]{0,62}", target["db_instance_id"])
         and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}", target["eks_cluster_name"])
         and re.fullmatch(r"arn:aws:rds:ap-northeast-2:\d{12}:db:[A-Za-z][A-Za-z0-9-]{0,62}", target["source_db_arn"])
+        and target["source_db_arn"].split(":")[4] == target["account_id"]
         and re.fullmatch(r"[a-f0-9]{40}", target["gitops_revision"])
         and target["stage"] in ("prepared", "active")
     )

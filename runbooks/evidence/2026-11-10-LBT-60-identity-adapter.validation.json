@@ -1,0 +1,895 @@
+{
+  "recorded_at_utc": "2026-11-10T06:50:21.760950+00:00",
+  "scope": "PHASE_1_TARGET_IDENTITY_ADAPTER_OFFLINE_VERIFICATION",
+  "repository": "ktcloud4-SL/labbit-infra",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "base_commit": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "tested_start_head": "caa342008fdb2f1528c89c4b903a98672fc126a3",
+  "tested_source": "HEAD plus file_inventory exact SHA256; current audit generated after tests; no runtime edits afterwards",
+  "requirements": {
+    "confluence": "60850179",
+    "version": 9,
+    "created_at": "2026-11-10T05:46:27.622Z",
+    "jira": "LBT-60",
+    "updated": "2026-11-10T15:39:38.801+0900",
+    "latest_comment": "11177",
+    "decision": "D-24 / 6815749 v13"
+  },
+  "environment": {
+    "system": "Windows",
+    "python": "3.12.14",
+    "boto3": "1.43.127",
+    "botocore": "1.43.127",
+    "dependencies": "scripts/requirements-dr-precheck.txt and requirements-capacity.txt; ignored .local/test-dependencies"
+  },
+  "file_inventory": {
+    ".gitattributes": {
+      "sha256": "4d9092734eec4d79a513d63ca25b3d2ca45b1595db23dad3cae598305d636bfd",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    },
+    ".github/workflows/dr-preflight-contract-offline.yml": {
+      "sha256": "ee5bb37e0f146a3d59bb9bfdffd1a8bbe4089978145263c08cff3923dc8d596d",
+      "purpose": "offline 150+138/examples CI, no cloud credentials"
+    },
+    "aws/lambda/dr_precheck/__init__.py": {
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "aws/lambda/dr_precheck/contract.py": {
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "aws/lambda/dr_precheck/handlers.py": {
+      "sha256": "1a4a5af70e3c84675959f871c4955bb9998d6f6101f5cc622a6f0227d097df89",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "aws/lambda/dr_precheck/identity_adapter.py": {
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "purpose": "canonical mapping, evidence sanitation, TTL and re-verdict"
+    },
+    "aws/lambda/dr_precheck/storage.py": {
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "aws/lambda/dr_precheck/target_identity.py": {
+      "sha256": "4ffb7339eec2eda9cae2eb1fcede06caf6e4391c9ad548f5b89c6dea763d5e79",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "aws/lambda/dr_precheck/workflow.py": {
+      "sha256": "2ac563ceb1f875548d8b140466c2ca7ca35d8e1fc9b1a8a12497a20994828aa6",
+      "purpose": "Lambda task input/storage/collector/workflow contract"
+    },
+    "runbooks/automation/dr-precheck.asl.json": {
+      "sha256": "c563692fe7cd8845c58b7e08a9f0ed194eaedf7bd2c612314cf540cc61994246",
+      "purpose": "ASL wiring, safe example input or current operations documentation"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md": {
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json": {
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md": {
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json": {
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md": {
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md": {
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "purpose": "current adapter audit"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md": {
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json": {
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "purpose": "preserved historical PR audit/evidence"
+    },
+    "runbooks/inputs/dr-precheck-read-only.example.json": {
+      "sha256": "fb364882e5cd841ce5b9b184641cf8362f94a014508a0645c02d8e7ba419d394",
+      "purpose": "ASL wiring, safe example input or current operations documentation"
+    },
+    "runbooks/inputs/dr-precheck-wire.example.json": {
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "purpose": "ASL wiring, safe example input or current operations documentation"
+    },
+    "runbooks/inputs/target-identity-request.example.json": {
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "purpose": "ASL wiring, safe example input or current operations documentation"
+    },
+    "runbooks/operations/aws-dr-precheck-executor.md": {
+      "sha256": "569f7d84363482e7ea7a1ba17c74a301ca11217acbe63dfce1bda6240e518344",
+      "purpose": "ASL wiring, safe example input or current operations documentation"
+    },
+    "scripts/dr_precheck_executor.py": {
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    },
+    "scripts/dr_preflight_contract/HANDOFF.md": {
+      "sha256": "dacdea732cd036ace6c5035880bdcd0603428cd56e54c765690912cba7933aa0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/README.md": {
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/__init__.py": {
+      "sha256": "a58b34dc5adbfc3302251c63d5b9834fdb1325ef5404cd1d4ac848a3f12c68e4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/assemble_preflight.py": {
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/delivery_verdict.py": {
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/evidence_bundle.py": {
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/evidence_missing.expected.json": {
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/evidence_missing.input.json": {
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json": {
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/identity_unavailable.input.json": {
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/prepared.expected.json": {
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/prepared.input.json": {
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/source_mismatch.expected.json": {
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/examples/source_mismatch.input.json": {
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/handoff-source.sha256.json": {
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/offline_runner.py": {
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/osaka_snapshot_adapter.py": {
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/preflight_contract.py": {
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/read_only_verdict.py": {
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/replica_verdict.py": {
+      "sha256": "ea17491bfa555eeb59831b9d4b1780da0c6c2f580a88888ed0b2963a6538fc61",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/sample_preflight_input.json": {
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_assemble_preflight.py": {
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_delivery_verdict.py": {
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_evidence_bundle.py": {
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_offline_runner.py": {
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py": {
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_preflight_contract.py": {
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_read_only_verdict.py": {
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/test_replica_verdict.py": {
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/dr_preflight_contract/verify_examples.py": {
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "purpose": "handoff source/provenance, pure predicates or offline-only regression/examples; only __init__ and read_only_verdict packaged"
+    },
+    "scripts/package_dr_precheck.py": {
+      "sha256": "2d9ff3c292909464cd788b4401869bf206e46958ac50b8efd2cc56e5da6d15da",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    },
+    "scripts/requirements-dr-precheck.txt": {
+      "sha256": "89c42e2801e10cb771e37d6f62cf8b9e9172837d4b7ffdf40a755b85f93e8f6e",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    },
+    "scripts/tests/test_dr_precheck_executor.py": {
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    },
+    "scripts/tests/test_identity_adapter.py": {
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "purpose": "collector/predicate/canonical result integration and failure regression"
+    },
+    "scripts/tests/test_target_identity.py": {
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "purpose": "package/driver/dependencies/tests or stable cross-platform bytes"
+    }
+  },
+  "validation_file_excluded_from_self_hash": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json",
+  "audit_sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+  "historical_evidence_sha256": {
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+    "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+    "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+    "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197"
+  },
+  "runs": {
+    "at": "2026-11-10T06:48:19.315333+00:00",
+    "runs": [
+      {
+        "name": "repository-tests",
+        "command": [
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/tests",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout_sha256": "31d309e38e10c261653abb5a3a9f37cc4ecaf029f9250fc1ce109f74ad0aa153",
+        "stdout": "test_incomplete_and_duplicate_rejected (test_db_fence_plan.FencePlanTests.test_incomplete_and_duplicate_rejected) ... ok\ntest_normal_sg_appended_to_quarantine_rejected (test_db_fence_plan.FencePlanTests.test_normal_sg_appended_to_quarantine_rejected) ... ok\ntest_skipped_or_missing_consumer_rejected (test_db_fence_plan.FencePlanTests.test_skipped_or_missing_consumer_rejected) ... ok\ntest_valid_consumers (test_db_fence_plan.FencePlanTests.test_valid_consumers) ... ok\ntest_wrong_consumer_rejected (test_db_fence_plan.FencePlanTests.test_wrong_consumer_rejected) ... ok\ntest_four_real_handlers_with_fresh_store_instances_and_s3_fake (test_dr_precheck_executor.LambdaAndStorageTests.test_four_real_handlers_with_fresh_store_instances_and_s3_fake) ... ok\ntest_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak (test_dr_precheck_executor.LambdaAndStorageTests.test_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak) ... ok\ntest_s3_no_overwrite_access_denied_conflict_and_size_bound (test_dr_precheck_executor.LambdaAndStorageTests.test_s3_no_overwrite_access_denied_conflict_and_size_bound) ... ok\ntest_zip_import_and_handler_execution_in_clean_process (test_dr_precheck_executor.LambdaAndStorageTests.test_zip_import_and_handler_execution_in_clean_process) ... ok\ntest_all_pass_is_only_human_review_and_nested_evidence_wire (test_dr_precheck_executor.TasksTests.test_all_pass_is_only_human_review_and_nested_evidence_wire) ... ok\ntest_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected (test_dr_precheck_executor.TasksTests.test_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected) ... ok\ntest_check_retry_does_not_requery_but_finalize_rechecks_expiry (test_dr_precheck_executor.TasksTests.test_check_retry_does_not_requery_but_finalize_rechecks_expiry) ... ok\ntest_confirmed_fail_preserved_when_another_contract_field_is_wrong (test_dr_precheck_executor.TasksTests.test_confirmed_fail_preserved_when_another_contract_field_is_wrong) ... ok\ntest_default_and_fail_timeout_permission_scenarios (test_dr_precheck_executor.TasksTests.test_default_and_fail_timeout_permission_scenarios) ... ok\ntest_evidence_deleted_or_corrupted_before_review (test_dr_precheck_executor.TasksTests.test_evidence_deleted_or_corrupted_before_review) ... ok\ntest_fail_claim_cannot_be_relabelled_pass (test_dr_precheck_executor.TasksTests.test_fail_claim_cannot_be_relabelled_pass) ... ok\ntest_foreign_handle_cannot_read_or_write_run (test_dr_precheck_executor.TasksTests.test_foreign_handle_cannot_read_or_write_run) ... ok\ntest_invalid_observation_never_persists_raw_string (test_dr_precheck_executor.TasksTests.test_invalid_observation_never_persists_raw_string) ... ok\ntest_invalid_requests_rejected (test_dr_precheck_executor.TasksTests.test_invalid_requests_rejected) ... ok\ntest_missing_checks_stay_hold_and_manifest_survives_interruption (test_dr_precheck_executor.TasksTests.test_missing_checks_stay_hold_and_manifest_survives_interruption) ... ok\ntest_no_ttl_is_unverified_not_implicit_policy (test_dr_precheck_executor.TasksTests.test_no_ttl_is_unverified_not_implicit_policy) ... ok\ntest_partial_evidence_write_then_retry_is_hold_not_overwrite (test_dr_precheck_executor.TasksTests.test_partial_evidence_write_then_retry_is_hold_not_overwrite) ... ok\ntest_raw_exception_and_unknown_fields_not_in_ledger (test_dr_precheck_executor.TasksTests.test_raw_exception_and_unknown_fields_not_in_ledger) ... ok\ntest_report_write_failure_does_not_return_success (test_dr_precheck_executor.TasksTests.test_report_write_failure_does_not_return_success) ... ok\ntest_wire_binding_or_metadata_invalid_keeps_evidence_review_hold (test_dr_precheck_executor.TasksTests.test_wire_binding_or_metadata_invalid_keeps_evidence_review_hold) ... ok\ntest_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass (test_dr_precheck_executor.WireContractTests.test_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass) ... ok\ntest_exact_document_section_11_sample_is_accepted_as_unverified_claims (test_dr_precheck_executor.WireContractTests.test_exact_document_section_11_sample_is_accepted_as_unverified_claims) ... ok\ntest_reason_code_redaction_and_fail_preservation (test_dr_precheck_executor.WireContractTests.test_reason_code_redaction_and_fail_preservation) ... ok\ntest_wrong_run_target_stale_future_and_non_utc_rejected (test_dr_precheck_executor.WireContractTests.test_wrong_run_target_stale_future_and_non_utc_rejected) ... ok\ntest_actual_definition_parameters_work_with_handlers (test_dr_precheck_executor.WorkflowDefinitionTests.test_actual_definition_parameters_work_with_handlers) ... ok\ntest_no_mutation_or_unbounded_task_in_definition (test_dr_precheck_executor.WorkflowDefinitionTests.test_no_mutation_or_unbounded_task_in_definition) ... ok\ntest_task_error_records_hold_and_begin_failure_has_no_foreign_run_write (test_dr_precheck_executor.WorkflowDefinitionTests.test_task_error_records_hold_and_begin_failure_has_no_foreign_run_write) ... ok\ntest_checked_in_candidate_is_byte_preserved_and_has_ten_fixed_migrations (test_dr_product_baseline.ProductCandidateTests.test_checked_in_candidate_is_byte_preserved_and_has_ten_fixed_migrations) ... ok\ntest_duplicate_versions_and_execution_approval_in_candidate_are_rejected (test_dr_product_baseline.ProductCandidateTests.test_duplicate_versions_and_execution_approval_in_candidate_are_rejected) ... ok\ntest_explicit_different_digest_is_not_silently_overridden (test_dr_product_baseline.ProductCandidateTests.test_explicit_different_digest_is_not_silently_overridden) ... ok\ntest_missing_added_renamed_or_modified_migration_is_rejected_before_output (test_dr_product_baseline.ProductCandidateTests.test_missing_added_renamed_or_modified_migration_is_rejected_before_output) ... ok\ntest_new_commit_with_identical_migrations_is_not_the_fixed_app (test_dr_product_baseline.ProductCandidateTests.test_new_commit_with_identical_migrations_is_not_the_fixed_app) ... ok\ntest_real_git_checkout_binds_digest_sql_bytes_and_candidate_without_db (test_dr_product_baseline.ProductCandidateTests.test_real_git_checkout_binds_digest_sql_bytes_and_candidate_without_db) ... ok\ntest_deterministic_ids_and_tenant_relations (test_generate_osaka_synthetic.GenerationTests.test_deterministic_ids_and_tenant_relations) ... ok\ntest_generator_only_runs_read_only_git_commands (test_generate_osaka_synthetic.GenerationTests.test_generator_only_runs_read_only_git_commands) ... ok\ntest_invalid_inputs (test_generate_osaka_synthetic.GenerationTests.test_invalid_inputs) ... ok\ntest_rejects_dirty_migrations_before_output (test_generate_osaka_synthetic.GenerationTests.test_rejects_dirty_migrations_before_output) ... ok\ntest_rejects_mutable_or_wrong_backend_image (test_generate_osaka_synthetic.GenerationTests.test_rejects_mutable_or_wrong_backend_image) ... ok\ntest_actual_asl_and_lambda_handlers_use_read_only_adapter_with_fake_aws_s3 (test_identity_adapter.AdapterTests.test_actual_asl_and_lambda_handlers_use_read_only_adapter_with_fake_aws_s3) ... ok\ntest_all_pass_simulation_still_holds_and_does_not_call_aws (test_identity_adapter.AdapterTests.test_all_pass_simulation_still_holds_and_does_not_call_aws) ... ok\ntest_bad_or_future_timestamps_do_not_hide_a_confirmed_mismatch (test_identity_adapter.AdapterTests.test_bad_or_future_timestamps_do_not_hide_a_confirmed_mismatch) ... ok\ntest_collector_to_imported_predicate_canonical_evidence_and_final_hold (test_identity_adapter.AdapterTests.test_collector_to_imported_predicate_canonical_evidence_and_final_hold) ... ok\ntest_cross_account_source_rejected_before_any_queries (test_identity_adapter.AdapterTests.test_cross_account_source_rejected_before_any_queries) ... ok\ntest_evidence_deletion_or_corruption_or_noncanonical_json_holds (test_identity_adapter.AdapterTests.test_evidence_deletion_or_corruption_or_noncanonical_json_holds) ... ok\ntest_failed_state_cannot_smuggle_complete_successful_data (test_identity_adapter.AdapterTests.test_failed_state_cannot_smuggle_complete_successful_data) ... ok\ntest_false_pass_claim_is_rejudged_from_stored_evidence (test_identity_adapter.AdapterTests.test_false_pass_claim_is_rejudged_from_stored_evidence) ... ok\ntest_oldest_query_timestamp_is_used_and_rechecked_at_finalize (test_identity_adapter.AdapterTests.test_oldest_query_timestamp_is_used_and_rechecked_at_finalize) ... ok\ntest_partial_response_mismatch_preserved_even_with_missing_other_query (test_identity_adapter.AdapterTests.test_partial_response_mismatch_preserved_even_with_missing_other_query) ... ok\ntest_provider_extras_and_reason_text_never_reach_storage (test_identity_adapter.AdapterTests.test_provider_extras_and_reason_text_never_reach_storage) ... ok\ntest_query_failure_is_recorded_without_synthetic_success (test_identity_adapter.AdapterTests.test_query_failure_is_recorded_without_synthetic_success) ... ok\ntest_read_only_requires_plan_ttl_and_cannot_use_custom_or_simulation_probe (test_identity_adapter.AdapterTests.test_read_only_requires_plan_ttl_and_cannot_use_custom_or_simulation_probe) ... ok\ntest_retry_reuses_record_but_new_execution_requires_new_run (test_identity_adapter.AdapterTests.test_retry_reuses_record_but_new_execution_requires_new_run) ... ok\ntest_snapshot_binding_mismatch_cannot_be_relabelled_as_current_run (test_identity_adapter.AdapterTests.test_snapshot_binding_mismatch_cannot_be_relabelled_as_current_run) ... ok\ntest_storage_failure_never_returns_success_and_partial_write_is_not_overwritten (test_identity_adapter.AdapterTests.test_storage_failure_never_returns_success_and_partial_write_is_not_overwritten) ... ok\ntest_sts_mismatch_is_fail_and_rds_eks_not_queried (test_identity_adapter.AdapterTests.test_sts_mismatch_is_fail_and_rds_eks_not_queried) ... ok\ntest_unimplemented_live_check_claim_cannot_be_relabelled_pass (test_identity_adapter.AdapterTests.test_unimplemented_live_check_claim_cannot_be_relabelled_pass) ... ok\ntest_valid_eks_underscore_and_100_character_plan_is_supported (test_identity_adapter.AdapterTests.test_valid_eks_underscore_and_100_character_plan_is_supported) ... ok\ntest_zip_contains_predicate_and_executes_read_only_tasks_in_isolated_process (test_identity_adapter.AdapterTests.test_zip_contains_predicate_and_executes_read_only_tasks_in_isolated_process) ... ok\ntest_application_overrides_paths_and_namespace_ownership_rejected (test_osaka_backend_contract.BackendContractTests.test_application_overrides_paths_and_namespace_ownership_rejected) ... ok\ntest_backend_chart_cannot_hide_sa_by_omitting_namespace (test_osaka_backend_contract.BackendContractTests.test_backend_chart_cannot_hide_sa_by_omitting_namespace) ... ok\ntest_consumer_missing_duplicate_sa_and_wrong_pod_sa_rejected (test_osaka_backend_contract.BackendContractTests.test_consumer_missing_duplicate_sa_and_wrong_pod_sa_rejected) ... ok\ntest_create_false_or_different_name_rejected (test_osaka_backend_contract.BackendContractTests.test_create_false_or_different_name_rejected) ... ok\ntest_current_values_and_rendered_consumer_accepted (test_osaka_backend_contract.BackendContractTests.test_current_values_and_rendered_consumer_accepted) ... ok\ntest_file_mount_guards_and_inactive_candidate_preserved (test_osaka_backend_contract.BackendContractTests.test_file_mount_guards_and_inactive_candidate_preserved) ... ok\ntest_gitops_namespace_or_spc_ownership_rejected (test_osaka_backend_contract.BackendContractTests.test_gitops_namespace_or_spc_ownership_rejected) ... ok\ntest_infra_backend_sa_rejected (test_osaka_backend_contract.BackendContractTests.test_infra_backend_sa_rejected) ... ok\ntest_infra_keeps_spc_without_backend_sa (test_osaka_backend_contract.BackendContractTests.test_infra_keeps_spc_without_backend_sa) ... ok\ntest_missing_duplicate_or_wrong_namespace_spc_rejected (test_osaka_backend_contract.BackendContractTests.test_missing_duplicate_or_wrong_namespace_spc_rejected) ... ok\ntest_official_and_legacy_inputs_keep_current_ownership_requirement (test_osaka_backend_contract.BackendContractTests.test_official_and_legacy_inputs_keep_current_ownership_requirement) ... ok\ntest_wrong_namespace_or_sa_name_rejected (test_osaka_backend_contract.BackendContractTests.test_wrong_namespace_or_sa_name_rejected) ... ok\ntest_active_changes_only_backend_roles_and_does_not_mutate_standby (test_osaka_capacity.CapacityTests.test_active_changes_only_backend_roles_and_does_not_mutate_standby) ... ok\ntest_init_peak_is_max_not_sum_with_app (test_osaka_capacity.CapacityTests.test_init_peak_is_max_not_sum_with_app) ... ok\ntest_request_above_limit_is_rejected (test_osaka_capacity.CapacityTests.test_request_above_limit_is_rejected) ... ok\ntest_unbudgeted_main_container_is_not_zero_cost (test_osaka_capacity.CapacityTests.test_unbudgeted_main_container_is_not_zero_cost) ... ok\ntest_changed_nat_or_db_model_is_rejected_before_price_reads (test_osaka_cost.CostTests.test_changed_nat_or_db_model_is_rejected_before_price_reads) ... ok\ntest_missing_catalog_rate_is_not_silently_zero (test_osaka_cost.CostTests.test_missing_catalog_rate_is_not_silently_zero) ... ok\ntest_missing_selected_az_is_not_a_cheap_estimate (test_osaka_cost.CostTests.test_missing_selected_az_is_not_a_cheap_estimate) ... ok\ntest_only_selected_azs_and_latest_prices_are_extrapolated (test_osaka_cost.CostTests.test_only_selected_azs_and_latest_prices_are_extrapolated) ... ok\ntest_price_az_must_match_actual_compute_placement (test_osaka_cost.CostTests.test_price_az_must_match_actual_compute_placement) ... ok\ntest_ack_fsync_failure_stops_no_completed_collection (test_osaka_dr_ledger.LedgerTests.test_ack_fsync_failure_stops_no_completed_collection) ... ok\ntest_ack_record_contains_actual_response_receipt_not_server_timestamp (test_osaka_dr_ledger.LedgerTests.test_ack_record_contains_actual_response_receipt_not_server_timestamp) ... ok\ntest_commit_response_loss_remains_unknown_even_with_recovered_row (test_osaka_dr_ledger.LedgerTests.test_commit_response_loss_remains_unknown_even_with_recovered_row) ... ok\ntest_elapsed_deadline_prevents_next_request (test_osaka_dr_ledger.LedgerTests.test_elapsed_deadline_prevents_next_request) ... ok\ntest_hash_chain_truncation_and_changed_payload_are_rejected (test_osaka_dr_ledger.LedgerTests.test_hash_chain_truncation_and_changed_payload_are_rejected) ... ok\ntest_intent_fsync_failure_sends_no_request_and_blocks_restart (test_osaka_dr_ledger.LedgerTests.test_intent_fsync_failure_sends_no_request_and_blocks_restart) ... ok\ntest_inventory_rejects_outside_directory_link_before_hashing (test_osaka_dr_ledger.LedgerTests.test_inventory_rejects_outside_directory_link_before_hashing) ... ok\ntest_marker_match_cannot_hide_missing_or_changed_baseline (test_osaka_dr_ledger.LedgerTests.test_marker_match_cannot_hide_missing_or_changed_baseline) ... ok\ntest_missing_middle_sequence_is_not_hidden_by_highest_sequence (test_osaka_dr_ledger.LedgerTests.test_missing_middle_sequence_is_not_hidden_by_highest_sequence) ... ok\ntest_missing_or_out_of_order_ack_receipt_and_duplicate_end_rejected (test_osaka_dr_ledger.LedgerTests.test_missing_or_out_of_order_ack_receipt_and_duplicate_end_rejected) ... ok\ntest_pending_deployment_digest_refuses_live_write_before_intent (test_osaka_dr_ledger.LedgerTests.test_pending_deployment_digest_refuses_live_write_before_intent) ... ok\ntest_prelaunch_failure_not_sent_no_retry (test_osaka_dr_ledger.LedgerTests.test_prelaunch_failure_not_sent_no_retry) ... ok\ntest_prepare_offline_finite_scope_and_no_overwrite (test_osaka_dr_ledger.LedgerTests.test_prepare_offline_finite_scope_and_no_overwrite) ... ok\ntest_same_count_payload_drift_duplicate_and_extra_all_hold (test_osaka_dr_ledger.LedgerTests.test_same_count_payload_drift_duplicate_and_extra_all_hold) ... ok\ntest_seal_hashes_originals_without_claiming_shared_upload_or_second_review (test_osaka_dr_ledger.LedgerTests.test_seal_hashes_originals_without_claiming_shared_upload_or_second_review) ... ok\ntest_single_collector_exclusive_lock (test_osaka_dr_ledger.LedgerTests.test_single_collector_exclusive_lock) ... ok\ntest_snapshot_identity_or_schema_mismatch_is_error_not_empty_pass (test_osaka_dr_ledger.LedgerTests.test_snapshot_identity_or_schema_mismatch_is_error_not_empty_pass) ... ok\ntest_verification_output_inside_evidence_is_refused_without_new_file (test_osaka_dr_ledger.LedgerTests.test_verification_output_inside_evidence_is_refused_without_new_file) ... ok\ntest_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok\ntest_block_mode_requires_separate_approval_reference (test_osaka_prepare.PreparationTests.test_block_mode_requires_separate_approval_reference) ... ok\ntest_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok\ntest_check_requires_nonempty_inventory_even_with_approved_config (test_osaka_prepare.PreparationTests.test_check_requires_nonempty_inventory_even_with_approved_config) ... ok\ntest_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok\ntest_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok\ntest_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok\ntest_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok\ntest_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok\ntest_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok\ntest_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok\ntest_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok\ntest_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok\ntest_omitted_waf_mode_defaults_to_count (test_osaka_prepare.PreparationTests.test_omitted_waf_mode_defaults_to_count) ... ok\ntest_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok\ntest_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok\ntest_rds_key_cannot_be_reused_for_backend_secret (test_osaka_prepare.PreparationTests.test_rds_key_cannot_be_reused_for_backend_secret) ... ok\ntest_reserved_backend_namespace_is_rejected (test_osaka_prepare.PreparationTests.test_reserved_backend_namespace_is_rejected) ... ok\ntest_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok\ntest_split_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_split_global_api_allowlist_is_rejected) ... ok\ntest_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok\ntest_default_candidate_rejects_generic_unbound_fixture (test_prepare_seoul_db_jobs.JobPreparationTests.test_default_candidate_rejects_generic_unbound_fixture) ... ok\ntest_invalid_ca_is_rejected_without_output (test_prepare_seoul_db_jobs.JobPreparationTests.test_invalid_ca_is_rejected_without_output) ... ok\ntest_missing_digest_mutable_images_and_wrong_region_rejected_before_output (test_prepare_seoul_db_jobs.JobPreparationTests.test_missing_digest_mutable_images_and_wrong_region_rejected_before_output) ... ok\ntest_private_credentials_are_decoded_and_never_part_of_public_service (test_prepare_seoul_db_jobs.JobPreparationTests.test_private_credentials_are_decoded_and_never_part_of_public_service) ... ok\ntest_self_consistent_fixture_cannot_replace_independent_candidate (test_prepare_seoul_db_jobs.JobPreparationTests.test_self_consistent_fixture_cannot_replace_independent_candidate) ... ok\ntest_separate_jobs_keep_runtime_secret_psa_and_manual_lifecycle (test_prepare_seoul_db_jobs.JobPreparationTests.test_separate_jobs_keep_runtime_secret_psa_and_manual_lifecycle) ... ok\ntest_sql_mutation_is_rejected_even_if_hash_is_recomputed (test_prepare_seoul_db_jobs.JobPreparationTests.test_sql_mutation_is_rejected_even_if_hash_is_recomputed) ... ok\ntest_ssm_tunnel_keeps_rds_hostname_and_uses_local_port_in_passfile (test_prepare_seoul_db_jobs.JobPreparationTests.test_ssm_tunnel_keeps_rds_hostname_and_uses_local_port_in_passfile) ... ok\ntest_wrong_target_multiline_and_injected_options_do_not_create_credentials (test_prepare_seoul_db_jobs.JobPreparationTests.test_wrong_target_multiline_and_injected_options_do_not_create_credentials) ... ok\ntest_only_canonical_readback_is_exported_from_private_psql_output (test_prepare_seoul_db_jobs.ShellResultBoundaryTests.test_only_canonical_readback_is_exported_from_private_psql_output) ... ok\ntest_sql_failure_or_missing_or_duplicate_readback_never_reports_success (test_prepare_seoul_db_jobs.ShellResultBoundaryTests.test_sql_failure_or_missing_or_duplicate_readback_never_reports_success) ... ok\ntest_client_creation_failure_is_sanitized (test_target_identity.IdentityCollectorTests.test_client_creation_failure_is_sanitized) ... ok\ntest_error_classes_are_safe_and_retry_hint_does_not_retry (test_target_identity.IdentityCollectorTests.test_error_classes_are_safe_and_retry_hint_does_not_retry) ... ok\ntest_invalid_request_rejected_before_any_client (test_target_identity.IdentityCollectorTests.test_invalid_request_rejected_before_any_client) ... ok\ntest_missing_or_malformed_response_keeps_usable_fields (test_target_identity.IdentityCollectorTests.test_missing_or_malformed_response_keeps_usable_fields) ... ok\ntest_observed_mismatches_preserved_for_predicate (test_target_identity.IdentityCollectorTests.test_observed_mismatches_preserved_for_predicate) ... ok\ntest_rds_failure_preserves_sts_and_queries_eks (test_target_identity.IdentityCollectorTests.test_rds_failure_preserves_sts_and_queries_eks) ... ok\ntest_reinvocation_requeries_and_timestamps_advance (test_target_identity.IdentityCollectorTests.test_reinvocation_requeries_and_timestamps_advance) ... ok\ntest_response_allowlist_omits_unused_fields_and_errors (test_target_identity.IdentityCollectorTests.test_response_allowlist_omits_unused_fields_and_errors) ... ok\ntest_sdk_timeouts_connection_and_credentials_are_classified (test_target_identity.IdentityCollectorTests.test_sdk_timeouts_connection_and_credentials_are_classified) ... ok\ntest_standalone_lambda_handler_returns_observations_without_storage (test_target_identity.IdentityCollectorTests.test_standalone_lambda_handler_returns_observations_without_storage) ... ok\ntest_sts_failure_or_missing_arn_is_never_sts_only_pass (test_target_identity.IdentityCollectorTests.test_sts_failure_or_missing_arn_is_never_sts_only_pass) ... ok\ntest_three_scoped_reads_only_and_no_business_pass (test_target_identity.IdentityCollectorTests.test_three_scoped_reads_only_and_no_business_pass) ... ok\ntest_wrong_sts_account_or_arn_stops_further_reads_preserving_fact (test_target_identity.IdentityCollectorTests.test_wrong_sts_account_or_arn_stops_further_reads_preserving_fact) ... ok\ntest_zero_or_multiple_rds_instances_cannot_be_assumed_target (test_target_identity.IdentityCollectorTests.test_zero_or_multiple_rds_instances_cannot_be_assumed_target) ... ok\ntest_production_client_factory_pins_region_endpoint_timeout_and_retry (test_target_identity.SdkBoundaryTests.test_production_client_factory_pins_region_endpoint_timeout_and_retry) ... ok\ntest_real_sdk_models_and_exact_parameters_via_stubber (test_target_identity.SdkBoundaryTests.test_real_sdk_models_and_exact_parameters_via_stubber) ... ok\n\n----------------------------------------------------------------------\nRan 150 tests in 9.780s\n\nOK\n{\"selected_hourly_subtotal_usd_range\": [0.62, 0.62], \"24h_usd_range_at_observed_rates\": [14.88, 14.88], \"730h_usd_range_at_observed_rates\": [452.6, 452.6], \"missing_rates\": [], \"warning\": \"Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service.\"}\n"
+      },
+      {
+        "name": "handoff-tests",
+        "command": [
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          ".",
+          "-p",
+          "test_*.py",
+          "-v"
+        ],
+        "cwd": "scripts\\dr_preflight_contract",
+        "exit_code": 0,
+        "stdout_sha256": "f26731a2f6f253661b4d0612cf758528a813764112d0da4f2bcaf3ab3e2ab05a",
+        "stdout": "test_account_mismatch_between_plans_hold (test_assemble_preflight.UnifiedPreflightTests.test_account_mismatch_between_plans_hold) ... ok\ntest_bad_run_id_hold (test_assemble_preflight.UnifiedPreflightTests.test_bad_run_id_hold) ... ok\ntest_inconsistent_plan_never_turns_clean_probe_into_pass (test_assemble_preflight.UnifiedPreflightTests.test_inconsistent_plan_never_turns_clean_probe_into_pass) ... ok\ntest_known_probe_failure_survives_unrelated_plan_mismatch (test_assemble_preflight.UnifiedPreflightTests.test_known_probe_failure_survives_unrelated_plan_mismatch) ... ok\ntest_missing_argo_live_claim_hold (test_assemble_preflight.UnifiedPreflightTests.test_missing_argo_live_claim_hold) ... ok\ntest_missing_evidence_reference_hold (test_assemble_preflight.UnifiedPreflightTests.test_missing_evidence_reference_hold) ... ok\ntest_missing_observation_time_hold (test_assemble_preflight.UnifiedPreflightTests.test_missing_observation_time_hold) ... ok\ntest_old_observation_in_one_check_hold (test_assemble_preflight.UnifiedPreflightTests.test_old_observation_in_one_check_hold) ... ok\ntest_raw_provider_payload_does_not_leak_into_output (test_assemble_preflight.UnifiedPreflightTests.test_raw_provider_payload_does_not_leak_into_output) ... ok\ntest_region_mismatch_between_plans_hold (test_assemble_preflight.UnifiedPreflightTests.test_region_mismatch_between_plans_hold) ... ok\ntest_replica_lag_over_explicit_policy_hold (test_assemble_preflight.UnifiedPreflightTests.test_replica_lag_over_explicit_policy_hold) ... ok\ntest_replicas_and_identity_must_reference_same_database (test_assemble_preflight.UnifiedPreflightTests.test_replicas_and_identity_must_reference_same_database) ... ok\ntest_three_independently_valid_claims_have_same_canonical_target (test_assemble_preflight.UnifiedPreflightTests.test_three_independently_valid_claims_have_same_canonical_target) ... ok\ntest_active_expected_digest_missing_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_expected_digest_missing_not_verified) ... ok\ntest_active_ready_zero_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_ready_zero_is_fail) ... ok\ntest_active_requires_real_replicas_and_exact_digest (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_requires_real_replicas_and_exact_digest) ... ok\ntest_active_running_digest_mismatch_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_running_digest_mismatch_is_fail) ... ok\ntest_active_running_digest_missing_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_running_digest_missing_not_verified) ... ok\ntest_active_secret_mount_not_proven_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_active_secret_mount_not_proven_not_verified) ... ok\ntest_argo_degraded_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_argo_degraded_is_fail) ... ok\ntest_argo_out_of_sync_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_argo_out_of_sync_is_fail) ... ok\ntest_bad_or_missing_explicit_plan_is_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_bad_or_missing_explicit_plan_is_not_verified) ... ok\ntest_config_check_only_never_authorizes_dr (test_delivery_verdict.DeliveryConfigVerdictTests.test_config_check_only_never_authorizes_dr) ... ok\ntest_declared_mismatch_propagates_to_hold (test_delivery_verdict.DeliveryConfigVerdictTests.test_declared_mismatch_propagates_to_hold) ... ok\ntest_missing_app_is_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_missing_app_is_not_verified) ... ok\ntest_missing_replica_observation_is_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_missing_replica_observation_is_not_verified) ... ok\ntest_missing_secret_reference_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_missing_secret_reference_is_fail) ... ok\ntest_prepared_does_not_require_pod_digest_or_secret_mount (test_delivery_verdict.DeliveryConfigVerdictTests.test_prepared_does_not_require_pod_digest_or_secret_mount) ... ok\ntest_prepared_has_unexpected_running_pod_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_prepared_has_unexpected_running_pod_fail) ... ok\ntest_prepared_zero_replicas_not_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_prepared_zero_replicas_not_fail) ... ok\ntest_timeout_reading_argo_is_not_verified (test_delivery_verdict.DeliveryConfigVerdictTests.test_timeout_reading_argo_is_not_verified) ... ok\ntest_wrong_argo_revision_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_wrong_argo_revision_is_fail) ... ok\ntest_wrong_gitops_revision_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_wrong_gitops_revision_is_fail) ... ok\ntest_wrong_web_image_tag_is_fail (test_delivery_verdict.DeliveryConfigVerdictTests.test_wrong_web_image_tag_is_fail) ... ok\ntest_duplicate_or_missing_check_record_hold (test_evidence_bundle.RunEvidenceBundleTests.test_duplicate_or_missing_check_record_hold) ... ok\ntest_empty_bytes_and_nonbyte_are_not_verified (test_evidence_bundle.RunEvidenceBundleTests.test_empty_bytes_and_nonbyte_are_not_verified) ... ok\ntest_extra_unknown_evidence_hold (test_evidence_bundle.RunEvidenceBundleTests.test_extra_unknown_evidence_hold) ... ok\ntest_invalid_check_id_payload_never_crashes (test_evidence_bundle.RunEvidenceBundleTests.test_invalid_check_id_payload_never_crashes) ... ok\ntest_invalid_metadata_ref_keeps_contract_hold_even_when_bytes_match (test_evidence_bundle.RunEvidenceBundleTests.test_invalid_metadata_ref_keeps_contract_hold_even_when_bytes_match) ... ok\ntest_malformed_digest_hold (test_evidence_bundle.RunEvidenceBundleTests.test_malformed_digest_hold) ... ok\ntest_matching_local_bytes_never_authorize_dr (test_evidence_bundle.RunEvidenceBundleTests.test_matching_local_bytes_never_authorize_dr) ... ok\ntest_missing_bytes_not_verified_and_hold (test_evidence_bundle.RunEvidenceBundleTests.test_missing_bytes_not_verified_and_hold) ... ok\ntest_no_raw_bytes_or_token_in_review_output (test_evidence_bundle.RunEvidenceBundleTests.test_no_raw_bytes_or_token_in_review_output) ... ok\ntest_other_run_evidence_claim_keeps_hold (test_evidence_bundle.RunEvidenceBundleTests.test_other_run_evidence_claim_keeps_hold) ... ok\ntest_overlarge_inline_evidence_is_hold_without_hashing (test_evidence_bundle.RunEvidenceBundleTests.test_overlarge_inline_evidence_is_hold_without_hashing) ... ok\ntest_stale_observation_keeps_hold_even_when_bytes_match (test_evidence_bundle.RunEvidenceBundleTests.test_stale_observation_keeps_hold_even_when_bytes_match) ... ok\ntest_tampered_bytes_fail_and_hold (test_evidence_bundle.RunEvidenceBundleTests.test_tampered_bytes_fail_and_hold) ... ok\ntest_cli_does_not_expose_provider_payload (test_offline_runner.OfflineHandoffTests.test_cli_does_not_expose_provider_payload) ... ok\ntest_cli_invalid_timestamp_cannot_echo_input_or_report_go (test_offline_runner.OfflineHandoffTests.test_cli_invalid_timestamp_cannot_echo_input_or_report_go) ... ok\ntest_cli_sample_is_machine_readable_but_not_dr_go (test_offline_runner.OfflineHandoffTests.test_cli_sample_is_machine_readable_but_not_dr_go) ... ok\ntest_cli_success_exit_on_failed_probe_is_not_workflow_go (test_offline_runner.OfflineHandoffTests.test_cli_success_exit_on_failed_probe_is_not_workflow_go) ... ok\ntest_cross_plan_mismatch_does_not_hide_independent_failure (test_offline_runner.OfflineHandoffTests.test_cross_plan_mismatch_does_not_hide_independent_failure) ... ok\ntest_duplicate_keys_are_rejected (test_offline_runner.OfflineHandoffTests.test_duplicate_keys_are_rejected) ... ok\ntest_expired_sample_fails_closed (test_offline_runner.OfflineHandoffTests.test_expired_sample_fails_closed) ... ok\ntest_nan_extension_is_rejected (test_offline_runner.OfflineHandoffTests.test_nan_extension_is_rejected) ... ok\ntest_oversized_file_is_rejected (test_offline_runner.OfflineHandoffTests.test_oversized_file_is_rejected) ... ok\ntest_sample_three_claims_complete_but_dr_gate_always_hold (test_offline_runner.OfflineHandoffTests.test_sample_three_claims_complete_but_dr_gate_always_hold) ... ok\ntest_sample_with_missing_evidence_is_not_verified (test_offline_runner.OfflineHandoffTests.test_sample_with_missing_evidence_is_not_verified) ... ok\ntest_sample_with_rds_source_mismatch_is_fail_and_hold (test_offline_runner.OfflineHandoffTests.test_sample_with_rds_source_mismatch_is_fail_and_hold) ... ok\ntest_unattested_run_id_change_never_makes_claims_authoritative (test_offline_runner.OfflineHandoffTests.test_unattested_run_id_change_never_makes_claims_authoritative) ... ok\ntest_absent_identity_is_not_verified (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_absent_identity_is_not_verified) ... ok\ntest_account_mismatch_does_not_relabel_sts_claim_as_pass (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_account_mismatch_does_not_relabel_sts_claim_as_pass) ... ok\ntest_duplicate_snapshot_json_keys_fail_closed (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_duplicate_snapshot_json_keys_fail_closed) ... ok\ntest_legacy_source_db_is_not_osaka_replica_proof (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_legacy_source_db_is_not_osaka_replica_proof) ... ok\ntest_malformed_snapshot_and_too_large_input_fail_closed (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_malformed_snapshot_and_too_large_input_fail_closed) ... ok\ntest_missing_evidence_reference_not_a_pass (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_missing_evidence_reference_not_a_pass) ... ok\ntest_missing_observation_is_not_verified (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_missing_observation_is_not_verified) ... ok\ntest_only_sts_identity_claim_can_be_imported (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_only_sts_identity_claim_can_be_imported) ... ok\ntest_sensitive_source_fields_not_returned (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_sensitive_source_fields_not_returned) ... ok\ntest_stale_snapshot_cannot_pass_freshness_gate (test_osaka_snapshot_adapter.OsakaPrepareSnapshotAdapterTests.test_stale_snapshot_cannot_pass_freshness_gate) ... ok\ntest_all_synthetic_claims_never_authorize_dr (test_preflight_contract.PreflightContractTests.test_all_synthetic_claims_never_authorize_dr) ... ok\ntest_duplicate_result_is_not_last_write_wins (test_preflight_contract.PreflightContractTests.test_duplicate_result_is_not_last_write_wins) ... ok\ntest_freshness_policy_must_be_explicit (test_preflight_contract.PreflightContractTests.test_freshness_policy_must_be_explicit) ... ok\ntest_known_failure_preserved_when_canonical_target_incomplete (test_preflight_contract.PreflightContractTests.test_known_failure_preserved_when_canonical_target_incomplete) ... ok\ntest_malformed_check_id_object_or_list_is_held_not_crashed (test_preflight_contract.PreflightContractTests.test_malformed_check_id_object_or_list_is_held_not_crashed) ... ok\ntest_malformed_extra_check_cannot_qualify_as_complete (test_preflight_contract.PreflightContractTests.test_malformed_extra_check_cannot_qualify_as_complete) ... ok\ntest_malformed_required_status_object_or_list_is_held_not_crashed (test_preflight_contract.PreflightContractTests.test_malformed_required_status_object_or_list_is_held_not_crashed) ... ok\ntest_malformed_status_does_not_hide_known_check_failure (test_preflight_contract.PreflightContractTests.test_malformed_status_does_not_hide_known_check_failure) ... ok\ntest_missing_evidence_cannot_pass (test_preflight_contract.PreflightContractTests.test_missing_evidence_cannot_pass) ... ok\ntest_missing_required_check_causes_hold (test_preflight_contract.PreflightContractTests.test_missing_required_check_causes_hold) ... ok\ntest_no_timezone_cannot_pass (test_preflight_contract.PreflightContractTests.test_no_timezone_cannot_pass) ... ok\ntest_non_utc_timestamp_is_not_verified (test_preflight_contract.PreflightContractTests.test_non_utc_timestamp_is_not_verified) ... ok\ntest_not_verified_causes_hold (test_preflight_contract.PreflightContractTests.test_not_verified_causes_hold) ... ok\ntest_other_run_pass_cannot_be_reused (test_preflight_contract.PreflightContractTests.test_other_run_pass_cannot_be_reused) ... ok\ntest_partial_or_invalid_canonical_target_never_claims_complete (test_preflight_contract.PreflightContractTests.test_partial_or_invalid_canonical_target_never_claims_complete) ... ok\ntest_preserve_safe_probe_reason_in_hold_summary (test_preflight_contract.PreflightContractTests.test_preserve_safe_probe_reason_in_hold_summary) ... ok\ntest_proven_failure_causes_hold (test_preflight_contract.PreflightContractTests.test_proven_failure_causes_hold) ... ok\ntest_reject_untrusted_free_text_reason_and_uri_from_shared_summary (test_preflight_contract.PreflightContractTests.test_reject_untrusted_free_text_reason_and_uri_from_shared_summary) ... ok\ntest_reused_or_malformed_run_omits_claim_diagnostics (test_preflight_contract.PreflightContractTests.test_reused_or_malformed_run_omits_claim_diagnostics) ... ok\ntest_sensitive_raw_evidence_not_copied_to_output (test_preflight_contract.PreflightContractTests.test_sensitive_raw_evidence_not_copied_to_output) ... ok\ntest_source_mismatch_cannot_pass (test_preflight_contract.PreflightContractTests.test_source_mismatch_cannot_pass) ... ok\ntest_stale_and_future_pass_are_blocked (test_preflight_contract.PreflightContractTests.test_stale_and_future_pass_are_blocked) ... ok\ntest_sts_only_claim_cannot_pass_target_identity (test_preflight_contract.PreflightContractTests.test_sts_only_claim_cannot_pass_target_identity) ... ok\ntest_sts_only_not_verified_is_valid_partial_diagnostic (test_preflight_contract.PreflightContractTests.test_sts_only_not_verified_is_valid_partial_diagnostic) ... ok\ntest_target_mismatch_causes_hold (test_preflight_contract.PreflightContractTests.test_target_mismatch_causes_hold) ... ok\ntest_timeout_or_query_failure_is_not_verified (test_preflight_contract.PreflightContractTests.test_timeout_or_query_failure_is_not_verified) ... ok\ntest_unrecognized_check_cannot_be_silently_ignored (test_preflight_contract.PreflightContractTests.test_unrecognized_check_cannot_be_silently_ignored) ... ok\ntest_utc_offset_zero_is_canonical_utc_in_summary (test_preflight_contract.PreflightContractTests.test_utc_offset_zero_is_canonical_utc_in_summary) ... ok\ntest_bad_claimed_digest_not_verified (test_read_only_verdict.EvidenceBytesVerdictTests.test_bad_claimed_digest_not_verified) ... ok\ntest_matching_bytes_never_claim_provenance (test_read_only_verdict.EvidenceBytesVerdictTests.test_matching_bytes_never_claim_provenance) ... ok\ntest_missing_bytes_not_verified (test_read_only_verdict.EvidenceBytesVerdictTests.test_missing_bytes_not_verified) ... ok\ntest_tampered_bytes_fail (test_read_only_verdict.EvidenceBytesVerdictTests.test_tampered_bytes_fail) ... ok\ntest_complete_matching_fields_only_prove_consistency (test_read_only_verdict.TargetIdentityVerdictTests.test_complete_matching_fields_only_prove_consistency) ... ok\ntest_conflict_not_hidden_by_unrelated_timeout (test_read_only_verdict.TargetIdentityVerdictTests.test_conflict_not_hidden_by_unrelated_timeout) ... ok\ntest_eks_timeout_not_verified (test_read_only_verdict.TargetIdentityVerdictTests.test_eks_timeout_not_verified) ... ok\ntest_missing_rds_or_multiple_instances_not_verified (test_read_only_verdict.TargetIdentityVerdictTests.test_missing_rds_or_multiple_instances_not_verified) ... ok\ntest_missing_sts_evidence_not_verified (test_read_only_verdict.TargetIdentityVerdictTests.test_missing_sts_evidence_not_verified) ... ok\ntest_no_live_source_gives_not_verified (test_read_only_verdict.TargetIdentityVerdictTests.test_no_live_source_gives_not_verified) ... ok\ntest_output_does_not_echo_sensitive_source_data (test_read_only_verdict.TargetIdentityVerdictTests.test_output_does_not_echo_sensitive_source_data) ... ok\ntest_sts_arn_account_differs_even_when_account_matches (test_read_only_verdict.TargetIdentityVerdictTests.test_sts_arn_account_differs_even_when_account_matches) ... ok\ntest_unapproved_or_incomplete_plan_cannot_pass (test_read_only_verdict.TargetIdentityVerdictTests.test_unapproved_or_incomplete_plan_cannot_pass) ... ok\ntest_verdict_wire_preserves_known_mismatch_and_hold (test_read_only_verdict.TargetIdentityVerdictTests.test_verdict_wire_preserves_known_mismatch_and_hold) ... ok\ntest_verdict_wires_to_contract_but_never_goes_live (test_read_only_verdict.TargetIdentityVerdictTests.test_verdict_wires_to_contract_but_never_goes_live) ... ok\ntest_wrong_cluster_name_proven_mismatch (test_read_only_verdict.TargetIdentityVerdictTests.test_wrong_cluster_name_proven_mismatch) ... ok\ntest_wrong_eks_arn_proven_mismatch (test_read_only_verdict.TargetIdentityVerdictTests.test_wrong_eks_arn_proven_mismatch) ... ok\ntest_wrong_rds_arn_proven_mismatch (test_read_only_verdict.TargetIdentityVerdictTests.test_wrong_rds_arn_proven_mismatch) ... ok\ntest_wrong_rds_identifier_proven_mismatch (test_read_only_verdict.TargetIdentityVerdictTests.test_wrong_rds_identifier_proven_mismatch) ... ok\ntest_wrong_sts_account_proven_mismatch (test_read_only_verdict.TargetIdentityVerdictTests.test_wrong_sts_account_proven_mismatch) ... ok\ntest_boundary_lag_equal_limit_is_only_metadata_pass (test_replica_verdict.OsakaReplicaVerdictTests.test_boundary_lag_equal_limit_is_only_metadata_pass) ... ok\ntest_known_source_conflict_not_hidden_by_missing_metric (test_replica_verdict.OsakaReplicaVerdictTests.test_known_source_conflict_not_hidden_by_missing_metric) ... ok\ntest_lag_over_explicit_limit_fails (test_replica_verdict.OsakaReplicaVerdictTests.test_lag_over_explicit_limit_fails) ... ok\ntest_lag_zero_still_never_proves_single_writer_or_rpo (test_replica_verdict.OsakaReplicaVerdictTests.test_lag_zero_still_never_proves_single_writer_or_rpo) ... ok\ntest_matching_fields_are_only_metadata_pass (test_replica_verdict.OsakaReplicaVerdictTests.test_matching_fields_are_only_metadata_pass) ... ok\ntest_missing_db_status_is_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_missing_db_status_is_not_verified) ... ok\ntest_missing_metric_or_timeout_is_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_missing_metric_or_timeout_is_not_verified) ... ok\ntest_missing_or_invalid_policy_disallows_pass (test_replica_verdict.OsakaReplicaVerdictTests.test_missing_or_invalid_policy_disallows_pass) ... ok\ntest_missing_rds_or_multiple_instances_are_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_missing_rds_or_multiple_instances_are_not_verified) ... ok\ntest_negative_unknown_lag_and_nan_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_negative_unknown_lag_and_nan_not_verified) ... ok\ntest_run_wire_is_still_hold_without_other_checks (test_replica_verdict.OsakaReplicaVerdictTests.test_run_wire_is_still_hold_without_other_checks) ... ok\ntest_run_wire_known_failure_propagates_as_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_run_wire_known_failure_propagates_as_fail) ... ok\ntest_stale_or_future_metric_is_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_stale_or_future_metric_is_not_verified) ... ok\ntest_timezone_less_metric_is_not_verified (test_replica_verdict.OsakaReplicaVerdictTests.test_timezone_less_metric_is_not_verified) ... ok\ntest_wrong_engine_or_known_bad_status_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_engine_or_known_bad_status_is_fail) ... ok\ntest_wrong_metric_dimension_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_metric_dimension_is_fail) ... ok\ntest_wrong_metric_name_or_unit_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_metric_name_or_unit_is_fail) ... ok\ntest_wrong_replica_arn_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_replica_arn_is_fail) ... ok\ntest_wrong_replica_id_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_replica_id_is_fail) ... ok\ntest_wrong_source_arn_is_fail (test_replica_verdict.OsakaReplicaVerdictTests.test_wrong_source_arn_is_fail) ... ok\n\n----------------------------------------------------------------------\nRan 138 tests in 0.059s\n\nOK\n"
+      },
+      {
+        "name": "handoff-examples",
+        "command": [
+          "verify_examples.py"
+        ],
+        "cwd": "scripts\\dr_preflight_contract",
+        "exit_code": 0,
+        "stdout_sha256": "14aa24abb0e5cd53983b3a19ba18f07bb90085a6fee999f8f6dd560c0a2d7cd7",
+        "stdout": "prepared: PASS (offline only; execution HOLD)\nsource_mismatch: PASS (offline only; execution HOLD)\nidentity_unavailable: PASS (offline only; execution HOLD)\nevidence_missing: PASS (offline only; execution HOLD)\n"
+      }
+    ]
+  },
+  "counts": {
+    "repository": 150,
+    "repository_new_adapter": 20,
+    "handoff": 138,
+    "examples": 4,
+    "skipped": 0
+  },
+  "original_handoff": {
+    "zip_sha256": "e3032d5337bbf4182e1964bd41b29608c189969235fb3ce07a45e3aa7ea5fc2a",
+    "claimed_source_commit": "fd9532a3b082233f115c94e0d1bb83cf3c1231af",
+    "manifest_verified": 28,
+    "current_unchanged": 25,
+    "changed": [
+      ".github/workflows/dr-preflight-contract-offline.yml",
+      "scripts/dr_preflight_contract/read_only_verdict.py",
+      "scripts/dr_preflight_contract/preflight_contract.py"
+    ],
+    "personal_later_142_test_suite": "Not imported or executed; latest Jira compatibility requirements separately covered"
+  },
+  "findings": {
+    "A1": "P2 EKS name restrictions fixed and adapter/common-review regression passed",
+    "A2": "P2 source ARN account constraint fixed before query regression passed",
+    "A3": "P2 git-apply CRLF normalized to LF, original25+intentional3 verified"
+  },
+  "earlier_attempts": [
+    "scratch import failed because scripts path omitted; corrected harness reproduced A1/A2",
+    "new adapter test first run 19 PASS, 1 FAIL due missing TTL in all-pass fixture; fixture fixed; final20 and150 PASS",
+    "original manifest assertion detected CRLF differences across28 applied files; LF normalization fixed A3",
+    "some read-only rg shell wildcard commands failed on Windows and were replaced with directory -g searches"
+  ],
+  "package": {
+    "archive": "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\identity-adapter-validation\\lambda-final.zip",
+    "sha256": "f6f25450d83cc234786433b31f3f1d870d3a2befa43ffc0b253d1fb65b667a7b",
+    "members": {
+      "dr_precheck/__init__.py": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "dr_precheck/contract.py": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "dr_precheck/storage.py": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "dr_precheck/workflow.py": "2ac563ceb1f875548d8b140466c2ca7ca35d8e1fc9b1a8a12497a20994828aa6",
+      "dr_precheck/handlers.py": "1a4a5af70e3c84675959f871c4955bb9998d6f6101f5cc622a6f0227d097df89",
+      "dr_precheck/target_identity.py": "4ffb7339eec2eda9cae2eb1fcede06caf6e4391c9ad548f5b89c6dea763d5e79",
+      "dr_precheck/identity_adapter.py": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "dr_preflight_contract/__init__.py": "a58b34dc5adbfc3302251c63d5b9834fdb1325ef5404cd1d4ac848a3f12c68e4",
+      "dr_preflight_contract/read_only_verdict.py": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0"
+    }
+  },
+  "synthetic_samples": [
+    {
+      "scenario": "consistent",
+      "mock_only": true,
+      "claim": {
+        "check_id": "TARGET_IDENTITY",
+        "run_id": "identity-test",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "source": "AWS_STS_RDS_EKS",
+        "status": "PASS",
+        "reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+        "observed_at_utc": "2026-11-10T06:00:00Z",
+        "evidence": {
+          "ref": "local-artifact/identity-test/evidence/TARGET_IDENTITY.json",
+          "sha256": "ec40fbfd226a536810c234132035b2b9bca9b3800b8a325fd2f5c2c753c22ca9"
+        }
+      },
+      "raw_evidence": {
+        "check_id": "TARGET_IDENTITY",
+        "collected_at_utc": "2026-11-10T06:00:00Z",
+        "collection_complete": true,
+        "execution_gate": "HOLD",
+        "observations": {
+          "eks": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+              "name": "synthetic-osaka-eks"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "describe_cluster",
+            "parameters": {
+              "name": "synthetic-osaka-eks"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "rds": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "describe_db_instances",
+            "parameters": {
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "sts": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "Account": "000000000000",
+              "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/session"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "get_caller_identity",
+            "parameters": {},
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          }
+        },
+        "plan_ref": "synthetic-plan-r1",
+        "recovery_authorized": false,
+        "run_id": "identity-test",
+        "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+        "source": "AWS_STS_RDS_EKS",
+        "started_at_utc": "2026-11-10T06:00:00Z",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        }
+      },
+      "raw_sha256": "ec40fbfd226a536810c234132035b2b9bca9b3800b8a325fd2f5c2c753c22ca9",
+      "report": {
+        "run_id": "identity-test",
+        "review_status": "HOLD",
+        "checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "PASS",
+            "reason_code": "CONDITION_PASSED",
+            "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "declared_evidence_sha256": "ec40fbfd226a536810c234132035b2b9bca9b3800b8a325fd2f5c2c753c22ca9",
+            "contract_issues": []
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "cf3bb53634eb26b411c26cd986cdff19ed62d6deec425ec5ac22a346f0842879",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "b363ffc96d2a5bca38369c6fcbe3cd2f786119e4fe3216f23a326406be0ad47e",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          }
+        ],
+        "contract_issues": [],
+        "execution_gate": "HOLD",
+        "recovery_authorized": false,
+        "cloud_verified": false,
+        "evidence_review": "HOLD",
+        "precheck_status": "HOLD",
+        "evidence_checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          }
+        ],
+        "mode": "READ_ONLY",
+        "reviewed_at_utc": "2026-11-10T06:00:00Z",
+        "extensions": {
+          "plan_ref": "synthetic-plan-r1",
+          "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+          "schema_version": "labbit.dr.preflight.v0.1-proposal"
+        }
+      }
+    },
+    {
+      "scenario": "mismatch",
+      "mock_only": true,
+      "claim": {
+        "check_id": "TARGET_IDENTITY",
+        "run_id": "identity-test",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "source": "AWS_STS_RDS_EKS",
+        "status": "FAIL",
+        "reason_code": "KNOWN_IDENTITY_MISMATCH",
+        "observed_at_utc": "2026-11-10T06:00:00Z",
+        "evidence": {
+          "ref": "local-artifact/identity-test/evidence/TARGET_IDENTITY.json",
+          "sha256": "00d0427c8ce65c5ad254624c257f32c4293dd7d201c671c4957ed351ee3bdafb"
+        }
+      },
+      "raw_evidence": {
+        "check_id": "TARGET_IDENTITY",
+        "collected_at_utc": "2026-11-10T06:00:00Z",
+        "collection_complete": true,
+        "execution_gate": "HOLD",
+        "observations": {
+          "eks": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+              "name": "wrong-cluster"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "describe_cluster",
+            "parameters": {
+              "name": "synthetic-osaka-eks"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "rds": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "describe_db_instances",
+            "parameters": {
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "sts": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "Account": "000000000000",
+              "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/session"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "get_caller_identity",
+            "parameters": {},
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          }
+        },
+        "plan_ref": "synthetic-plan-r1",
+        "recovery_authorized": false,
+        "run_id": "identity-test",
+        "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+        "source": "AWS_STS_RDS_EKS",
+        "started_at_utc": "2026-11-10T06:00:00Z",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        }
+      },
+      "raw_sha256": "00d0427c8ce65c5ad254624c257f32c4293dd7d201c671c4957ed351ee3bdafb",
+      "report": {
+        "run_id": "identity-test",
+        "review_status": "HOLD",
+        "checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "FAIL",
+            "reason_code": "CONDITION_FAILED",
+            "probe_reason_code": "KNOWN_IDENTITY_MISMATCH",
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "declared_evidence_sha256": "00d0427c8ce65c5ad254624c257f32c4293dd7d201c671c4957ed351ee3bdafb",
+            "contract_issues": []
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "cf3bb53634eb26b411c26cd986cdff19ed62d6deec425ec5ac22a346f0842879",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "b363ffc96d2a5bca38369c6fcbe3cd2f786119e4fe3216f23a326406be0ad47e",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          }
+        ],
+        "contract_issues": [],
+        "execution_gate": "HOLD",
+        "recovery_authorized": false,
+        "cloud_verified": false,
+        "evidence_review": "HOLD",
+        "precheck_status": "HOLD",
+        "evidence_checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          }
+        ],
+        "mode": "READ_ONLY",
+        "reviewed_at_utc": "2026-11-10T06:00:00Z",
+        "extensions": {
+          "plan_ref": "synthetic-plan-r1",
+          "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+          "schema_version": "labbit.dr.preflight.v0.1-proposal"
+        }
+      }
+    },
+    {
+      "scenario": "query_unavailable",
+      "mock_only": true,
+      "claim": {
+        "check_id": "TARGET_IDENTITY",
+        "run_id": "identity-test",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "source": "AWS_STS_RDS_EKS",
+        "status": "NOT_VERIFIED",
+        "reason_code": "READONLY_OBSERVATION_INCOMPLETE",
+        "observed_at_utc": "2026-11-10T06:00:00Z",
+        "evidence": {
+          "ref": "local-artifact/identity-test/evidence/TARGET_IDENTITY.json",
+          "sha256": "bdf9261917127161da2942ccefecac6ee9d0f9eda3bbda5db06d6d2078b37e92"
+        }
+      },
+      "raw_evidence": {
+        "check_id": "TARGET_IDENTITY",
+        "collected_at_utc": "2026-11-10T06:00:00Z",
+        "collection_complete": false,
+        "execution_gate": "HOLD",
+        "observations": {
+          "eks": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+              "name": "synthetic-osaka-eks"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "describe_cluster",
+            "parameters": {
+              "name": "synthetic-osaka-eks"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "rds": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {},
+            "missing_fields": [],
+            "observed_at_utc": null,
+            "operation": "describe_db_instances",
+            "parameters": {
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "query_state": "QUERY_FAILED",
+            "reason_code": "TIMEOUT",
+            "requested_region": "ap-northeast-3",
+            "retryable": true,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          },
+          "sts": {
+            "completed_at_utc": "2026-11-10T06:00:00Z",
+            "data": {
+              "Account": "000000000000",
+              "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/session"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "operation": "get_caller_identity",
+            "parameters": {},
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-10T06:00:00Z"
+          }
+        },
+        "plan_ref": "synthetic-plan-r1",
+        "recovery_authorized": false,
+        "run_id": "identity-test",
+        "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+        "source": "AWS_STS_RDS_EKS",
+        "started_at_utc": "2026-11-10T06:00:00Z",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        }
+      },
+      "raw_sha256": "bdf9261917127161da2942ccefecac6ee9d0f9eda3bbda5db06d6d2078b37e92",
+      "report": {
+        "run_id": "identity-test",
+        "review_status": "HOLD",
+        "checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "NOT_VERIFIED",
+            "reason_code": "PROBE_UNVERIFIED",
+            "probe_reason_code": "READONLY_OBSERVATION_INCOMPLETE",
+            "observed_at_utc": "2026-11-10T06:00:00Z",
+            "declared_evidence_sha256": "bdf9261917127161da2942ccefecac6ee9d0f9eda3bbda5db06d6d2078b37e92",
+            "contract_issues": []
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "cf3bb53634eb26b411c26cd986cdff19ed62d6deec425ec5ac22a346f0842879",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "NOT_VERIFIED",
+            "reason_code": "INVALID_OBSERVATION",
+            "probe_reason_code": "READ_ONLY_PROBE_NOT_IMPLEMENTED",
+            "observed_at_utc": null,
+            "declared_evidence_sha256": "b363ffc96d2a5bca38369c6fcbe3cd2f786119e4fe3216f23a326406be0ad47e",
+            "contract_issues": [
+              "INVALID_OBSERVATION"
+            ]
+          }
+        ],
+        "contract_issues": [],
+        "execution_gate": "HOLD",
+        "recovery_authorized": false,
+        "cloud_verified": false,
+        "evidence_review": "HOLD",
+        "precheck_status": "HOLD",
+        "evidence_checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "status": "PASS",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+          }
+        ],
+        "mode": "READ_ONLY",
+        "reviewed_at_utc": "2026-11-10T06:00:00Z",
+        "extensions": {
+          "plan_ref": "synthetic-plan-r1",
+          "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+          "schema_version": "labbit.dr.preflight.v0.1-proposal"
+        }
+      }
+    }
+  ],
+  "independent_review": {
+    "agent": "review_target_identity",
+    "code_scope": "entire base-to-local PR including untracked handoff source and affected consumers",
+    "executed": "150 repository PASS, 138 handoff PASS, 4 example pairs PASS, skip0",
+    "provenance": "original ZIP SHA256, all28 embedded manifest hashes, current25 unchanged+3 intentional changes independently checked",
+    "runtime_findings": [],
+    "artifact_review": "PASS: inventory58 hashes, history7 vs HEAD, Audit SHA, original logs3/hash, ZIP9/source, 3 samples reexecuted through workflow with PASS/FAIL/NOT_VERIFIED and HOLD; adapter20 rerun PASS(skip0); cumulative59 staged=worktree=fresh Windows autocrlf checkout; cached whitespace PASS; no unresolved confirmed findings.",
+    "reviewed_tree": "9d62663b9ebc3bcd0f1e63a713dae347c37362e7; subsequent change only this review metadata",
+    "scratch_initial_failure": "Reviewer scratch initially omitted PYTHONPATH and boto3 import failed; corrected environment then same verification PASS; no product edits."
+  },
+  "verification_boundary": {
+    "actual_aws_calls": "NOT_RUN",
+    "s3_service": "NOT_RUN; FakeS3 and FileStore only",
+    "lambda_linux_and_iam_network": "NOT_RUN",
+    "aws_step_functions": "NOT_RUN; limited local ASL interpreter only",
+    "dr_failover_failback_single_writer_rto_rpo": "NOT_RUN",
+    "all_pass_gate": "HOLD / recovery_authorized=false verified",
+    "read_only_other_checks": "NOT_VERIFIED / READ_ONLY_PROBE_NOT_IMPLEMENTED"
+  },
+  "publication": "Draft PR51 follow-up authorized; this record generated before commit/push, no merge/deploy/external messages",
+  "publication_checks": {
+    "staged_worktree_and_fresh_windows_checkout_equal": 59,
+    "inventory_hashes_equal": 58,
+    "stdout_hashes_equal": 3,
+    "fresh_checkout_location": ".local\\adapter-stage-check-245fbcb84265492ea35fbfa73f629347",
+    "git_diff_cached_check": "PASS",
+    "scope": "all59 cumulative PR files; no runtime edits after final150+138 tests"
+  }
+}

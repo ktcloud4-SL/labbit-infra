@@ -1,0 +1,15 @@
+{
+  "mode": "READ_ONLY",
+  "run_id": "synthetic-read-only-01",
+  "plan_ref": "synthetic-plan-r1",
+  "max_age_seconds": 300,
+  "target": {
+    "account_id": "000000000000",
+    "region": "ap-northeast-3",
+    "db_instance_id": "synthetic-osaka-replica",
+    "eks_cluster_name": "synthetic-osaka-eks",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "stage": "prepared"
+  }
+}

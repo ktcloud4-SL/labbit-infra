@@ -4,12 +4,12 @@
 §11~15, [D-24 v13](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6815749),
 [LBT-60](https://samsunglions.atlassian.net/browse/LBT-60).
 
-**이번 구현은 Lambda 진입점·공통 Wire·저장 어댑터·Step Functions 연결 골격이다.**
-TARGET_IDENTITY 실제 AWS 읽기 조회 함수는 별도 Lambda 진입점으로 구현했다.
-기존 ASL 실행기와 희철님 리소스 판정 코드에는 아직 연결하지 않았다. RDS 복제·Argo 조회는 후속이다.
-개인 Draft PR #24는 현재 GitHub 연결에서 404로 소스 인수가 불가능했다.
-`contract.py`는 실행기 측 Wire 검사이며 희철님 업무 조건 판정 함수를 대신 구현한 코드가 아니다.
-희철님 소스를 접근 가능한 팀 PR로 인수하면 Adapter를 연결하고 별도 통합 시험한다.
+**TARGET_IDENTITY 읽기 조회 → 희철님 판정 → 공통 결과·Evidence → 최종 HOLD를 연결했다.**
+사용자 제공 ZIP에서 판정 코드를 인수했다. [출처와 변경 내역](../../scripts/dr_preflight_contract/HANDOFF.md)을 참고한다.
+기본 `SIMULATION`은 계속 합성 시험 전용이고, 명시적 `READ_ONLY`에서만 실제 조회 함수를 호출한다.
+RDS 복제·Argo 실제 조회는 후속이며 READ_ONLY에서 두 점검은 항상 NOT_VERIFIED다.
+`contract.py`는 실행기 측 Wire 검사, 희철님의 `judge_target_identity`는 리소스 조건 판정이다.
+실제 AWS API·S3·Lambda·Step Functions 실행은 이번 로컬 시험에서 호출/배포하지 않았다.
 
 ## 구조와 실행 흐름
 
@@ -20,7 +20,10 @@ Step Functions Standard                   Lambda Handler
   TargetIdentity ----------------------> check_handler(TARGET_IDENTITY)
   OsakaReplicaMetadata ----------------> check_handler(OSAKA_REPLICA_METADATA)
   DeliveryConfig ----------------------> check_handler(DELIVERY_CONFIG)
-    각 점검: 임시 Probe → 판정 결과/안전한 원본 → S3 생성·재조회
+    READ_ONLY TARGET_IDENTITY: STS/RDS/EKS 조회 → Adapter → 희철님 판정
+    READ_ONLY 나머지 점검: NOT_VERIFIED / READ_ONLY_PROBE_NOT_IMPLEMENTED
+    SIMULATION 각 점검: 합성 Probe
+    결과/허용 필드만 남긴 관측 원본 → S3 생성·재조회
   FinalizeRun -------------------------> finalize_handler
     동일 RUN/Target·시각·Evidence 바이트/해시 재검증, 보고서 저장
     ├─ READY_FOR_HUMAN_REVIEW → 사람이 검토
@@ -29,7 +32,7 @@ Step Functions Standard                   Lambda Handler
 ```
 
 모든 경우 `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false`다.
-`READY_FOR_HUMAN_REVIEW`는 합성 입력 주장과 제공된 바이트가 맞는다는 뜻이며 실제 DR 승인/안전 PASS가 아니다.
+`READY_FOR_HUMAN_REVIEW`도 실제 DR 승인/안전 PASS가 아니다. 현재 READ_ONLY는 미구현 점검 때문에 이 상태에 도달하지 않는다.
 `LOCAL_BYTES_MATCH_CLAIMS_ONLY`도 원본 진위·서명·실제 클라우드 조회를 증명하지 않는다.
 이전 골격의 `PRECHECK_COMPLETE`는 이 구분으로 교체했다.
 
@@ -46,15 +49,20 @@ Lambda마다 실행 환경이 달라도 S3에 기록한 RUN을 다시 읽는다.
 | `contract.py` | 공통 Target·RUN·세 점검·UTC/TTL·Evidence 형식 검사, 안전한 사유 코드 |
 | `storage.py` | S3 생성 전용 저장/재조회, 로컬 시험용 FileStore |
 | `target_identity.py` | STS·RDS·EKS 읽기 전용 관측값과 안전한 조회 오류. 판정 전 입력 |
+| `identity_adapter.py` | 조회 문맥·허용 필드·시각 검사, 희철님 판정 입력 매핑, 공통 7필드 결과 생성·최종 재판정 |
+| `scripts/dr_preflight_contract/read_only_verdict.py` | 인수한 순수 TARGET_IDENTITY 업무 조건 판정 |
 | `runbooks/automation/dr-precheck.asl.json` | 순서·timeout·예외 분기. Worker ARN 치환 필요 |
 | `scripts/dr_precheck_executor.py` | 같은 Lambda 작업 코드를 호출하는 로컬 시험 드라이버 |
 | `scripts/package_dr_precheck.py` | 배포 ZIP 생성만 수행. 업로드/배포 API 호출 없음 |
 
-희철님 구현의 연결 위치는 `workflow.check_and_record(..., probe=...)`다.
-향후 Adapter는 **실제 읽기 조회 → 희철님 판정 함수 → 비민감 결과·원본** 순서로 동작한다.
-현재 `synthetic_probe()`는 상황별 임시 결과만 만들고 실제 업무 조건은 검사하지 않는다.
-현재 저장 경계는 검토된 합성 바이트만 허용한다. 실제 Adapter를 연결할 때
-원본 허용 필드·민감정보 제거·출처 인증을 구현하고 합성 전용 비교 검사도 함께 교체해야 한다.
+연결 위치는 `workflow.check_and_record`의 READ_ONLY/TARGET_IDENTITY 분기다.
+Adapter가 관측값의 RUN/Plan/Target·조회 operation/리전/인자를 확인하고, STS/RDS/EKS 응답 형태로 매핑해
+`judge_target_identity`를 호출한다. 판정 함수에는 식별용 4필드만 전달하고 공통 결과에는 manifest의 7필드를 보존한다.
+4필드 Target을 만드는 기존 인계 helper나 오프라인 종합 reviewer를 배포 경로에 사용하지 않는다.
+확인된 불일치는 다른 조회 실패·메타데이터 부족이 있어도 FAIL로 유지한다. 나머지 조회 불가·시각 미검증은 NOT_VERIFIED다.
+허용 필드만 남긴 관측 원본을 저장하고, Finalize에서 원본 해시뿐 아니라 판정과 TTL을 다시 확인한다.
+최초 PASS도 Finalize 시점에 만료되면 NOT_VERIFIED다. 세 API 중 가장 오래된 유효 응답 시각을 공통 observed_at으로 쓴다.
+이 검사는 저장 바이트의 문맥·정합성 검사이며 AWS 서명/Seal·운영 계획 승인·Single Writer 입증은 아니다.
 
 ## 문서 형식과의 대응
 
@@ -109,7 +117,8 @@ CLI exit0도 복구 승인이 아니라 합성 검토 준비를 뜻한다. 미�
 
 ZIP 기본 위치는 `.local/dr-precheck-lambda.zip`이다. 이미 있으면 덮어쓰지 않는다.
 새 파일이 필요하면 `--output .local/dr-precheck-lambda-r2.zip`처럼 지정한다.
-ZIP 루트에 `dr_precheck/` 패키지를 넣으며 저장소 파일·테스트·인증정보는 넣지 않는다.
+ZIP 루트에 `dr_precheck/` 7개 모듈과 `dr_preflight_contract/`의 `__init__.py`, `read_only_verdict.py`만 넣는다.
+오프라인 CLI·다른 판정기·테스트·fixture·인증정보는 넣지 않는다.
 압축 ZIP 자체를 별도 프로세스에서 import하고 Handler를 호출하는 회귀 테스트가 있다.
 
 ## Lambda 실행 시 필요한 설정 — 이번에 배포하지 않음
@@ -131,11 +140,14 @@ SDK를 ZIP에 vendoring하지 않았으므로 실제 배포 시 SDK의 `IfNoneMa
 
 Step Functions에는 해당 네 Lambda의 `lambda:InvokeFunction`, Lambda에는 전용 prefix의
 `s3:GetObject`·`s3:PutObject`가 필요하다. 로깅 및 선택한 KMS 설정의 권한은 별도 구성한다.
+READ_ONLY Check Lambda에는 대상 RDS DescribeDBInstances·EKS DescribeCluster 읽기 권한과 Osaka endpoint 접근도 필요하다.
 리소스 승격/삭제/DNS/SSM/OpenStack 변경 권한은 사용하지 않는다.
 S3 쓰기는 `IfNoneMatch="*"`로 기존 객체를 덮어쓰지 않으며 같은 바이트의 재전달만 허용한다.
 삭제 마커/관리자 삭제 이후 재사용까지 막는 WORM/Seal/서명 보장은 없으므로 bucket 정책·보존은 별도 설계한다.
 S3 Read timeout 10초/connect 5초, SDK 자동 재시도 없음. ASL Task timeout은 임시값이며
 실제 SDK 다중 호출 시간·Lambda timeout·늦은 응답에 대한 운영 시험 후 조정해야 한다.
+TARGET_IDENTITY ASL timeout은 180초다. 연결 시험 시 Check Lambda timeout은 150초를 출발점으로 검토한다.
+이는 SDK·S3 호출 시간을 고려한 미배포 시험값이며 RTO 목표나 엄격한 전체 API 제한시간 보장은 아니다.
 
 Step Functions 시작 입력은 아래와 같다. 개인 Token이나 원시 Provider 응답을 입력하지 않는다.
 Step Functions 실행 이력에도 입력이 남을 수 있으므로 전달할 필드는 비민감 메타데이터로 한정한다.
@@ -154,6 +166,11 @@ Step Functions 실행 이력에도 입력이 남을 수 있으므로 전달할 �
   }
 }
 ```
+
+실제 조회를 연결한 시작 입력은 [READ_ONLY 예시](../inputs/dr-precheck-read-only.example.json)를 따른다.
+예시 자체는 가상값이다. 승인된 실제 계획으로 교체하고 새 RUN_ID를 사용한다.
+`mode="READ_ONLY"`, `plan_ref`, 양수 `max_age_seconds`가 필요하며 `scenario`는 허용하지 않는다.
+TTL 300초는 시험 예시이며 팀 운영 기준으로 확정한 값이 아니다. mode 생략 시 SIMULATION이다.
 
 BeginRun은 `$$.Execution.Id`의 해시와 Plan을 변경하지 않는 manifest에 연결한다.
 같은 실행의 begin 재전달은 같은 handle을 반환하고, 다른 실행이나 변경된 Plan의 RUN_ID 재사용은 거절한다.
@@ -175,13 +192,14 @@ RUN별 artifact는 담당자가 보존 정책에 따라 관리한다. 자동 삭
 제한된 테스트 실행기로 연결한 통합, ZIP import까지다. AWS 서비스의 ASL validation/runtime을 대체하지 않는다.
 실제 AWS/RDS/Argo/EKS/CloudWatch 조회·S3 접근·Step Functions 배포·Lambda Linux 런타임 시험은 미실행이다.
 
-다음은 희철님 코드 인수 → 관측값/판정 입력 Adapter 연결 → 원본 저장·인증 → Cloud 통합 시험이다.
+다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험, 이후 복제/배포 조회 Adapter 연결이다.
 Fencing/Single Writer·승격/DNS/Connector/VM·Failback/재보호·공식 RTO/RPO는 이번 범위가 아니다.
 기존 `...dr-precheck-executor-audit.md`/`.validation.json`은 이전 로컬 골격 시점 기록이다.
 위 Lambda Audit는 조회 함수 추가 전의 역사 기록이다. 이번 조회 함수와 전체 변경 재검토는
-`2026-11-10-LBT-60-target-identity-audit.md`와 `.validation.json`을 따른다.
+`2026-11-10-LBT-60-target-identity-audit.md`와 `.validation.json`은 조회 함수 단독 구현 시점 기록이다.
+현재 인수·Adapter 연결은 `2026-11-10-LBT-60-identity-adapter-audit.md`와 `.validation.json`을 따른다.
 
-## TARGET_IDENTITY 실제 조회 함수 — 판정 코드와 연결 전
+## TARGET_IDENTITY 조회 함수와 독립 진입점
 
 `collect_target_identity(request)`와 `dr_precheck.handlers.target_identity_handler`는
 `run_id`, `target`(공통 7필드), `plan_ref`만 받는다.
@@ -205,23 +223,23 @@ Fencing/Single Writer·승격/DNS/Connector/VM·Failback/재보호·공식 RTO/R
 
 `collection_complete=true`여도 계획과 다른 리소스일 수 있다. **수집 완료는 PASS나 DR GO가 아니다.**
 PASS/FAIL/NOT_VERIFIED `status`를 만들지 않고 항상 `execution_gate=HOLD`, `recovery_authorized=false`를 반환한다.
-이 관측 schema는 **연동 제안**이며 §11의 판정 후 Wire와 다르다. 희철님과 필드 매핑을 확정해야 한다.
+이 관측 schema는 §11의 판정 후 Wire와 다르며 현재 Adapter가 두 형태를 연결한다.
 
 ```text
-실제 조회 함수 → (향후 Adapter) 희철님 판정 함수
+실제 조회 함수 → identity_adapter → 희철님 judge_target_identity
               → §11 결과 + 비민감 관측 원본 → check_and_record/Evidence → 최종 HOLD
 ```
 
-기존 ASL/`check_handler`는 계속 합성 전용이다. 새 Handler는 독립 호출할 수 있지만
-S3 저장/manifest 소유권 검사/희철님 판정기/기존 ASL 연결은 아직 하지 않는다.
-현재 합성 전용 원본 비교를 제거하고 실제 관측값을 임시 PASS로 통과시키면 안 된다.
-실제 연결 시에는 RUN/Plan 귀속·원본 허용 필드·TTL·재조회·Evidence 저장 실패를 함께 검증한다.
+ASL/`check_handler`의 명시적 READ_ONLY 모드에서는 위 연결과 S3 저장·manifest 소유권 검사를 사용한다.
+독립 `target_identity_handler`는 계속 관측값만 반환하며 판정·Evidence 저장을 하지 않는다.
+SIMULATION의 합성 원본 비교는 유지하며 READ_ONLY 결과와 섞지 않는다.
 
 로컬 SDK 준비와 오프라인 시험:
 
 ```sh
 python -m pip install -r scripts/requirements-dr-precheck.txt
 python -m unittest discover -s scripts/tests -p test_target_identity.py -v
+python -m unittest discover -s scripts/tests -p test_identity_adapter.py -v
 ```
 
 실제 조회를 호출할 때는 `PYTHONPATH`에 `aws/lambda`를 추가한 Python에서 다음처럼 호출한다.
@@ -235,7 +253,7 @@ from pathlib import Path
 from dr_precheck.target_identity import collect_target_identity
 request = json.loads(Path('.local/target-identity-request.json').read_text(encoding='utf-8'))
 observation = collect_target_identity(request)
-# observation은 판정 전의 비민감 관측값. 실제 Evidence 저장은 후속 Adapter 책임이다.
+# observation은 판정 전 관측값이다. 실행기 경로의 Adapter와 check_and_record가 Evidence를 저장한다.
 ```
 
 새 독립 Lambda는 동일 ZIP의 `dr_precheck.handlers.target_identity_handler`를 사용한다.
