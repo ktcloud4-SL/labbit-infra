@@ -9,6 +9,10 @@
 /scripts/package_dr_precheck.py text eol=lf
 /scripts/dr_delivery_inputs.py text eol=lf
 /scripts/dr_precheck_readiness.py text eol=lf
+/scripts/dr_notifications_mock.py text eol=lf
+/scripts/tests/test_dr_notifications.py text eol=lf
+/runbooks/inputs/dr-notifications.example.json text eol=lf
+/runbooks/operations/aws-dr-notifications.md text eol=lf
 /scripts/tests/test_dr_precheck_readiness.py text eol=lf
 /runbooks/inputs/dr-precheck-plan.example.json text eol=lf
 /runbooks/operations/aws-dr-first-read.md text eol=lf

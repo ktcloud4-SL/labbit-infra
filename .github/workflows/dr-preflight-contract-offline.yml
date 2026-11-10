@@ -8,6 +8,8 @@ name: DR preflight contract offline CI
       - 'scripts/package_dr_precheck.py'
       - 'scripts/dr_delivery_inputs.py'
       - 'scripts/dr_precheck_readiness.py'
+      - 'scripts/dr_notifications_mock.py'
+      - 'runbooks/inputs/dr-notifications.example.json'
       - 'runbooks/inputs/dr-precheck-plan.example.json'
       - 'scripts/requirements-dr-lambda.txt'
       - 'aws/terraform/environments/osaka/dr-precheck/**'

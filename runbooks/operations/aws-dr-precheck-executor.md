@@ -124,7 +124,7 @@ CLI exit0도 복구 승인이 아니라 합성 검토 준비를 뜻한다. 미�
 
 ZIP 기본 위치는 `.local/dr-precheck-lambda.zip`이다. 이미 있으면 덮어쓰지 않는다.
 새 파일이 필요하면 `--output .local/dr-precheck-lambda-r2.zip`처럼 지정한다.
-코드 ZIP은 `dr_precheck/` 9개 모듈과 `dr_preflight_contract/` 4개 모듈을 넣는다.
+코드 ZIP은 `dr_precheck/` 10개 모듈과 `dr_preflight_contract/` 4개 모듈을 넣는다.
 배포 ZIP은 여기에 `--sdk-dir .local/lambda-sdk`로 고정 SDK와 순수 Python 의존성을 포함한다.
 오프라인 CLI·다른 판정기·테스트·fixture·인증정보는 넣지 않는다.
 압축 ZIP 자체를 별도 프로세스에서 import하고 Handler를 호출하는 회귀 테스트가 있다.
@@ -417,3 +417,7 @@ Windows 작업 PC에서 계속 구현하며, Mac의 로그인은 Windows 자격 
 [ZIP 구성](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html),
 [Step Functions Lambda 호출](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html),
 [S3 조건부 쓰기](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html).
+
+## 알림 대기 기록
+
+Begin/Finalize/Hold는 결과를 보존한 뒤 알림 outbox를 기록한다. 전송 기본값은 DISABLED이고 실제 Slack/AWS 연계 검증은 수행하지 않았다. 사건 분류·중복·UNKNOWN·종료 감시 한계는 [DR 알림 구성](aws-dr-notifications.md)을 따른다.

@@ -20,6 +20,10 @@ variables {
 run "read_only_deployment" {
   command = plan
   assert {
+    condition     = length(aws_lambda_function.notification_monitor) == 0 && length(aws_cloudwatch_event_rule.notification_terminal) == 0
+    error_message = "Terminal monitor is opt-in; no real Slack delivery is provisioned."
+  }
+  assert {
     condition     = length(aws_lambda_function.task) == 4 && aws_lambda_function.task["check"].timeout == 150 && aws_lambda_function.task["check"].runtime == "python3.12"
     error_message = "Four bounded Python task functions are required."
   }
@@ -34,6 +38,23 @@ run "read_only_deployment" {
   assert {
     condition     = aws_sfn_state_machine.precheck.type == "STANDARD" && jsondecode(aws_sfn_state_machine.precheck.definition).States.Held.Type == "Succeed"
     error_message = "Standard workflow must finish at human-review/HOLD only."
+  }
+}
+
+run "terminal_outbox_monitor_only" {
+  command = plan
+  variables { notification_terminal_monitor = true }
+  assert {
+    condition     = aws_lambda_function.notification_monitor[0].handler == "dr_precheck.handlers.terminal_notification_handler" && aws_lambda_function.notification_monitor[0].reserved_concurrent_executions == 1
+    error_message = "Monitor must be a bounded outbox handler."
+  }
+  assert {
+    condition     = jsondecode(aws_cloudwatch_event_rule.notification_terminal[0].event_pattern).detail.status == ["FAILED", "TIMED_OUT", "ABORTED"] && jsondecode(aws_cloudwatch_event_rule.notification_terminal[0].event_pattern).detail.stateMachineArn == [local.machine_arn] && aws_lambda_permission.notification_terminal[0].source_account == var.account_id
+    error_message = "Only this Osaka machine's terminal events may invoke the monitor."
+  }
+  assert {
+    condition     = length(jsondecode(aws_iam_role_policy.notification_monitor[0].policy).Statement) == 2 && jsondecode(aws_iam_role_policy.notification_monitor[0].policy).Statement[0].Resource == "arn:aws:s3:::synthetic-dr-evidence/precheck/*" && aws_cloudwatch_event_target.notification_terminal[0].retry_policy[0].maximum_retry_attempts == 2
+    error_message = "Monitor can only write/read scoped Evidence and logs, with bounded event replay."
   }
 }
 

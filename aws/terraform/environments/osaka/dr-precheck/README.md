@@ -64,3 +64,7 @@ Lambda timeout 45/150/75/45초, ASL task 60/180/90/60초(각 check 180초), 전�
 운영 RTO 목표가 아니며 실제 API 지연·권한·오류 복구와 Lambda Linux 런타임을 시험한 뒤 조정한다.
 IAM 배포 권한, Lambda Invoke/StartExecution 권한과 승인된 Plan 공급 경로는 별도로 통제해야 한다.
 검증 결과 PASS는 Plan 승인이나 DR 전환 승인으로 사용하지 않는다.
+
+## 알림 (선택 구성)
+
+기본 notification_terminal_monitor=false. true이면 이 Standard 머신의 FAILED/TIMED_OUT/ABORTED를 전용 outbox Lambda에 연결하는 계획을 만든다. 실제 Slack Secret/송신기/consumer/DR 승인은 구성하지 않는다. [구현 범위와 후속 작업](../../../../../runbooks/operations/aws-dr-notifications.md)을 먼저 확인한다.

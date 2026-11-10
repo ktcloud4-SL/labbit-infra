@@ -86,7 +86,9 @@ def begin(request, execution_id, store, *, now=None):
         existing = load_json(store, key)
     if not isinstance(existing, dict) or any(existing.get(k) != v for k, v in planned.items()):
         raise ConflictError("RUN_ALREADY_OWNED_OR_PLAN_CHANGED")
-    return {"run": {"run_id": planned["run_id"], "owner": owner}, "execution_gate": "HOLD"}
+    from .notifications import try_enqueue
+    return {"run": {"run_id": planned["run_id"], "owner": owner}, "execution_gate": "HOLD",
+            "notification": try_enqueue(existing, store)}
 
 
 def synthetic_probe(check_id, manifest, now):
@@ -273,7 +275,10 @@ def record_report(manifest, report, store):
     key = manifest["run_id"] + "/reports/" + uuid.uuid4().hex + ".json"
     raw = encoded(report)
     store.put_once(key, raw)
-    return {"report": report, "report_ref": store.uri(key), "report_sha256": digest(raw)}
+    from .notifications import try_enqueue
+    result = {"report": report, "report_ref": store.uri(key), "report_sha256": digest(raw)}
+    result["notification"] = try_enqueue(manifest, store, report_result=result)
+    return result
 
 
 def hold(handle, store, *, now=None):

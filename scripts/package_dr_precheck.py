@@ -8,7 +8,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("__init__.py", "contract.py", "storage.py", "workflow.py", "handlers.py", "target_identity.py", "identity_adapter.py", "replica_metadata.py", "delivery_adapter.py")
+FILES = ("__init__.py", "contract.py", "storage.py", "workflow.py", "handlers.py", "target_identity.py", "identity_adapter.py", "replica_metadata.py", "delivery_adapter.py", "notifications.py")
 PREDICATE_FILES = ("__init__.py", "read_only_verdict.py", "replica_verdict.py", "delivery_verdict.py")
 SDK_PACKAGES = ("boto3", "botocore", "jmespath", "s3transfer", "dateutil", "urllib3", "six.py")
 SDK_VERSIONS = {"boto3": "1.43.127", "botocore": "1.43.127", "jmespath": "1.1.0",

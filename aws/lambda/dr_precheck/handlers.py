@@ -1,5 +1,6 @@
 """Lambda entry points. No /tmp state, orchestration loop, event logging or recovery."""
 from functools import wraps
+import os
 
 from .contract import MAX_BYTES, encoded
 from .storage import configured_store
@@ -44,3 +45,9 @@ def hold_handler(event, context):
 def target_identity_handler(event, context):
     """Standalone observations only. Use check_handler for verdict/Evidence wiring."""
     return collect_target_identity(event)
+
+
+@safe_task
+def terminal_notification_handler(event, context):
+    from .notifications import terminal_event
+    return terminal_event(event, configured_store(), os.environ.get("DR_NOTIFY_MONITOR_MACHINE_ARN"))
