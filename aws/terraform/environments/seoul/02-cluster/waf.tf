@@ -39,7 +39,7 @@ resource "aws_wafv2_web_acl" "alb_waf" {
     priority = 2
 
     action {
-      count {}
+      block {}
     }
 
     statement {
@@ -92,15 +92,15 @@ resource "aws_cloudwatch_metric_alarm" "waf_rate_limit_alarm" {
   alarm_name          = "labbit-seoul-waf-rate-limit-detected"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
-  metric_name         = "CountedRequests"
+  metric_name         = "BlockedRequests"
   namespace           = "AWS/WAFV2"
   period              = 300
   statistic           = "Sum"
-  threshold           = 100
+  threshold           = 1
   alarm_description   = "WAF Rate Limit 이상 감지: 5분 내 특정 IP에서 100회 이상 카운트 발생 시 경보"
 
   dimensions = {
-    Rule   = "LabbitRateBasedRule"
+    Rule   = "LabbitRateBasedRuleMetric"
     WebACL = aws_wafv2_web_acl.alb_waf.name
     Region = "ap-northeast-2"
   }

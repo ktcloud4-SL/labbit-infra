@@ -16,3 +16,18 @@
      ```
    - AWS WAF 콘솔 ➡️ Web ACL ➡️ **Sampled Requests**에서 해당 시험 IP가 `Count` 처리되었는지 확인.
    - CloudWatch Alarm `labbit-seoul-waf-rate-limit-detected` 경보 상태 전이 확인.
+
+---
+
+## 3. 실환경 차단 실측 증적 (2026-11-10 LBT-187 완료)
+
+- **시험 단말 IP**: `59.17.19.52`
+- **시험 대상 경로**: `https://labbit.jinnythecloud.cloud/api/test-ratelimit`
+- **검증 결과**:
+  1. **초과 트래픽 자동 차단 성공**: 5분 내 임계치 초과 후 즉시 `HTTP/1.1 403 Forbidden` 반환 확인
+  2. **오탐 방지(Scope-down) 검증**: 동일 IP에서 일반 웹 경로(`https://labbit.jinnythecloud.cloud/`) 요청 시 `HTTP/1.1 200 OK`로 정상 통과 확인
+  3. **WAF Sampled Requests 공식 로그 확인**:
+     ```text
+     ClientIP: 59.17.19.52 | Action: BLOCK | URI: /api/test-ratelimit
+     ```
+  4. **CloudWatch Metrics 연동**: `AWS/WAFV2` 네임스페이스의 `BlockedRequests` 메트릭 집계 확인
