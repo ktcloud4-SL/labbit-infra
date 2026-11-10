@@ -31,6 +31,9 @@ ZIP sidecar는 ZIP 해시·각 member 해시·SDK 버전을 기록한다. 서명
 
 ## 배포 전 입력·경계
 
+입력/읽기 IAM·Kubernetes Role/SDK ZIP/tfvars를 함께 준비하는 오프라인 도구는
+[첫 조회 준비](../../../../../runbooks/operations/aws-dr-first-read.md)를 따른다. 생성은 적용/승인이 아니다.
+
 현재 배포하지 않는다. 실제 배포 전 별도 state/backend와 운영 승인, 아래 입력을 확정해야 한다.
 민감값이 포함될 수 있는 tfvars와 state는 커밋하지 않는다. AWS 자격 증명은 역할/기존 profile에서 공급한다.
 

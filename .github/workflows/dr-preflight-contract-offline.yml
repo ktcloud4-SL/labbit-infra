@@ -7,6 +7,8 @@ name: DR preflight contract offline CI
       - 'scripts/tests/**'
       - 'scripts/package_dr_precheck.py'
       - 'scripts/dr_delivery_inputs.py'
+      - 'scripts/dr_precheck_readiness.py'
+      - 'runbooks/inputs/dr-precheck-plan.example.json'
       - 'scripts/requirements-dr-lambda.txt'
       - 'aws/terraform/environments/osaka/dr-precheck/**'
       - 'scripts/dr_precheck_executor.py'
@@ -45,6 +47,10 @@ jobs:
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip
           python scripts/package_dr_precheck.py --output .local/deployment-code-only.zip
+      - name: Prepare and verify offline first-read handoff
+        run: |
+          python scripts/dr_precheck_readiness.py prepare --plan runbooks/inputs/dr-precheck-plan.example.json --sdk-dir .local/lambda-sdk --output .local/ci-readiness
+          python scripts/dr_precheck_readiness.py verify --bundle .local/ci-readiness
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: '1.15.8'

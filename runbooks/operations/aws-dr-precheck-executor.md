@@ -400,6 +400,9 @@ digest·mount 결속을 수집/검증하는 기능이 추가되기 전에는 act
 
 ## 현재 검증 경계
 
+AWS 첫 조회 전 입력/권한/ZIP 준비와 인수 순서는 [첫 조회 준비 문서](aws-dr-first-read.md)를 따른다.
+`scripts/dr_precheck_readiness.py`는 인증이나 조회 없이 준비 묶음만 생성·검증한다.
+
 사용자 요청으로 AWS 실제 조회를 보류했다. 기존 Windows 세션 만료 후 재인증되지 않은 상태다.
 현재 시험은 로컬 Fake/SDK Stubber, 독립 ZIP import, Terraform mock provider와 실제 고정 Git 소스 읽기다.
 실제 RDS/CloudWatch/Argo/Kubernetes/IAM/S3/Lambda/Step Functions 검증·배포·DR 전환은 수행하지 않았다.

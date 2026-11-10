@@ -8,6 +8,10 @@
 /scripts/dr_precheck_executor.py text eol=lf
 /scripts/package_dr_precheck.py text eol=lf
 /scripts/dr_delivery_inputs.py text eol=lf
+/scripts/dr_precheck_readiness.py text eol=lf
+/scripts/tests/test_dr_precheck_readiness.py text eol=lf
+/runbooks/inputs/dr-precheck-plan.example.json text eol=lf
+/runbooks/operations/aws-dr-first-read.md text eol=lf
 /scripts/requirements-dr-lambda.txt text eol=lf
 /scripts/tests/test_replica_metadata.py text eol=lf
 /scripts/tests/test_dr_delivery_inputs.py text eol=lf
