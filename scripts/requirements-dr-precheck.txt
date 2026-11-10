@@ -1,0 +1,3 @@
+# Local collector/SDK contract tests; Lambda ZIP currently uses the runtime SDK.
+boto3==1.43.127
+botocore==1.43.127
