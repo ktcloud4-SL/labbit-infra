@@ -55,3 +55,19 @@ resource "aws_ssm_parameter" "grafana_access_cidrs" {
     ignore_changes  = [value]
   }
 }
+
+# LBT-200: Alertmanager Slack incoming webhook URLs (JSON keys critical-url, warning-url).
+# Metadata only. The operator writes AWSCURRENT directly in Secrets Manager; URLs never enter Git/state.
+resource "aws_secretsmanager_secret" "alertmanager_slack" {
+  name                    = "labbit/seoul/alertmanager-slack"
+  description             = "Alertmanager Slack webhook URLs; JSON keys critical-url, warning-url; populated outside Terraform"
+  recovery_window_in_days = 30
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+output "alertmanager_slack_secret_arn" {
+  description = "Metadata only; not a webhook URL or evidence of an initialized AWSCURRENT value"
+  value       = aws_secretsmanager_secret.alertmanager_slack.arn
+}

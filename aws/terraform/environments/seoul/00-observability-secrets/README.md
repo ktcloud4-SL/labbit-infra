@@ -20,6 +20,13 @@ LBT-51 재구축 자동 복구용. EKS/RDS의 일시적 `03-data` state와 분�
 기존 Grafana PVC/DB가 있으면 bootstrap 환경변수는 DB 관리자 비밀번호를 회전하지 않는다. Secret rotation과 DB password reset은 별도 운영 작업이다.
 스크립트는 rotation·기존 값 덮어쓰기를 거부한다. 원본 비밀번호를 Terraform 변수·tfvars·Git·로그·명령 인자에 넣지 않는다.
 
+## Alertmanager Slack webhook (LBT-200)
+
+- Secret 이름은 `labbit/seoul/alertmanager-slack`이고 JSON 키는 `critical-url`, `warning-url`이다. Grafana와 같은 규칙으로 Terraform은 메타데이터만 만든다. 값, version, output이 없고 `prevent_destroy`, 30일 recovery window를 둔다.
+- URL은 운영자가 콘솔이나 CLI로 AWSCURRENT에 직접 입력한다. Git, tfvars, 명령 인자, 로그에 남기지 않는다.
+- 읽기 권한은 `03-data/alertmanager-slack-secret.tf`의 전용 role(`labbit-seoul-alertmanager-slack`)과 SA `observability/kube-prometheus-stack-alertmanager`의 Pod Identity association만 가진다.
+- 순서: 이 root apply → URL 입력 → `03-data` apply → labbit-gitops PR merge. merge가 먼저 되면 Alertmanager CSI 마운트가 실패한다.
+
 ## 검증
 
 `python3 -m unittest discover -s . -p 'test_*.py' -v` (AWS 호출을 mock하며 실제 Secret 생성·권한 적용은 하지 않음).
