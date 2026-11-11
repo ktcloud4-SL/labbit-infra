@@ -1,0 +1,1029 @@
+{
+  "schema_version": "labbit.dr.publication-audit.v0.1-proposal",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "repository": "ktcloud4-SL/labbit-infra",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "base": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "prepublication_head": "d6c7dfaceec45d96e3adf158840ca1f82d1205a2",
+  "latest_main": "f28d8565f8e5b58a45a4a3889241f6c1d66258b3",
+  "review_scope": "Complete cumulative base-to-HEAD plus staged/unstaged/untracked candidate. This inventory excludes itself to avoid recursive hash; historical evidence snapshots retain their original sources/counts.",
+  "inventory_count": 113,
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "sha256": "b66e8fcddd3a88a7901ce3e75abf811d476ebbeb7c9034e5c0eed31784ec2ee4",
+      "bytes": 2682,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "00cb1016b7b197486926ae2521f11423e9e574bee6940c3fc3dcc494adc92fe6",
+      "bytes": 2975,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/__init__.py",
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "bytes": 85,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/contract.py",
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "bytes": 6100,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+      "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+      "bytes": 10690,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "sha256": "8a75bb320d78602599823f1d7b6748848e060e6bb7097ac9082ffe68162f6c32",
+      "bytes": 1658,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/identity_adapter.py",
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "bytes": 6618,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/notifications.py",
+      "sha256": "6f4a86d132c95ff0ead1daab7d20ca62edaf90bc474a44a7e4ab8600c8c66710",
+      "bytes": 8995,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/replica_metadata.py",
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "bytes": 12917,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "bytes": 3833,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/target_identity.py",
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "bytes": 8357,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "sha256": "540aa035b585ba750b83d92e03bb91c2cb1c3a59c40d0fed14eebd512b6a94aa",
+      "bytes": 15582,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "bytes": 1462,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "sha256": "cee8c98c287390377611c60729a2c702afca162d8cc2c09ca94f4d723ab96e8f",
+      "bytes": 5255,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/main.tf",
+      "sha256": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+      "bytes": 7574,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/notifications.tf",
+      "sha256": "71f5306388265c331c70d7c8abd91e43a720236128c279fecfc8891d3d747da1",
+      "bytes": 3693,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "sha256": "0e2bf96bfed6d94cf6d2edff368d8f0f4891400751357b515c39718fb31dbf98",
+      "bytes": 3942,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366",
+      "bytes": 3172,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform-audit.md",
+      "sha256": "df14a37515a7dd4f273def8208493d8cbd2aa6e1f8b5f594b6fbd03ace05fc5e",
+      "bytes": 3162,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform.validation.json",
+      "sha256": "4e30cd6c9dde3137759523a12cb2845047be8e29af88c1926abfb4ae64529de6",
+      "bytes": 25623,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml-audit.md",
+      "sha256": "6055a26266252c22a72dd287bfe59bd50002c0268e4580d1456742718e40dc5c",
+      "bytes": 3091,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml.validation.json",
+      "sha256": "ca036def06bdc1548e88d48b3a3159e4bc7b62ae4a77197008036be9c007872a",
+      "bytes": 26893,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter-audit.md",
+      "sha256": "96b1f00796148beefce90d65d7d51ada2c2dfbe206dadc9bf34add0a66b8b9c9",
+      "bytes": 12152,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter.validation.json",
+      "sha256": "5b39bc8b78d657f8e1277b3f9212a8e80e8294370a1a55af29a831f3fc67c6da",
+      "bytes": 111966,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md",
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "bytes": 12164,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json",
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "bytes": 46880,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md",
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "bytes": 14420,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json",
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "bytes": 86372,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md",
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "bytes": 5484,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness-audit.md",
+      "sha256": "2049e4e1862c6c167fcac821158414583afe17dc6c3462277c19cc66d52290ce",
+      "bytes": 11236,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness.validation.json",
+      "sha256": "bfda22a3ce14a05d642e5fa5edb6c5389b91f4df315f4c8d0545f28825c8fe4b",
+      "bytes": 125839,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md",
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "bytes": 13503,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json",
+      "sha256": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+      "bytes": 87891,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications-audit.md",
+      "sha256": "25c544c2be686bc1a2951d731cc1307a8d477966eefdbe4430f9f053c6a4e4f2",
+      "bytes": 10920,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications.validation.json",
+      "sha256": "971cb13bc5c77eaa495224c8bb364ff3ee70a9dd2c7586c0e161200a76af7f4d",
+      "bytes": 174576,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md",
+      "sha256": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+      "bytes": 12891,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json",
+      "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+      "bytes": 90899,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md",
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "bytes": 15944,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json",
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "bytes": 40726,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-audit.md",
+      "sha256": "87e6e9cbfd56c817ad92d0d1d30233a026c314fdc5c47ddecf59ce244232cc86",
+      "bytes": 9882,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live-audit.md",
+      "sha256": "f7824cc12da0216dfdbefddb864921122b6deb3f24828cf40385de952362d3af",
+      "bytes": 10180,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live.validation.json",
+      "sha256": "01eb66975aa6f0d96d143f66c771b33a3f5e0e4f682ca95b1077fad9a5b759d5",
+      "bytes": 49617,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile.validation.json",
+      "sha256": "d1218b33c601d2a23cf423a094f622fe73081d1284cb2d5afad69d8f99bc1793",
+      "bytes": 39772,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/aws-read-sanitized.json",
+      "sha256": "699723d0831a6654df95f858a4c82c27fdec918c439697de3b1dc16641412b8b",
+      "bytes": 6864,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/cleanup.json",
+      "sha256": "88bdb0931625057399e5d0491e0de35fea84e6debb2e34de59922cfb57d66911",
+      "bytes": 2237,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-cleanup.json",
+      "sha256": "7fcd230135c450ed6ecca02aa39c8af273cc12fef7f46155020b255d1e3401a0",
+      "bytes": 402,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-observation.json",
+      "sha256": "9ab848a03641ac493e32531c75432ced78bf35732ac997fdcadf42daafce20c4",
+      "bytes": 517,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/manifest.json",
+      "sha256": "e851933b549359bfefb029752f99a8e563d72fc9288a14d190caff7d8fc1b5f0",
+      "bytes": 2973,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/post.json",
+      "sha256": "df3fcfa2410bad68d75aadf2344e9906741e94cccca532b9b4e55ce9d77c0b43",
+      "bytes": 10810,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-after.json",
+      "sha256": "395a0e6e699b3d5dacc1ef4222065f331182f5e6f7e234da7c675d346ae4d335",
+      "bytes": 10826,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-before.json",
+      "sha256": "e71ffbc2c3d61929fb4199861120ad7d551a5287431b31b13a2c9010496e8540",
+      "bytes": 10826,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/summary.json",
+      "sha256": "c8d84ae2e7c74c4d73483b7f2274dbe80364fc4064e708c82090fc5553d91c3c",
+      "bytes": 3645,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/workload-observation.json",
+      "sha256": "3f5a60d1a40cf0dc4481e63a43e46b45a26e710701b1fb9822ee37e383a4f005",
+      "bytes": 3516,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases-audit.md",
+      "sha256": "a1bd48884b49dc23ffde26487509c9b8f7718798106babcaa4998c314e532b6a",
+      "bytes": 10007,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases.validation.json",
+      "sha256": "76c08ef61b8e591d0350c10763bada4c5dc633aad9ba9505357deb33b0751893",
+      "bytes": 35195,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-publication-audit.md",
+      "sha256": "a3d28b8e7a50aeb225bba562d8317a0623213b4a13eb108535b00588d400a004",
+      "bytes": 12960,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/inputs/dr-notifications.example.json",
+      "sha256": "2f2154a8ad0169620f4f3bda81927ffd2cda8261038ec260f3b0d253caab9d5d",
+      "bytes": 280,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-plan.example.json",
+      "sha256": "ea94d232ef04350e33a2e2e44df9b7e1f012af78bb61e91dd94203f512083b60",
+      "bytes": 1353,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-read-only.example.json",
+      "sha256": "99cc1cc8a418b7313b4f4fd615dd9b8d45c997c746921aa236ba407c832632ba",
+      "bytes": 580,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-wire.example.json",
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "bytes": 2858,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/inputs/target-identity-request.example.json",
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "bytes": 437,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-delivery-phases.md",
+      "sha256": "fc2784438d5c3c9a8696c6b4c244416287ef262d4c54c69e3c37cd51a6c25ca0",
+      "bytes": 9068,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "sha256": "f880b5a7ff0b4594b69c836090ed94f9a7e9b380db5ab30d6fd8ecdc1864f5b8",
+      "bytes": 10387,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-notifications.md",
+      "sha256": "15f1aedc3cde4e62fd9bb1799f852c2fd2f2dbd479be8c1d5588b5e184a2d776",
+      "bytes": 7966,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-precheck-executor.md",
+      "sha256": "37a73ae06b3ad36ba16ce453f99975441dc875b8d523c3f80eab9bb9cbc41023",
+      "bytes": 33392,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/dr_delivery_inputs.py",
+      "sha256": "f1810fd89a8d07995f7555b759e82ea9d658e6457cf05c717f142e9728193cf9",
+      "bytes": 10282,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/dr_delivery_phases.py",
+      "sha256": "652ae0bd714f6a0c0feeffca5aeae7060bfb3a39e98c69c11988ed635fc16bb9",
+      "bytes": 16803,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "scripts/dr_notifications_mock.py",
+      "sha256": "1d8482623507948bfde7faa898bfc035f678ffb453f8995f690d9192ea925d34",
+      "bytes": 1376,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/dr_precheck_executor.py",
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "bytes": 2257,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_precheck_readiness.py",
+      "sha256": "2e35dcfd2c2159d38d3863f562d6d969ac89746fcffba15495702924249554a7",
+      "bytes": 12453,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/HANDOFF.md",
+      "sha256": "89c37b5d64a0ee924f4c1befc77335818827f22a1aecd85b9f4b0378b85a3f80",
+      "bytes": 3058,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/README.md",
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "bytes": 7788,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/__init__.py",
+      "sha256": "25ed42a524102508d53a30ee88c0e03b1cc992f452cd788b4e89ca1abcc8ce34",
+      "bytes": 273,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/assemble_preflight.py",
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "bytes": 3730,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/delivery_verdict.py",
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "bytes": 6761,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/evidence_bundle.py",
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "bytes": 3261,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "bytes": 1261,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "bytes": 3889,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "bytes": 1312,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "bytes": 3789,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.expected.json",
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "bytes": 1342,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.input.json",
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "bytes": 3927,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "bytes": 1291,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "bytes": 3927,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/handoff-source.sha256.json",
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "bytes": 3638,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/offline_runner.py",
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "bytes": 3348,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "bytes": 4410,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/preflight_contract.py",
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "bytes": 7721,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/read_only_verdict.py",
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "bytes": 6318,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/replica_verdict.py",
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "bytes": 7051,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/sample_preflight_input.json",
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "bytes": 3927,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_assemble_preflight.py",
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "bytes": 6756,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_delivery_verdict.py",
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "bytes": 8364,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_evidence_bundle.py",
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "bytes": 6904,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_offline_runner.py",
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "bytes": 7414,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "bytes": 5003,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_preflight_contract.py",
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "bytes": 11395,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_read_only_verdict.py",
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "bytes": 8249,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_replica_verdict.py",
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "bytes": 8726,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/verify_examples.py",
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "bytes": 802,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/package_dr_precheck.py",
+      "sha256": "1b39972f0860428a0727691230cee4d76b5f0b03340ee6dd7f988ef41116751b",
+      "bytes": 4131,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/requirements-dr-lambda.txt",
+      "sha256": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0",
+      "bytes": 197,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/requirements-dr-precheck.txt",
+      "sha256": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+      "bytes": 128,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/tests/test_delivery_adapter.py",
+      "sha256": "82b891e39d696779466a6203687a114e2fbbe36c66da3c2813c0109308d9430a",
+      "bytes": 15263,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_inputs.py",
+      "sha256": "6b6a3e2a4cfdf1f74eedff82e03a0f42f396b1a37e997d446ec08965349cf012",
+      "bytes": 6773,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_phases.py",
+      "sha256": "b5b6025cb08af92ddbec0833e324671d6294890a394ee713fc41a6024b28cf57",
+      "bytes": 24119,
+      "review_partition": "phase",
+      "purpose": "Evidence/phase report or audit; current and historical validation scope distinguished",
+      "affected_boundary": "RUN/Target/Git-source/metadata/byte-traceability"
+    },
+    {
+      "path": "scripts/tests/test_dr_lambda_package.py",
+      "sha256": "a634787a1f9dddc8b392f9ae33c8ed0a6c2d0be9307d84ada502685bb990dd49",
+      "bytes": 4035,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/tests/test_dr_notifications.py",
+      "sha256": "cfaaf337fa5a9c4212895af792fd6d29c821be830351aaeb0fb936e58d25f0ef",
+      "bytes": 13031,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "bytes": 21278,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_readiness.py",
+      "sha256": "8ac4ee80fa6981f88828f276656c8e4e1bf15e4d786833f279b174f1e4d3a96d",
+      "bytes": 11769,
+      "review_partition": "deployment",
+      "purpose": "Deployment/packaging/readiness/CI/inputs/documentation",
+      "affected_boundary": "read-only IAM, SDK, create-only bundle, mock-only notification, byte-preservation and handoff"
+    },
+    {
+      "path": "scripts/tests/test_identity_adapter.py",
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "bytes": 15716,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/tests/test_replica_metadata.py",
+      "sha256": "7500e4c03ab1c99163b9f7f040dbe440e7402b112ccb4b66b3267bc046bbca80",
+      "bytes": 12193,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    },
+    {
+      "path": "scripts/tests/test_target_identity.py",
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "bytes": 13871,
+      "review_partition": "runtime",
+      "purpose": "Collector/verdict/Adapter/execution or imported contract test/fixture",
+      "affected_boundary": "same RUN/Target, FAIL/NV, TTL/hash, create-only, allPASS HOLD, notification outbox"
+    }
+  ],
+  "ssot": [
+    {
+      "id": "60850179",
+      "version": 10
+    },
+    {
+      "id": "60260353",
+      "version": 3
+    },
+    {
+      "id": "6815749",
+      "version": 13
+    },
+    {
+      "id": "61276178",
+      "version": 9
+    },
+    {
+      "id": "LBT-60",
+      "latest_comment": "11192",
+      "personal_test_count": 181,
+      "team_imported_test_count": 138
+    }
+  ],
+  "offline_results": {
+    "scripts_tests": {
+      "passed": 264,
+      "skipped": 0
+    },
+    "contract_tests": {
+      "passed": 138,
+      "skipped": 0
+    },
+    "examples": {
+      "passed": 4
+    },
+    "terraform_mock": {
+      "passed": 4,
+      "failed": 0
+    },
+    "sdk_and_code_zip": "PASS",
+    "offline_readiness_prepare_verify": "PASS"
+  },
+  "independent_review": {
+    "runtime": "264+138+4 independent execution; 10 runtime modules, ASL, driver, imported package and connected tests; no confirmed blocker",
+    "deployment": "5TF files/CI/attrs/packaging/readiness/mock/dependencies/5inputs/docs; four pre-fix findings resolved/rechecked; parent TF log reviewed",
+    "phase": "28 independent tests, phase source/test/docs, 21 historical Evidence/148reference hashes, new audits and published bundle exact source match"
+  },
+  "checks": {
+    "published_bundle_items_verified": 9,
+    "literal_secret_scan_findings": [],
+    "final_git_object_checkout_verification": {
+      "status": "PASS",
+      "candidate_paths_checked": 114,
+      "inventory_hashes_checked": 113,
+      "method": "git index blob vs working bytes vs fresh checkout-index under core.autocrlf=true; all exactly equal; git diff --cached --check PASS",
+      "self_exclusion": "This validation JSON excludes its own SHA from inventory; after recording this result its final bytes are restaged and rechecked separately."
+    }
+  },
+  "local_validation_logs": [
+    {
+      "local_reference": ".local/pr51-publish-full-tests.log",
+      "sha256": "1c9de5e2bd66e84653b6895b73e9ee886654d081e7f2556440846895bc37e412",
+      "bytes": 43852
+    },
+    {
+      "local_reference": ".local/pr51-publish-contract-tests.log",
+      "sha256": "db25b0df8b53c3dff91defe68fc7cc8b29f30376e26a113698e39801a99d2e58",
+      "bytes": 20284
+    },
+    {
+      "local_reference": ".local/pr51-publish-examples.log",
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "bytes": 215
+    },
+    {
+      "local_reference": ".local/pr51-publish-terraform.log",
+      "sha256": "0b96b385eb4aad34374677e0119f9d7c0d4cb5c35510c024764fcce9a2bcd9c1",
+      "bytes": 1033
+    }
+  ],
+  "local_package_records": [
+    {
+      "local_reference": ".local/pr51-publish-sdk.zip.manifest.json",
+      "sha256": "475692946c8c5fb7733ea2104a409b728b870551761ee8bacc65277d8441591b"
+    },
+    {
+      "local_reference": ".local/pr51-publish-code.zip.manifest.json",
+      "sha256": "ec3b103905e7a3f112a5bf80fd683e9d2b2e57e0919bde89b0e9770f228df5b0"
+    },
+    {
+      "local_reference": ".local/pr51-publish-readiness/readiness.json",
+      "sha256": "004ab8285f713826c03438af90d6e96a98e87d818bcf0fe89c8a18a47a88a11a"
+    }
+  ],
+  "live_scope": "Reuses dated authorized observations only; no cloud actions during publication. RUN03 pre/post/pre=27 GET;10PASS/4NOT_VERIFIED/HOLD;manual trial cleaned9owned resources;RUN02 422failure and1resource cleanup retained. AWS earlier identity snapshotPASS;replica collection observed but verdict deferred for policy.",
+  "not_verified": [
+    "common phase-to-DELIVERY_CONFIG Adapter/Finalize adoption",
+    "operational lag/TTL policy and A1-A7 handoff",
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER",
+    "remote S3/KMS durability/identity",
+    "Lambda Linux/ASL deployment",
+    "Slack delivery",
+    "official RTO/RPO",
+    "Fencing/failover/failback/reprotection"
+  ],
+  "limits": "Byte hashes do not establish authenticity/signatures. Local approved trial helper/credentials/full environment not published; live mutation is not clone-only reproducible. CI/remote Draft metadata checked separately after explicit user-authorized push."
+}

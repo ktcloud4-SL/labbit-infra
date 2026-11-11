@@ -1,0 +1,10 @@
+{
+  "schema_version": "labbit.dr.notifications.v1-proposal",
+  "transport": "DISABLED",
+  "timeout_seconds": 5,
+  "routes": {
+    "info": "labbit/osaka/dr-precheck/info",
+    "warning": "labbit/osaka/dr-precheck/warning",
+    "critical": "labbit/osaka/dr-precheck/critical"
+  }
+}

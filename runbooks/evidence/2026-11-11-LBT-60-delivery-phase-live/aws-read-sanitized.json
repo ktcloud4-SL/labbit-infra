@@ -1,0 +1,179 @@
+{
+  "note": "SANITIZED COPY. Identifiers replaced; not raw Evidence; original hashes do not apply. No operational policy or DR approval.",
+  "tested_source_commit": "d6c7dfaceec45d96e3adf158840ca1f82d1205a2",
+  "identity_observation": {
+    "check_id": "TARGET_IDENTITY",
+    "collected_at_utc": "2026-11-11T00:05:58.879070Z",
+    "collection_complete": true,
+    "execution_gate": "HOLD",
+    "observations": {
+      "eks": {
+        "completed_at_utc": "2026-11-11T00:05:58.879070Z",
+        "data": {
+          "arn": "arn:aws:eks:ap-northeast-3:111111111111:cluster/example-osaka-cluster",
+          "name": "example-osaka-cluster"
+        },
+        "missing_fields": [],
+        "observed_at_utc": "2026-11-11T00:05:58.878005Z",
+        "operation": "describe_cluster",
+        "parameters": {
+          "name": "example-osaka-cluster"
+        },
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:05:57.032862Z"
+      },
+      "rds": {
+        "completed_at_utc": "2026-11-11T00:05:57.031483Z",
+        "data": {
+          "DBInstanceArn": "arn:aws:rds:ap-northeast-3:111111111111:db:example-osaka-replica",
+          "DBInstanceIdentifier": "example-osaka-replica"
+        },
+        "missing_fields": [],
+        "observed_at_utc": "2026-11-11T00:05:57.031483Z",
+        "operation": "describe_db_instances",
+        "parameters": {
+          "DBInstanceIdentifier": "example-osaka-replica"
+        },
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:05:55.084577Z"
+      },
+      "sts": {
+        "completed_at_utc": "2026-11-11T00:05:55.084577Z",
+        "data": {
+          "Account": "111111111111",
+          "Arn": "arn:aws:iam::111111111111:user/example-reader"
+        },
+        "missing_fields": [],
+        "observed_at_utc": "2026-11-11T00:05:55.083555Z",
+        "operation": "get_caller_identity",
+        "parameters": {},
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:05:52.753362Z"
+      }
+    },
+    "plan_ref": "AUTHORIZED_READONLY_OBSERVATION_20261111",
+    "recovery_authorized": false,
+    "run_id": "sample-live-read-run",
+    "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+    "source": "AWS_STS_RDS_EKS",
+    "started_at_utc": "2026-11-11T00:05:52.753362Z",
+    "target": {
+      "account_id": "111111111111",
+      "db_instance_id": "example-osaka-replica",
+      "eks_cluster_name": "example-osaka-cluster",
+      "gitops_revision": "1c8bba2cf55e8d98316a9c4e3ba23e0c35ed3a07",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:111111111111:db:example-seoul-primary",
+      "stage": "prepared"
+    }
+  },
+  "replica_observation": {
+    "check_id": "OSAKA_REPLICA_METADATA",
+    "collected_at_utc": "2026-11-11T00:06:04.197878Z",
+    "execution_gate": "HOLD",
+    "observations": {
+      "cloudwatch": {
+        "completed_at_utc": "2026-11-11T00:06:04.197878Z",
+        "data": {
+          "db_instance_identifier": "example-osaka-replica",
+          "metric_name": "ReplicaLag",
+          "namespace": "AWS/RDS",
+          "timestamp_utc": "2026-11-11T00:04:00Z",
+          "unit": "Seconds",
+          "value": 9.0
+        },
+        "observed_at_utc": "2026-11-11T00:06:04.197878Z",
+        "operation": "get_metric_statistics",
+        "parameters": {
+          "Dimensions": [
+            {
+              "Name": "DBInstanceIdentifier",
+              "Value": "example-osaka-replica"
+            }
+          ],
+          "EndTime": "2026-11-11T00:05:58.955860Z",
+          "MetricName": "ReplicaLag",
+          "Namespace": "AWS/RDS",
+          "Period": 60,
+          "StartTime": "2026-11-10T23:05:58.955860Z",
+          "Statistics": [
+            "Maximum"
+          ],
+          "Unit": "Seconds"
+        },
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:06:02.477799Z"
+      },
+      "rds": {
+        "completed_at_utc": "2026-11-11T00:06:02.476697Z",
+        "data": {
+          "DBInstanceArn": "arn:aws:rds:ap-northeast-3:111111111111:db:example-osaka-replica",
+          "DBInstanceIdentifier": "example-osaka-replica",
+          "DBInstanceStatus": "available",
+          "Engine": "postgres",
+          "ReadReplicaSourceDBInstanceIdentifier": "arn:aws:rds:ap-northeast-2:111111111111:db:example-seoul-primary"
+        },
+        "observed_at_utc": "2026-11-11T00:06:02.476697Z",
+        "operation": "describe_db_instances",
+        "parameters": {
+          "DBInstanceIdentifier": "example-osaka-replica"
+        },
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:06:00.681587Z"
+      },
+      "sts": {
+        "completed_at_utc": "2026-11-11T00:06:00.680540Z",
+        "data": {
+          "Account": "111111111111",
+          "Arn": "arn:aws:iam::111111111111:user/example-reader"
+        },
+        "missing_fields": [],
+        "observed_at_utc": "2026-11-11T00:06:00.680540Z",
+        "operation": "get_caller_identity",
+        "parameters": {},
+        "query_state": "OBSERVED",
+        "reason_code": "QUERY_SUCCEEDED",
+        "requested_region": "ap-northeast-3",
+        "retryable": false,
+        "started_at_utc": "2026-11-11T00:05:58.955860Z"
+      }
+    },
+    "plan_ref": "AUTHORIZED_READONLY_OBSERVATION_20261111",
+    "recovery_authorized": false,
+    "replica_policy": {
+      "max_lag_seconds": 0,
+      "max_observation_age_seconds": 3600
+    },
+    "run_id": "sample-live-read-run",
+    "schema_version": "labbit.dr.replica-observation.v0.1-proposal",
+    "source": "AWS_RDS",
+    "started_at_utc": "2026-11-11T00:05:58.955860Z",
+    "target": {
+      "account_id": "111111111111",
+      "db_instance_id": "example-osaka-replica",
+      "eks_cluster_name": "example-osaka-cluster",
+      "gitops_revision": "1c8bba2cf55e8d98316a9c4e3ba23e0c35ed3a07",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:111111111111:db:example-seoul-primary",
+      "stage": "prepared"
+    }
+  },
+  "replica_verdict": "NOT_VERIFIED_POLICY_REQUIRED",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false
+}

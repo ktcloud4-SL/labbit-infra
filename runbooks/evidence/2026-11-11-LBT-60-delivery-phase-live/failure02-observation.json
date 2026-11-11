@@ -1,0 +1,22 @@
+{
+  "reason": "K8S_PATCH_422",
+  "observed_at_utc": "2026-11-11T02:30:25.512984+00:00",
+  "applications": [
+    {
+      "name": "backend",
+      "http_status": 200,
+      "uid": "3c8ddfec-65fd-4ad6-907f-e26e06415e2c",
+      "resource_version": "830108",
+      "run_matches": true,
+      "spec_matches": true,
+      "operation_present": false,
+      "status_phase": null,
+      "sync": "OutOfSync",
+      "health": "Missing"
+    },
+    {
+      "name": "web",
+      "http_status": 404
+    }
+  ]
+}

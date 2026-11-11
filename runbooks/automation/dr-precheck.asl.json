@@ -1,0 +1,62 @@
+{
+  "Comment": "Phase-1 SIMULATION or explicit READ_ONLY. Identity and configured replica checks use read-only collectors; configured Delivery validates RUN-bound archived input. No recovery mutations; all outcomes HOLD.",
+  "StartAt": "BeginRun",
+  "TimeoutSeconds": 900,
+  "States": {
+    "BeginRun": {
+      "Type": "Task", "Resource": "${BeginRunArn}",
+      "Parameters": {"request.$": "$", "execution_id.$": "$$.Execution.Id"},
+      "TimeoutSeconds": 60, "ResultPath": "$",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "EvidenceRecordingFailed"}],
+      "Next": "TargetIdentity"
+    },
+    "TargetIdentity": {
+      "Type": "Task", "Resource": "${CheckAndRecordArn}",
+      "Parameters": {"run.$": "$.run", "check_id": "TARGET_IDENTITY"},
+      "TimeoutSeconds": 180, "ResultPath": null,
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
+      "Next": "OsakaReplicaMetadata"
+    },
+    "OsakaReplicaMetadata": {
+      "Type": "Task", "Resource": "${CheckAndRecordArn}",
+      "Parameters": {"run.$": "$.run", "check_id": "OSAKA_REPLICA_METADATA"},
+      "TimeoutSeconds": 180, "ResultPath": null,
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
+      "Next": "DeliveryConfig"
+    },
+    "DeliveryConfig": {
+      "Type": "Task", "Resource": "${CheckAndRecordArn}",
+      "Parameters": {"run.$": "$.run", "check_id": "DELIVERY_CONFIG"},
+      "TimeoutSeconds": 180, "ResultPath": null,
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
+      "Next": "FinalizeRun"
+    },
+    "FinalizeRun": {
+      "Type": "Task", "Resource": "${FinalizeRunArn}",
+      "Parameters": {"run.$": "$.run"},
+      "TimeoutSeconds": 90, "ResultPath": "$.summary",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "RecordHold"}],
+      "Next": "CheckRecordedOutcome"
+    },
+    "CheckRecordedOutcome": {
+      "Type": "Choice",
+      "Choices": [{"And": [
+        {"Variable": "$.summary.report.precheck_status", "IsPresent": true},
+        {"Variable": "$.summary.report.precheck_status", "StringEquals": "READY_FOR_HUMAN_REVIEW"},
+        {"Variable": "$.summary.report.execution_gate", "IsPresent": true},
+        {"Variable": "$.summary.report.execution_gate", "StringEquals": "HOLD"}
+      ], "Next": "HumanReviewRequired"}],
+      "Default": "Held"
+    },
+    "RecordHold": {
+      "Type": "Task", "Resource": "${RecordHoldArn}",
+      "Parameters": {"run.$": "$.run"},
+      "TimeoutSeconds": 60, "ResultPath": "$.summary",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": null, "Next": "EvidenceRecordingFailed"}],
+      "Next": "Held"
+    },
+    "HumanReviewRequired": {"Type": "Succeed", "Comment": "Claims and supplied bytes checked, no provider attestation or DR GO. execution_gate remains HOLD."},
+    "Held": {"Type": "Succeed", "Comment": "Inspect recorded HOLD report; AWS execution success is not DR success."},
+    "EvidenceRecordingFailed": {"Type": "Fail", "Error": "EvidenceRecordingFailed", "Cause": "No verified durable record. Manual investigation required."}
+  }
+}
