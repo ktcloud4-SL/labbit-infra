@@ -34,7 +34,7 @@ def manifest_for(handle, store):
 
 def begin(request, execution_id, store, *, now=None):
     now = now or utcnow()
-    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario", "mode", "replica_policy", "delivery_plan", "delivery_input"}
+    allowed = {"run_id", "target", "plan_ref", "max_age_seconds", "scenario", "mode", "replica_policy", "delivery_plan", "delivery_input", "trial"}
     if (not isinstance(request, dict) or set(request) - allowed
             or not valid_run_id(request.get("run_id")) or not valid_target(request.get("target"))):
         raise ValueError("INVALID_RUN_REQUEST")
@@ -60,14 +60,22 @@ def begin(request, execution_id, store, *, now=None):
         if mode != "READ_ONLY" or not valid_policy(replica_policy):
             raise ValueError("INVALID_REPLICA_POLICY")
     delivery_plan, delivery_input = request.get("delivery_plan"), request.get("delivery_input")
+    trial = request.get("trial")
+    if "trial" in request:
+        from .phase_delivery import valid_trial
+        if (mode != "READ_ONLY" or not valid_trial(trial, request["run_id"], request["target"])
+                or "delivery_plan" in request):
+            raise ValueError("INVALID_TRIAL_REQUEST")
     if "delivery_plan" in request or "delivery_input" in request:
         from .delivery_adapter import valid_plan
-        if (mode != "READ_ONLY" or not valid_plan(delivery_plan, request["target"])
+        if (mode != "READ_ONLY" or (trial is None and not valid_plan(delivery_plan, request["target"]))
                 or not isinstance(delivery_input, dict) or set(delivery_input) != {"ref", "sha256"}
                 or delivery_input.get("ref") != store.uri(request["run_id"] + "/inputs/delivery.json")
                 or not isinstance(delivery_input.get("sha256"), str)
                 or re.fullmatch(r"[a-f0-9]{64}", delivery_input["sha256"]) is None):
             raise ValueError("INVALID_DELIVERY_PLAN_OR_INPUT")
+    if trial is not None and delivery_input is None:
+        raise ValueError("TRIAL_PHASE_INPUT_REQUIRED")
     owner = digest(execution_id.encode("utf-8"))
     planned = {"run_id": request["run_id"], "target": copy.deepcopy(request["target"]),
                "owner": owner, "scenario": scenario, "max_age_seconds": ttl,
@@ -76,6 +84,9 @@ def begin(request, execution_id, store, *, now=None):
                "mode": mode, "replica_policy": copy.deepcopy(replica_policy),
                "delivery_plan": copy.deepcopy(delivery_plan), "delivery_input": copy.deepcopy(delivery_input),
                "execution_gate": "HOLD", "recovery_authorized": False}
+    if trial is not None:
+        from .phase_delivery import bind_trial
+        planned.update(trial=copy.deepcopy(trial), trial_evidence=bind_trial(request, store))
     key = request["run_id"] + "/manifest.json"
     existing = load_json(store, key)
     if existing is None:
@@ -133,6 +144,9 @@ def check_and_record(handle, check_id, store, *, now=None, probe=None, identity_
             elif check_id == "OSAKA_REPLICA_METADATA" and manifest.get("replica_policy") is not None:
                 from .replica_metadata import collect_and_judge
                 value, raw = collect_and_judge(manifest, now=clock, collector=replica_collector, clock=clock)
+            elif check_id == "DELIVERY_CONFIG" and manifest.get("trial") is not None:
+                from .phase_delivery import collect_and_judge
+                value, raw = collect_and_judge(manifest, store, now=clock())
             elif check_id == "DELIVERY_CONFIG" and manifest.get("delivery_plan") is not None:
                 from .delivery_adapter import collect_and_judge
                 value, raw = collect_and_judge(manifest, store, now=clock())
@@ -193,6 +207,9 @@ def unavailable_probe(check_id, manifest):
 
 
 def review_read_only(check_id, raw, manifest, now, *, store=None):
+    if check_id == "DELIVERY_CONFIG" and manifest.get("trial") is not None:
+        from .phase_delivery import review_bytes
+        return review_bytes(raw, manifest, now=now, store=store)
     if check_id == "TARGET_IDENTITY":
         from .identity_adapter import review_bytes
         return review_bytes(raw, manifest, now=now)
@@ -268,6 +285,9 @@ def finalize(handle, store, *, now=None):
                   precheck_status="READY_FOR_HUMAN_REVIEW" if claims_complete and bytes_complete else "HOLD",
                   evidence_checks=byte_results, mode=manifest["mode"], reviewed_at_utc=stamp(now),
                   extensions=manifest["extensions"])
+    if manifest.get("trial") is not None:
+        from .phase_delivery import summary
+        result["phase_evidence"] = summary(manifest, store, now)
     return record_report(manifest, result, store)
 
 
@@ -286,4 +306,7 @@ def hold(handle, store, *, now=None):
     report = {"run_id": manifest["run_id"], "precheck_status": "HOLD", "execution_gate": "HOLD",
               "recovery_authorized": False, "cloud_verified": False, "mode": manifest["mode"],
               "reason_code": "WORKFLOW_TASK_FAILED", "reviewed_at_utc": stamp(now or utcnow())}
+    if manifest.get("trial") is not None:
+        from .phase_delivery import summary
+        report["phase_evidence"] = summary(manifest, store, now or utcnow())
     return record_report(manifest, report, store)

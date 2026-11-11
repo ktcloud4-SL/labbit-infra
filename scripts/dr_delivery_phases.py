@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Read-only pre/post activation observations for Osaka's app-off standby.
 
-This supplemental report is NOT the DELIVERY_CONFIG wire/adapter and cannot
-authorize recovery. No sync/apply/scale, Secret read, kubeconfig update or HTTP
+Trial-bound v0.2 reports can feed DELIVERY_CONFIG but cannot authorize recovery.
+Historical v0.1 reports remain supplemental. No sync/apply/scale, Secret read, kubeconfig update or HTTP
 application probe. A post-activation invocation only observes manual activation.
 """
 import argparse
@@ -17,7 +17,7 @@ from dr_delivery_inputs import ROOT, ROLES, bounded, prepare, references
 from dr_precheck import contract as c
 from dr_precheck.delivery_adapter import context
 
-PHASES = {"pre-activation": "prepared", "post-activation": "active"}
+PHASES = {"pre-activation": "prepared", "post-activation": "active", "post-cleanup": "prepared"}
 ACTIVATION_PROFILES = ("git-source", "pinned-replica-override")
 
 
@@ -104,6 +104,14 @@ def valid_object(obj, resource, namespace, name):
 
 def collect(repo, request, phase, *, reader=None, activation_replicas=None,
             activation_profile="git-source", clock=c.utcnow):
+    trial = request.get("trial")
+    if trial is not None:
+        from dr_precheck.phase_delivery import valid_trial
+        if (not valid_trial(trial, request.get("run_id"), request.get("target", {}))
+                or trial["phase"] != phase
+                or (phase == "post-activation" and (activation_profile != "pinned-replica-override"
+                    or activation_replicas != trial["activation_replicas"]))):
+            raise ValueError("TRIAL_PHASE_PLAN_MISMATCH")
     if phase not in PHASES or request.get("target", {}).get("stage") != PHASES[phase]:
         raise ValueError("PHASE_TARGET_STAGE_MISMATCH")
     if activation_profile not in ACTIVATION_PROFILES:
@@ -119,6 +127,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
     # Keep the pinned standby source at replicas0. An activation plan is separate;
     # reading post-activation must never edit Git or require changing its baseline.
     source_request = copy.deepcopy(request)
+    source_request.pop("trial", None)
     source_request["target"]["stage"] = "prepared"
     source = prepare(repo, source_request)
     expected = source["delivery_plan"]["workloads"]
@@ -185,7 +194,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
                 prerequisites = (objects.get(query_specs()[0]) is not None
                                  and all(mapping(mapping(objects.get(x)).get("status")).get("phase") == "Active"
                                          for x in query_specs()[1:3]))
-                if phase == "pre-activation" and prerequisites:
+                if phase != "post-activation" and prerequisites:
                     check(label, "PASS", "APP_NOT_REGISTERED_IN_STANDBY")
                 else:
                     check(label, "FAIL" if phase == "post-activation" and prerequisites else "NOT_VERIFIED",
@@ -213,7 +222,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
             else:
                 spec = mapping(obj.get("spec")); status = mapping(obj.get("status"))
                 podspec = mapping(mapping(spec.get("template")).get("spec"))
-                compare(spec.get("replicas"), 0 if phase == "pre-activation" else activation_replicas[role])
+                compare(spec.get("replicas"), 0 if phase != "post-activation" else activation_replicas[role])
                 containers = sequence(podspec.get("containers"))
                 selected = [x for x in containers if isinstance(x, dict) and x.get("name") == "common-app"]
                 compare(selected[0].get("image") if len(selected) == 1 else None,
@@ -225,7 +234,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
                 if type(generation) is not int or type(observed) is not int or observed < generation:
                     missing = True
                 else:
-                    compare(status.get("readyReplicas", 0), 0 if phase == "pre-activation" else activation_replicas[role])
+                    compare(status.get("readyReplicas", 0), 0 if phase != "post-activation" else activation_replicas[role])
                     if phase == "post-activation":
                         compare(status.get("availableReplicas", 0), activation_replicas[role])
             check(label, "FAIL" if conflict else "NOT_VERIFIED" if missing else "PASS",
@@ -234,7 +243,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
         pods = objects.get(key)
         if pods is None:
             check(prefix + "_PODS", "NOT_VERIFIED", "POD_LIST_UNVERIFIED")
-        elif phase == "pre-activation":
+        elif phase != "post-activation":
             check(prefix + "_PODS", "PASS" if not pods["items"] else "FAIL",
                   "COMPLETE_SELECTOR_LIST_EMPTY" if not pods["items"] else "UNEXPECTED_STANDBY_APP_PODS")
         else:
@@ -249,7 +258,7 @@ def collect(repo, request, phase, *, reader=None, activation_replicas=None,
                          ("SINGLE_WRITER", "WRITE_FENCING_NOT_PROBED")):
         check(name, "NOT_VERIFIED", reason)
     end = c.stamp(clock())
-    return {"schema_version": "labbit.dr.delivery-phase-report.v0.1-proposal",
+    return {"schema_version": "labbit.dr.delivery-phase-report.v0.2-proposal" if trial is not None else "labbit.dr.delivery-phase-report.v0.1-proposal",
             **copy.deepcopy(request), "phase": phase, "requested_context": context(request["target"]),
             "activation_replicas": copy.deepcopy(activation_replicas),
             "activation_profile": activation_profile,

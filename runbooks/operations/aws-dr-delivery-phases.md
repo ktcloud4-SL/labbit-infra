@@ -1,5 +1,9 @@
 # Osaka 앱 기동 전·후 읽기 전용 검증
 
+공통 시험 ID로 세 Phase를 묶고 DELIVERY_CONFIG/Finalize에 연결하는 신규 v0.2 경로는
+[공통 시험·단계별 RUN 인수](aws-dr-trial-phases.md)를 따른다.
+아래 v0.1 보조 보고서와 기존 RUN03 Evidence는 역사 범위로 보존한다.
+
 현재 사용자 지정 구성은 평상시 앱 Pod를 실행하지 않고 수동 DR 중 기동한다.
 Terraform bootstrap은 Argo CD/Namespace/SPC 등의 기반을 준비하고 앱 Application을 등록하지 않는다.
 GitOps의 Application YAML·replicaCount0 소스가 존재하는 것과 Live 객체 등록은 별개다.
@@ -95,8 +99,8 @@ raw API 본문/Pod env/Secret 값/provider 오류를 보고서에 복사하지 �
 조회·파일 오류로 report가 생성되지 않으면 exit2이며, 평가가 끝난 exit0도 FAIL/NV/HOLD일 수 있다.
 실제 클러스터 권한/설정/replicas·GitOps·DB·DNS·Slack 설정을 변경하지 않는다.
 
-희철님 공통 계약·판정 코드·Lambda/Step Functions 입력은 변경하지 않았다.
-이 보조 보고서를 DELIVERY_CONFIG로 통합할 때에는 단계별 필수 조건·지원 프로필·Evidence 참조를 먼저 협의한다.
+v0.1 경로의 희철님 공통 Target/판정 코드는 그대로다. 새 trial 요청과 v0.2 Phase Adapter는
+위 연계 문서에서 분리해 관리하며, 기존 보조 보고서를 소급하여 통합 완료로 표시하지 않는다.
 
 합성 회귀: `python -m unittest discover -s scripts/tests -p test_dr_delivery_phases.py -v`.
 최초 pre 실조회 기록은 [기동 전·후 분리 audit](../evidence/2026-11-11-LBT-60-delivery-phases-audit.md),

@@ -1,4 +1,4 @@
-"""Durable precheck notices and MOCK_ONLY dispatch. No HTTP or credential lookup.
+"""Durable precheck notices and shared one-attempt dispatch.
 
 Outbox creation is independent of DR approval. A persisted claim prevents an
 ambiguous send from being automatically retried; this is not exactly-once delivery.
@@ -12,6 +12,10 @@ from .storage import ConflictError
 
 KINDS = {"STARTED": "info", "REVIEW_READY": "info", "FAIL": "critical",
          "NOT_VERIFIED": "warning", "EXECUTION_ERROR": "critical"}
+
+
+class NotSentError(RuntimeError):
+    """Transport failed before it could make a Slack POST. Never contains secrets."""
 
 
 def config(value):
@@ -85,7 +89,7 @@ def payload(notice):
         raise ValueError("INVALID_NOTICE")
     lines = ["DR PREFLIGHT " + notice["kind"], "RUN_ID: " + notice["run_id"],
              "MODE: " + notice["mode"], "HOLD / recovery_authorized=false",
-             "SIMULATION / MOCK delivery is not live verification" if notice["mode"] == "SIMULATION"
+             "SIMULATION precheck; no live DR verification" if notice["mode"] == "SIMULATION"
              else "Precheck result only; human DR decision required"]
     for check in notice.get("checks", []):
         if check.get("check_id") not in CHECKS or check.get("status") not in ("PASS", "FAIL", "NOT_VERIFIED"):
@@ -97,8 +101,13 @@ def payload(notice):
 
 
 def dispatch(store, notice_key, settings, *, transport=None):
-    """One injected mock attempt only. No built-in real network transport exists."""
+    """Existing CLI stays mock-only; real delivery has a separate gated entry point."""
     settings = config(settings)
+    return _dispatch(store, notice_key, settings, transport=transport, transport_name="MOCK_ONLY")
+
+
+def _dispatch(store, notice_key, settings, *, transport, transport_name, expected_raw=None):
+    """Shared durable claim. Callers validate their own configuration/notice scope."""
     if not isinstance(notice_key, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}/notifications/[a-f0-9]{64}/notice.json", notice_key):
         raise ValueError("INVALID_NOTICE_KEY")
     if settings["transport"] == "DISABLED":
@@ -108,6 +117,8 @@ def dispatch(store, notice_key, settings, *, transport=None):
     raw = store.get(notice_key)
     if raw is None:
         raise ValueError("NOTICE_MISSING")
+    if expected_raw is not None and raw != expected_raw:
+        raise ValueError("NOTICE_CHANGED_BEFORE_CLAIM")
     notice = json.loads(raw)
     if notice_key != notice.get("run_id", "") + "/notifications/" + notice.get("notice_id", "") + "/notice.json":
         raise ValueError("NOTICE_BINDING_MISMATCH")
@@ -127,7 +138,7 @@ def dispatch(store, notice_key, settings, *, transport=None):
         response = transport(message, route=settings["routes"][notice["route"]], timeout=settings["timeout_seconds"])
         code = response.get("status_code")
         if code == 200 and response.get("body") == "ok":
-            status = "MOCK_ACCEPTED"
+            status = "SLACK_ACCEPTED" if transport_name == "SLACK_WEBHOOK" else "MOCK_ACCEPTED"
         elif code == 429:
             status = "RATE_LIMITED"
             delay = response.get("retry_after_seconds")
@@ -135,9 +146,11 @@ def dispatch(store, notice_key, settings, *, transport=None):
                 retry_after = delay
         elif type(code) is int and 400 <= code < 500:
             status = "REJECTED"
+    except NotSentError:
+        status = "NOT_SENT"
     except Exception:
         pass  # Includes timeout/response loss; never copy provider text.
-    result = {"status": status, "delivery_verified": False, "transport": "MOCK_ONLY",
+    result = {"status": status, "delivery_verified": False, "transport": transport_name,
               "retry_after_seconds": retry_after, "automatic_retry": False}
     store.put_once(prefix + "result.json", encoded(result))
     return result

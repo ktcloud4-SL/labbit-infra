@@ -10,6 +10,8 @@
 복제 조회는 명시적 `replica_policy`가 있어야 호출한다. 없으면 NOT_VERIFIED다.
 DELIVERY_CONFIG는 같은 RUN의 보관 입력 → Adapter → 희철님 판정 → Evidence에 연결했다.
 Lambda가 Argo/Kubernetes를 직접 조회하지는 않는다. 별도 기대 계획과 해시로 고정한 입력이 없으면 NOT_VERIFIED다.
+신규 [공통 Trial·단계별 RUN 연계](aws-dr-trial-phases.md)는 phase별 v0.2 입력을 별도 Adapter로
+연결한다. 같은 Trial의 prepared/active/prepared는 서로 다른 RUN이며, 네 필수 항목 NOT_VERIFIED와 HOLD를 유지한다.
 `contract.py`는 실행기 측 Wire 검사, 희철님의 `judge_target_identity`는 리소스 조건 판정이다.
 초기 오프라인 시험에서는 실제 AWS API·S3·Lambda·Step Functions를 호출/배포하지 않았다.
 후속 실조회 범위는 아래 '현재 검증 경계'와 11월 11일 기록을 따른다.

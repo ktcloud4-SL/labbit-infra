@@ -51,3 +51,9 @@ def target_identity_handler(event, context):
 def terminal_notification_handler(event, context):
     from .notifications import terminal_event
     return terminal_event(event, configured_store(), os.environ.get("DR_NOTIFY_MONITOR_MACHINE_ARN"))
+
+
+@safe_task
+def slack_notification_handler(event, context):
+    from .slack_delivery import configured_delivery
+    return configured_delivery(event, context)

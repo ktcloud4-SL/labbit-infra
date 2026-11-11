@@ -42,3 +42,7 @@
 /runbooks/evidence/2026-11-11-LBT-60-*-audit.md text eol=lf
 /runbooks/evidence/2026-11-11-LBT-60-*.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/scripts/tests/test_slack_delivery.py text eol=lf
+/runbooks/operations/aws-dr-slack-delivery.md text eol=lf
+/scripts/tests/test_trial_phase_delivery.py text eol=lf
+/runbooks/operations/aws-dr-trial-phases.md text eol=lf

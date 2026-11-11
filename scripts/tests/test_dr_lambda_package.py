@@ -59,12 +59,15 @@ class PackageTests(unittest.TestCase):
 import sys,json
 sys.path.insert(0,sys.argv[1])
 import boto3,botocore
-from dr_precheck.handlers import check_handler
-from dr_precheck import replica_metadata, delivery_adapter
+from dr_precheck.handlers import check_handler, slack_notification_handler
+from dr_precheck import replica_metadata, delivery_adapter, phase_delivery, slack_delivery
 assert boto3.__version__=='1.43.127' and botocore.__version__=='1.43.127'
 assert boto3.__file__.startswith(sys.argv[1]) and botocore.__file__.startswith(sys.argv[1])
 assert callable(check_handler) and callable(replica_metadata.collect_replica_metadata)
 assert callable(delivery_adapter.collect_and_judge)
+assert callable(phase_delivery.collect_and_judge)
+assert callable(slack_delivery.deliver) and callable(slack_notification_handler)
+assert slack_notification_handler({},None)['status']=='DISABLED'
 print('VENDORED_SDK_IMPORT_OK')
 '''
         process = subprocess.run([sys.executable, '-I', '-c', script, result['archive']],

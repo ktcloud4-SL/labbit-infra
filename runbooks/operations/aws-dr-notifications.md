@@ -1,4 +1,7 @@
-# DR 사전점검 알림 — 오프라인 구성
+# DR 사전점검 알림 — outbox·모의 전송
+
+후속으로 [실제 Slack 전송 함수](aws-dr-slack-delivery.md)를 추가했다. 별도 opt-in Lambda의 명시적 단일 notice 전송이며
+아직 미배포·실전송 미검증이다. 아래 mock 설정/CLI와 자동 consumer·운영 검증 경계는 구분한다.
 
 이 변경은 기존 Draft PR #51의 1차 사전점검에 알림 대기 기록과 모의 전송을 연결한다. 장애 자동 감지나 실제 Slack 전송을 완료한 변경이 아니다. 모든 결과는 `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false`를 유지한다.
 
@@ -11,7 +14,8 @@
   → 세 점검 / Evidence / FinalizeRun 또는 RecordHold
   → 결과별 outbox
   → 현재: 로컬 FileStore + 명시적 MOCK_ONLY consumer
-  → 후속: Osaka S3 consumer + 비밀 조회 + 실제 Slack transport + 운영 검증
+  → 추가 구현: 명시적 단일 notice Lambda → Osaka 비밀 조회 → 실제 Slack HTTP transport
+  → 후속: 배포·자동 consumer 연결·실제 수신·운영 검증
 ```
 
 Lambda에서는 기존 S3 Evidence 저장소의 `<RUN_ID>/notifications/<notice_id>/notice.json`에 대기 기록을 남긴다. 로컬 시험은 같은 인터페이스의 FileStore를 사용한다. 알림에는 RUN_ID·mode·결과·HOLD를 표시하고, 원본 보고서 위치와 SHA256은 outbox에서 참조한다. 메시지에 원본 응답·예외·비밀값·사용자 입력 URL을 넣지 않는다. Slack section은 `plain_text`이며 RUN_ID도 허용 문자만 사용한다.
@@ -40,7 +44,9 @@ python scripts/dr_notifications_mock.py --store .local/dr-executor --notice-key 
 # 다른 RUN에서 rate-limit / reject / timeout도 시험 가능
 ```
 
-CLI의 `--mock-response`가 지정돼야 MOCK_ONLY로 동작한다. 실제 HTTP·Slack SDK·Secrets Manager client는 존재하지 않는다. Lambda entry point에 임의 transport를 전달할 수도 없다. 테스트는 모의 함수와 가짜 저장소만 사용한다.
+CLI의 `--mock-response`가 지정돼야 MOCK_ONLY로 동작한다. 이 CLI와 기존 config는 실제 HTTP/Secrets Manager를 호출하지 않는다.
+새 실제 sender는 별도 schema·활성화 설정·handler를 사용하며 Lambda 이벤트에 임의 transport를 전달할 수 없다.
+테스트는 모의 함수와 가짜 저장소/HTTPS만 사용한다.
 
 ## 중복·실패·재시작
 
@@ -72,7 +78,7 @@ EventBridge 전달은 best effort이고 순서가 바뀔 수 있다. 오래된 �
 
 1. 담당자와 채널/심각도/알림 빈도, 알림 보존 기간, 승인 방식 확정. 알림과 DR 승인은 구분.
 2. Osaka 비밀 저장소·접근 권한·서울 장애 시 접근 가능성 확인. URL은 Git/tfvars/로그/보고서에 저장하지 않음.
-3. S3 outbox 이벤트 consumer·실제 HTTP transport·bounded retry/rate limiting·dead-letter/UNKNOWN 운영 절차 구현. 현재 준비된 dispatch를 실제 전송으로 오해하지 않음.
+3. 새 opt-in sender의 배포와 S3 outbox 이벤트 consumer 연결·dead-letter/UNKNOWN 운영 절차 검토. 실제 HTTP는 구현했으며 자동 재시도는 금지하고 단일 sender 전송 간격을 제한한다. 현재 mock dispatch를 실제 전송으로 오해하지 않음.
 4. 계정/권한/리전 실제 조회, Lambda/ASL 통합, EventBridge 입력 누락/종료/중복/지연 전달, Slack 채널 실제 수신을 별도 시험.
 5. 비용은 구성만으로 확정하지 않음. 현재 미배포라 새 AWS 자원 없음. 배포하면 선택적 Lambda·EventBridge·S3 outbox·로그 요청/보관 비용이 추가되며, 기존 SDK ZIP을 재사용하고 별도 NAT/상시 서버/Slack SDK는 추가하지 않음.
 

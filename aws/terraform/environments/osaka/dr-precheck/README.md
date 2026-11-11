@@ -3,6 +3,8 @@
 Step Functions Standard와 Lambda 4개(begin/check/finalize/hold)를 위한 독립 Terraform root다.
 오사카 고정, Python 3.12, 메모리 256MB, 함수별 동시 실행 1개로 제한한다.
 DB 승격·DNS 변경·Fencing·SSM 실행 권한이나 복구 단계는 없다. 모두 PASS여도 HOLD다.
+공통 Trial 아래 단계별 RUN과 Phase 입력을 연결하는 방법은
+[Trial·Phase 인수](../../../../../runbooks/operations/aws-dr-trial-phases.md)를 따른다.
 
 ## 로컬 검증
 
@@ -22,12 +24,18 @@ terraform test -no-color
 ```
 
 패키지는 생성 전용이다. 같은 파일명을 재사용하면 거부하므로 새 이름을 사용한다.
-Mock 테스트는 4가지(정상 구성, 선택적 종료 알림 감시, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부)를 검사한다.
+Mock 테스트는 6가지(정상 구성, 선택적 종료 알림 감시, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부,
+선택적 Slack sender 권한·설정, 다른 계정/리전 Secret 거부)를 검사한다.
 `terraform test`는 mock provider만 사용하며 실제 AWS 리소스를 생성하거나 조회하지 않는다.
 provider lock은 Windows/Linux amd64 양쪽 해시를 유지한다. 버전 갱신 시
 `terraform providers lock -platform=windows_amd64 -platform=linux_amd64`로 서명된 플랫폼 패키지를 함께 검증한다.
 ZIP sidecar는 ZIP 해시·각 member 해시·SDK 버전을 기록한다. 서명/승인 증명은 아니다.
 테스트 ZIP의 Windows import 성공은 Lambda Linux 실환경 검증을 대신하지 않는다.
+
+선택적 `slack_delivery_enabled=false`는 기본 자원을 만들지 않는다. true 계획에서 필요한
+정확한 Osaka Secret ARN·추가 IAM·별도 Lambda와 명시적 호출 범위는
+[Slack sender](../../../../../runbooks/operations/aws-dr-slack-delivery.md)를 따른다.
+이 설정은 bucket notification·자동 trigger·ASL을 변경하지 않는다. 실제 apply/Slack 전송은 수행하지 않았다.
 
 ## 배포 전 입력·경계
 
