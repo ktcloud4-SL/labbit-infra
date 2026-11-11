@@ -143,3 +143,14 @@ resource "helm_release" "argocd" {
     module.eks_cluster
   ]
 }
+
+# 9. Prometheus Operator CRDs 사전 설치
+resource "helm_release" "prometheus_crds" {
+  name        = "prometheus-operator-crds"
+  repository  = "https://prometheus-community.github.io/helm-charts"
+  chart       = "prometheus-operator-crds"
+  namespace   = "kube-system"
+  version     = "17.0.2"
+
+  depends_on = [module.eks_cluster]
+}

@@ -57,6 +57,13 @@ Write-Host "`n==========================================" -ForegroundColor Green
 Write-Host " [SUCCESS] 인프라 global/ecr -> 01 -> 02 -> 03 배포 완료! " -ForegroundColor Green
 Write-Host "==========================================" -ForegroundColor Green
 
+# 3.5 GitOps Root App 자동 배포 (ArgoCD App-of-Apps 시동)
+$rootAppPath = Join-Path (Split-Path -Parent $baseDir) 'labbit-gitops/bootstrap/root-app-aws-seoul.yaml'
+if (Test-Path -LiteralPath $rootAppPath) {
+    Write-Host "`n  [GitOps] ArgoCD Root App (root-app-aws-seoul.yaml) 자동 배포 중..." -ForegroundColor Cyan
+    kubectl apply -f $rootAppPath
+}
+
 # 4. Ingress / DNS 바인딩 선택
 Write-Host "`n[안내] 02-cluster의 ALB Ingress 생성이 완료되었으므로," -ForegroundColor Cyan
 Write-Host "다음 명령어로 ALB 도메인을 Route53에 연결할 수 있습니다:" -ForegroundColor White
