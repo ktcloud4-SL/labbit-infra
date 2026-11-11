@@ -16,6 +16,7 @@ name: DR preflight contract offline CI
       - 'runbooks/inputs/target-identity-request.example.json'
       - 'scripts/requirements-dr-lambda.txt'
       - 'aws/terraform/environments/osaka/dr-precheck/**'
+      - 'aws/terraform/environments/osaka/dr-slack-trial/**'
       - 'scripts/dr_precheck_executor.py'
       - 'scripts/requirements-dr-precheck.txt'
       - 'scripts/requirements-capacity.txt'
@@ -62,6 +63,13 @@ jobs:
           terraform_wrapper: false
       - name: Validate deployment configuration with mock provider only
         working-directory: aws/terraform/environments/osaka/dr-precheck
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
+          terraform test -no-color
+      - name: Validate standalone Slack trial with mock provider only
+        working-directory: aws/terraform/environments/osaka/dr-slack-trial
         run: |
           terraform fmt -check -recursive
           terraform init -backend=false -input=false -lockfile=readonly

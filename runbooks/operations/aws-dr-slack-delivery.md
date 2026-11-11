@@ -5,6 +5,9 @@
 실제 장애 감지·자동 시작·S3 trigger·Step Functions 연결·Slack 채널 수신까지 완료한 구성은 아니다.
 사전점검/복구 상태는 계속 HOLD이며 Slack 응답이 DR 승인이나 cloud_verified를 바꾸지 않는다.
 
+사전점검4Lambda/Step Functions와 분리한 첫 수신 시험은 [Slack 단독 시험 배포안](aws-dr-slack-trial.md)을 따른다.
+별도 root의 후보이며 실제 리소스 생성·권한 적용·Secret 등록·전송은 아직 수행하지 않았다.
+
 ## 실행·설정 경계
 
 - 기본 `DR_SLACK_DELIVERY_ENABLED=false`(미설정 포함). 이 상태는 S3/Secret/HTTP를 호출하지 않는다.
