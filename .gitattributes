@@ -55,3 +55,4 @@
 /scripts/tests/test_stage1_acceptance.py text eol=lf
 /runbooks/inputs/dr-stage1-limited-trial.plan.json text eol=lf
 /runbooks/evidence/2026-11-11-LBT-60-stage1-reference/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/inputs/dr-stage2-preparation.plan.json text eol=lf

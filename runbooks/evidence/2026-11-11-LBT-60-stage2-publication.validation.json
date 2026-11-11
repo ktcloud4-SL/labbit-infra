@@ -1,0 +1,339 @@
+{
+  "schema_version": "labbit.dr.stage2-publication-audit.v0.1-proposal",
+  "base": "78a48c9b27a55128e6fc25e34087d44f11987cb2",
+  "tested_parent_head": "78a48c9b27a55128e6fc25e34087d44f11987cb2",
+  "branch": "codex/docs/LBT-60-dr-stage2-preparation",
+  "pr51": {
+    "head": "5e1adf5debb16fccb52d282ca718f4b8ff75a2d5",
+    "squash_sha": "78a48c9b27a55128e6fc25e34087d44f11987cb2",
+    "merged": true,
+    "merged_at_utc": "2026-11-11T08:25:02Z",
+    "qa_comment": 6790704582,
+    "acceptance": "OFFLINE_PASS_SCOPED",
+    "accepted179_files_identical_in_squash": true
+  },
+  "scope": "new main base to all staged/unstaged/untracked stage2 candidate; receipt self excluded",
+  "inventory_count": 7,
+  "total_including_receipt": 8,
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 3595,
+      "sha256": "81e61339f0cde5aa7692d19701d96bf43423c24001be6d5bf8f9d3f2720bed91",
+      "purpose_and_boundary": "새 Plan의 LF 속성만 추가; 실행/TF 변경 없음"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+      "bytes": 9793,
+      "sha256": "8db06eab832e5243e34c200090c473bf579bd4d9e93b4078ab9cd9361e6ce663",
+      "purpose_and_boundary": "병합 전 준비 시점의 누적 audit·역사 기록 보존"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+      "bytes": 90689,
+      "sha256": "83870506feecf5f5d2b7517f4cc25925be7835df1fb24cb3887e91135f64a9a1",
+      "purpose_and_boundary": "병합 전 누적181+self182 역사 receipt; 새 PR 전체 diff와 구분"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+      "bytes": 8226,
+      "sha256": "cae939ca249b016d04c8bd6f6d98ab6aa11811a9ac454e5a893a0aafa942e68f",
+      "purpose_and_boundary": "새 main base와 새 PR8파일 전체 diff·SSOT·시험·독립 리뷰"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2-preparation.plan.json",
+      "bytes": 4696,
+      "sha256": "e22677d389e7d19496bab34a651cb6e21e60ed2e53216eaaab6dbc0548bceca6",
+      "purpose_and_boundary": "정적 검토 Plan·null 승인 입력·실시험 NOT_RUN·HOLD"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "bytes": 12796,
+      "sha256": "a32c8a242554e6643aea8c09015412015f20373d81711ba555eeffad26a0765d",
+      "purpose_and_boundary": "2A/2B/2C 준비와 권한·실환경 경계"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-trial.md",
+      "bytes": 17014,
+      "sha256": "a2fd649c89b6a5253781585fa7b1c71830412ae62d99383b96e17dfd93bf98e2",
+      "purpose_and_boundary": "승인 입력·권한 주체·4call 후보·실수신/중지/보관 절차"
+    }
+  ],
+  "original_six_preparation_files_exact_snapshot_bytes": true,
+  "historical_receipts": "stage2-preparation.validation inventory181+self182 is old cumulative preparation history, not this new PR scope",
+  "fresh_tests": {
+    "sender": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fake_transport_cases": 4,
+    "same_key_repeat_no_extra_attempt": true,
+    "disabled_handler_no_store": true,
+    "package_members_and_current_runtime_bytes": "MATCH"
+  },
+  "initial_setup_failure": {
+    "count": 1,
+    "cause": "rehearsal invoked before file generation session completed; file missing",
+    "reported_before_rerun": true,
+    "resolution": "waited for generation completion, sequential rerun PASS; no runtime edits"
+  },
+  "reused_tests": {
+    "source": "PR51 HEAD5e1adf5 CI42980484944, not newly executed on squash source locally",
+    "scripts": 322,
+    "contract": 138,
+    "examples": 4,
+    "terraform_mock": [
+      6,
+      8
+    ]
+  },
+  "ssot": {
+    "jira": "LBT-60 #11209",
+    "common_contract": "60850179 v10",
+    "study": "63045633 v6",
+    "github_qa_comment": 6790704582,
+    "publication_authorization": "current explicit user request: squash51 and separate Draft stage2 PR"
+  },
+  "local_evidence": [
+    {
+      "path": ".local/stage2-before-split-20261111/snapshot.json",
+      "bytes": 940,
+      "sha256": "0056395da38ebbf30ca818c5019c0d823710346baa87eadf5c75bb79d4bd6f01",
+      "committed": false
+    },
+    {
+      "path": ".local/prepare_stage2_slack_publication.py",
+      "bytes": 6019,
+      "sha256": "60ad59e3322319f2cdcdb31b6eaf3702ac6537b73a80384a9177ab8c4bec4d67",
+      "committed": false
+    },
+    {
+      "path": ".local/stage2-publication-sender.log",
+      "bytes": 3128,
+      "sha256": "6a29eaae944e53d4b7bfd91ea5998dd4e26e260cf5a3fba4a1c44f6e039fd587",
+      "committed": false
+    },
+    {
+      "path": ".local/stage2-publication-rehearsal-initial-order-failure.log",
+      "bytes": 323,
+      "sha256": "128503fe087b06138cc79f20c2ed83634dfefb55a17ff9a9772e865a6c876b23",
+      "committed": false
+    },
+    {
+      "path": ".local/stage2-publication-rehearsal-final.log",
+      "bytes": 294,
+      "sha256": "d90bda48ea53a8066a5eef61a9a705e17c2fe63be96141ed5a0b2a2813f00f8c",
+      "committed": false
+    },
+    {
+      "path": ".local/audit_stage2_publication.py",
+      "bytes": 6943,
+      "sha256": "67542158210bfb9b7ea88254e3a81811535d2f6d662236fda99929c3533ef924",
+      "committed": false
+    },
+    {
+      "path": ".local/reviewer-stage2-publication-sender.log",
+      "bytes": 3128,
+      "sha256": "8931ada82cb827216249e194dbb167013fc26678cf9b37641b7eb47e7d984409",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/approval-inputs.candidate.json",
+      "bytes": 1170,
+      "sha256": "61ea5244afe6a095077d35c350ff870d6494a0d435841ca9af079ca9320f09e2",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/backend.proposed.hcl",
+      "bytes": 241,
+      "sha256": "9d9b2c0bf4bc3af2fc8566ffb007988a3b62b59389d66af547493dfae13d7b85",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/channel-receipt.blank.json",
+      "bytes": 961,
+      "sha256": "402aab357f53fa4d649752f3714ea9d70b6ad20108993a50f85d313df7f5f4ad",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/deployment.proposed.tfvars.json",
+      "bytes": 471,
+      "sha256": "5ce092efbadf2d02e4bcbd88116525547ad2ad5203e74668f45be09bc8204ae8",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/invoke-event.candidate.json",
+      "bytes": 131,
+      "sha256": "3ea97ec4e0148755061f33c59c32a83113e4a228af7bf43b76f469a0187e8dc0",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/message-preview.json",
+      "bytes": 486,
+      "sha256": "f8acb64a8ff0a6008ce128bd032d494f7948662b110a8d891a45057fc8162317",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/offline-rehearsal.json",
+      "bytes": 1655,
+      "sha256": "60f7db8582e5f90fb183f3419eaf76b79b57b5a89501a0b668490b7de368498f",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/preparation.json",
+      "bytes": 5478,
+      "sha256": "306bfc799bd9c7d8aa4b5fc448c9d240909ac53a46f431a17f77e930f6c625f1",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-accept/s2-local-d06e1ca8/manifest.json",
+      "bytes": 910,
+      "sha256": "4ab4cc9626413f6feb3ad16d9f0d0d3048fc06524415960b0fc76c2ec2748345",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-accept/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/claim.json",
+      "bytes": 50,
+      "sha256": "a7fa0081338bb313d09b589a029a92b089ec8cdc394c948c0b24f5ab43891d7b",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-accept/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/notice.json",
+      "bytes": 542,
+      "sha256": "0cd0cd79a86686378a6b16f14c661ac7ba9c1725066cc58fba4f0d2aa259d178",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-accept/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/result.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-not-sent/s2-local-d06e1ca8/manifest.json",
+      "bytes": 910,
+      "sha256": "4ab4cc9626413f6feb3ad16d9f0d0d3048fc06524415960b0fc76c2ec2748345",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-not-sent/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/claim.json",
+      "bytes": 50,
+      "sha256": "33e3a0d4778a6080629e5c56ecf7145ccde9106eab9d45b435ec3a31a1e81947",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-not-sent/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/notice.json",
+      "bytes": 542,
+      "sha256": "0cd0cd79a86686378a6b16f14c661ac7ba9c1725066cc58fba4f0d2aa259d178",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-not-sent/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/result.json",
+      "bytes": 148,
+      "sha256": "bd3b99aebc7a0390b9f1084bd6d52a54a77a7558c1f675f08c8439cb43b098fb",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-rate-limit/s2-local-d06e1ca8/manifest.json",
+      "bytes": 910,
+      "sha256": "4ab4cc9626413f6feb3ad16d9f0d0d3048fc06524415960b0fc76c2ec2748345",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-rate-limit/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/claim.json",
+      "bytes": 50,
+      "sha256": "abfc2f62ceb5d2dc794d6b52c2116c501dbe2791aff1641635801f67584a8867",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-rate-limit/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/notice.json",
+      "bytes": 542,
+      "sha256": "0cd0cd79a86686378a6b16f14c661ac7ba9c1725066cc58fba4f0d2aa259d178",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-rate-limit/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/result.json",
+      "bytes": 150,
+      "sha256": "38840a47bbd5e35ec0b67a0d51dd9fa8c048e8d61f6a31410ac25d92ba852863",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-timeout/s2-local-d06e1ca8/manifest.json",
+      "bytes": 910,
+      "sha256": "4ab4cc9626413f6feb3ad16d9f0d0d3048fc06524415960b0fc76c2ec2748345",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-timeout/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/claim.json",
+      "bytes": 50,
+      "sha256": "62425f10b5fb79cec16f461697bc20466c5dbaba066977e27fbd559e24fda51d",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-timeout/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/notice.json",
+      "bytes": 542,
+      "sha256": "0cd0cd79a86686378a6b16f14c661ac7ba9c1725066cc58fba4f0d2aa259d178",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/rehearsal-timeout/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/result.json",
+      "bytes": 147,
+      "sha256": "91926fa8d898c16552e28d2e43deba8363e8bc449bf9c93d9f7320d4024b9ff8",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/review.plan.json",
+      "bytes": 5034,
+      "sha256": "e596613c713176b96f5d8b123bb8f71be4375bbbdffe34ff14762c3d8be480c0",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/u/s2-local-d06e1ca8/manifest.json",
+      "bytes": 910,
+      "sha256": "4ab4cc9626413f6feb3ad16d9f0d0d3048fc06524415960b0fc76c2ec2748345",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/u/s2-local-d06e1ca8/notifications/66c9c6a1a7d614122d853cc404d9494d9317a460d390c52b6173805f9bd63b77/notice.json",
+      "bytes": 542,
+      "sha256": "0cd0cd79a86686378a6b16f14c661ac7ba9c1725066cc58fba4f0d2aa259d178",
+      "committed": false
+    },
+    {
+      "path": ".local/s2-978e2233/upload-candidate-index.json",
+      "bytes": 875,
+      "sha256": "854816beaad0b975dde27e8e72a0490d9e809c5aaa18ba2d040b062d35c0cc85",
+      "committed": false
+    }
+  ],
+  "actual_actions_at_audit": {
+    "pr51_squash_merge": true,
+    "new_pr_push_create": false,
+    "aws_api": 0,
+    "real_terraform_plan_apply": 0,
+    "iam_change": 0,
+    "secret_value_read_write": 0,
+    "s3_upload": 0,
+    "lambda_invoke": 0,
+    "slack_post": 0,
+    "confluence_write": 0
+  },
+  "independent_review": {
+    "agent": "/root/review_split_stage2_pr",
+    "merge_qa_ci_reviews_verified": true,
+    "accepted179_bytes_in_squash_independently_verified": true,
+    "stage2_diff_and_boundaries_reviewed": true,
+    "fresh_sender_rerun": 18,
+    "skipped": 0,
+    "final_receipt_check": "separate reviewer confirmation before publication",
+    "confirmed_unresolved_findings": 0
+  },
+  "limitations": [
+    "new PR and remote CI pending at audit snapshot; verify after push",
+    "channel/webhook manager/principals/window/cost/retention/creation-registration-transmission approvals remain null",
+    "actual AWS/Slack/S3-KMS/Lambda-SFN/DR runtime not tested; four NOT_VERIFIED and HOLD",
+    "mock accepted not actual Slack receipt; original historical audit scope distinct from new8-file PR",
+    "ignored local recipe not new runtime CLI; existing committed sender unittest is reproduction entrypoint"
+  ]
+}

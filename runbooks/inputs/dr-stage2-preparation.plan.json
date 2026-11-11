@@ -1,0 +1,83 @@
+{
+  "schema_version": "labbit.dr.stage2-preparation.v1-proposal",
+  "kind": "REVIEW_PACKET_NOT_LAMBDA_EVENT_OR_DEPLOYMENT_AUTHORIZATION",
+  "stage1_baseline": {
+    "head": "5e1adf5debb16fccb52d282ca718f4b8ff75a2d5",
+    "scope": "OFFLINE_CONTRACT_AND_HANDOFF_PASS_SCOPED",
+    "source": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11209"
+  },
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "first_trial": {
+    "scope": "STANDALONE_SLACK_SIMULATION_NOTICE_ONLY",
+    "terraform_root": "aws/terraform/environments/osaka/dr-slack-trial",
+    "deployment_example": "aws/terraform/environments/osaka/dr-slack-trial/terraform.tfvars.example",
+    "backend_example": "aws/terraform/environments/osaka/dr-slack-trial/backend.hcl.example",
+    "region": "ap-northeast-3",
+    "provision_trial": false,
+    "enable_delivery": false,
+    "expected_managed_resources_before_approval": 0,
+    "expected_created_resources_after_separate_plan_and_approval": 12,
+    "sender_secret_json_keys": ["webhook_url"],
+    "secret_value_in_packet": false,
+    "storage_encryption": "SSE_S3_NOT_KMS_INTEGRATION_TEST",
+    "candidate_log_retention_days": 7,
+    "candidate_execution_window_minutes": 30,
+    "proposed_calls_after_separate_approval": {
+      "disabled_probe_before_enable": 1,
+      "first_sync_invoke": 1,
+      "same_notice_duplicate_sync_invoke": 1,
+      "disabled_probe_after_stop": 1,
+      "proposed_total_sync_invoke_limit": 4,
+      "expected_channel_messages": 1,
+      "automatic_retry": false
+    }
+  },
+  "approval_inputs": {
+    "slack_workspace_and_test_channel_id": null,
+    "webhook_administrator_confirmation": null,
+    "deployment_principal_arn": null,
+    "test_uploader_and_invoker_principal_arn": null,
+    "secret_registrar_principal_arn": null,
+    "exact_secret_arn_after_creation": null,
+    "backend_owner_access_and_unused_state_key_confirmation": null,
+    "bucket_name_ownership_and_availability_confirmation": null,
+    "approved_start_and_end_utc": null,
+    "cost_ceiling_and_currency": null,
+    "retention_and_cleanup_owner_confirmation": null,
+    "creation_approval_reference": null,
+    "secret_registration_approval_reference": null,
+    "delivery_activation_and_transmission_approval_reference": null
+  },
+  "test_cases": [
+    {"id": "disabled", "expected": "DISABLED_NO_STORE_SECRET_OR_HTTP", "cloud_execution": "NOT_RUN"},
+    {"id": "first-message", "expected": "SLACK_ACCEPTED_AND_SEPARATE_MANUAL_CHANNEL_RECEIPT", "cloud_execution": "NOT_RUN"},
+    {"id": "same-key-duplicate", "expected": "DURABLE_EXISTING_RESULT_NO_ADDITIONAL_POST", "cloud_execution": "NOT_RUN"},
+    {"id": "secret-unavailable", "expected": "NOT_SENT_NO_HTTP_NO_PROVIDER_TEXT", "cloud_execution": "NOT_RUN_NO_LIVE_FAULT_INJECTION_AUTHORIZED"},
+    {"id": "rate-limit", "expected": "RATE_LIMITED_NO_AUTOMATIC_RETRY", "cloud_execution": "NOT_RUN_NO_LIVE_FAULT_INJECTION_AUTHORIZED"},
+    {"id": "response-loss", "expected": "UNKNOWN_PRESERVE_CLAIM_NO_BLIND_RESEND", "cloud_execution": "NOT_RUN_NO_LIVE_FAULT_INJECTION_AUTHORIZED"}
+  ],
+  "receipt_fields": [
+    "tested_source_head", "lambda_zip_sha256", "trial_id", "run_id", "notice_id", "mode",
+    "manifest_ref_and_sha256", "notice_ref_and_sha256", "claim_ref_and_sha256", "result_ref_and_sha256",
+    "invoke_request_ids", "invoke_started_at_utc", "invoke_completed_at_utc",
+    "runtime_transport_status", "runtime_delivery_verified",
+    "manual_channel_id", "manual_message_timestamp_or_permalink", "manual_received_at_utc",
+    "channel_receipt_verified_by", "channel_message_count_after_duplicate", "disable_readback_at_utc",
+    "retained_resource_ids", "cleanup_disposition", "actual_cost_status", "remaining_not_verified"
+  ],
+  "receipt_rules": {
+    "runtime_delivery_verified": false,
+    "manual_receipt_separate_from_runtime_result": true,
+    "no_message_permalink_or_url_in_runtime_evidence": true,
+    "no_claim_delete_to_retry": true,
+    "historical_or_local_artifacts_are_not_live_receipts": true,
+    "four_unverified_remain": ["REQUIRED_SETTINGS", "RUNTIME_PROVENANCE", "SERVICE_FUNCTIONS", "SINGLE_WRITER"]
+  },
+  "later_stage2_trials": [
+    {"scope": "S3_KMS_EVIDENCE_ACCESS_AND_RETENTION", "requires": "SEPARATE_REVIEWED_STORE_KEY_PRINCIPALS_AND_APPROVAL"},
+    {"scope": "LAMBDA_AND_STEP_FUNCTIONS_READ_ONLY_TO_FINALIZE_HOLD", "requires": "FRESH_REAL_TARGET_EVIDENCE_AND_SEPARATE_DEPLOYMENT_APPROVAL"}
+  ],
+  "excluded": ["AWS_CALLS_DURING_PREPARATION", "REAL_TERRAFORM_PLAN_APPLY", "IAM_CHANGES", "SECRET_VALUE_READ_OR_WRITE", "SLACK_POST", "DB_PROMOTION", "DNS_CHANGE", "ARGO_SYNC", "APP_ACTIVATION", "AUTOMATIC_DETECTION_OR_RECOVERY"]
+}

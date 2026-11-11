@@ -120,3 +120,24 @@ active Pod 소유권/digest/Secret mount 증명, 신뢰 Plan 공급, 실제 S3 �
 이번 오프라인 준비로 검증되지 않는다. 알림/장애 판단·승인/복구 실행(Fencing/승격/DNS/Connector/Failback),
 Single Writer·공식 RTO/RPO와 운영 비용 확정은 후속 회의/실환경 시험 범위다.
 별도 예산·보존 기간·로그 수집량·SSM/상시 자원은 이 준비를 위해 자동 생성하지 않는다.
+
+## 2단계 실환경 검증의 준비 순서 — 2026-11-11 추가
+
+[LBT-60 댓글11209](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11209)는
+팀 HEAD5e1adf5의 **1단계 오프라인 인수 PASS_SCOPED**를 기록한다. 기존 본문의 초창기 준비/실조회 기록과
+구분하며 실제 AWS·Slack·S3/KMS·Lambda/Step Functions 및 DR 승인은 계속 미검증이다.
+15/180/300은 현재 합의한 제한 시험 정책이고 운영 기본값·공식 RPO가 아니다.
+
+| 순서 | 준비할 계획·입력 | 실행 전 별도 확정 | 실제 인수 근거 |
+| --- | --- | --- | --- |
+| 2A Slack 단독 | [단독 시험 준비](aws-dr-slack-trial.md#2단계-첫-시험-준비--승인-검토용-입력과-수신-확인), 기본false 입력·권한표·수신 receipt | 채널/Webhook 관리자·Principal·state/이름·작업창/비용·보존·생성/전송 승인 | 비활성 readback·새 SIMULATION notice·실채널1건·중복 결과·전송 비활성화·잔여자원 기록 |
+| 2B Evidence 저장 | 기존 dr-precheck root의 bucket/prefix·선택 Osaka KMS·수집/검증 주체·보존 계획 | 실제 버킷/키 소유자·key policy·최소권한·불변 보관 수준·서울 의존성·시험/정리 승인 | 생성 전용/재조회/SHA·거부/부분실패·기록보존·독립접근. 버전관리만으로 불변성 PASS 금지 |
+| 2C 실행기 통합 | 기존 handler4개·ASL·SDK·실제 Plan/Target·새 Phase별 RUN/입력 | 배포 state/role·실조회 주체/접근·Git revision·수집 시각·제한 정책·실행 승인 | 실제 SFN/Lambda 이력과 원본 Evidence/Finalize 대조. Task 성공과 점검 판정 구분·4NV/HOLD |
+
+2A는2B/2C 통과의 대체물이 아니다. 2C의 prepared 경로만 먼저 시험할 수 있으며 active/cleanup은
+별도 앱 기동·설정/정리 변경 범위가 있으므로 그 작업까지 자동 승인하지 않는다.
+기존 dr_precheck_readiness.py는 legacy 단일 READ_ONLY 준비 묶음을 만든다. 새 Trial/Phase v0.2와
+실제 Argo 입력을 자동 생성하는 도구로 해석하지 않는다. 최신 Phase 입력은 별도 수집·검토가 필요하다.
+
+2단계 준비 Plan의 미확정값은 [검토용 JSON](../inputs/dr-stage2-preparation.plan.json)에 null로 남긴다.
+실제 AWS 조회·plan/apply·권한 변경·Slack 전송 없이 로컬 준비/리허설까지만 수행한다.
