@@ -86,3 +86,8 @@ in-process interpreter·격리 ZIP 실행으로 연계 경계를 확인한다. �
 희철님과 연결할 경계는 새 Phase schema/필수 14개 항목·profile·공통 Trial 계획,
 DELIVERY_CONFIG에 남는 NOT_VERIFIED/FAIL 및 Finalize.phase_evidence다. 기존 순수 판정기의
 TARGET_IDENTITY/REPLICA 판정 코드는 이 변경으로 교체하지 않는다.
+
+독립 QA 인수용 [정상·부정 입력/기대 결과 JSON](../inputs/dr-trial-handoff/README.md)은
+고정 합성 시각의 정상3개·부정10개·순서 비교용1개의 실제 실행기 replay 결과를 제공한다.
+관측 순서 역전의 series 인수 기대값은 별도 QA 자료이며 실행기의 순서 검증 구현은 아니다.
+`python scripts/dr_trial_handoff_samples.py`로 네트워크 없이 고정 기대 결과와 비교한다.

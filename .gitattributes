@@ -46,3 +46,7 @@
 /runbooks/operations/aws-dr-slack-delivery.md text eol=lf
 /scripts/tests/test_trial_phase_delivery.py text eol=lf
 /runbooks/operations/aws-dr-trial-phases.md text eol=lf
+/scripts/dr_trial_handoff_samples.py text eol=lf
+/scripts/tests/test_dr_trial_handoff_samples.py text eol=lf
+/runbooks/inputs/dr-trial-handoff/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/inputs/dr-trial-handoff/README.md text eol=lf

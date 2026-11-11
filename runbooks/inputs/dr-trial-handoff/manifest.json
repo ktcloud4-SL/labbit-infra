@@ -1,0 +1,133 @@
+{
+  "case_input_is_lambda_event": false,
+  "cases": [
+    {
+      "case_id": "normal-pre",
+      "description": "pre-activation metadata10PASS + fourNOT_VERIFIED; all three checks run, final HOLD",
+      "expected": "normal-pre.expected.json",
+      "input": "normal-pre.input.json",
+      "kind": "NORMAL"
+    },
+    {
+      "case_id": "normal-active",
+      "description": "post-activation metadata10PASS + fourNOT_VERIFIED; all three checks run, final HOLD",
+      "expected": "normal-active.expected.json",
+      "input": "normal-active.input.json",
+      "kind": "NORMAL"
+    },
+    {
+      "case_id": "normal-cleanup",
+      "description": "post-cleanup metadata10PASS + fourNOT_VERIFIED; all three checks run, final HOLD",
+      "expected": "normal-cleanup.expected.json",
+      "input": "normal-cleanup.input.json",
+      "kind": "NORMAL"
+    },
+    {
+      "case_id": "negative-run-duplicate",
+      "description": "Begin rejects duplicate RUN IDs before any RUN manifest",
+      "expected": "negative-run-duplicate.expected.json",
+      "input": "negative-run-duplicate.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-target-mismatch",
+      "description": "Phase target differs from request; input hash still matches; NOT_VERIFIED context",
+      "expected": "negative-target-mismatch.expected.json",
+      "input": "negative-target-mismatch.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-input-ref",
+      "description": "Begin rejects foreign input URI",
+      "expected": "negative-input-ref.expected.json",
+      "input": "negative-input-ref.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-input-hash",
+      "description": "Original phase bytes differ from request SHA; FAIL",
+      "expected": "negative-input-hash.expected.json",
+      "input": "negative-input-hash.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-claim-ref",
+      "description": "Corrupt stored claim ref after collection; Finalize detects RUN binding",
+      "expected": "negative-claim-ref.expected.json",
+      "input": "negative-claim-ref.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-claim-hash",
+      "description": "Corrupt stored claim hash after collection; Finalize detects byte mismatch FAIL",
+      "expected": "negative-claim-hash.expected.json",
+      "input": "negative-claim-hash.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-expired-observation",
+      "description": "One phase query older than synthetic TTL300; NOT_VERIFIED",
+      "expected": "negative-expired-observation.expected.json",
+      "input": "negative-expired-observation.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-future-observation",
+      "description": "One phase query in future and after collection; NOT_VERIFIED",
+      "expected": "negative-future-observation.expected.json",
+      "input": "negative-future-observation.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-metadata-fail",
+      "description": "Known same-context metadata FAIL remains FAIL/HOLD",
+      "expected": "negative-metadata-fail.expected.json",
+      "input": "negative-metadata-fail.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "negative-safety-pass",
+      "description": "Promoted SINGLE_WRITER PASS is not accepted as valid phase input",
+      "expected": "negative-safety-pass.expected.json",
+      "input": "negative-safety-pass.input.json",
+      "kind": "NEGATIVE"
+    },
+    {
+      "case_id": "qa-active-before-pre",
+      "description": "Valid individual active RUN observed before pre; team does not verify cross-phase order",
+      "expected": "qa-active-before-pre.expected.json",
+      "input": "qa-active-before-pre.input.json",
+      "kind": "INDEPENDENT_QA_SETUP"
+    }
+  ],
+  "encoding": "dr_precheck.contract.encoded: UTF-8, sorted keys, indent2, LF, trailing LF",
+  "independent_qa_setup_count": 1,
+  "negative_case_count": 10,
+  "normal_case_count": 3,
+  "runtime_reference_commit": "83bb52eda86ed02c032fd733d09100ef66fd3526",
+  "schema_version": "labbit.dr.synthetic-handoff-samples.v1-proposal",
+  "synthetic": true,
+  "trial_plan": {
+    "activation_replicas": {
+      "backend": 1,
+      "web": 1
+    },
+    "max_age_seconds": 300,
+    "plan_ref": "synthetic-plan-r1",
+    "policy_is_synthetic_not_operations_approved": true,
+    "run_ids": {
+      "post-activation": "synthetic-trial-01-active",
+      "post-cleanup": "synthetic-trial-01-cleanup",
+      "pre-activation": "synthetic-trial-01-pre"
+    },
+    "target_identity": {
+      "account_id": "000000000000",
+      "db_instance_id": "synthetic-osaka-replica",
+      "eks_cluster_name": "synthetic-osaka-eks",
+      "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source"
+    },
+    "trial_id": "synthetic-trial-01"
+  }
+}

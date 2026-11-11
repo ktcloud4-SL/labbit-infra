@@ -1,0 +1,10 @@
+{
+  "phase_outputs": {
+    "post-activation": "qa-active-before-pre.expected.json",
+    "post-cleanup": "normal-cleanup.expected.json",
+    "pre-activation": "normal-pre.expected.json"
+  },
+  "schema_version": "labbit.dr.independent-qa-order-case.v1-proposal",
+  "synthetic": true,
+  "trial_id": "synthetic-trial-01"
+}
