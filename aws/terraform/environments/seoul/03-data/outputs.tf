@@ -33,3 +33,29 @@ output "source_handoff" {
     dsn_secret_name                 = aws_secretsmanager_secret.db_dsn.name
   } : null
 }
+
+output "valkey_endpoint" {
+  description = "Seoul ElastiCache Valkey Serverless primary endpoint address"
+  value       = try(aws_elasticache_serverless_cache.valkey.endpoint[0].address, null)
+}
+
+output "valkey_port" {
+  description = "Seoul ElastiCache Valkey Serverless primary endpoint port"
+  value       = try(aws_elasticache_serverless_cache.valkey.endpoint[0].port, 6379)
+}
+
+output "valkey_user_group_id" {
+  description = "Seoul ElastiCache Valkey User Group ID"
+  value       = aws_elasticache_user_group.valkey.user_group_id
+}
+
+output "valkey_password_secret_name" {
+  description = "AWS Secrets Manager secret name for Valkey auth password"
+  value       = aws_secretsmanager_secret.valkey_password.name
+}
+
+output "valkey_peer_secret_name" {
+  description = "AWS Secrets Manager secret name for Backend peer-to-peer shared secret"
+  value       = aws_secretsmanager_secret.valkey_peer_secret.name
+}
+
