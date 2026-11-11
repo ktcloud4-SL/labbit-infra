@@ -91,3 +91,64 @@ TARGET_IDENTITY/REPLICA 판정 코드는 이 변경으로 교체하지 않는다
 고정 합성 시각의 정상3개·부정10개·순서 비교용1개의 실제 실행기 replay 결과를 제공한다.
 관측 순서 역전의 series 인수 기대값은 별도 QA 자료이며 실행기의 순서 검증 구현은 아니다.
 `python scripts/dr_trial_handoff_samples.py`로 네트워크 없이 고정 기대 결과와 비교한다.
+
+## 1단계 최종 인수 — 2026-11-11 제한 시험 합의
+
+사용자가 공유한 희철님 회신 기준으로 아래 범위를 합의했다. 상태는 **기준·범위 합의 및 구현/시험 정리,
+최종 PR HEAD의 희철님 독립 QA·인수 대기**다. PR 반영이나 CI 성공을 최종 인수로 대신하지 않는다.
+
+[제한 시험 Plan](../inputs/dr-stage1-limited-trial.plan.json)은 기존 정상 세 Phase fixture를 재생하는
+**합성 오프라인 계획**이다. Lambda event나 실환경 실행 승인이 아니다. 별도 이름의 실제 Plan은 새 Trial/RUN,
+정확한 Target·Revision·원본 ref/SHA를 고정하고 별도 승인 후 준비한다. 이 문서 작업에서 실제 조회/배포/전송은 하지 않는다.
+
+| 정책 | 이번 제한 시험 기준 | 미충족 시 |
+| --- | --- | --- |
+| ReplicaLag | 0 이상 15초 이하 | 신선하고 대상/지표가 일치한 값의 15초 초과는 시험 정책 FAIL. 실제 복제 장애·데이터 손실 확정이 아님 |
+| 복제 지표 TTL | 지표 자체 관측 시각부터 180초까지 포함 | 181초·누락·음수·미래 시각·조회 실패는 NOT_VERIFIED. 유휴로 추정해 0으로 보정하지 않음 |
+| 공통 TTL | 점검 관측 시각부터 300초까지 포함 | 301초부터 NOT_VERIFIED. Finalize에서도 재검토하며 지표 TTL을 연장하지 않음 |
+| 기존 FAIL | 이미 확인된 FAIL은 보존 | 다른 조회 실패·만료 때문에 NOT_VERIFIED로 덮어쓰지 않음 |
+
+세 숫자는 **제한 시험용 후보 정책**이며 운영 SLA·정식 RPO·복구 허가 기준이 아니다.
+정책을 지정하지 않은 실조회 경로는 기존처럼 NOT_VERIFIED다. 일반 실행기의 정책 입력값을 15/180/300으로
+하드코딩하거나 모든 사용자에게 운영 기본값으로 적용하지 않는다.
+RUN manifest는 자기 replica_policy를 고정하지만 현재 공통 trial anchor는 replica_policy를 포함하지 않는다.
+이번 Plan/오프라인 시험은 세 요청의 15/180/300 일치를 확인한다. 실행기가 Trial 전체 복제 정책 변경을 자동 차단한다고
+주장하지 않으며 실제 회차에서는 세 입력을 사전 대조해야 한다. 자동 강제는 별도 계약·호환성 검토 사항이다.
+
+`test_stage1_acceptance.py`는 실제 workflow/Adapter/판정/Finalize와 기존 합성 원본을 사용해 다음을 검증한다.
+
+- 공통 TTL이 유효한 동안 복제 지표가 179/180초에는 유효하고 181초에는 NOT_VERIFIED로 재판정되는지.
+- 공통 TTL 299/300/301초 경계, lag 14.999/15/15.001초 경계, 지표 누락/음수/미래/오래됨/조회 실패.
+- 최초 FAIL이 지표·공통 TTL 만료 후에도 보존되는지, 모든 경로에서 네 미검증 항목·HOLD가 유지되는지.
+- Plan의 세 Phase/RUN/Target/profile/정책이 기존 입력·기대 JSON과 일치하고, 참고 자료가 현재 보고서에 들어가지 않는지.
+
+기동 전·정리 후는 prepared/git-source, 기동 후는 active/pinned-replica-override다. 각 Phase는 독립 RUN이다.
+순서는 수동 절차와 독립 QA로 확인하며 이번에 자동 순서 강제 기능을 추가하지 않는다.
+
+### 참고 Evidence와 현재 판정의 분리
+
+[기존 기동 시험 01 참고 manifest](../evidence/2026-11-11-LBT-60-stage1-reference/manifest.json)는
+`osaka-app-trial-20261111-01`의 02:08 UTC대 owner chain/digest 관측 요약·Backend CSI mounted 기록과
+localhost port-forward Health 기록의 기존 바이트 사본 두 개를 연결한다. Secret 원문은 포함하지 않는다.
+bool/UID 중심의 기존 관측 기록이지 raw provider 응답이나 이번 독립 재계산·재측정 결과가 아니다.
+CSI mounted만으로 필수 설정 전체·앱 DB pool 반영을 입증하지 않으며 내부 Health200도 업무 E2E 증거가 아니다.
+
+별도 [RUN03 manifest](../evidence/2026-11-11-LBT-60-delivery-phase-live/manifest.json)는
+`osaka-phase-live-20261111-03`의 02:33~02:35 UTC대 v0.1 기동 전·후·정리 기록이다.
+두 회차를 합치거나 새 세 RUN의 실제 v0.2 결과로 소급 변환하지 않는다. 참고 사본은 실행기 입력으로 주입하지 않는다.
+두 기록 모두 SHA는 바이트 식별만 지원하며 원본 발행자/서명·S3/KMS 보관 불변성을 인증하지 않는다.
+공통 판정의 REQUIRED_SETTINGS/RUNTIME_PROVENANCE/SERVICE_FUNCTIONS/SINGLE_WRITER는 NOT_VERIFIED로 유지한다.
+
+### 1단계 완료 및 후속 인수
+
+| 항목 | 1단계 인수 범위 |
+| --- | --- |
+| 판정·Evidence 연결 | 세 점검 → Evidence → DELIVERY_CONFIG → Finalize, RUN/Target/Plan·SHA·UTC/TTL 재검토 |
+| 경계·부정 시험 | 합의한 정책 경계와 누락/변조/만료/불일치의 기대 결과, FAIL 보존·HOLD 확인 |
+| 기존 실측 | 시험01·RUN03을 출처·회차가 분리된 참고 링크로 연결. 공통 PASS 합산 없음 |
+| 작성자 확인 | 실행기·Adapter·계획 입력·Evidence 연결 및 팀 자동 테스트 |
+| 희철님 최종 확인 | 정확한 최종 PR HEAD로 판정 기준·독립 QA·기대 결과 비교 후 인수 여부 판단 |
+
+실제 Step Functions/Lambda/S3/KMS 배포·최소권한·오류/timeout/부분 실패·보관·Slack 수신 시험은 **2단계**다.
+감지·승인·Fencing/승격/앱/DNS 실행은 3단계, 기능·Single Writer·공식 RTO/RPO·Failback/재보호는 4단계다.
+현재 단계 마감 자료를 갖춰도 최종 인수 전 1단계 전체 완료로 기록하지 않는다.

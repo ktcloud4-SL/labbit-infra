@@ -1,0 +1,83 @@
+{
+  "schema_version": "labbit.dr.stage1-limited-trial-plan.v1-proposal",
+  "plan_kind": "OFFLINE_FIXTURE_REPLAY_NOT_LAMBDA_EVENT",
+  "policy_scope": "AGREED_LIMITED_TEST_ONLY_NOT_OPERATIONS_POLICY_OR_RPO",
+  "agreement_source": "User-shared Heecheol reply in this session, 2026-11-11; final HEAD acceptance pending",
+  "synthetic": true,
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "request_policy": {
+    "max_age_seconds": 300,
+    "replica_policy": {
+      "max_lag_seconds": 15,
+      "max_observation_age_seconds": 180
+    }
+  },
+  "comparison": {
+    "lag": "0 <= value <= 15",
+    "metric_age": "0 <= age_seconds <= 180",
+    "common_age": "0 <= age_seconds <= 300"
+  },
+  "trial_plan": {
+    "activation_replicas": {
+      "backend": 1,
+      "web": 1
+    },
+    "max_age_seconds": 300,
+    "plan_ref": "synthetic-plan-r1",
+    "policy_is_synthetic_not_operations_approved": true,
+    "run_ids": {
+      "post-activation": "synthetic-trial-01-active",
+      "post-cleanup": "synthetic-trial-01-cleanup",
+      "pre-activation": "synthetic-trial-01-pre"
+    },
+    "target_identity": {
+      "account_id": "000000000000",
+      "db_instance_id": "synthetic-osaka-replica",
+      "eks_cluster_name": "synthetic-osaka-eks",
+      "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source"
+    },
+    "trial_id": "synthetic-trial-01"
+  },
+  "phases": [
+    {
+      "phase": "pre-activation",
+      "stage": "prepared",
+      "profile": "git-source",
+      "input": "dr-trial-handoff/normal-pre.input.json",
+      "expected": "dr-trial-handoff/normal-pre.expected.json"
+    },
+    {
+      "phase": "post-activation",
+      "stage": "active",
+      "profile": "pinned-replica-override",
+      "input": "dr-trial-handoff/normal-active.input.json",
+      "expected": "dr-trial-handoff/normal-active.expected.json"
+    },
+    {
+      "phase": "post-cleanup",
+      "stage": "prepared",
+      "profile": "git-source",
+      "input": "dr-trial-handoff/normal-cleanup.input.json",
+      "expected": "dr-trial-handoff/normal-cleanup.expected.json"
+    }
+  ],
+  "expected_behavior": {
+    "fresh_matching_lag_over_limit": "FAIL_TEST_POLICY_ONLY_NOT_CONFIRMED_REPLICATION_FAILURE_OR_DATA_LOSS",
+    "missing_negative_stale_future_or_read_failure": "NOT_VERIFIED_UNLESS_ANOTHER_KNOWN_FAIL_IS_PRESERVED",
+    "phase_order": "MANUAL_WITH_INDEPENDENT_QA_NOT_RUNTIME_ENFORCED",
+    "trial_replica_policy_binding": "PLAN_REVIEW_AND_OFFLINE_TEST; RUNTIME_ANCHOR_DOES_NOT_PIN_REPLICA_POLICY",
+    "historical_reference": "REFERENCE_ONLY_NEVER_CURRENT_RUN_PASS",
+    "required_unverified": [
+      "REQUIRED_SETTINGS",
+      "RUNTIME_PROVENANCE",
+      "SERVICE_FUNCTIONS",
+      "SINGLE_WRITER"
+    ]
+  },
+  "not_an_execution_authorization": true,
+  "live_use": "Prepare a separately approved plan with new trial/RUN IDs, exact real target/revision and newly collected phase input refs/hashes; never submit this wrapper or reuse these synthetic IDs as live evidence."
+}

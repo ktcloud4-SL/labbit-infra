@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-11-11T02:08:29.144568+00:00",
+  "pod_owner_and_image_checks": [
+    {
+      "role": "backend",
+      "pod_uid": "f452215f-4a68-47ce-b5c2-62cb5549be9f",
+      "replicaset_uid": "b7c39dc0-decd-419f-8e13-22409835f7e2",
+      "deployment_uid": "c1c67623-cc9f-468c-9dc8-41fadcdc63d2",
+      "owner_chain_verified": true,
+      "running_digest_matches_authenticated_tag": true,
+      "restart_count": 0
+    },
+    {
+      "role": "web",
+      "pod_uid": "72f393ed-6a43-4036-87e7-40a21eab492d",
+      "replicaset_uid": "ff9e9d5d-6bc1-4a15-b38b-0e8a2b18edbf",
+      "deployment_uid": "1f3275ea-3783-4ae5-bbb0-955608491935",
+      "owner_chain_verified": true,
+      "running_digest_matches_authenticated_tag": true,
+      "restart_count": 0
+    }
+  ],
+  "csi_mount_status": [
+    {
+      "mounted": true,
+      "podName": "backend-5bcfdc886b-t8fvm",
+      "secretProviderClassName": "labbit-db-secret-provider",
+      "objects": [
+        {
+          "id": "db-dsn",
+          "version": "56dd907c-7ec6-42fb-87a2-1bb869250676"
+        }
+      ]
+    }
+  ],
+  "raw_secret_read": false
+}

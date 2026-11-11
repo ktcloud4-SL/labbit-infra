@@ -1,0 +1,1568 @@
+{
+  "schema_version": "labbit.dr.stage1-acceptance-audit.v0.1-proposal",
+  "base": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "tested_parent_head": "f159eb02978e072ab41a956d24d804a259805c66",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "latest_main_checked": "960470ebbe8221fb8152df10a0f26a7bc5439f42",
+  "scope": "cumulative base + staged/unstaged/untracked candidate; receipt self excluded to avoid recursive hash",
+  "inventory_count": 178,
+  "total_including_receipt": 179,
+  "previous_paths": 172,
+  "previous_unchanged_byte_verified": 170,
+  "previous_modified": [
+    ".gitattributes",
+    "runbooks/operations/aws-dr-trial-phases.md"
+  ],
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "sha256": "567020177cb5db51b23ec6ae009b406910015ca15ec62ded44f09c02cf4a8161",
+      "bytes": 3534,
+      "purpose_and_boundary": "합의 기준·참고 Evidence·1단계 인수 문서와 속성 추가; 실행 코드 변경 없음",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "e55d4dec2c9b180d4b945629bee8ee5b7380635a7c26c9862d64b8f285b05907",
+      "bytes": 3466,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/__init__.py",
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "bytes": 85,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/contract.py",
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "bytes": 6100,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+      "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+      "bytes": 10690,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+      "bytes": 1818,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/identity_adapter.py",
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "bytes": 6618,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/notifications.py",
+      "sha256": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+      "bytes": 9601,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/phase_delivery.py",
+      "sha256": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+      "bytes": 12217,
+      "purpose_and_boundary": "Trial identity/immutable anchor; selected phase input/schema/hash/time verification; conservative verdict/Finalize projection; no cloud mutation",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/replica_metadata.py",
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "bytes": 12917,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/slack_delivery.py",
+      "sha256": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+      "bytes": 7835,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "bytes": 3833,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/target_identity.py",
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "bytes": 8357,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e",
+      "bytes": 16921,
+      "purpose_and_boundary": "Optional READ_ONLY trial request, immutable per-phase manifest and routing into DELIVERY_CONFIG/finalize/hold; legacy path preserved",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "bytes": 1462,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "sha256": "5e5343e397518299fc353b74ce8fc44f33c86c2547d7b5fbf2d19efb582a515a",
+      "bytes": 5921,
+      "purpose_and_boundary": "New trial runbook link; existing Slack local opt-in instructions preserved; no new IAM/apply",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/main.tf",
+      "sha256": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+      "bytes": 7574,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/notifications.tf",
+      "sha256": "71f5306388265c331c70d7c8abd91e43a720236128c279fecfc8891d3d747da1",
+      "bytes": 3693,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/slack-delivery.tf",
+      "sha256": "c13e3725c8c768939cd401a87929289594135df6d460fc11bae52c6ed3721368",
+      "bytes": 5296,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "sha256": "545d3a40bdb4ee7420692a17f38204b2a1d0c8fd47a9389b276d33ba89bdb2dc",
+      "bytes": 6467,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "bytes": 1462,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/README.md",
+      "sha256": "7c34dca11c9aa6dcd3459f18b628afc946120b485c5e8362c989e4c605a9a8a4",
+      "bytes": 2644,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/backend.hcl.example",
+      "sha256": "9d9b2c0bf4bc3af2fc8566ffb007988a3b62b59389d66af547493dfae13d7b85",
+      "bytes": 241,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/main.tf",
+      "sha256": "af8812c490cfec72419c3c499b249317537fa44879ea0b3a447f7a748a7d54a3",
+      "bytes": 8253,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/terraform.tfvars.example",
+      "sha256": "9a24133c4043a68c7c725da465bf93e80a225eaf7612bc3b5225a3bd36288648",
+      "bytes": 478,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/tests/offline.tftest.hcl",
+      "sha256": "343372148bb5e61157c3c5088a69be5f5c5019155d98e041ab9765167079074c",
+      "bytes": 5949,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366",
+      "bytes": 3172,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform-audit.md",
+      "sha256": "df14a37515a7dd4f273def8208493d8cbd2aa6e1f8b5f594b6fbd03ace05fc5e",
+      "bytes": 3162,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform.validation.json",
+      "sha256": "4e30cd6c9dde3137759523a12cb2845047be8e29af88c1926abfb4ae64529de6",
+      "bytes": 25623,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml-audit.md",
+      "sha256": "6055a26266252c22a72dd287bfe59bd50002c0268e4580d1456742718e40dc5c",
+      "bytes": 3091,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml.validation.json",
+      "sha256": "ca036def06bdc1548e88d48b3a3159e4bc7b62ae4a77197008036be9c007872a",
+      "bytes": 26893,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter-audit.md",
+      "sha256": "96b1f00796148beefce90d65d7d51ada2c2dfbe206dadc9bf34add0a66b8b9c9",
+      "bytes": 12152,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter.validation.json",
+      "sha256": "5b39bc8b78d657f8e1277b3f9212a8e80e8294370a1a55af29a831f3fc67c6da",
+      "bytes": 111966,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md",
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "bytes": 12164,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json",
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "bytes": 46880,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md",
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "bytes": 14420,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json",
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "bytes": 86372,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md",
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "bytes": 5484,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness-audit.md",
+      "sha256": "2049e4e1862c6c167fcac821158414583afe17dc6c3462277c19cc66d52290ce",
+      "bytes": 11236,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness.validation.json",
+      "sha256": "bfda22a3ce14a05d642e5fa5edb6c5389b91f4df315f4c8d0545f28825c8fe4b",
+      "bytes": 125839,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md",
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "bytes": 13503,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json",
+      "sha256": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+      "bytes": 87891,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications-audit.md",
+      "sha256": "25c544c2be686bc1a2951d731cc1307a8d477966eefdbe4430f9f053c6a4e4f2",
+      "bytes": 10920,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications.validation.json",
+      "sha256": "971cb13bc5c77eaa495224c8bb364ff3ee70a9dd2c7586c0e161200a76af7f4d",
+      "bytes": 174576,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md",
+      "sha256": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+      "bytes": 12891,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json",
+      "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+      "bytes": 90899,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md",
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "bytes": 15944,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json",
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "bytes": 40726,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-audit.md",
+      "sha256": "87e6e9cbfd56c817ad92d0d1d30233a026c314fdc5c47ddecf59ce244232cc86",
+      "bytes": 9882,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live-audit.md",
+      "sha256": "f7824cc12da0216dfdbefddb864921122b6deb3f24828cf40385de952362d3af",
+      "bytes": 10180,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live.validation.json",
+      "sha256": "01eb66975aa6f0d96d143f66c771b33a3f5e0e4f682ca95b1077fad9a5b759d5",
+      "bytes": 49617,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile.validation.json",
+      "sha256": "d1218b33c601d2a23cf423a094f622fe73081d1284cb2d5afad69d8f99bc1793",
+      "bytes": 39772,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/aws-read-sanitized.json",
+      "sha256": "699723d0831a6654df95f858a4c82c27fdec918c439697de3b1dc16641412b8b",
+      "bytes": 6864,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/cleanup.json",
+      "sha256": "88bdb0931625057399e5d0491e0de35fea84e6debb2e34de59922cfb57d66911",
+      "bytes": 2237,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-cleanup.json",
+      "sha256": "7fcd230135c450ed6ecca02aa39c8af273cc12fef7f46155020b255d1e3401a0",
+      "bytes": 402,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-observation.json",
+      "sha256": "9ab848a03641ac493e32531c75432ced78bf35732ac997fdcadf42daafce20c4",
+      "bytes": 517,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/manifest.json",
+      "sha256": "e851933b549359bfefb029752f99a8e563d72fc9288a14d190caff7d8fc1b5f0",
+      "bytes": 2973,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/post.json",
+      "sha256": "df3fcfa2410bad68d75aadf2344e9906741e94cccca532b9b4e55ce9d77c0b43",
+      "bytes": 10810,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-after.json",
+      "sha256": "395a0e6e699b3d5dacc1ef4222065f331182f5e6f7e234da7c675d346ae4d335",
+      "bytes": 10826,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-before.json",
+      "sha256": "e71ffbc2c3d61929fb4199861120ad7d551a5287431b31b13a2c9010496e8540",
+      "bytes": 10826,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/summary.json",
+      "sha256": "c8d84ae2e7c74c4d73483b7f2274dbe80364fc4064e708c82090fc5553d91c3c",
+      "bytes": 3645,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/workload-observation.json",
+      "sha256": "3f5a60d1a40cf0dc4481e63a43e46b45a26e710701b1fb9822ee37e383a4f005",
+      "bytes": 3516,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases-audit.md",
+      "sha256": "a1bd48884b49dc23ffde26487509c9b8f7718798106babcaa4998c314e532b6a",
+      "bytes": 10007,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases.validation.json",
+      "sha256": "76c08ef61b8e591d0350c10763bada4c5dc633aad9ba9505357deb33b0751893",
+      "bytes": 35195,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-publication-audit.md",
+      "sha256": "a3d28b8e7a50aeb225bba562d8317a0623213b4a13eb108535b00588d400a004",
+      "bytes": 12960,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-publication.validation.json",
+      "sha256": "379db06eec0b1c00e045a5d895212092ba4d15c4d0235f218bf1d7f8861f1266",
+      "bytes": 52386,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-delivery-audit.md",
+      "sha256": "2b2e8c31b5281f5a5ab348a46451b5f7ef58c7538bb73aefec786bf0a83829f6",
+      "bytes": 11757,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-delivery.validation.json",
+      "sha256": "4552225c6dc51d3ae437af387952ac2466baad0b486833c872f28288e772df1f",
+      "bytes": 55264,
+      "purpose_and_boundary": "Historical Slack audit receipt; frozen source and mock/live boundaries retained",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-trial-proposal-audit.md",
+      "sha256": "4a9047f653c9fb81a573d55cf15727f96dfd1e6625fc887c213703ac958187cd",
+      "bytes": 10605,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-trial-proposal.validation.json",
+      "sha256": "e568d9f24d66a3baf28b244000dc9e76cb0b9a4d7d357d4d009d4e94b2134295",
+      "bytes": 78534,
+      "purpose_and_boundary": "이전 누적172파일 audit receipt, 변경 없이 보존",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage1-acceptance-audit.md",
+      "sha256": "2baaf8525dbd3f84a79d34448d99ed1a3cc283f53985938bce52ebdeb3e6a46c",
+      "bytes": 9682,
+      "purpose_and_boundary": "이번 누적 audit·추적성·실패/보안/수명주기·SSOT·독립 검토·한계",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage1-reference/manifest.json",
+      "sha256": "a6806224d5707928aceac21a2653bcc079d94956a90cc7018da3bf6513a993ac",
+      "bytes": 2031,
+      "purpose_and_boundary": "RUN01의 기존 기록과 RUN03 출처·시각·해시 분리; 현재 판정 아님",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage1-reference/portforward-health.json",
+      "sha256": "04af55c9313111c3263cb4266ef6d8234feaa3551759d7c2b9c9a70b7cf5a728",
+      "bytes": 945,
+      "purpose_and_boundary": "기존 RUN01 내부 Health 기록945바이트 사본; E2E/새 측정 아님",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage1-reference/runtime-identity-and-mount.json",
+      "sha256": "0734dbb9990847e37876f0c86cb182edb70b93ff7c06784c2a6845d9d7bc1961",
+      "bytes": 1143,
+      "purpose_and_boundary": "기존 RUN01 관측 기록1143바이트 사본; raw provider/새 측정 아님",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-handoff-samples-audit.md",
+      "sha256": "b9932665aab03d5e3d3a8ee01b794e77c75738d56ae5395d13c9f815099412f9",
+      "bytes": 10438,
+      "purpose_and_boundary": "This scope audit: latest SSOT, traceability, findings, tests, independent review and limits",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-handoff-samples.validation.json",
+      "sha256": "0509dca952cae0e0a3a7d1d9ab9697afb554028b3c627d3bdd1ce450b7dc9b58",
+      "bytes": 61989,
+      "purpose_and_boundary": "이전 누적 검토 receipt; 수정 없이 보존",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-phases-audit.md",
+      "sha256": "4c05fd2bce1727f071244dfa8a5fab5ce54763ac6b5dbc1b4b4956d54b9e3e59",
+      "bytes": 11850,
+      "purpose_and_boundary": "Current cumulative premerge review/SSOT traceability, pre-fix finding, final offline results and limits",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-phases.validation.json",
+      "sha256": "7674f8a82ff475f5f79eeebbc2fe6e9ccb043134a140f11d53c311dc3d8d37eb",
+      "bytes": 67164,
+      "purpose_and_boundary": "Publication receipt/audit of unchanged tested candidate and latest SSOT; no new runtime behavior",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-slack-publication-audit.md",
+      "sha256": "bec074b66badfab3691e0634c7a9b235d6491c5b353f13d43504ff8d3a7eff6a",
+      "bytes": 7257,
+      "purpose_and_boundary": "Publication receipt/audit of unchanged tested candidate and latest SSOT; no new runtime behavior",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-slack-publication.validation.json",
+      "sha256": "afc12116aafc3e160ec4ae8314280c0c6517f626fd344caa486915d1eed6911d",
+      "bytes": 48392,
+      "purpose_and_boundary": "Unchanged historical publication receipt; exact bytes compared to parent commit",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-notifications.example.json",
+      "sha256": "2f2154a8ad0169620f4f3bda81927ffd2cda8261038ec260f3b0d253caab9d5d",
+      "bytes": 280,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-plan.example.json",
+      "sha256": "ea94d232ef04350e33a2e2e44df9b7e1f012af78bb61e91dd94203f512083b60",
+      "bytes": 1353,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-read-only.example.json",
+      "sha256": "99cc1cc8a418b7313b4f4fd615dd9b8d45c997c746921aa236ba407c832632ba",
+      "bytes": 580,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-wire.example.json",
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "bytes": 2858,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage1-limited-trial.plan.json",
+      "sha256": "367c6cc577b130f094e6c69c03e1acedf2e54f48c0ff5bd0bee657c0ec574167",
+      "bytes": 3129,
+      "purpose_and_boundary": "합성 오프라인 제한 시험 Plan; 실환경 이벤트/승인 아님",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/README.md",
+      "sha256": "46642b93c9122df3fe122c1fea38e869d54b742e886bc70fc46e1dad98b81e58",
+      "bytes": 6350,
+      "purpose_and_boundary": "Consumer usage, artifact encoding, synthetic provenance, QA/runtime boundaries",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/manifest.json",
+      "sha256": "ae145ce60bd8a7c6809d90df2a22e0451c35fbf7bf0a66b1a631c950437daea0",
+      "bytes": 5059,
+      "purpose_and_boundary": "Separate synthetic plan and explicit case/expected mapping, counts",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-claim-hash.expected.json",
+      "sha256": "a68f065b0e139288ad58df8b22ea313565accba7cdf6bec9bb88b63378670bd3",
+      "bytes": 41505,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-claim-hash.input.json",
+      "sha256": "985f1d3b5b06f94d425af977b76c4c519768a280144804822c93e6bc2ca1df77",
+      "bytes": 14404,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-claim-ref.expected.json",
+      "sha256": "67d3dc6074b5b3a174106cbd73b1aefbf292f2c5fbbfa6f78ed91554ec555917",
+      "bytes": 41542,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-claim-ref.input.json",
+      "sha256": "30436301ececd42562238617b1ca2289689a251c4834c3cf5eb3b3f4eab0c742",
+      "bytes": 14402,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-expired-observation.expected.json",
+      "sha256": "0e7cc5b228d6a57eac1d503b21d55d063102bab20481c27e9ebc1976e8d162fa",
+      "bytes": 41692,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-expired-observation.input.json",
+      "sha256": "07b9754023e3f2cbe7e29ca33fe93f89364e7fa1c6826ec12fc2fb8e182bc93d",
+      "bytes": 14407,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-future-observation.expected.json",
+      "sha256": "2c3d36f36065786fdd6eb7937decf9ad9b9d4e74ec31d25a21c26b5f59c37742",
+      "bytes": 41609,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-future-observation.input.json",
+      "sha256": "237d6bfb5c78159ae5727399561d2097ccd879d05b0af5d7d37826a95862073b",
+      "bytes": 14406,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-input-hash.expected.json",
+      "sha256": "94d94de3ce3407238a937ad755d30dca1fa3ee13dab19d1c57f384c2bc6213e8",
+      "bytes": 35510,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-input-hash.input.json",
+      "sha256": "d563f3e5bd043c3d9036e4323ba7b1b6d135a2bee863dafb9d79e722d28a9575",
+      "bytes": 14398,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-input-ref.expected.json",
+      "sha256": "62dcfe0e3984c6bc815cbd207c41c6ee6e64d1ab44bb2875774da1e5c793144a",
+      "bytes": 8245,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-input-ref.input.json",
+      "sha256": "c3785586d94f8863203b52669568b3e34c808904b5d383e0e139c6c070956f75",
+      "bytes": 14386,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-metadata-fail.expected.json",
+      "sha256": "5ad995c91499ea808ac00ebe88bcf0472bd4b5b4895f4c176e279792ee3d7f35",
+      "bytes": 41454,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-metadata-fail.input.json",
+      "sha256": "e72b6705e283c371f09a4ec8f408d701bd55ae806b699fa0a164ca97abc4488d",
+      "bytes": 14389,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-run-duplicate.expected.json",
+      "sha256": "3b0c1eacc32a5ee8198f7e26fbf86d31c2f6af56edd7aca965898aad33d8b722",
+      "bytes": 8236,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-run-duplicate.input.json",
+      "sha256": "43d33255d7b3adb97893aeb87e5fbaf161f31722e8a58dfa0c8e0e3cba774d4f",
+      "bytes": 14393,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-safety-pass.expected.json",
+      "sha256": "01dffe7083d89bd166e4c701f4313c075e12249a95eb598dedbc806cd2e0d20e",
+      "bytes": 35679,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-safety-pass.input.json",
+      "sha256": "0ab6aa9c3112e07617dbdd6eec839e4db0454ec9adeea06d6c53a26017cfa99d",
+      "bytes": 14391,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-target-mismatch.expected.json",
+      "sha256": "0324770db53547512ebf2c8141cabbf29b5b4804fdca178f911e6d96dd386571",
+      "bytes": 35691,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/negative-target-mismatch.input.json",
+      "sha256": "8e85a974d559a6ba6476bf117791b092425bd2e080bdff6a929a76d10a1da775",
+      "bytes": 14403,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-active.expected.json",
+      "sha256": "341f11eac28cea1b2ace55118ae621fa75d4dcb9f5a16ec8c3690c1f958487c8",
+      "bytes": 41612,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-active.input.json",
+      "sha256": "b2d1b864c52ca7c5ada631a68362a79557a9cd3360afdb80159f9eee623686ba",
+      "bytes": 14384,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-cleanup.expected.json",
+      "sha256": "5e65c5c5760bd8ce3787b6d990babf712acc7b1663377e7fb2dbde39cf22f338",
+      "bytes": 41709,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-cleanup.input.json",
+      "sha256": "75e53951b7120387484470410790f40460919994af2a458a63142d1e8dabf7f8",
+      "bytes": 14396,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-pre.expected.json",
+      "sha256": "fadc8841df7d5e59cfe16875ddb400e5af6b9034e9f9bd6b293060be69ecab86",
+      "bytes": 41564,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/normal-pre.input.json",
+      "sha256": "3d154e150c3f54dbb109dfdabcfd423a97785480c7ce7c97e7023ef4c4babf06",
+      "bytes": 14389,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/qa-active-before-pre.expected.json",
+      "sha256": "8dfb87e5a900c86de0eccccb4b18343d8e7926d2477a34b76ec07be7d4d015a4",
+      "bytes": 41619,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/qa-active-before-pre.input.json",
+      "sha256": "49ee5eb8ea6b32863037b24733a8e64e33a1549b1bf6bf19a0aef0ca44c13d5f",
+      "bytes": 14391,
+      "purpose_and_boundary": "Frozen synthetic input/actual-runtime expected artifact bundle; semantic/hash/plan/phase assertions in handoff tests",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/qa-order-reversed.expected.json",
+      "sha256": "844844546d796ff02e2547ccde864900d9482337f18f79bc62164c35bbc02cc5",
+      "bytes": 479,
+      "purpose_and_boundary": "External QA order expectation only; not actual team runtime or personal QA execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/dr-trial-handoff/qa-order-reversed.input.json",
+      "sha256": "dd735b5ad408821076c2feeef1867f02f402d77e03b2194801affe4cc98a3a6d",
+      "bytes": 319,
+      "purpose_and_boundary": "External QA order expectation only; not actual team runtime or personal QA execution",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/inputs/target-identity-request.example.json",
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "bytes": 437,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-delivery-phases.md",
+      "sha256": "cc22b522a927ed7b2bbc6bec50cb376d514b80af13dd8a0b4aaac0090e1b7552",
+      "bytes": 9335,
+      "purpose_and_boundary": "Separate historic v0.1 supplemental evidence from new v0.2 adapter path",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "sha256": "f880b5a7ff0b4594b69c836090ed94f9a7e9b380db5ab30d6fd8ecdc1864f5b8",
+      "bytes": 10387,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-notifications.md",
+      "sha256": "5f63c9979aae1b275b1a37dca9c69a66556d3b03c93a3c5bd72801a13d1e5cd5",
+      "bytes": 8513,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-precheck-executor.md",
+      "sha256": "f33cfe1e4bbfc4aa53a1881d64315ac72aef8ea515614bda16f5892f3cbceafc",
+      "bytes": 33644,
+      "purpose_and_boundary": "Link executor consumers to optional trial input and phase-specific immutable RUNs",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-delivery.md",
+      "sha256": "d7b2141b61885e267afd474f7942d42c6f189a7d6c10a4a511c4319bac748b2f",
+      "bytes": 7637,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-trial.md",
+      "sha256": "0019812633c84e098c55b707463fd289c78b3277b38a37897be078dc46e4e337",
+      "bytes": 9913,
+      "purpose_and_boundary": "Slack 단독 시험 배포안·최소권한·생성/전송 gate·시험/수명주기·오프라인 CI·감사 추적성",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-trial-phases.md",
+      "sha256": "2f2fa484f4864f0b5a7b0bc6280d2669d81a6b74044bfb7e1178049a1885adef",
+      "bytes": 12532,
+      "purpose_and_boundary": "합의 기준·참고 Evidence·1단계 인수 문서와 속성 추가; 실행 코드 변경 없음",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "scripts/dr_delivery_inputs.py",
+      "sha256": "f1810fd89a8d07995f7555b759e82ea9d658e6457cf05c717f142e9728193cf9",
+      "bytes": 10282,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_delivery_phases.py",
+      "sha256": "cc0c34fe27d6a9ac8b6ab28aa089cdc1713c336eb327a4a7e82ba0f6b9dc4be9",
+      "bytes": 17460,
+      "purpose_and_boundary": "Read-only producer: trial-bound v0.2 report, post-cleanup prepared observation, phase/profile/replica plan binding; historical v0.1 retained",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_notifications_mock.py",
+      "sha256": "1d8482623507948bfde7faa898bfc035f678ffb453f8995f690d9192ea925d34",
+      "bytes": 1376,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_precheck_executor.py",
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "bytes": 2257,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_precheck_readiness.py",
+      "sha256": "2e35dcfd2c2159d38d3863f562d6d969ac89746fcffba15495702924249554a7",
+      "bytes": 12453,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/HANDOFF.md",
+      "sha256": "89c37b5d64a0ee924f4c1befc77335818827f22a1aecd85b9f4b0378b85a3f80",
+      "bytes": 3058,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/README.md",
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "bytes": 7788,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/__init__.py",
+      "sha256": "25ed42a524102508d53a30ee88c0e03b1cc992f452cd788b4e89ca1abcc8ce34",
+      "bytes": 273,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/assemble_preflight.py",
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "bytes": 3730,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/delivery_verdict.py",
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "bytes": 6761,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/evidence_bundle.py",
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "bytes": 3261,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "bytes": 1261,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "bytes": 3889,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "bytes": 1312,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "bytes": 3789,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.expected.json",
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "bytes": 1342,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.input.json",
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "bytes": 3927,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "bytes": 1291,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "bytes": 3927,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/handoff-source.sha256.json",
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "bytes": 3638,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/offline_runner.py",
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "bytes": 3348,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "bytes": 4410,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/preflight_contract.py",
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "bytes": 7721,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/read_only_verdict.py",
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "bytes": 6318,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/replica_verdict.py",
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "bytes": 7051,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/sample_preflight_input.json",
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "bytes": 3927,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_assemble_preflight.py",
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "bytes": 6756,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_delivery_verdict.py",
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "bytes": 8364,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_evidence_bundle.py",
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "bytes": 6904,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_offline_runner.py",
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "bytes": 7414,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "bytes": 5003,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_preflight_contract.py",
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "bytes": 11395,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_read_only_verdict.py",
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "bytes": 8249,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_replica_verdict.py",
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "bytes": 8726,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/verify_examples.py",
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "bytes": 802,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/dr_trial_handoff_samples.py",
+      "sha256": "adb762613261db2bc214c2f1dcc753ca4d43b7fc3b5a932537ab3a029050b7ee",
+      "bytes": 9395,
+      "purpose_and_boundary": "Offline MemoryStore actual Begin/Check/Finalize replay vs frozen goldens; no expected rewrite",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/package_dr_precheck.py",
+      "sha256": "45754f2d1d397c2902ecf971a0333013ea44103e94d5b25b7ef604117feaf547",
+      "bytes": 4173,
+      "purpose_and_boundary": "Include phase adapter in generated Lambda ZIP, preserving local Slack members and pinned SDK",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/requirements-dr-lambda.txt",
+      "sha256": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0",
+      "bytes": 197,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/requirements-dr-precheck.txt",
+      "sha256": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+      "bytes": 128,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_delivery_adapter.py",
+      "sha256": "82b891e39d696779466a6203687a114e2fbbe36c66da3c2813c0109308d9430a",
+      "bytes": 15263,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_inputs.py",
+      "sha256": "6b6a3e2a4cfdf1f74eedff82e03a0f42f396b1a37e997d446ec08965349cf012",
+      "bytes": 6773,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_phases.py",
+      "sha256": "b5b6025cb08af92ddbec0833e324671d6294890a394ee713fc41a6024b28cf57",
+      "bytes": 24119,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_lambda_package.py",
+      "sha256": "f82630aafba1ea1306e0db45ac37531669c5fddfef8ed5ea22e7e0c7c1d3941f",
+      "bytes": 4291,
+      "purpose_and_boundary": "SDK archive source/member/hash and isolated import including new phase adapter",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_notifications.py",
+      "sha256": "cfaaf337fa5a9c4212895af792fd6d29c821be830351aaeb0fb936e58d25f0ef",
+      "bytes": 13031,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "bytes": 21278,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_readiness.py",
+      "sha256": "8ac4ee80fa6981f88828f276656c8e4e1bf15e4d786833f279b174f1e4d3a96d",
+      "bytes": 11769,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_dr_trial_handoff_samples.py",
+      "sha256": "59633bb27391068c2625bd254c38eba6b8cbc8222bf4fe5f112efd67391cc890",
+      "bytes": 9569,
+      "purpose_and_boundary": "13 meaningful replay/semantic/tamper tests, no real network",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_identity_adapter.py",
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "bytes": 15716,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_replica_metadata.py",
+      "sha256": "7500e4c03ab1c99163b9f7f040dbe440e7402b112ccb4b66b3267bc046bbca80",
+      "bytes": 12193,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_slack_delivery.py",
+      "sha256": "dd8a548b4742f8f5465c29443f1c6c29e2cb85b2648733f9d7e7686096966b31",
+      "bytes": 15796,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_stage1_acceptance.py",
+      "sha256": "231b70fdcf7ebd7f0ba53656424844ba062446f4f73112ca3feb1b490dd61b0d",
+      "bytes": 10404,
+      "purpose_and_boundary": "실제 workflow Finalize의 독립 TTL/lag/FAIL 보존·4NV/HOLD 및 Plan/참고 분리 시험",
+      "same_parent_bytes": false,
+      "review": "fresh author and independent reviewer inspection"
+    },
+    {
+      "path": "scripts/tests/test_target_identity.py",
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "bytes": 13871,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    },
+    {
+      "path": "scripts/tests/test_trial_phase_delivery.py",
+      "sha256": "bb7ce35e7c99d3374963cce08f9613c0d20903c622f2d5b515558af0fc3f0914",
+      "bytes": 17692,
+      "purpose_and_boundary": "20 offline regressions: 3 phases, plan/RUN binding, fail/expiry/tamper, partial restart/competing winner, redaction, handler/ASL/ZIP",
+      "same_parent_bytes": true,
+      "review": "previous cumulative audit reused, exact bytes verified"
+    }
+  ],
+  "fresh_tests": {
+    "scripts": {
+      "passed": 322,
+      "failed": 0,
+      "skipped": 0
+    },
+    "new_stage1_subset_in_scripts": 7,
+    "contract": {
+      "passed": 138,
+      "failed": 0,
+      "skipped": 0
+    },
+    "example_pairs": 4,
+    "initial_failures": []
+  },
+  "reused_tests": {
+    "tf_precheck_mock": 6,
+    "tf_slack_mock": 8,
+    "source": "parent f159eb0 CI42976044803; identical source bytes; not freshly run locally"
+  },
+  "local_evidence": [
+    {
+      "path": ".local/stage1-acceptance-targeted-initial.log",
+      "sha256": "459f44847f4ea0e47751a999bee23bd4628e14a5ec805ca81bd94c996fcffaf9",
+      "bytes": 1438,
+      "committed": false
+    },
+    {
+      "path": ".local/stage1-acceptance-full-scripts.log",
+      "sha256": "b6d65ed67dad40e60e7d96db7a2ebe485c811c725abbb2daef38fd264e244894",
+      "bytes": 54463,
+      "committed": false
+    },
+    {
+      "path": ".local/stage1-acceptance-contract.log",
+      "sha256": "7b7df011192f2111431b43db6772e91702b87db91f7d5e4a077175673b518d3c",
+      "bytes": 20284,
+      "committed": false
+    },
+    {
+      "path": ".local/stage1-acceptance-examples.log",
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "bytes": 215,
+      "committed": false
+    },
+    {
+      "path": ".local/reviewer-stage1-acceptance.log",
+      "sha256": "ea94c55c189014765b64adf0acd22f0935ecde28ebfa93f39cc34ffc2c786f49",
+      "bytes": 1438,
+      "committed": false
+    },
+    {
+      "path": ".local/reviewer-stage1-replica-baseline.log",
+      "sha256": "1814d0398f6cbb03a06d6eab6816a406809e0793c975809e06d553c18e3616c6",
+      "bytes": 2768,
+      "committed": false
+    },
+    {
+      "path": ".local/stage1-study-section-candidate.md",
+      "sha256": "a90b1aa0601862305d4f4adfbb7ddb98ea8d3789a64a4786ad353ed90e95c439",
+      "bytes": 8507,
+      "committed": false
+    },
+    {
+      "path": ".local/audit_stage1_acceptance.py",
+      "sha256": "b0da0caf92d131db54aaff9623a63d1585db33fccba76f564a5f0620f3c11961",
+      "bytes": 7567,
+      "committed": false
+    }
+  ],
+  "ssot": {
+    "common_contract": "60850179 v10",
+    "handoff": "61276178 v12",
+    "jira_latest_comment": "LBT-60 11201",
+    "stage1_gate": "63275012 v1",
+    "study_read": "63045633 v5",
+    "limited_policy_agreement": "user-shared Heecheol reply, this session 2026-11-11"
+  },
+  "study_update": {
+    "state_at_audit": "reviewed candidate; publish/readback after push",
+    "scope": "sections 6.3 through 7 only",
+    "limitation": "legacy HTML read did not return snapshotToken/localId; Markdown body version recheck and unaffected sections preservation required"
+  },
+  "actual_actions_this_increment_at_audit": {
+    "aws_api": 0,
+    "real_terraform_plan_apply": 0,
+    "iam_change": 0,
+    "secret_value_read_write": 0,
+    "s3_upload": 0,
+    "lambda_invoke": 0,
+    "slack_post": 0,
+    "push_pr_update": 0,
+    "confluence_write": 0
+  },
+  "independent_review": {
+    "agent": "/root/review_stage1_acceptance",
+    "rerun": {
+      "existing_replica": 16,
+      "new_stage1": 7
+    },
+    "skipped": 0,
+    "scope": "fresh new diff/SSOT/consumer/candidate study; independent previous170 exact byte comparison",
+    "confirmed_unresolved_findings": 0,
+    "final_receipt_check": "separate reviewer confirmation before publication"
+  },
+  "findings": [
+    {
+      "id": "S1-DOC",
+      "severity": "P3",
+      "location": "Confluence63045633 v5 sections6.3/7",
+      "evidence": "stale unlinked statement/counts/unagreed policy vs existing source and user agreement",
+      "reported_before_fix": true,
+      "state_at_audit": "replacement candidate reviewed; publish/readback pending"
+    }
+  ],
+  "limitations": [
+    "final Heecheol QA and stage1 acceptance pending",
+    "four NOT_VERIFIED and HOLD preserved",
+    "common trial anchor does not pin replica_policy; Plan review + offline compare only; runtime enforcement future",
+    "phase order manual/independent QA only",
+    "historical RUN01 bool/UID records are reference copies, not raw provider or current RUN PASS",
+    "same-byte previous cumulative code audit reused, not all historical lines freshly reviewed",
+    "actual cloud deployment/storage/minimum permission/Slack receipt and E2E not tested; stage2+",
+    "candidate remote CI not yet run; verify exact pushed HEAD separately",
+    "local logs ignored; CI/workflow and committed inputs reproduce offline tests"
+  ]
+}
