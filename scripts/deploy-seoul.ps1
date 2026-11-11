@@ -66,3 +66,6 @@ $bindNow = Read-Host "지금 바로 DNS 바인딩을 실행하시겠습니까? (
 if ($bindNow -eq 'Y' -or $bindNow -eq 'y') {
     & "$baseDir/scripts/bind-dns.ps1"
 }
+
+Write-Host "`n[Step 4/4] 서울 DR 합성 데이터 검증 자동 실행..."
+& "$baseDir/scripts/execute-seoul-dr.ps1"
