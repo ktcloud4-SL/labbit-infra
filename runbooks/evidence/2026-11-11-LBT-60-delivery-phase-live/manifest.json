@@ -1,0 +1,71 @@
+{
+  "schema_version": "labbit.dr.publication-manifest.v0.1-proposal",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "items": [
+    {
+      "path": "pre-before.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-03/pre-activation-2026-11-11T02-33-13.904253+00-00.json",
+      "sha256": "e71ffbc2c3d61929fb4199861120ad7d551a5287431b31b13a2c9010496e8540",
+      "bytes": 10826,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "post.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-03/post-activation-latest.json",
+      "sha256": "df3fcfa2410bad68d75aadf2344e9906741e94cccca532b9b4e55ce9d77c0b43",
+      "bytes": 10810,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "pre-after.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-03/pre-activation-latest.json",
+      "sha256": "395a0e6e699b3d5dacc1ef4222065f331182f5e6f7e234da7c675d346ae4d335",
+      "bytes": 10826,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "workload-observation.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-03/latest-observation.json",
+      "sha256": "3f5a60d1a40cf0dc4481e63a43e46b45a26e710701b1fb9822ee37e383a4f005",
+      "bytes": 3516,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "cleanup.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-03/cleanup.json",
+      "sha256": "88bdb0931625057399e5d0491e0de35fea84e6debb2e34de59922cfb57d66911",
+      "bytes": 2237,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "failure02-observation.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-02/start-error-observation.json",
+      "sha256": "9ab848a03641ac493e32531c75432ced78bf35732ac997fdcadf42daafce20c4",
+      "bytes": 517,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "failure02-cleanup.json",
+      "source_local_reference": ".local/osaka-phase-live-20261111-02/cleanup.json",
+      "sha256": "7fcd230135c450ed6ecca02aa39c8af273cc12fef7f46155020b255d1e3401a0",
+      "bytes": 402,
+      "copy": "EXACT_ORIGINAL_BYTES"
+    },
+    {
+      "path": "aws-read-sanitized.json",
+      "source_local_reference": ".local/live-read-20261111-a3527aba0690/validation/sanitized-observations.json",
+      "sha256": "699723d0831a6654df95f858a4c82c27fdec918c439697de3b1dc16641412b8b",
+      "bytes": 6864,
+      "copy": "EXACT_EXISTING_SANITIZED_SAMPLE"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "c8d84ae2e7c74c4d73483b7f2274dbe80364fc4064e708c82090fc5553d91c3c",
+      "bytes": 3645,
+      "copy": "CURATED_SUMMARY_NOT_RAW_EVIDENCE"
+    }
+  ],
+  "limits": "No credentials/Secret values/config files included. Exact copies preserve original bytes; sanitized AWS identifiers are examples and original hashes do not apply. Manifest excludes itself; no signature/authenticity or remote durability assertion."
+}

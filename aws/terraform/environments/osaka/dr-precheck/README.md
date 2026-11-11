@@ -22,7 +22,7 @@ terraform test -no-color
 ```
 
 패키지는 생성 전용이다. 같은 파일명을 재사용하면 거부하므로 새 이름을 사용한다.
-Mock 테스트는 3가지(정상 구성, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부)를 검사한다.
+Mock 테스트는 4가지(정상 구성, 선택적 종료 알림 감시, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부)를 검사한다.
 `terraform test`는 mock provider만 사용하며 실제 AWS 리소스를 생성하거나 조회하지 않는다.
 provider lock은 Windows/Linux amd64 양쪽 해시를 유지한다. 버전 갱신 시
 `terraform providers lock -platform=windows_amd64 -platform=linux_amd64`로 서명된 플랫폼 패키지를 함께 검증한다.

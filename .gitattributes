@@ -36,3 +36,9 @@
 /runbooks/evidence/2026-11-10-LBT-60-*-audit.md text eol=lf
 # SHA256 in later validation records also covers earlier evidence files verbatim.
 /runbooks/evidence/2026-11-10-LBT-60-*.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/scripts/dr_delivery_phases.py text eol=lf
+/scripts/tests/test_dr_delivery_phases.py text eol=lf
+/runbooks/operations/aws-dr-delivery-phases.md text eol=lf
+/runbooks/evidence/2026-11-11-LBT-60-*-audit.md text eol=lf
+/runbooks/evidence/2026-11-11-LBT-60-*.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol

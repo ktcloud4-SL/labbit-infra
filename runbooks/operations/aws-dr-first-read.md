@@ -72,7 +72,13 @@ Secret/Token/키/비밀번호/kubeconfig/endpoint를 Plan이나 Step Functions �
 [조회 권한과 반환 데이터 범위](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)를 대조했다.
 JSON 선언 생성과 권한 적용/실제 접근 성공은 구분한다.
 
-## 3. 실제 조회 재개 후 진행 순서 — 이번 작업에서는 미실행
+## 3. 실제 조회 진행 순서
+
+이 절차의 초기 오프라인 작성 시점에는 실제 조회를 실행하지 않았다. 이후 사용자 승인하에
+로컬 AWS 읽기 전용 조회와 오사카 앱의 제한된 수동 기동·조회·정리를 수행했다.
+최신 범위와 남은 공백은 [기동 전·후 검증](aws-dr-delivery-phases.md) 및
+[11월 11일 공개 검증 기록](../evidence/2026-11-11-LBT-60-publication-audit.md)을 따른다.
+아래 절차 전체, 특히 S3/KMS·Lambda/ASL 통합과 운영 인수 완료를 뜻하지 않는다.
 
 | 순서 | 실행·확인 | 성공/중단 처리 |
 | --- | --- | --- |

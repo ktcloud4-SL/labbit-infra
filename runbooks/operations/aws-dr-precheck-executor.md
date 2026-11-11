@@ -11,7 +11,8 @@
 DELIVERY_CONFIG는 같은 RUN의 보관 입력 → Adapter → 희철님 판정 → Evidence에 연결했다.
 Lambda가 Argo/Kubernetes를 직접 조회하지는 않는다. 별도 기대 계획과 해시로 고정한 입력이 없으면 NOT_VERIFIED다.
 `contract.py`는 실행기 측 Wire 검사, 희철님의 `judge_target_identity`는 리소스 조건 판정이다.
-실제 AWS API·S3·Lambda·Step Functions 실행은 이번 로컬 시험에서 호출/배포하지 않았다.
+초기 오프라인 시험에서는 실제 AWS API·S3·Lambda·Step Functions를 호출/배포하지 않았다.
+후속 실조회 범위는 아래 '현재 검증 경계'와 11월 11일 기록을 따른다.
 
 ## 구조와 실행 흐름
 
@@ -198,9 +199,9 @@ RUN별 artifact는 담당자가 보존 정책에 따라 관리한다. 자동 삭
 
 이번 시험은 실제 Handler 호출, Fake S3 재조회·조건부 쓰기, ASL의 Parameters/ResultPath/Catch를
 제한된 테스트 실행기로 연결한 통합, ZIP import까지다. AWS 서비스의 ASL validation/runtime을 대체하지 않는다.
-실제 AWS/RDS/Argo/EKS/CloudWatch 조회·S3 접근·Step Functions 배포·Lambda Linux 런타임 시험은 미실행이다.
+이 절의 초기 오프라인 시험에서는 실제 AWS/RDS/Argo/EKS/CloudWatch 조회·S3 접근·Step Functions 배포·Lambda Linux 런타임 시험을 실행하지 않았다.
 
-다음은 읽기 권한·원본 보관/인증·실제 AWS/S3/Lambda/ASL 통합 시험과 active 배포 증명 수집이다.
+후속 읽기 전용 조회의 범위는 '현재 검증 경계'를 따른다. 원본 보관/인증·실제 S3/Lambda/ASL 통합 시험과 active 배포 증명 수집은 별도다.
 Fencing/Single Writer·승격/DNS/Connector/VM·Failback/재보호·공식 RTO/RPO는 이번 범위가 아니다.
 기존 `...dr-precheck-executor-audit.md`/`.validation.json`은 이전 로컬 골격 시점 기록이다.
 위 Lambda Audit는 조회 함수 추가 전의 역사 기록이다. 이번 조회 함수와 전체 변경 재검토는
@@ -283,7 +284,7 @@ SDK 연결 3초/읽기 5초, API별 총 시도 1회다. HTTPS Osaka endpoint를 
 원본 응답/오류 메시지/Endpoint/CA/UserId/Username/Secret은 반환·로그하지 않는다.
 필요한 식별 ARN·ID는 의도적으로 남으므로 Evidence 저장소의 읽기 권한은 별도로 제한한다.
 
-이 구현의 실환경 API 호출·Lambda 배포·실제 IAM/네트워크 검증은 미실행이다.
+이 절의 초기 오프라인 시험에서는 실환경 API 호출·Lambda 배포·실제 IAM/네트워크 검증을 실행하지 않았다. 후속 제한된 조회 성공을 전체 IAM/네트워크 검증으로 확대하지 않는다.
 로컬 AWS 프로필 존재만으로 실행 계획의 승인·현재 세션 유효성·대상 리소스 존재를 확인한 것으로 간주하지 않는다.
 
 ## OSAKA_REPLICA_METADATA — 조회와 최종 재검토
@@ -303,11 +304,15 @@ READ_ONLY 실행 입력에 `replica_policy.max_lag_seconds`와 `max_observation_
 
 CloudWatch endpoint는 `https://monitoring.ap-northeast-3.amazonaws.com`이다.
 리전·입력 인자·RUN/Plan/7필드 Target/정책이 원본과 맞아야 한다. 응답은 원자적 snapshot이 아니다.
-RDS 원본 필드가 실제로 ARN인지, 지표 발행·필요 권한·실환경 지연은 아직 확인하지 못했다.
+초기 오프라인 시험에서는 RDS 원본 필드의 실제 형태·지표 발행·필요 권한·실환경 지연을 확인하지 못했다. 후속 조회 기록은 '현재 검증 경계'를 따르며 지연 관측은 시간형 RPO를 증명하지 않는다.
 Source 필드가 다른 형태면 추정해 PASS하지 않고 계약을 합의한 뒤 Adapter를 보완한다.
 Lag=0이나 available은 Single Writer/Fencing/WAL/Client ACK/RPO 증명이 아니다.
 
 ## DELIVERY_CONFIG — 고정 소스와 조회 입력 준비
+
+현재 앱을 DR 때 등록·기동하는 최소 대기 구성의 **기동 전·후 보조 검증**은
+[단계별 읽기 검증](aws-dr-delivery-phases.md)을 따른다. 아래 기존 Adapter는 Live Application/Deployment
+관측값을 요구하며, 새 보조 보고서를 기존 DELIVERY_CONFIG PASS로 받아들이지는 않는다.
 
 ```sh
 python scripts/dr_delivery_inputs.py --repo .local/delivery-gitops --request .local/delivery-request.json --output .local/delivery-inputs.json
@@ -342,7 +347,7 @@ Lambda는 Git/kubectl을 실행하지 않고 구성된 저장소의 `<RUN_ID>/in
    별도 `delivery_plan`을 검토한다. 준비 도구가 생성한 기대값만으로 운영 승인됐다고 판단하지 않는다.
 2. 같은 RUN/Target/plan_ref로 입력을 수집한다. `--kubectl` 미사용이면 live 데이터가 없어 NOT_VERIFIED다.
    파일을 구성된 FileStore/S3Store의 `put_once`로 `<RUN_ID>/inputs/delivery.json`에 생성 전용 등록한다.
-   이번 작업에서 실제 S3 업로드·kubectl 조회는 수행하지 않았다.
+   초기 오프라인 시험에서는 실제 S3 업로드·kubectl 조회를 수행하지 않았다. 후속 phase 보조 수집기의 Kubernetes API 직접 조회는 이 S3→Adapter 경로의 실환경 통합 검증과 구분한다.
 3. READ_ONLY 시작 요청에 검토한 `delivery_plan`과 `delivery_input={ref, sha256}`를 함께 넣는다.
    ref는 구성된 store의 위 RUN 경로와 정확히 일치하고 sha256은 업로드한 원본 바이트 해시여야 한다.
    입력 raw JSON·kubeconfig·인증정보는 Step Functions 입력에 넣지 않는다.
@@ -403,10 +408,18 @@ digest·mount 결속을 수집/검증하는 기능이 추가되기 전에는 act
 AWS 첫 조회 전 입력/권한/ZIP 준비와 인수 순서는 [첫 조회 준비 문서](aws-dr-first-read.md)를 따른다.
 `scripts/dr_precheck_readiness.py`는 인증이나 조회 없이 준비 묶음만 생성·검증한다.
 
-사용자 요청으로 AWS 실제 조회를 보류했다. 기존 Windows 세션 만료 후 재인증되지 않은 상태다.
-현재 시험은 로컬 Fake/SDK Stubber, 독립 ZIP import, Terraform mock provider와 실제 고정 Git 소스 읽기다.
-실제 RDS/CloudWatch/Argo/Kubernetes/IAM/S3/Lambda/Step Functions 검증·배포·DR 전환은 수행하지 않았다.
-Windows 작업 PC에서 계속 구현하며, Mac의 로그인은 Windows 자격 증명 캐시를 갱신하지 않는다.
+초기 세션 만료로 실제 조회를 보류했던 시점 이후 재인증 및 사용자 승인을 받아 제한된 AWS 조회와
+오사카 Backend/Web 수동 기동·상태 조회·정리를 수행했다. 그 시점의 상세 범위와 원본 참조는
+[11월 11일 공개 검증 기록](../evidence/2026-11-11-LBT-60-publication-audit.md) 및
+[기동 전·후 검증](aws-dr-delivery-phases.md)을 따른다.
+
+최신 phase 수집기는 API·namespace·App/Deployment/Pod metadata를 관측하며, RUN03에서
+기동 전→기동 후→정리 후 각 9 GET을 수행했다. post 결과는 제한된 10개 PASS와 4개 NOT_VERIFIED다.
+이는 별도 보조 보고서로 기존 DELIVERY_CONFIG Adapter의 실제 S3 입력이나 공통 최종 판정을 대체하지 않는다.
+모든 보고서는 HOLD이며 복구 승인을 부여하지 않는다.
+
+실제 S3/KMS 보관·Lambda Linux·Step Functions 배포/실행·Slack 전송·Single Writer·DR 전환·공식 RTO/RPO는 미검증이다.
+로그인/권한/Connector/Terminal 업무 E2E도 이 metadata 조회로 확인하지 않았다.
 
 공식 SDK 참고: [STS](https://docs.aws.amazon.com/boto3/latest/reference/services/sts/client/get_caller_identity.html),
 [RDS](https://docs.aws.amazon.com/boto3/latest/reference/services/rds/client/describe_db_instances.html),
