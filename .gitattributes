@@ -60,3 +60,6 @@
 /runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-12-LBT-60-slack-publication-*.md text eol=lf
 /runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/inputs/dr-stage2b-storage.plan.json text eol=lf
+/runbooks/operations/aws-dr-evidence-storage-trial.md text eol=lf

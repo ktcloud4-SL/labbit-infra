@@ -125,6 +125,8 @@ Single Writer·공식 RTO/RPO와 운영 비용 확정은 후속 회의/실환경
 
 **2026-11-12 후속 기록:** 2A 독립 sender의 제한 Slack 시험을 수행하고 전송을 다시 비활성화했다.
 [실행 Evidence와 QA 대기 항목](../evidence/2026-11-12-LBT-60-slack-live-trial/README.md)을 확인한다.
+이후 [종료 상태·보관·비용 읽기 조회](../evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md)와
+[2B 저장소 시험 준비](aws-dr-evidence-storage-trial.md)를 추가했다. 독립 QA 인수는 대기 상태다.
 아래는 준비 시점의 범위·미확정값이며, 2B/2C 및 실제 DR 승인을 완료로 변경하지 않는다.
 
 [LBT-60 댓글11209](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11209)는
