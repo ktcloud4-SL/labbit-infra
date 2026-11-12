@@ -75,3 +75,29 @@ probe의 호출당 Put1은 SDK 내부 재시도나 프로세스 간 재호출을
 
 실제 정책 거부, 계정 신원, 원본 보존/모든 버전 inventory, 독립 QA, 실비용과 종료 책임은 미검증이다.
 자동 삭제·보존 강제·Object Lock·2C·DB/DNS/DR 실행은 범위 밖이다.
+
+## 보관 묶음 재검증
+
+`scripts/dr_storage_verify.py`는 저장된 5개 파일만 읽는다. 생성기/모의 시험을 재실행하거나 파일·AWS를 변경하지 않는다.
+아래는 이미 게시된 합성 묶음의 고정 index SHA와 source 라벨을 쓰는 PowerShell 예시다.
+
+```powershell
+python -S scripts/dr_storage_verify.py --bundle runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal --index-sha256 5b5b3b931ec0297fa635e4f078b7b365d4bd858aeef0dfc8434364dcf0e4b77c --expected-source-commit cac3d9e8e8fdf31343692a8042bfc4c321f9ed44
+```
+
+새 묶음은 발신자와 별도로 확인한 index SHA·source 라벨을 전달받는다. 같은 미확인 묶음에서 index 해시를 계산해
+입력하면 내부 일관성만 확인할 뿐 발신 출처·변조 여부를 독립 인증하지 못한다. CI의 생성 직후 검증도 이 일관성 범위다.
+SHA index는 서명/공급자 인증/승인이 아니며, Git source 라벨도 실제 실행 코드의 진위를 증명하지 않는다.
+도구는 index의 소스2개 SHA를 현재 checkout과 대조하므로 다른 producer 버전이면 해당 검토 소스로 전환해 확인한다.
+
+검사 항목은 다음과 같다.
+
+- 고정5파일/최대64KiB·중복 JSON key·비유한 수·index 중복/경로 이탈 거부. UNC·symlink·Windows reparse와 부모 경로도 거부.
+- 외부 index SHA·source 라벨·원본4파일 SHA/크기·현재 producer2소스 SHA·합성 fixture/Plan 바이트 연결.
+- 12개 case의 독립 기대 목록·Trial/RUN/Target/Plan·attempt 중복·UTC 내부 순서·API 순서·재전송 부재.
+- 성공/충돌/손상 근거의 VersionId·SHA·정수 byte count·암호화, 기존4NV·HOLD·복구 승인 false 유지.
+
+출력의 PASS는 `OFFLINE_PACKAGE_CONSISTENCY_ONLY`다. 원본 날짜를 TTL/현재 실환경 신선도와 비교하지 않으며
+정상 UTC 형식과 묶음 내부 관측 순서만 검사한다. 실제 IAM/보관 성공·API 호출 부재·독립 QA 인수·DR 승인을 보증하지 않는다.
+로컬 복사본을 다른 프로세스가 수정하지 않는 상태에서 실행한다. 동일 권한 공격자의 파일 교체·코드 교체까지 막는 보안 경계가 아니다.
+실제 2B receipt나 향후 다른 schema/case를 자동 수용하는 범용 검증기가 아니며 그 경우 계약을 별도 검토한다.

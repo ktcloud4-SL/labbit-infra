@@ -72,9 +72,14 @@
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /scripts/dr_storage_probe.py text eol=lf
 /scripts/dr_storage_trial.py text eol=lf
+/scripts/dr_storage_verify.py text eol=lf
+/scripts/tests/test_dr_storage_verify.py text eol=lf
 /scripts/tests/test_dr_storage_trial.py text eol=lf
 /runbooks/operations/aws-dr-evidence-storage-tool.md text eol=lf
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/*.md text eol=lf
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/*.md text eol=lf
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol

@@ -11,6 +11,7 @@ name: DR preflight contract offline CI
       - 'scripts/dr_trial_handoff_samples.py'
       - 'scripts/dr_storage_probe.py'
       - 'scripts/dr_storage_trial.py'
+      - 'scripts/dr_storage_verify.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'
@@ -55,7 +56,10 @@ jobs:
       - name: Rehearse synthetic storage trial without SDK or AWS
         env:
           STORAGE_TRIAL_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: python -S scripts/dr_storage_trial.py --output .local/storage-trial --source-commit "$STORAGE_TRIAL_SOURCE"
+        run: |
+          python -S scripts/dr_storage_trial.py --output .local/storage-trial --source-commit "$STORAGE_TRIAL_SOURCE"
+          STORAGE_TRIAL_INDEX_SHA=$(sha256sum .local/storage-trial/artifact-index.json | cut -d ' ' -f 1)
+          python -S scripts/dr_storage_verify.py --bundle .local/storage-trial --index-sha256 "$STORAGE_TRIAL_INDEX_SHA" --expected-source-commit "$STORAGE_TRIAL_SOURCE"
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip
