@@ -6,6 +6,10 @@
 
 ## 현재 근거와 구현 경계
 
+후속 [보관 시험 도구](aws-dr-evidence-storage-tool.md)는 조건부 쓰기·버전/SHA 재확인을
+주입 client 함수로 구현하고, CLI에서는 메모리 모의 시험만 수행한다. 신규 자동 테스트25개·모의 case12개이며
+실제 AWS client/업로드 실행 경로는 제공하지 않는다. 아래 실제 시험 항목은 여전히 미실행이다.
+
 [2A 종료 후 읽기 전용 조회](../evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md)에서
 시험 S3의 SSE-S3·버전관리·공개차단을 확인했다. Lifecycle과 Object Lock 설정은 없고 자동 정리도 없다.
 이는 2A 버킷의 상태이며 **정식 2B 저장소 채택·불변 보관·서울 장애 중 독립 접근성 인수 근거가 아니다.**

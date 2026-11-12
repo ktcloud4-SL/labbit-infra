@@ -5,6 +5,9 @@
 [설계/배포안](../../../../../runbooks/operations/aws-dr-evidence-storage-deployment.md)과
 [정적 시험 Plan](../../../../../runbooks/inputs/dr-stage2b-storage.plan.json)을 함께 검토한다.
 
+[보관 시험 도구](../../../../../runbooks/operations/aws-dr-evidence-storage-tool.md)는 별도 메모리 모의 CLI다.
+writer의 현재 버전 조회와 QA의 VersionId 고정 조회를 분리했으며 실제 AWS 호출/업로드는 제공하지 않는다.
+
 ## 생성 범위
 
 명시적 생성 입력과 승인 참조를 채운 경우 S3 6개와 IAM 4개를 계획한다.

@@ -85,6 +85,13 @@
     }
   },
   "implementation": {
+    "storage_probe": "scripts/dr_storage_probe.py",
+    "storage_rehearsal_cli": "scripts/dr_storage_trial.py",
+    "storage_tool_runbook": "runbooks/operations/aws-dr-evidence-storage-tool.md",
+    "storage_tool_client_scope": "INJECTED_CORE_AND_MEMORY_ONLY_CLI_NO_LIVE_FACTORY",
+    "storage_tool_unit_tests_passed": 25,
+    "storage_rehearsal_cases_matched": 12,
+    "storage_tool_evidence": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/audit.md",
     "terraform_root": "aws/terraform/environments/osaka/dr-evidence-storage",
     "default_provision_storage": false,
     "mock_provisioned_resource_count": 10,

@@ -6,6 +6,9 @@
 실제 backend/계정 Plan·IAM 정책 배포·AWS 호출은 없으며, 생성·쓰기·부정 시험·정리는 각각 실행 전 승인 대상으로 남긴다.
 4개 NOT_VERIFIED와 HOLD, recovery_authorized=false를 유지한다.
 
+[보관 시험 도구](aws-dr-evidence-storage-tool.md)도 구현했다. CLI는 MemoryS3만 사용하며
+원본/재조회 SHA256·VersionId·충돌·불명 결과를 모의 검증한다. 실제 SDK 실행기/배포 승인으로 해석하지 않는다.
+
 ## 변경할 대상과 영향
 
 | 대상 | 제안 내용 | 영향·미확정 입력 |

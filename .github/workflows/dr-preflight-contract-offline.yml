@@ -9,6 +9,8 @@ name: DR preflight contract offline CI
       - 'scripts/dr_delivery_inputs.py'
       - 'scripts/dr_delivery_phases.py'
       - 'scripts/dr_trial_handoff_samples.py'
+      - 'scripts/dr_storage_probe.py'
+      - 'scripts/dr_storage_trial.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'
@@ -50,6 +52,10 @@ jobs:
           python -m unittest discover -s . -p 'test_*.py' -v
           python verify_examples.py
           python -m compileall -q .
+      - name: Rehearse synthetic storage trial without SDK or AWS
+        env:
+          STORAGE_TRIAL_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python -S scripts/dr_storage_trial.py --output .local/storage-trial --source-commit "$STORAGE_TRIAL_SOURCE"
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip

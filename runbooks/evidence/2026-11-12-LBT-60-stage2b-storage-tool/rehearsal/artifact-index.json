@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 292,
+      "path": "fixture.json",
+      "sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb"
+    },
+    {
+      "bytes": 9531,
+      "path": "plan.json",
+      "sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f"
+    },
+    {
+      "bytes": 28301,
+      "path": "rehearsal.json",
+      "sha256": "ab0e53c20452b8e6b88202a83f94dfac8b6bf633dd88cb1917bc66406e6a6e7a"
+    },
+    {
+      "bytes": 398,
+      "path": "request.json",
+      "sha256": "993a58eab3d224720318dbc6e350b62ada42f9c86291ae939d4fdc0f7f7590b6"
+    }
+  ],
+  "mode": "SIMULATION_ONLY",
+  "schema_version": "labbit.dr.storage-rehearsal-index.v1",
+  "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+  "tool_sources": [
+    {
+      "path": "scripts/dr_storage_probe.py",
+      "sha256": "e3bef8cc0aaf1b5795cecef16b375cdad0205b3c6f02932998689c5a44ba2d1c"
+    },
+    {
+      "path": "scripts/dr_storage_trial.py",
+      "sha256": "b9bb50a5b9ac90f9392e5ee1053151d7c30b4c37f56a0140aaf0bb51c0b53f99"
+    }
+  ]
+}
