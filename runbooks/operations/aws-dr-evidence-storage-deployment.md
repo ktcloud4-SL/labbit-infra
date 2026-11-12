@@ -1,8 +1,9 @@
 # Stage 2B · Evidence 저장소 배포안
 
 2026-11-12. 사용자 선택 기준을 [2B Plan](../inputs/dr-stage2b-storage.plan.json)에 반영한 **설계 검토안**이다.
-이번 변경에는 Terraform root/HCL·IAM 정책 배포·AWS 호출이 없다. 아래 리소스 수량은 향후 IaC 구현 제안이며
-실제 `terraform plan` 결과가 아니다. 생성·쓰기·부정 시험·정리는 각각 실행 전 승인 대상으로 남긴다.
+후속 구현으로 [별도 Terraform root](../../aws/terraform/environments/osaka/dr-evidence-storage/README.md)와
+오프라인 Mock22개를 연결했다. 기본 비생성0개·명시적 생성10개를 Mock Plan에서 확인했다.
+실제 backend/계정 Plan·IAM 정책 배포·AWS 호출은 없으며, 생성·쓰기·부정 시험·정리는 각각 실행 전 승인 대상으로 남긴다.
 4개 NOT_VERIFIED와 HOLD, recovery_authorized=false를 유지한다.
 
 ## 변경할 대상과 영향
@@ -12,13 +13,13 @@
 | 위치 | 계정 `299311846289`, Osaka `ap-northeast-3` | 실제 배포자의 identity·권한/SCP/Boundary는 미검증 |
 | 전용 버킷 | 후보 `labbit-osaka-dr-evidence-299311846289`, S3 Standard | 이름 가용성·소유권 미조회. 기존 2A Slack 버킷 재사용/변경 없음 |
 | Prefix | `dr-precheck/storage-trial/<new-trial-id>/` | 실제 새 trial_id·RUN_ID·UTC 작업창 확정 필요. 예시를 literal key로 사용하지 않음 |
-| 격리 | 별도 storage root와 미사용 state key | 후보 root `aws/terraform/environments/osaka/dr-evidence-storage`는 아직 구현하지 않음 |
+| 격리 | 별도 storage root와 미사용 state key | `aws/terraform/environments/osaka/dr-evidence-storage` 구현·오프라인 Mock 검증. 실제 state 미사용 |
 | State | 기존 승인된 backend의 새 key `osaka/dr-evidence-storage/terraform.tfstate` 후보 | backend 버킷·소유자·잠금 방식·기존 state 충돌 여부 확인 전 init/plan 금지 |
 | Consumer | 기존 `dr-precheck`는 bucket/prefix를 받는 별도 root | 이번에 tfvars/env를 바꾸거나 Lambda/SFN을 배포하지 않음. 연결은 2C 승인 후 |
 
 예상 신규 관리 객체는 S3 6개(버킷·공개차단·Ownership·Versioning·Encryption·Bucket policy)와
 IAM 4개(writer/QA reader 역할 각 1개 + inline policy 각 1개), **총 10개 후보**다.
-생성 승인 전 실제 IaC·offline Mock·저장된 Plan에서 신규 수와 기존 변경/삭제 0을 확인해야 한다.
+오프라인 Mock에서 이10개를 확인했다. 생성 승인 전 실제 계정의 저장된 Plan에서 신규 수와 기존 변경/삭제0을 재확인해야 한다.
 신규 KMS·Secret·Lambda·SFN·로그 그룹·SNS·Budgets·NAT/EKS/RDS는 이 배포안에 포함하지 않는다.
 독립 QA 수락을 기다리는 2A의 12개 잔여 리소스도 그대로 보존한다.
 
@@ -27,7 +28,7 @@ IAM 4개(writer/QA reader 역할 각 1개 + inline policy 각 1개), **총 10개
 - SSE-S3(`AES256`)를 기본 암호화로 선택한다. 신규 CMK 비용·키 정책 의존성은 만들지 않는다.
   [SSE-S3 추가 암호화 요금 없음](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.html).
 - 공개차단 4개 모두 true, BucketOwnerEnforced, TLS 필수, Versioning Enabled를 제안한다.
-  버킷은 force_destroy=false와 Terraform prevent_destroy를 사용하도록 구현한다.
+  버킷은 force_destroy=false, S3 관리 객체6개 모두 Terraform prevent_destroy를 사용한다.
 - 전용 Trial 객체 범위에서 **If-None-Match가 없는 객체 생성 요청을 bucket policy의 명시적 Deny로 거부**한다.
   IAM의 Allow에만 조건을 붙이면 다른 Allow가 우회할 수 있으므로 별도 강제가 필요하다.
   [AWS 조건부 쓰기 정책](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html)의
@@ -98,8 +99,8 @@ CloudWatch는 7일 보존을 기준으로 삼고, 필요한 실행 로그는 만
 ## 배포 전 검토 순서와 중단 조건
 
 1. 팀 Owner 수락·PM 비용/보존 승인, 정확한 bucket/prefix/새 trial_id, Principal, UTC 작업창 및 새 state 소유권을 확정한다.
-2. 별도 storage IaC를 구현하고 credentials 없이 default 비생성·명시적 생성·trust/prefix/conditional Deny를 Mock 검증한다.
-   이번 문서만으로 해당 IaC가 구현됐다고 보지 않는다.
+2. 구현한 별도 storage IaC와 credentials 없는 Mock22개를 검토한다.
+   default 비생성·명시적 생성·trust/prefix/conditional Deny 구조를 검증했지만 실제 IAM/S3 거부 효과는 아직 미검증이다.
 3. 읽기/Plan 승인 후 identity·리전·이름 가용성·기존 state를 확인한다. 저장된 실제 Plan과 SHA를 검토하고
    신규 전용 자원만 존재하는지 확인한다. 기존 자원 변경·삭제가 있으면 중단한다.
 4. **생성/정책 승인** 후 apply한다. 버킷 정책·암호화·버전·role/trust·실제 Principal을 재조회해 Evidence에 남긴다.
@@ -112,3 +113,4 @@ CloudWatch는 7일 보존을 기준으로 삼고, 필요한 실행 로그는 만
 
 지금 남은 실제 결정은 **정확한 리소스/Principal/작업창·역할 수락·승인 참조**다.
 선택한 설계(전용 S3/SSE-S3/30일/월 5 USD)와 실제 적용·인수 여부를 혼동하지 않는다.
+기존 consumer/Slack 배포 입력은 바꾸지 않았다. 실제 보존·비용·부정 시험/독립 읽기 인수도 남아 있다.

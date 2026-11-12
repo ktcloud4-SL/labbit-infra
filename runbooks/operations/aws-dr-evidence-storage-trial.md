@@ -77,5 +77,6 @@ Plan의 2B-01~12를 순서대로 사용한다. 이번에는 기대값·원본 �
 
 현재 비활성 설정·원본4개·보관 설정·비용 조회의 시각 있는 기록은 완료했다.
 정식 2B 실행은 선택한 설계의 실제 bucket·policy·권한·Owner/기한·PM 비용 승인 및 생성/쓰기 승인 확정 후다.
-별도 storage IaC는 후속 구현 대상으로 남겼다. 이번 Plan·배포안은 실행 가능한 배포 코드나 실환경 시험 결과가 아니다.
+별도 storage IaC와 Mock22개는 [전용 root](../../aws/terraform/environments/osaka/dr-evidence-storage/README.md)에 구현했다.
+정적 Plan은 여전히 실행 event/승인서가 아니며 실제 저장소 적용·시험 결과는 없다.
 희철 독립 QA와 수신 확인은 대기 상태를 유지하며, 이를 대신해 PASS를 기록하지 않는다.

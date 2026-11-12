@@ -1,0 +1,31 @@
+tests\offline.tftest.hcl... in progress
+  run "default_creates_nothing_without_identity_or_approvals"... pass
+  run "explicit_opt_in_has_exact_ten_resources_and_protected_storage"... pass
+  run "storage_denies_plain_http_and_both_unconditional_or_wrong_condition"... pass
+  run "roles_separate_exact_trust_and_have_only_required_trial_actions"... pass
+  run "inventory_opt_in_lists_only_exact_trial_prefix"... pass
+  run "creation_without_any_required_inputs_is_rejected"... fail
+  run "foreign_account_is_rejected"... skip
+  run "slack_bucket_reuse_is_rejected"... skip
+  run "foreign_bucket_is_rejected"... skip
+  run "wildcard_trial_is_rejected"... skip
+  run "path_trial_is_rejected"... skip
+  run "overlong_trial_is_rejected"... skip
+  run "wildcard_trust_is_rejected"... skip
+  run "account_root_trust_is_rejected"... skip
+  run "foreign_principal_is_rejected"... skip
+  run "session_principal_is_rejected"... skip
+  run "overlapping_trust_is_rejected"... skip
+  run "blank_approval_is_rejected"... skip
+tests\offline.tftest.hcl... tearing down
+
+Error: Missing expected failure
+
+  on tests\offline.tftest.hcl line 164, in run "creation_without_any_required_inputs_is_rejected":
+ 164:   expect_failures = [var.evidence_bucket_name, var.trial_id, var.writer_principal_arns, var.qa_reader_principal_arns, var.approval_references]
+
+The checkable object, var.qa_reader_principal_arns, was expected to report an
+error but did not.
+tests\offline.tftest.hcl... fail
+
+Failure! 5 passed, 1 failed, 12 skipped.

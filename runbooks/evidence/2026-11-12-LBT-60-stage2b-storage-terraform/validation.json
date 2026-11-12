@@ -1,0 +1,764 @@
+{
+  "schema": "labbit.dr.stage2b-terraform.validation.v1",
+  "recorded_at_utc": "2026-11-12T03:00:24.605325+00:00",
+  "base": "78a48c9b27a55128e6fc25e34087d44f11987cb2",
+  "parent": "09fbbd97722df38cfe428ef60ac715eb9370154a",
+  "publication_head": "Final Git commit containing this record; self SHA excluded",
+  "changed_files_including_this_record": 71,
+  "self_excluded": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/validation.json",
+  "checks_passed": 266,
+  "checks": [
+    "disabled:provision_resources",
+    "disabled:execute_storage_writes",
+    "disabled:execute_delete_or_failure_injection",
+    "disabled:recovery_authorized",
+    "hold4nv_qa_pending",
+    "implementation_link22",
+    "no_live_verification_claim",
+    "12_real_trials_not_run",
+    "unconfirmed_execution_input:approved_bucket_and_owner_account",
+    "unconfirmed_execution_input:exact_prefix_and_new_trial_id",
+    "unconfirmed_execution_input:storage_protection_level_and_policy",
+    "unconfirmed_execution_input:writer_reader_verifier_principal_arns",
+    "unconfirmed_execution_input:independent_reader_outside_seoul_execution_path",
+    "unconfirmed_execution_input:retention_cleanup_owner_and_deadline",
+    "unconfirmed_execution_input:cost_ceiling_currency_and_measurement_method",
+    "unconfirmed_execution_input:change_plan_and_creation_policy_approval_reference",
+    "unconfirmed_execution_input:write_and_negative_test_approval_reference",
+    "exact10resource_types",
+    "six_s3_destroy_guards",
+    "no_datasource_module_import_provisioner",
+    "no_excluded_resource_types",
+    "all22mock_plan_only",
+    "ci_trigger_and_step",
+    "lock_same_pinned_provider",
+    "no_real_state_or_backend_metadata",
+    "mock22_pass_skip0",
+    "initial_failure_retained",
+    "existing_fake25_pass",
+    "existing_runtime_consumer_slack_unchanged",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/audit.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/apply.disabled.log",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disable.apply.log",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-disabled.plan.log",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/state-resources.txt",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/slack-received-once.png",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-publication-audit.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-stage2b-design-audit.md",
+    "past_evidence_unchanged:runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+    "original_index:raw/manifest.json",
+    "original_index:raw/notice.json",
+    "original_index:raw/source-1.readback.json",
+    "original_index:raw/source-2.readback.json",
+    "original_index:raw/claim.before-duplicate.json",
+    "original_index:raw/claim.after-duplicate.json",
+    "original_index:raw/result.before-duplicate.json",
+    "original_index:raw/result.after-duplicate.json",
+    "original_index:raw/first.receipt.json",
+    "original_index:raw/first.response.json",
+    "original_index:raw/first.invoke-metadata.json",
+    "original_index:raw/duplicate.receipt.json",
+    "original_index:raw/duplicate.response.json",
+    "original_index:raw/duplicate.invoke-metadata.json",
+    "original_index:raw/stopped.receipt.json",
+    "original_index:raw/stopped.response.json",
+    "original_index:raw/stopped.invoke-metadata.json",
+    "original_index:raw/invoke.event.json",
+    "original_index:raw/s3-upload.receipts.json",
+    "original_index:raw/before-duplicate.artifacts.json",
+    "original_index:raw/duplicate-artifact-comparison.json",
+    "original_index:raw/final-lambda.readback.json",
+    "original_index:raw/final-disabled.plan.log",
+    "original_index:raw/disable.apply.log",
+    "original_index:raw/disabled-probe.receipt.json",
+    "original_index:raw/disabled-probe.response.json",
+    "original_index:raw/disabled-probe.invoke-metadata.json",
+    "original_index:raw/deployment.receipt.json",
+    "original_index:raw/secret-registration.receipt.json",
+    "original_index:raw/sender-iam-policy.readback.json",
+    "original_index:raw/state-resources.txt",
+    "original_index:raw/apply.disabled.log",
+    "original_index:slack-received-once.png",
+    "original_index:channel-receipt.json",
+    "original_index:trial-receipt.json",
+    "original_index:tested-source.json",
+    "credential_scan:.gitattributes",
+    "new_private_path_scan:.gitattributes",
+    "credential_scan:.github/workflows/dr-preflight-contract-offline.yml",
+    "new_private_path_scan:.github/workflows/dr-preflight-contract-offline.yml",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+    "relative_link:../../../../../runbooks/operations/aws-dr-evidence-storage-deployment.md",
+    "relative_link:../../../../../runbooks/inputs/dr-stage2b-storage.plan.json",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+    "credential_scan:aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+    "new_private_path_scan:aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+    "credential_scan:aws/terraform/environments/osaka/dr-slack-trial/README.md",
+    "credential_scan:runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+    "credential_scan:runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+    "json_parse:runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+    "credential_scan:runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+    "credential_scan:runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+    "json_parse:runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/audit.md",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/apply.disabled.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disable.apply.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-disabled.plan.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/state-resources.txt",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/slack-received-once.png",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-publication-audit.md",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-design-audit.md",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+    "json_parse:runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/audit.md",
+    "new_private_path_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/audit.md",
+    "relative_link:validation.json",
+    "relative_link:initial-mock-tests.log",
+    "relative_link:mock-tests.log",
+    "relative_link:runtime-regression-tests.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/initial-mock-tests.log",
+    "new_private_path_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/initial-mock-tests.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/mock-tests.log",
+    "new_private_path_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/mock-tests.log",
+    "credential_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/runtime-regression-tests.log",
+    "new_private_path_scan:runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/runtime-regression-tests.log",
+    "credential_scan:runbooks/inputs/dr-stage2-preparation.plan.json",
+    "json_parse:runbooks/inputs/dr-stage2-preparation.plan.json",
+    "credential_scan:runbooks/inputs/dr-stage2b-storage.plan.json",
+    "json_parse:runbooks/inputs/dr-stage2b-storage.plan.json",
+    "new_private_path_scan:runbooks/inputs/dr-stage2b-storage.plan.json",
+    "credential_scan:runbooks/operations/aws-dr-evidence-storage-deployment.md",
+    "new_private_path_scan:runbooks/operations/aws-dr-evidence-storage-deployment.md",
+    "relative_link:../inputs/dr-stage2b-storage.plan.json",
+    "relative_link:../../aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+    "credential_scan:runbooks/operations/aws-dr-evidence-storage-trial.md",
+    "new_private_path_scan:runbooks/operations/aws-dr-evidence-storage-trial.md",
+    "relative_link:../evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+    "relative_link:../inputs/dr-stage2b-storage.plan.json",
+    "relative_link:aws-dr-evidence-storage-deployment.md",
+    "relative_link:../../aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+    "credential_scan:runbooks/operations/aws-dr-first-read.md",
+    "new_private_path_scan:runbooks/operations/aws-dr-first-read.md",
+    "relative_link:../../aws/terraform/environments/osaka/dr-precheck/README.md",
+    "relative_link:aws-dr-delivery-phases.md",
+    "relative_link:../evidence/2026-11-11-LBT-60-publication-audit.md",
+    "relative_link:aws-dr-precheck-executor.md#delivery_config-보관-입력-연결",
+    "relative_link:../evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+    "relative_link:../evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+    "relative_link:aws-dr-evidence-storage-trial.md",
+    "relative_link:aws-dr-evidence-storage-deployment.md",
+    "relative_link:../../aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+    "relative_link:aws-dr-slack-trial.md#2단계-첫-시험-준비--승인-검토용-입력과-수신-확인",
+    "relative_link:../inputs/dr-stage2-preparation.plan.json",
+    "credential_scan:runbooks/operations/aws-dr-slack-trial.md",
+    "git_diff_check"
+  ],
+  "tests": {
+    "terraform_mock": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "provider": "hashicorp/aws5.100.0",
+      "terraform": "1.15.8",
+      "mode": "mock_provider; all command=plan"
+    },
+    "initial_mock_attempt": {
+      "passed": 5,
+      "failed": 1,
+      "skipped": 12,
+      "finding": "T-001 resolved; original log retained; initial full source SHA not recorded"
+    },
+    "existing_fake_regression": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real_account_api_calls": 0,
+    "real_resources_created_or_changed": 0,
+    "slack_posts": 0
+  },
+  "tested_source": [
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "8641565bb656aa839436cddc5e2729c849c5bd64ac27f6b50873d42a8009c5b5"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+      "sha256": "ef9a788beab7a933b830a9ce7f7cd5e849596abcbd848cf55d8e2e38a3531b5f"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+      "sha256": "c88d1924ecef1f93e3432a3f97c78f70d8bbf5d84ba43e817911befc7d9cf36c"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+      "sha256": "84b78aeb419fe2bd130658045c837d8f8c880e3dc5241abd223bff6ad51cf3d1"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+      "sha256": "91ccc609b61f65fecdd56b2ca5491da5eace1ae378e3dcd10eeb87741b4a0a55"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+      "sha256": "290da5c839e7b9c0dfa563121da63bc8cbc06bff89e21aec104dc347578e716d"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+      "sha256": "8d273e668c54ffdbd9855e4cf385d6b20f673a0c30a61ec9dae47708e06012f8"
+    }
+  ],
+  "review": "Independent reviewer confirmed Mock22 and full71-file inventory,70 hashes,8 source hashes and266 checks; scoped offline Draft publication accepted; see audit",
+  "ignored_dependencies": [
+    "New root .terraform provider cache from registry init -backend=false; lock pins5.100.0 Windows/Linux hashes",
+    "Existing Python3.12.14 SDK/test packages from repository requirements; no new packages or credentials",
+    "Ignored local verify_stage2b_terraform.py is static inventory generator only; audit has standalone inventory verification; committed test logs are original output"
+  ],
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 4949,
+      "sha256": "c04e251a936282e07b2eeb4fb5809a7c71ada637be19b9222f67b463e80a8c7b",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "bytes": 3880,
+      "sha256": "8641565bb656aa839436cddc5e2729c849c5bd64ac27f6b50873d42a8009c5b5",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+      "bytes": 1462,
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+      "bytes": 5714,
+      "sha256": "ef9a788beab7a933b830a9ce7f7cd5e849596abcbd848cf55d8e2e38a3531b5f",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+      "bytes": 5705,
+      "sha256": "c88d1924ecef1f93e3432a3f97c78f70d8bbf5d84ba43e817911befc7d9cf36c",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+      "bytes": 762,
+      "sha256": "84b78aeb419fe2bd130658045c837d8f8c880e3dc5241abd223bff6ad51cf3d1",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+      "bytes": 340,
+      "sha256": "91ccc609b61f65fecdd56b2ca5491da5eace1ae378e3dcd10eeb87741b4a0a55",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+      "bytes": 12084,
+      "sha256": "290da5c839e7b9c0dfa563121da63bc8cbc06bff89e21aec104dc347578e716d",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+      "bytes": 3194,
+      "sha256": "8d273e668c54ffdbd9855e4cf385d6b20f673a0c30a61ec9dae47708e06012f8",
+      "purpose": "Standalone safe-default storage IaC/permissions/mock/inputs/reproduction"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/README.md",
+      "bytes": 3048,
+      "sha256": "71b1f9b21160821200cfeab4673c55ff8187c727e33b150a0808fe6ec9744c24",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+      "bytes": 9793,
+      "sha256": "8db06eab832e5243e34c200090c473bf579bd4d9e93b4078ab9cd9361e6ce663",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+      "bytes": 90689,
+      "sha256": "83870506feecf5f5d2b7517f4cc25925be7835df1fb24cb3887e91135f64a9a1",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+      "bytes": 8226,
+      "sha256": "cae939ca249b016d04c8bd6f6d98ab6aa11811a9ac454e5a893a0aafa942e68f",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+      "bytes": 14076,
+      "sha256": "7ef471a18fb7a5363de1d76d19451ba7ac781aa34f8dcbe341c7b68b2f237ce1",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+      "bytes": 4457,
+      "sha256": "85d8d08f56a4929ee7321106f060f4fe3069fa8febe595c32faa36436d5308e8",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/audit.md",
+      "bytes": 8442,
+      "sha256": "3d9392d9cccbfe0a85f087db01bbef537a0921788f99f377dc7ee8539f16351b",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+      "bytes": 12758,
+      "sha256": "095315ef13b982c93001f03f1b0f231798de758e48d550066057382978783d10",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+      "bytes": 31824,
+      "sha256": "de225335ae3445f06fec737d16b50006829a6cecb88c856ef54a487a9a72a53b",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+      "bytes": 8326,
+      "sha256": "c3fdde943f885d389a37aa9b3769b240b3270e8d3d48d658a3f09b315929741f",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+      "bytes": 11133,
+      "sha256": "bb1ea5ae1556419fe30dbe59a474240e9f7d8937dd216224cb07d10fe3abebd2",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+      "bytes": 768,
+      "sha256": "4c860b2fb0c86dfaa6198e21dd45345aeb9ad48ac3e8a40207299a58cc59d9e6",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/apply.disabled.log",
+      "bytes": 2483,
+      "sha256": "1fd7b78e7e9dd3bd472919e6d4a55a3e5bab828325afa75fe21f1806e37487f3",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+      "bytes": 649,
+      "sha256": "4646a78abfec850c15f9a0fe9d69216ef8fc59eaaae92863bb3a6e8cab5938ce",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+      "bytes": 1755,
+      "sha256": "b65c81692c2c92cf3b47a2fbf267a249e272cc1d3b1d721d7dace9d3c03eb36a",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disable.apply.log",
+      "bytes": 593,
+      "sha256": "7d17d7bfb218ba2c36b8f2d27b4ffe963de7192d15b9dfc82639b49d3c048005",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "227e6076fc561c3edce79bbe799b02e5a80d814692047f4faea23d485a5eb0b3",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+      "bytes": 444,
+      "sha256": "1b64a19e99da3a23e204b6814104333c9a159a6d456865f18c98a5e8bba57192",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+      "bytes": 773,
+      "sha256": "aa83ee5cd18d1eca6a55f0488eca67d4762f7ac295d06e3895c620e42b716352",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+      "bytes": 442,
+      "sha256": "2c3945ec19ea4ebe36db12b3acdac3603952d51675964e53710649be37069449",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+      "bytes": 545,
+      "sha256": "1310a47b62fa47c5716f358f6cdf8f1df12e5aa44798c3589218a810edf74911",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+      "bytes": 141,
+      "sha256": "1dca4aa47c8be5c85834c065b4556aa622bf3ed81840e97499bd7036a5d1f156",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-disabled.plan.log",
+      "bytes": 1505,
+      "sha256": "12882f05136672de149013b05f3f341fd3b9f0790300c52288d4747c209b6d24",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+      "bytes": 274,
+      "sha256": "cab61101cb36b04f61c984adcd11551fed60a8994417a22d4fadb661e48ab491",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+      "bytes": 478,
+      "sha256": "7081b69dfd675e419f6a0c0691a299a449d0bc3766c1035c71f7e5ad791417a6",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+      "bytes": 545,
+      "sha256": "b90946fc9ca56d16461441d453dde6cad4daaab694650bba91aae29383d52526",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+      "bytes": 141,
+      "sha256": "bbacd0d12bfd0cd043f0714442bb33ce1920b0faf8c9429305b329385ab04993",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+      "bytes": 134,
+      "sha256": "5725a60d4f1cc6b786bf94e4e83d246fcbb566d4e81cdf1c99ac0959d7844cc2",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+      "bytes": 950,
+      "sha256": "1c54072f5160b65c932fe44eba8b08505ba3621f3ab7f86ddc1a6f688ec72804",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+      "bytes": 234,
+      "sha256": "d3e88a86b18dff2635705a34cd6dd31432a49f088ebaa00cf6d6856c79f39907",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+      "bytes": 2230,
+      "sha256": "a7a1e21df04b905fb2b1855194130e7aad17315d2d96c740eb53d1ba94b619f3",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/state-resources.txt",
+      "bytes": 446,
+      "sha256": "6074cebf467f21b08615dcd88c601ac9cce2f84e309e93500dc05aac58e05a19",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "4a234813e121e2a0d3e5e349ea25a50711f85e0b2720efc91242d10f1bd63058",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+      "bytes": 302,
+      "sha256": "d1afe4613fc3d85241f6d36d36a804a96a1ccc8607e3adbe435b40948ea12e8f",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/slack-received-once.png",
+      "bytes": 101435,
+      "sha256": "706ec308799aa0f33b052ba032bb138eebd44938c3b3c93315aac75657334767",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+      "bytes": 1871,
+      "sha256": "4bd7f959426e97110ceaea27ea34882884f4b81b0e2399b523a801f3c6fa9805",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+      "bytes": 4881,
+      "sha256": "20def975719efe641caf7c65f33c1c88a9f6d16694926e7eca144bf56e2f2d85",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication-audit.md",
+      "bytes": 10335,
+      "sha256": "3239dc36c9b58be27a30b09f6beb3fb7d1e6125d704af410a3d8011c28df3ecd",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+      "bytes": 36809,
+      "sha256": "68b0ffb6216aafcb3849b2f4dd2a556f0bd67ad3ba8ac9e0a59df2a54d1d47b5",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design-audit.md",
+      "bytes": 9904,
+      "sha256": "6c58cac730fdefb7dd538708a2fd91e6b490e52feb8147b08f412b36b772ebe0",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+      "bytes": 38159,
+      "sha256": "3cedcf6f98d8afe2d5db893c6dc7b6ac5208f8331a39bb35c84a4fd78240978f",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/audit.md",
+      "bytes": 11218,
+      "sha256": "19c5e4bf9bfaf5e4e2d2705a9cd067266fde5efb4af95da1eaf7c6177b4e7e06",
+      "purpose": "Current offline Terraform traceability and original test results"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/initial-mock-tests.log",
+      "bytes": 1537,
+      "sha256": "8c2c4b6f31e5430a02cca803d8783a9df41bc39de993a370b5d43c31ac0c646d",
+      "purpose": "Current offline Terraform traceability and original test results"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/mock-tests.log",
+      "bytes": 1352,
+      "sha256": "2909cd33e7b5a0fcc31f9e0ac8128a9b0f0cbd1774a7ddcea76e0a5196cfc64f",
+      "purpose": "Current offline Terraform traceability and original test results"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/runtime-regression-tests.log",
+      "bytes": 4325,
+      "sha256": "5f20c867cea28c9764240658c10e5dd4b69f8d4b6545bbff9d78e335f3060bec",
+      "purpose": "Current offline Terraform traceability and original test results"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2-preparation.plan.json",
+      "bytes": 4696,
+      "sha256": "e22677d389e7d19496bab34a651cb6e21e60ed2e53216eaaab6dbc0548bceca6",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2b-storage.plan.json",
+      "bytes": 9067,
+      "sha256": "af58065ae70dad78b9b7be813444a93c5613102e5fabfdaedc5460db97e63924",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-deployment.md",
+      "bytes": 11142,
+      "sha256": "fcffb0ec802149c47351ed41d8b5208a28c8797648d793f768d99af37380b640",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-trial.md",
+      "bytes": 7984,
+      "sha256": "cc3cdaae21ddc79361f7685b4ba9ce23603d4bc6b5b1f13fb861c1a373441f22",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "bytes": 13748,
+      "sha256": "87d357f66f4de5fc49a2979aed50cb484652536cc67affe2e0bf3e831b6e7f5e",
+      "purpose": "CI/path/Plan/deployment integration for new storage root"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-trial.md",
+      "bytes": 17550,
+      "sha256": "ee9c7650291599ce5ba7f3999a053c016945125dcce47932d6f49f27d000f494",
+      "purpose": "Previously reviewed PR56 evidence/preparation; parent bytes retained"
+    }
+  ]
+}
