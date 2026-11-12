@@ -1,6 +1,6 @@
 # Stage 2B · Evidence 보관 시험 준비
 
-2026-11-12. 희철 독립 QA가 없어도 준비할 수 있는 저장소 입력·권한·실패 조건을 정리한다.
+2026-11-12. 사용자 선택 기준을 반영한 저장소 입력·권한·실패 조건을 정리한다.
 **검토 자료이며 실제 저장소 생성·정책/키 변경·업로드·삭제·SFN 실행을 하지 않는다.**
 2A 인수를 대행하지 않고 4개 NOT_VERIFIED, HOLD, recovery_authorized=false를 유지한다.
 
@@ -23,20 +23,25 @@ Object Lock이 필요하면 보존/삭제 제약과 비용·운영 영향을 별
 ## 준비한 입력과 결정할 부분
 
 [시험 Plan](../inputs/dr-stage2b-storage.plan.json)은 새 실행 event가 아닌 정적 검토 자료다.
-`provision_resources=false`, `execute_storage_writes=false`이고 실제 bucket/key/Principal/승인은 null이다.
+`provision_resources=false`, `execute_storage_writes=false`이고 실제 bucket/Principal/생성·쓰기 승인은 null이다.
+`selected_design`에는 전용 S3·SSE-S3·원본 최소30일·월5 USD 관리 상한을 선택했다.
+선택은 설계 문서에 한정되며 실제 배포·팀 담당 수락을 승인하지 않는다.
+생성할 자원·권한·비용·정리 및 적용 순서는 [별도 배포안](aws-dr-evidence-storage-deployment.md)을 확인한다.
 2A 버킷·admin3 권한을 정식 기본값으로 자동 채택하지 않는다.
 
 | 항목 | 제안·준비 | 쓰기 전 확정 |
 | --- | --- | --- |
-| 대상 | Osaka 계정299311846289, 기존 서비스와 분리한 새 Trial/prefix | 정확한 bucket 소유자·prefix·새 trial_id 및 resource 관리 위치 |
-| 암호화 | consumer는 SSE-S3 또는 명시한 SSE-KMS ARN 입력 지원 | SSE-S3/KMS 중 시험할 모드. KMS 선택 시 키 소유자·정책·사용/거부 시험 승인 |
-| 쓰기 보호 | 생성 조건·재조회·SHA·버전 비교, 필요 시 저장소 정책 강제 | 조건 없는 쓰기·삭제/구버전 삭제의 제한 수준, 관리자 예외·보존 수준 |
-| 권한 | writer와 reader·inventory reader 분리, 정확한 prefix/key | 실제 역할 ARN·사용 가능 경로. admin으로 성공한 결과를 최소권한 인수로 쓰지 않음 |
-| 보존·비용 | 재시험 전 원본 보존. QA 인수 후 정리안을 별도 검토 | Owner·삭제 검토 시점·비용 상한/통화·계측 방식. 실제 삭제는 별도 승인 |
+| 대상 | Osaka 계정299311846289, 전용 새 S3·Trial/prefix | 후보 이름 가용성·정확한 소유자·prefix·새 trial_id·독립 state |
+| 암호화 | SSE-S3/AES256 선택, 신규 CMK 없음 | 실제 버킷/객체 AES256 확인. KMS 시험은 선택 범위 밖이며 PASS가 아님 |
+| 쓰기 보호 | 조건부 생성 bucket policy 강제·재조회·SHA·버전. Object Lock/자동 만료는 도입하지 않음 | 실제 정책·role 구현/검증·생성 승인. 관리자 변조 방지/WORM으로 해석 금지 |
+| 권한 | writer/QA reader 분리, prefix 제한·QA 버전 고정 읽기 | 실제 역할 ARN·trust·서울 비의존 경로. admin 성공을 최소권한 인수로 쓰지 않음 |
+| 보존 | 최신 버전 생성부터 최소30일·QA 완료/삭제 승인까지 전체 Trial 보존, 미완료시7일마다 검토 | 수락한 Owner·실제 UTC 기한·최종 정리 승인. claim/result 선삭제 금지 |
+| 비용 | 2A+2B 전용 월5 USD 관리 상한, 1/3/5 USD 확인/검토/신규시험 중단 | PM 승인·실비용 후속 대조. hard cap 아님. budget/태그 설정은 이번에 변경하지 않음 |
 | 독립 접근 | 서울 실행 경로와 분리된 수신/읽기 환경을 준비할 기준 | 희철 또는 지정 검증자의 실제 읽기 identity·시각·SHA 확인은 추후 |
 
-KMS mode가 미정이면 KMS 시험을 PASS/N/A로 미리 처리하지 않는다. 채택 모드 결정 후 적용/제외 근거를 기록한다.
-새 CMK/IAM/bucket 또는 billing tag 활성화는 설정 변경이므로 먼저 구체적인 변경안을 검토한다.
+KMS는 선택한 SSE-S3 범위에서 제외하며 성공으로 집계하지 않는다. 향후 KMS 전환은 별도 설계/승인/검증이다.
+배포/보관·비용/정리 서빈, 독립QA 희철, 예산연장·삭제승인 광근 PM은 역할 제안이며 수락 참조는 미정이다.
+새 IAM/bucket 또는 billing tag 활성화는 설정 변경이므로 배포안 검토 후 실제 실행 승인이 필요하다.
 
 ## 실행 순서·실패 조건
 
@@ -45,7 +50,7 @@ Plan의 2B-01~12를 순서대로 사용한다. 이번에는 기대값·원본 �
 1. 계정·소유자·리전·실제 Principal·Plan SHA를 고정한다. 2A의 RUN/notice/claim/result를 시험 쓰기 대상으로 재사용하지 않는다.
 2. 승인된 새 prefix의 합성 JSON 1개를 생성 전용으로 올린다. key·VersionId·원본/재조회 SHA를 비교한다.
 3. 같은 bytes 재호출과 다른 bytes 충돌을 구분하고 최초 원본과 버전이 보존되는지 확인한다.
-4. 조건 없는 쓰기·타 prefix 접근·reader 쓰기·선택 KMS의 권한 거부는 승인된 전용 합성 대상/Principal로만 시험한다.
+4. 조건 없는 쓰기·타 prefix 접근·reader 쓰기 거부는 승인된 전용 합성 대상/Principal로만 시험한다.
    관리자나 실제 원본을 대상으로 광범위 권한을 제거하거나 장애를 주입하지 않는다.
 5. 누락·변조·부분 쓰기·응답 유실은 우선 오프라인 copy/Fake로 검증한다. 불명확한 결과는 실제 상태 재조회 후 판단한다.
 6. 독립 verifier가 정확한 버전/해시를 대조한다. 이어서 잔여 자원·원본 보존·비용 귀속·정리 Owner/기한을 기록한다.
@@ -71,5 +76,6 @@ Plan의 2B-01~12를 순서대로 사용한다. 이번에는 기대값·원본 �
 ## 오늘 남기는 상태
 
 현재 비활성 설정·원본4개·보관 설정·비용 조회의 시각 있는 기록은 완료했다.
-정식 2B 실행은 bucket/암호화/보호 수준·권한·Owner/기한·비용 및 변경/쓰기 승인 확정 후다.
+정식 2B 실행은 선택한 설계의 실제 bucket·policy·권한·Owner/기한·PM 비용 승인 및 생성/쓰기 승인 확정 후다.
+별도 storage IaC는 후속 구현 대상으로 남겼다. 이번 Plan·배포안은 실행 가능한 배포 코드나 실환경 시험 결과가 아니다.
 희철 독립 QA와 수신 확인은 대기 상태를 유지하며, 이를 대신해 PASS를 기록하지 않는다.

@@ -127,6 +127,8 @@ Single Writer·공식 RTO/RPO와 운영 비용 확정은 후속 회의/실환경
 [실행 Evidence와 QA 대기 항목](../evidence/2026-11-12-LBT-60-slack-live-trial/README.md)을 확인한다.
 이후 [종료 상태·보관·비용 읽기 조회](../evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md)와
 [2B 저장소 시험 준비](aws-dr-evidence-storage-trial.md)를 추가했다. 독립 QA 인수는 대기 상태다.
+이후 [2B 배포안](aws-dr-evidence-storage-deployment.md)에 전용 S3/SSE-S3·최소30일·월5 USD 기준을 선택했다.
+별도 storage IaC 구현·정확한 Principal·팀 담당 수락/실행 승인·실환경 시험은 남아 있다.
 아래는 준비 시점의 범위·미확정값이며, 2B/2C 및 실제 DR 승인을 완료로 변경하지 않는다.
 
 [LBT-60 댓글11209](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11209)는

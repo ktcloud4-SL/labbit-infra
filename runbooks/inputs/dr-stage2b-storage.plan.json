@@ -1,7 +1,9 @@
 {
   "schema_version": "labbit.dr.stage2b-storage.v1-proposal",
   "kind": "REVIEW_PACKET_NOT_EXECUTABLE_OR_APPROVAL",
-  "source_head": "d0cd965ac4f8a0c857c4721bcdfc89064675ac65",
+  "source_head": "4e0ec5ff952fbdebfb8e701af6d7603be877067a",
+  "decision_status": "USER_SELECTED_DESIGN_ONLY_NOT_DEPLOYMENT_AUTHORIZATION",
+  "deployment_proposal": "runbooks/operations/aws-dr-evidence-storage-deployment.md",
   "execution_gate": "HOLD",
   "recovery_authorized": false,
   "provision_resources": false,
@@ -20,11 +22,73 @@
     "candidate_prefix": "dr-precheck/storage-trial/<new-trial-id>",
     "synthetic_data_only": true
   },
+  "selected_design": {
+    "storage": {
+      "new_dedicated_bucket": true,
+      "candidate_bucket_name": "labbit-osaka-dr-evidence-299311846289",
+      "name_availability_verified": false,
+      "storage_class": "STANDARD",
+      "default_encryption": "SSE-S3",
+      "s3_algorithm": "AES256",
+      "new_customer_managed_kms_key": false,
+      "kms_tests": "EXCLUDED_BY_SELECTED_SSE_S3_SCOPE_NOT_A_PASS",
+      "public_access_block_all_four": true,
+      "object_ownership": "BucketOwnerEnforced",
+      "tls_required": true,
+      "versioning": true,
+      "conditional_create_enforced_by_bucket_policy": "REQUIRED_IN_FUTURE_IMPLEMENTATION_NOT_APPLIED",
+      "object_lock": false,
+      "worm_or_admin_tamper_proof_claim": false,
+      "force_destroy": false
+    },
+    "access": {
+      "writer_and_qa_reader_separate": true,
+      "scope": "EXACT_NEW_TRIAL_PREFIX_ONLY",
+      "qa_version_pinned_readback": true,
+      "runtime_delete_or_admin_permissions": false,
+      "wildcard_or_account_root_trust": false,
+      "new_slack_secret_or_secret_value_access": false
+    },
+    "retention": {
+      "original_minimum_days": 30,
+      "minimum_clock": "LATEST_OBJECT_VERSION_CREATION_IN_CLOSED_TRIAL",
+      "qa_pending_blocks_cleanup": true,
+      "pending_review_interval_days": 7,
+      "automatic_expiration": false,
+      "cloudwatch_log_days": 7,
+      "export_required_logs_before_expiration": true,
+      "cleanup_unit": "WHOLE_CLOSED_TRIAL_ALL_VERSIONS_AFTER_QA_AND_APPROVAL",
+      "delete_claim_or_result_before_related_notice_or_manifest": false,
+      "retain_sanitized_summary_and_sha256_in_git": true
+    },
+    "proposed_responsibilities_not_team_acceptance": {
+      "execution_storage_cost_and_cleanup": "서빈",
+      "independent_qa_and_readback": "희철",
+      "budget_extension_and_final_cleanup_approval": "광근 PM",
+      "team_acceptance_reference": null
+    },
+    "budget": {
+      "currency": "USD",
+      "monthly_management_ceiling": 5,
+      "scope": "DEDICATED_2A_AND_2B_TRIAL_RESOURCES_ONLY",
+      "excluded": ["Existing EKS/RDS and shared platform", "2C", "DR failover/failback"],
+      "thresholds": [
+        {"amount": 1, "action": "CHECK_SPEND_AND_ATTRIBUTION"},
+        {"amount": 3, "action": "REVIEW_CAUSE_AND_FORECAST"},
+        {"amount": 5, "action": "STOP_NEW_TRIALS_AND_SEEK_ADDITIONAL_APPROVAL_KEEP_EVIDENCE"}
+      ],
+      "hard_billing_cap": false,
+      "automatic_destructive_budget_action": false,
+      "new_budget_sns_or_tag_activation_in_this_change": false,
+      "measurement": "Resource usage ledger plus delayed CE/Billing reconciliation; inactive tags or Estimated zero do not prove zero cost",
+      "actual_cost": "NOT_VERIFIED"
+    }
+  },
   "required_decisions_before_any_write": {
     "approved_bucket_and_owner_account": null,
     "exact_prefix_and_new_trial_id": null,
-    "encryption_mode_sse_s3_or_sse_kms": null,
-    "exact_kms_key_arn_and_key_policy_if_selected": null,
+    "encryption_mode_sse_s3_or_sse_kms": "SSE-S3_DESIGN_SELECTED_DEPLOYMENT_UNVERIFIED",
+    "exact_kms_key_arn_and_key_policy_if_selected": "NOT_APPLICABLE_TO_SELECTED_SSE_S3_SCOPE",
     "storage_protection_level_and_policy": null,
     "writer_reader_verifier_principal_arns": null,
     "independent_reader_outside_seoul_execution_path": null,
@@ -35,11 +99,9 @@
   },
   "permission_model": {
     "writer": ["s3:PutObject for exact new trial prefix; conditional create required", "s3:GetObject for same-prefix byte readback"],
-    "reader": ["s3:GetObject for exact prefix", "s3:GetObjectVersion if version-pinned verification is selected"],
+    "reader": ["s3:GetObject for exact prefix", "s3:GetObjectVersion for version-pinned QA readback"],
     "inventory_reader": ["s3:ListBucketVersions with prefix scope only if needed for inventory"],
-    "optional_kms_writer": ["kms:GenerateDataKey", "kms:Decrypt"],
-    "optional_kms_reader": ["kms:Decrypt"],
-    "kms_condition_review": "Exact Osaka key; s3.ap-northeast-3.amazonaws.com ViaService; review encryption context and bucket-key setting together.",
+    "kms_permissions": "NONE_IN_SELECTED_SSE_S3_SCOPE",
     "mutation_permission_excluded_from_runtime": ["s3:DeleteObject", "s3:DeleteObjectVersion", "bucket policy or lifecycle changes", "kms administration", "DB promotion", "DNS mutation", "EKS mutation", "SecretsManager value access"],
     "policy_is_not_applied_by_this_packet": true
   },
@@ -50,12 +112,12 @@
     {"id": "2B-04", "case": "different-bytes-same-key", "expected": "Conflict; original bytes and VersionId remain unchanged", "real_execution": "NOT_RUN"},
     {"id": "2B-05", "case": "unconditional-write-policy-enforcement", "expected": "Reviewed storage policy denies unguarded overwrite; existing application header alone is insufficient", "real_execution": "NOT_RUN_REQUIRES_SEPARATE_NEGATIVE_TEST_APPROVAL"},
     {"id": "2B-06", "case": "other-prefix-and-reader-write-denied", "expected": "Reviewed least-privilege identities cannot access unrelated prefix or mutate as reader", "real_execution": "NOT_RUN_REQUIRES_SCOPED_PRINCIPALS"},
-    {"id": "2B-07", "case": "selected-encryption-and-key-denial", "expected": "Actual encryption matches selected mode; if KMS chosen test permitted use and scoped denied use separately", "real_execution": "NOT_RUN_MODE_UNDECIDED"},
+    {"id": "2B-07", "case": "selected-sse-s3-encryption", "expected": "Bucket default and actual new object report AES256; no KMS key or permissions. KMS tests excluded by design, not passed", "real_execution": "NOT_RUN"},
     {"id": "2B-08", "case": "access-denied-or-query-failure", "expected": "No raw provider error or local fallback; safe failure and HOLD", "real_execution": "NOT_RUN_NO_LIVE_FAILURE_INJECTION"},
     {"id": "2B-09", "case": "missing-or-corrupt-evidence", "expected": "Offline copy with missing/modified bytes never yields authorization; do not corrupt retained real Evidence", "real_execution": "NOT_RUN_ON_REAL_STORE"},
     {"id": "2B-10", "case": "partial-write-and-restart", "expected": "Preserve original evidence; reconfirm actual state; no blind overwrite/retry", "real_execution": "NOT_RUN_NO_LIVE_FAILURE_INJECTION"},
     {"id": "2B-11", "case": "independent-read-access", "expected": "Designated independent verifier can retrieve exact version and SHA through approved non-Seoul execution path", "real_execution": "PENDING_INDEPENDENT_QA"},
-    {"id": "2B-12", "case": "close-and-retain", "expected": "Record final versions, identities, retained resources, cost status and approved owner/deadline; no implicit destroy", "real_execution": "NOT_RUN"}
+    {"id": "2B-12", "case": "close-and-retain", "expected": "Retain whole trial at least 30 days from latest version creation and until QA plus cleanup approval; review QA holds every 7 days; record cost/owner/deadline; no implicit destroy", "real_execution": "NOT_RUN"}
   ],
   "evidence_fields": ["trial_id", "run_id", "plan_ref_and_sha256", "source_commit", "account_id", "bucket_owner", "region", "principal_arn", "api_name", "request_id", "started_at_utc", "completed_at_utc", "bucket", "key", "version_id", "raw_bytes_sha256", "observed_encryption", "safe_result", "independent_verifier_and_time", "retention_cleanup_disposition", "cost_attribution_status"],
   "excluded": ["Automatic promotion of 2A to PASS", "Real writes in this preparation task", "New key, bucket, IAM policy or resource deployment", "Object Lock or lifecycle enablement without separate review", "Credential or Secret value collection", "Slack transmission", "2C SFN execution", "DR failover/failback authorization"],
