@@ -85,6 +85,10 @@
     }
   },
   "implementation": {
+    "storage_plan_inspector": "scripts/dr_storage_plan.py",
+    "storage_plan_inspector_runbook": "runbooks/operations/aws-dr-evidence-storage-plan.md",
+    "storage_plan_inspector_tests_passed": 18,
+    "storage_plan_inspector_scope": "OFFLINE_PROPOSAL_INPUTS_ONLY_NOT_EXECUTION_READINESS_OR_APPROVAL",
     "storage_probe": "scripts/dr_storage_probe.py",
     "storage_rehearsal_cli": "scripts/dr_storage_trial.py",
     "storage_tool_runbook": "runbooks/operations/aws-dr-evidence-storage-tool.md",

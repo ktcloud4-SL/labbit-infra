@@ -89,3 +89,9 @@
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/*.md text eol=lf
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/scripts/dr_storage_plan.py text eol=lf
+/scripts/tests/test_dr_storage_plan.py text eol=lf
+/runbooks/operations/aws-dr-evidence-storage-plan.md text eol=lf
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/*.md text eol=lf
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol

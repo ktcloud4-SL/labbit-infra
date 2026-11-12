@@ -68,6 +68,8 @@ delete marker·관리자 삭제 후 새 쓰기나 모든 과거 버전의 부재
 
 실제 SDK 연결용 [제한 transport 모듈](aws-dr-evidence-storage-transport.md)은 별도로 제공하며,
 현재 모의 CLI에는 연결하지 않는다. 실제 SDK caller/배포 handler는 제공하지 않는다.
+승인 전에 [Plan 입력 검토기](aws-dr-evidence-storage-plan.md)로 미확정 참조 목록과 선택적 요청의
+Plan SHA·source 라벨·candidate bucket·Trial 결합을 로컬 점검할 수 있다. 결과는 실행 준비 완료나 승인이 아니다.
 실제 시험을 원하면 승인된 계정·bucket/owner/location·
 Plan·Principal·Trial/prefix·보존/비용/책임과 생성·쓰기 승인을 먼저 고정하고 별도 live caller를 검토한다.
 그 caller에는 STS/소유자/리전 확인, 제한된 역할, SDK `total_max_attempts=1` 및 bounded connect/read timeout,

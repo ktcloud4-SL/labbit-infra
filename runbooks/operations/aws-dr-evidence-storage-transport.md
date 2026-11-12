@@ -65,6 +65,8 @@ Linux CI에서도 동일 테스트를 전체 suite에 포함한다. IAM/SCP·실
 생성/쓰기/부정 시험 승인부터 고정해야 한다. 별도 caller에는 Plan 해시/승인 연결, bucket owner/location 및
 보호 설정 조회, identity와 storage receipt의 결합·원본 내구 보관, 독립 reader의 VersionId/SHA 대조가 필요하다.
 현재 모듈은 이 절차를 자동 승인하거나 구현하지 않는다. 기존 Plan 실행 스위치는 모두 false다.
+[오프라인 Plan 입력 검토기](aws-dr-evidence-storage-plan.md)는 미확정 참조와 정적 입력 결합만 확인한다.
+이 검토기를 통과했다는 이유로 transport를 생성·호출하지 않으며 실제 승인 gate로 연결하지 않는다.
 
 SDK 설정 근거: [botocore Config](https://docs.aws.amazon.com/botocore/latest/reference/config.html),
 [SDK event hooks](https://docs.aws.amazon.com/boto3/latest/guide/events.html).

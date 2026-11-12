@@ -13,6 +13,7 @@ name: DR preflight contract offline CI
       - 'scripts/dr_storage_trial.py'
       - 'scripts/dr_storage_verify.py'
       - 'scripts/dr_storage_transport.py'
+      - 'scripts/dr_storage_plan.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'
@@ -61,6 +62,10 @@ jobs:
           python -S scripts/dr_storage_trial.py --output .local/storage-trial --source-commit "$STORAGE_TRIAL_SOURCE"
           STORAGE_TRIAL_INDEX_SHA=$(sha256sum .local/storage-trial/artifact-index.json | cut -d ' ' -f 1)
           python -S scripts/dr_storage_verify.py --bundle .local/storage-trial --index-sha256 "$STORAGE_TRIAL_INDEX_SHA" --expected-source-commit "$STORAGE_TRIAL_SOURCE"
+      - name: Inspect storage proposal inputs without SDK or AWS
+        run: |
+          STORAGE_PLAN_SHA=$(sha256sum runbooks/inputs/dr-stage2b-storage.plan.json | cut -d ' ' -f 1)
+          python -S scripts/dr_storage_plan.py --plan runbooks/inputs/dr-stage2b-storage.plan.json --plan-sha256 "$STORAGE_PLAN_SHA"
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip

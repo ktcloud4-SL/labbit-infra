@@ -1,0 +1,99 @@
+{
+  "approval_verified": false,
+  "cloud_verified": false,
+  "decision_references": [
+    {
+      "field": "required_decisions_before_any_write.approved_bucket_and_owner_account",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.exact_prefix_and_new_trial_id",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.storage_protection_level_and_policy",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.writer_reader_verifier_principal_arns",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.independent_reader_outside_seoul_execution_path",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.retention_cleanup_owner_and_deadline",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.cost_ceiling_currency_and_measurement_method",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.change_plan_and_creation_policy_approval_reference",
+      "state": "MISSING"
+    },
+    {
+      "field": "required_decisions_before_any_write.write_and_negative_test_approval_reference",
+      "state": "MISSING"
+    },
+    {
+      "field": "selected_design.proposed_responsibilities_not_team_acceptance.team_acceptance_reference",
+      "state": "MISSING"
+    }
+  ],
+  "execution_authorized": false,
+  "execution_gate": "HOLD",
+  "independent_qa_verified": false,
+  "plan_sha256": "847a42d4c211913fc728bcfbd649751bca2eb049e9d3d8dce35627ceaaec3f2b",
+  "reason_code": "HUMAN_AND_CLOUD_REVIEW_REQUIRED",
+  "recovery_authorized": false,
+  "reference_counts": {
+    "MISSING": 10,
+    "RECORDED_NOT_AUTHENTICATED": 0,
+    "UNRESOLVED_PLACEHOLDER": 0
+  },
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "request_binding": "NOT_PROVIDED",
+  "request_sha256": null,
+  "schema_version": "labbit.dr.storage-plan-inspection.v1-proposal",
+  "scope": "OFFLINE_PROPOSAL_INPUTS_ONLY_NOT_EXECUTION_READINESS",
+  "static_checks": [
+    {
+      "id": "EXACT_PLAN_BYTES",
+      "status": "PASS"
+    },
+    {
+      "id": "PROPOSAL_MARKERS",
+      "status": "PASS"
+    },
+    {
+      "id": "EXECUTION_DISABLED",
+      "status": "PASS"
+    },
+    {
+      "id": "TARGET_BASELINE",
+      "status": "PASS"
+    },
+    {
+      "id": "SELECTED_DESIGN",
+      "status": "PASS"
+    },
+    {
+      "id": "DECISION_FIELD_SET",
+      "status": "PASS"
+    },
+    {
+      "id": "DESIGN_ONLY_NOT_APPROVAL",
+      "status": "PASS"
+    }
+  ],
+  "status": "NOT_VERIFIED",
+  "target_input_state": "TRIAL_AND_PREFIX_UNRESOLVED"
+}
