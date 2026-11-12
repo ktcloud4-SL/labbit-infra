@@ -12,6 +12,7 @@ name: DR preflight contract offline CI
       - 'scripts/dr_storage_probe.py'
       - 'scripts/dr_storage_trial.py'
       - 'scripts/dr_storage_verify.py'
+      - 'scripts/dr_storage_transport.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'

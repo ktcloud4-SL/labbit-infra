@@ -66,11 +66,14 @@ delete marker·관리자 삭제 후 새 쓰기나 모든 과거 버전의 부재
 
 ## 실제 시험 전에 별도 구현·검토할 부분
 
-현재 도구에 실제 SDK를 연결하는 실행기는 제공하지 않는다. 실제 시험을 원하면 승인된 계정·bucket/owner/location·
+실제 SDK 연결용 [제한 transport 모듈](aws-dr-evidence-storage-transport.md)은 별도로 제공하며,
+현재 모의 CLI에는 연결하지 않는다. 실제 SDK caller/배포 handler는 제공하지 않는다.
+실제 시험을 원하면 승인된 계정·bucket/owner/location·
 Plan·Principal·Trial/prefix·보존/비용/책임과 생성·쓰기 승인을 먼저 고정하고 별도 live caller를 검토한다.
 그 caller에는 STS/소유자/리전 확인, 제한된 역할, SDK `total_max_attempts=1` 및 bounded connect/read timeout,
 원본 receipt의 내구성 있는 보관, 독립 reader 환경·VersionId 대조가 필요하다.
-probe의 호출당 Put1은 SDK 내부 재시도나 프로세스 간 재호출을 통제하는 전역 claim이 아니다.
+transport는 명시 작업당 물리 송신1회와 context당 Put1회를 제한한다.
+probe 단독의 호출당 Put1이나 transport의 context 제한은 프로세스 간 재호출을 통제하는 전역 claim이 아니다.
 결과 불명 상태의 새 create 호출은 운영자가 보관된 이전 receipt와 실제 상태를 재확인하기 전에는 금지한다.
 
 실제 정책 거부, 계정 신원, 원본 보존/모든 버전 inventory, 독립 QA, 실비용과 종료 책임은 미검증이다.
