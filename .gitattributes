@@ -56,3 +56,7 @@
 /runbooks/inputs/dr-stage1-limited-trial.plan.json text eol=lf
 /runbooks/evidence/2026-11-11-LBT-60-stage1-reference/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/inputs/dr-stage2-preparation.plan.json text eol=lf
+# Live trial receipts bind exact bytes, including original AWS/S3 readbacks.
+/runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-12-LBT-60-slack-publication-*.md text eol=lf
+/runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol

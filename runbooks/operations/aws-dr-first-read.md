@@ -123,6 +123,10 @@ Single Writer·공식 RTO/RPO와 운영 비용 확정은 후속 회의/실환경
 
 ## 2단계 실환경 검증의 준비 순서 — 2026-11-11 추가
 
+**2026-11-12 후속 기록:** 2A 독립 sender의 제한 Slack 시험을 수행하고 전송을 다시 비활성화했다.
+[실행 Evidence와 QA 대기 항목](../evidence/2026-11-12-LBT-60-slack-live-trial/README.md)을 확인한다.
+아래는 준비 시점의 범위·미확정값이며, 2B/2C 및 실제 DR 승인을 완료로 변경하지 않는다.
+
 [LBT-60 댓글11209](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11209)는
 팀 HEAD5e1adf5의 **1단계 오프라인 인수 PASS_SCOPED**를 기록한다. 기존 본문의 초창기 준비/실조회 기록과
 구분하며 실제 AWS·Slack·S3/KMS·Lambda/Step Functions 및 DR 승인은 계속 미검증이다.

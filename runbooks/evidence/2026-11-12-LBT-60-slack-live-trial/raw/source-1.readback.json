@@ -1,0 +1,27 @@
+{
+  "created_at_utc": "2026-11-12T02:09:38.338625Z",
+  "delivery_input": null,
+  "delivery_plan": null,
+  "execution_gate": "HOLD",
+  "extensions": {
+    "plan_ref": "synthetic-plan-r1",
+    "policy_version": "UNAPPROVED_SIMULATION",
+    "schema_version": "labbit.dr.preflight.v0.1-proposal"
+  },
+  "max_age_seconds": 300,
+  "mode": "SIMULATION",
+  "owner": "900fd9ebc5c2952db4b2d148632c8da7542dfa9982ed0389748a681c20ef57ef",
+  "recovery_authorized": false,
+  "replica_policy": null,
+  "run_id": "s2-live-20261112-f37f853a",
+  "scenario": "not-verified",
+  "target": {
+    "account_id": "299311846289",
+    "db_instance_id": "synthetic-osaka-replica",
+    "eks_cluster_name": "synthetic-osaka-eks",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "region": "ap-northeast-3",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:synthetic-seoul-source",
+    "stage": "prepared"
+  }
+}

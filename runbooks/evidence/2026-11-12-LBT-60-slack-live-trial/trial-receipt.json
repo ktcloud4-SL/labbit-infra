@@ -1,0 +1,111 @@
+{
+  "schema": "labbit.dr.slack-trial.live-receipt.v1",
+  "recorded_at_utc": "2026-11-12T02:13:57.756830+00:00",
+  "trial_id": "slack-2a-20261112-f37f853a",
+  "run_id": "s2-live-20261112-f37f853a",
+  "notice_id": "bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5",
+  "tested_source_head": "da2dfb994d675b25f61b3f5d11ed39a0749298b9",
+  "lambda_package_sha256": "a021dd7e0aea64ee7e3bb7e4f72e910f406e157676cae65f5d08e3563857987a",
+  "scope": "STANDALONE_SLACK_SIMULATION_NOTICE_ONLY",
+  "execution_result": "LIMITED_LIVE_CHECKS_PASS_INDEPENDENT_QA_PENDING",
+  "sync_invocations_including_initial_disabled_probe": 4,
+  "initial_disabled_probe_ref": "raw/disabled-probe.receipt.json",
+  "first_transport_status": "SLACK_ACCEPTED",
+  "duplicate_returns_same_result": true,
+  "claim_result_version_and_sha_unchanged": true,
+  "channel_receipt": {
+    "workspace_id": "T0BQZ1USPJ7",
+    "channel_id": "C0CHUAWL6F2",
+    "app_id": "A0CGY10UD7G",
+    "run_id": "s2-live-20261112-f37f853a",
+    "message_timestamp": "1794449480.179019",
+    "slack_message_time_utc": "2026-11-12T02:11:20.179019Z",
+    "observed_at_utc": "2026-11-12T02:12:16.608Z",
+    "verified_by": "ASSISTANT_AUTHENTICATED_BROWSER_OBSERVATION",
+    "human_or_independent_qa_acceptance": false,
+    "matching_message_count_before_send": 0,
+    "matching_message_count_after_first_send": 1,
+    "matching_message_count_after_duplicate": 1,
+    "additional_messages_after_duplicate": 0,
+    "mode": "SIMULATION",
+    "execution_gate": "HOLD",
+    "recovery_authorized": false,
+    "runtime_delivery_verified": false,
+    "restricted_message_reference": "SLACK-2A-20261112-CHANNEL-01"
+  },
+  "runtime_delivery_verified": false,
+  "delivery_enabled_after_test": false,
+  "disable_lambda_last_modified": "2026-11-12T02:11:59.000+0000",
+  "disable_followup_probe": {
+    "status": "DISABLED",
+    "delivery_verified": false
+  },
+  "final_terraform_plan": "NO_CHANGES",
+  "raw_inputs": [
+    {
+      "key": "s2-live-20261112-f37f853a/manifest.json",
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "bytes": 918,
+      "artifact_ref": "raw/manifest.json"
+    },
+    {
+      "key": "s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json",
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "bytes": 550,
+      "artifact_ref": "raw/notice.json"
+    }
+  ],
+  "claim_result_artifacts": [
+    {
+      "name": "claim",
+      "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "version_id": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+      "bytes_unchanged": true,
+      "version_unchanged": true
+    },
+    {
+      "name": "result",
+      "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "version_id": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+      "bytes_unchanged": true,
+      "version_unchanged": true
+    }
+  ],
+  "invocation_request_ids": [
+    "ec243981-e3be-43fa-9333-784539f4183d",
+    "93d910bf-f1f1-49b6-bec0-e353ef33ba24",
+    "9fa037f0-3c3b-4c43-a42c-bb3c3647a7d6",
+    "7a843b86-e2d7-488f-9e12-f8a468fc0694"
+  ],
+  "recovery_authorized": false,
+  "execution_gate": "HOLD",
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "live_fault_injection": "NOT_RUN",
+  "global_exactly_once_claimed": false,
+  "stage2b_storage_and_stage2c_dr_integration": "NOT_VERIFIED_BY_THIS_TEST",
+  "retained_resources": "S3/versioned manifest notice claim result; Secret; disabled Lambda; sender IAM; 7-day log group; no destroy",
+  "actual_cost_verified": false,
+  "temporary_secret_input": "VERIFIED_ABSENT",
+  "repository_source_changed": false,
+  "remote_push_performed": false,
+  "historical_execution_snapshot": true,
+  "duplicate_http_post_count": "NOT_DIRECTLY_INSTRUMENTED",
+  "independent_qa_acceptance": "PENDING",
+  "closure": {
+    "formal_pm_approval_record": "NOT_ATTACHED_TO_THIS_BUNDLE",
+    "quantified_cost_ceiling": "NOT_CONFIRMED",
+    "actual_cost_readback": "NOT_VERIFIED",
+    "retention_and_decommission_owner_deadline": "NOT_FORMALLY_CONFIRMED",
+    "slack_webhook_retained": true,
+    "stage2a_overall_acceptance": "PENDING_INDEPENDENT_QA_AND_CLOSURE"
+  },
+  "final_readback_observed_at_utc": null,
+  "final_readback_time_limitation": "Exact query collection time was not recorded; LastModified is a configuration modification timestamp. Final plan and stopped probe establish observed end-state ordering only."
+}

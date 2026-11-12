@@ -1,0 +1,29 @@
+{
+  "tested_source_head": "da2dfb994d675b25f61b3f5d11ed39a0749298b9",
+  "lambda_zip_sha256": "a021dd7e0aea64ee7e3bb7e4f72e910f406e157676cae65f5d08e3563857987a",
+  "sdk_versions": {
+    "boto3": "1.43.127",
+    "botocore": "1.43.127",
+    "jmespath": "1.1.0",
+    "python-dateutil": "2.9.0.post0",
+    "s3transfer": "0.19.3",
+    "six": "1.17.0",
+    "urllib3": "2.8.0"
+  },
+  "runtime_source_sha256": {
+    "dr_precheck/__init__.py": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+    "dr_precheck/contract.py": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+    "dr_precheck/delivery_adapter.py": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+    "dr_precheck/handlers.py": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+    "dr_precheck/identity_adapter.py": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+    "dr_precheck/notifications.py": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+    "dr_precheck/phase_delivery.py": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+    "dr_precheck/replica_metadata.py": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+    "dr_precheck/slack_delivery.py": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+    "dr_precheck/storage.py": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+    "dr_precheck/target_identity.py": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+    "dr_precheck/workflow.py": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e"
+  },
+  "source_verification": "All 12 dr_precheck Python files match packaged bytes; ZIP verified locally. ZIP and full SDK manifest are not committed.",
+  "lambda_code_sha256_base64": "oCHdfgrqZO5+O7fk9y6RD0BuFXZ2yuZfXQjjVjhXmHo="
+}

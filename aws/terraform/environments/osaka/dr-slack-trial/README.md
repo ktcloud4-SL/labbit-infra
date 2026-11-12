@@ -1,6 +1,10 @@
-# Slack 단독 시험 — 배포 전 검토안
+# Slack 단독 시험 — 배포 구성과 검토 기록
 
-실제 생성/apply/권한 변경/Secret 값 등록/전송은 수행하지 않았다.
+2026-11-12 후속 사용자 승인으로 배포·단독 Slack 시험을 수행하고 전송을 다시 비활성화했다.
+[실행 결과·Evidence 및 인수 대기 항목](../../../../../runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md)을 확인한다.
+아래는 2026-11-11 배포 전 검토 기준이다. 기본값과 Terraform 구현은 변경하지 않았다.
+
+작성 당시 실제 생성/apply/권한 변경/Secret 값 등록/전송은 수행하지 않았다.
 이 root는 기존 `dr-precheck` root와 다른 state를 사용한다. Step Functions나 사전점검 Lambda4개를 생성하지 않는다.
 
 - 기본 `provision_trial=false`: managed resource0개.
