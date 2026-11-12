@@ -1,0 +1,77 @@
+{
+  "run_id": "bf948580-46b1-48d0-a739-7dcd69a46b47",
+  "app_revision": "4d74a4a83307a9b55d7c1d644ee440da06b696b9",
+  "backend_digest": "ghcr.io/ktcloud4-sl/backend@sha256:4af8640bd65076de65348bba7f53ec92fcd189575f29ee51a80a08b262869c65",
+  "product_baseline_sha256": "849c9668ceda451e78e991b55837a4144ee079abd9901bfb72769dbe7eeb532f",
+  "baseline_status": "CANDIDATE_REQUIRES_DEPLOYMENT_FREEZE",
+  "migrations": [
+    {
+      "version": 1,
+      "name": "000001_identity_and_class.sql",
+      "checksum": "0b8cb401fbdb207ac37b307c04609003486445e801c45ef409e233dcecfc8bee"
+    },
+    {
+      "version": 2,
+      "name": "000002_connector_and_provider.sql",
+      "checksum": "5a935031b9fc628dee93ff85ec218d149b687089fa824219633e8406a3a92caa"
+    },
+    {
+      "version": 3,
+      "name": "000003_lab_spec.sql",
+      "checksum": "3e896e71e2f6832771bf740e82b5caeeabdf52b3131f42cdb724dd4430bf45a0"
+    },
+    {
+      "version": 4,
+      "name": "000004_execution_operation_resource.sql",
+      "checksum": "c4aad8cfe251b197339bc1f11ed2c45530d58f8aa8dc6343d0e1b14f5c951b60"
+    },
+    {
+      "version": 5,
+      "name": "000005_realtime_sessions.sql",
+      "checksum": "04ce7a1ad056d9eacc44c173e80c21740427cf9d1b4adab5d0f22b805f74f6c9"
+    },
+    {
+      "version": 6,
+      "name": "000006_operation_trace_context.sql",
+      "checksum": "dee411aa1ef2a546965102bde2f052ad19c350935ea95c8c97fc628ccc88640f"
+    },
+    {
+      "version": 7,
+      "name": "000007_operation_updated_at.sql",
+      "checksum": "0e65408c679e85d3550593eedbf1f9558ed51dabf87519e2018f8840b638cf88"
+    },
+    {
+      "version": 8,
+      "name": "000008_operation_dispatch_deferral.sql",
+      "checksum": "7ce2fcc05b6a678f61e835466b955f69b506c7df509490ab45b0d1de60a28512"
+    },
+    {
+      "version": 9,
+      "name": "000009_mutation_previous_status.sql",
+      "checksum": "56471aa1d273c1b5c84b720cf914f11728e4be9a3d721ac3f298de4a39501d2e"
+    },
+    {
+      "version": 10,
+      "name": "000010_connector_enrollment_tokens.sql",
+      "checksum": "8be5cd16dc8c7df022b537c430177056b6c1af5de876f4b83fb77c514a8244d6"
+    }
+  ],
+  "migration_command": [
+    "/app/labbit-migrate",
+    "up"
+  ],
+  "python_image": "docker.io/library/python:3.12-alpine@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8",
+  "postgres_image": "docker.io/library/postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab",
+  "ca_sha256": "90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b",
+  "expected_host": "labbit-seoul-rds.c1664mmc0jot.ap-northeast-2.rds.amazonaws.com",
+  "execution_authorized": false,
+  "database_contacted": false,
+  "actual_cluster_verified": false,
+  "order": [
+    "ConfigMap",
+    "migration Job -> Complete",
+    "seed Job -> readback export",
+    "verify Job if required"
+  ],
+  "warning": "Do not bulk apply this directory; no Job recreation/retry after UNKNOWN. Not a fencing admin path."
+}

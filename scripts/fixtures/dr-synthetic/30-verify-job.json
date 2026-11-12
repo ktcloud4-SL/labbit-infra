@@ -1,0 +1,224 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "dr57-bf94858046b148d0a7397dcd69a46b47-verify",
+    "namespace": "labbit",
+    "annotations": {
+      "labbit.io/app-revision": "4d74a4a83307a9b55d7c1d644ee440da06b696b9",
+      "labbit.io/run-id": "bf948580-46b1-48d0-a739-7dcd69a46b47",
+      "labbit.io/product-baseline-sha256": "849c9668ceda451e78e991b55837a4144ee079abd9901bfb72769dbe7eeb532f"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "parallelism": 1,
+    "completions": 1,
+    "activeDeadlineSeconds": 600,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "dr-db-job",
+          "labbit.io/run-id": "bf948580-46b1-48d0-a739-7dcd69a46b47"
+        },
+        "annotations": {
+          "sidecar.istio.io/inject": "false"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "backend",
+        "automountServiceAccountToken": false,
+        "restartPolicy": "Never",
+        "nodeSelector": {
+          "labbit.io/node-role": "service"
+        },
+        "securityContext": {
+          "runAsNonRoot": true,
+          "fsGroup": 101,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "imagePullSecrets": [
+          {
+            "name": "ghcr-secret"
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "connection",
+            "image": "docker.io/library/python:3.12-alpine@sha256:e6dae589c1c05976188fd3bd019afd091445fc533ed2ea29001beddc7368a9c8",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-B",
+              "/config/prepare.py",
+              "--dsn-file",
+              "/csi/db-dsn",
+              "--output",
+              "/private",
+              "--ca",
+              "/config/global-bundle.pem",
+              "--host",
+              "labbit-seoul-rds.c1664mmc0jot.ap-northeast-2.rds.amazonaws.com",
+              "--database",
+              "labbit_db",
+              "--user",
+              "labbit_user"
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 100,
+              "runAsGroup": 101,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "cpu": "250m",
+                "memory": "128Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "config",
+                "mountPath": "/config",
+                "readOnly": true
+              },
+              {
+                "name": "private",
+                "mountPath": "/private"
+              },
+              {
+                "name": "csi",
+                "mountPath": "/csi",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "name": "verify",
+            "image": "docker.io/library/postgres:16-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab",
+            "imagePullPolicy": "IfNotPresent",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 100,
+              "runAsGroup": 101,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "command": [
+              "/bin/sh",
+              "/config/sql.sh"
+            ],
+            "env": [
+              {
+                "name": "EXPECTED_HOST",
+                "value": "labbit-seoul-rds.c1664mmc0jot.ap-northeast-2.rds.amazonaws.com"
+              },
+              {
+                "name": "EXPECTED_DATABASE",
+                "value": "labbit_db"
+              },
+              {
+                "name": "EXPECTED_USER",
+                "value": "labbit_user"
+              },
+              {
+                "name": "APP_REVISION",
+                "value": "4d74a4a83307a9b55d7c1d644ee440da06b696b9"
+              },
+              {
+                "name": "SQL_FILE",
+                "value": "verify.sql"
+              },
+              {
+                "name": "SQL_CONFIRMATION",
+                "value": "LBT57_SYNTHETIC_VERIFY"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "config",
+                "mountPath": "/config",
+                "readOnly": true
+              },
+              {
+                "name": "private",
+                "mountPath": "/private",
+                "readOnly": true
+              },
+              {
+                "name": "evidence",
+                "mountPath": "/evidence"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "config",
+            "configMap": {
+              "name": "dr57-bf94858046b148d0a7397dcd69a46b47-config"
+            }
+          },
+          {
+            "name": "private",
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "8Mi"
+            }
+          },
+          {
+            "name": "evidence",
+            "emptyDir": {
+              "sizeLimit": "8Mi"
+            }
+          },
+          {
+            "name": "csi",
+            "csi": {
+              "driver": "secrets-store.csi.k8s.io",
+              "readOnly": true,
+              "volumeAttributes": {
+                "secretProviderClass": "labbit-db-secret-provider"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
