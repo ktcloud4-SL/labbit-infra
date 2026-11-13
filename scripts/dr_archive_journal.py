@@ -101,15 +101,51 @@ class WindowsProtection:
         get(str(path), 4, None, 0, ctypes.byref(size))
         buf = ctypes.create_string_buffer(size.value)
         require(bool(get(str(path), 4, buf, size, ctypes.byref(size))), 'ACL_FAILED')
-        text = wintypes.LPWSTR()
-        out = self.advapi.ConvertSecurityDescriptorToStringSecurityDescriptorW
-        out.argtypes = [ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(wintypes.LPWSTR), ctypes.c_void_p]
-        require(bool(out(buf, 1, 4, ctypes.byref(text), None)), 'ACL_FAILED')
+        self._verify_acl(buf, sid, directory=directory)
+
+    def _verify_acl(self, descriptor, sid, *, directory):
+        # Compare actual ACL semantics: SDDL serializers may add AI/control flags
+        # or abbreviate a trustee SID without changing its access permissions.
+        class ACL(ctypes.Structure):
+            _fields_ = [('revision', wintypes.BYTE), ('reserved', wintypes.BYTE),
+                        ('size', wintypes.WORD), ('count', wintypes.WORD), ('reserved2', wintypes.WORD)]
+        class ACE(ctypes.Structure):
+            _fields_ = [('kind', wintypes.BYTE), ('flags', wintypes.BYTE),
+                        ('size', wintypes.WORD), ('mask', wintypes.DWORD), ('sid_start', wintypes.DWORD)]
+        present, defaulted, acl = wintypes.BOOL(), wintypes.BOOL(), ctypes.c_void_p()
+        get_dacl = self.advapi.GetSecurityDescriptorDacl
+        get_dacl.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.BOOL), ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(wintypes.BOOL)]
+        require(bool(get_dacl(descriptor, ctypes.byref(present), ctypes.byref(acl), ctypes.byref(defaulted)))
+                and present.value and acl.value and not defaulted.value, 'PRIVATE_DACL_REQUIRED')
+        header = ctypes.cast(acl, ctypes.POINTER(ACL)).contents
+        require(header.count == 1 and header.revision in (2, 4) and header.size >= ctypes.sizeof(ACL), 'PRIVATE_DACL_REQUIRED')
+        pointer = ctypes.c_void_p()
+        self.advapi.GetAce.argtypes = [ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(ctypes.c_void_p)]
+        require(bool(self.advapi.GetAce(acl, 0, ctypes.byref(pointer))), 'ACL_FAILED')
+        require(pointer.value is not None and acl.value+ctypes.sizeof(ACL) <= pointer.value
+                and pointer.value+ctypes.sizeof(ACE) <= acl.value+header.size, 'PRIVATE_DACL_REQUIRED')
+        ace = ctypes.cast(pointer, ctypes.POINTER(ACE)).contents
+        require(ace.size >= ctypes.sizeof(ACE)+4 and pointer.value+ace.size <= acl.value+header.size, 'PRIVATE_DACL_REQUIRED')
+        actual_sid = pointer.value + ACE.sid_start.offset
+        self.advapi.IsValidSid.argtypes = [ctypes.c_void_p]
+        self.advapi.GetLengthSid.argtypes = [ctypes.c_void_p]
+        require(bool(self.advapi.IsValidSid(actual_sid))
+                and ACE.sid_start.offset+self.advapi.GetLengthSid(actual_sid) == ace.size, 'PRIVATE_DACL_REQUIRED')
+        control, revision = wintypes.WORD(), wintypes.DWORD()
+        self.advapi.GetSecurityDescriptorControl.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.WORD), ctypes.POINTER(wintypes.DWORD)]
+        require(bool(self.advapi.GetSecurityDescriptorControl(descriptor, ctypes.byref(control), ctypes.byref(revision))), 'ACL_FAILED')
+        protected = bool(control.value & 0x1000)
+        require(ace.kind == 0 and ace.mask == 0x1F01FF
+                and ((directory and protected and ace.flags == 3)
+                     or (not directory and ((protected and ace.flags == 0) or ace.flags == 0x10))), 'PRIVATE_DACL_REQUIRED')
+        expected = ctypes.c_void_p()
+        self.advapi.ConvertStringSidToSidW.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+        require(bool(self.advapi.ConvertStringSidToSidW(sid, ctypes.byref(expected))), 'ACL_FAILED')
         try:
-            allowed = {desired} if directory else {desired, 'D:AI(A;ID;FA;;;' + sid + ')'}
-            require(text.value in allowed, 'PRIVATE_DACL_REQUIRED')
+            self.advapi.EqualSid.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+            require(bool(self.advapi.EqualSid(actual_sid, expected)), 'PRIVATE_DACL_REQUIRED')
         finally:
-            self.kernel.LocalFree(text)
+            self.kernel.LocalFree(expected)
 
 
 class Journal:

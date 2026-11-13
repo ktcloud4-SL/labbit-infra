@@ -1,0 +1,279 @@
+﻿2026-11-13T02:33:55.3106267Z Current runner version: '2.338.2'
+2026-11-13T02:33:55.3211841Z ##[group]Runner Image Provisioner
+2026-11-13T02:33:55.3213759Z Hosted Compute Agent
+2026-11-13T02:33:55.3214815Z Version: 20261103.629
+2026-11-13T02:33:55.3215894Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-13T02:33:55.3217347Z Build Date: 2026-11-03T17:26:59Z
+2026-11-13T02:33:55.3218581Z Worker ID: {2aa30462-14d9-4985-8f47-59c81b46d95e}
+2026-11-13T02:33:55.3219961Z Region: westus
+2026-11-13T02:33:55.3220961Z Cloud: Azure
+2026-11-13T02:33:55.3221816Z ##[endgroup]
+2026-11-13T02:33:55.3224307Z ##[group]Operating System
+2026-11-13T02:33:55.3225389Z Microsoft Windows Server 2025
+2026-11-13T02:33:55.3226393Z 10.0.26100
+2026-11-13T02:33:55.3227392Z Datacenter
+2026-11-13T02:33:55.3228732Z ##[endgroup]
+2026-11-13T02:33:55.3229690Z ##[group]Runner Image
+2026-11-13T02:33:55.3230958Z Image: windows-2025-vs2026
+2026-11-13T02:33:55.3231938Z Version: 20261103.298.1
+2026-11-13T02:33:55.3234958Z Included Software: http<runner-path>
+2026-11-13T02:33:55.3237979Z Image Release: http<runner-path>
+2026-11-13T02:33:55.3239854Z ##[endgroup]
+2026-11-13T02:33:55.3242203Z ##[group]GITHUB_TOKEN Permissions
+2026-11-13T02:33:55.3246018Z Contents: read
+2026-11-13T02:33:55.3246928Z Metadata: read
+2026-11-13T02:33:55.3247816Z ##[endgroup]
+2026-11-13T02:33:55.3251575Z Secret source: Actions
+2026-11-13T02:33:55.3253286Z Cache mode: write
+2026-11-13T02:33:55.3254767Z Prepare workflow directory
+2026-11-13T02:33:55.3935023Z Prepare all required actions
+2026-11-13T02:33:55.4026596Z Getting action download info
+2026-11-13T02:33:55.7531270Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-13T02:33:55.9328532Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-13T02:33:56.2352533Z Complete job name: windows-archive-journal
+2026-11-13T02:33:56.4155844Z ##[group]Run actions/checkout@v4
+2026-11-13T02:33:56.4157538Z with:
+2026-11-13T02:33:56.4158023Z   persist-credentials: false
+2026-11-13T02:33:56.4158817Z   repository: ktcloud4-SL/labbit-infra
+2026-11-13T02:33:56.4164595Z   token: ***
+2026-11-13T02:33:56.4165076Z   ssh-strict: true
+2026-11-13T02:33:56.4165543Z   ssh-user: git
+2026-11-13T02:33:56.4165986Z   clean: true
+2026-11-13T02:33:56.4166456Z   sparse-checkout-cone-mode: true
+2026-11-13T02:33:56.4167038Z   fetch-depth: 1
+2026-11-13T02:33:56.4167475Z   fetch-tags: false
+2026-11-13T02:33:56.4167918Z   show-progress: true
+2026-11-13T02:33:56.4168372Z   lfs: false
+2026-11-13T02:33:56.4168777Z   submodules: false
+2026-11-13T02:33:56.4169231Z   set-safe-directory: true
+2026-11-13T02:33:56.4169746Z   allow-unsafe-pr-checkout: false
+2026-11-13T02:33:56.4170638Z env:
+2026-11-13T02:33:56.4171058Z   AWS_EC2_METADATA_DISABLED: true
+2026-11-13T02:33:56.4171573Z ##[endgroup]
+2026-11-13T02:33:57.5643632Z Syncing repository: ktcloud4-SL/labbit-infra
+2026-11-13T02:33:57.5646134Z ##[group]Getting Git version info
+2026-11-13T02:33:57.5647044Z Working directory is '<runner-path>'
+2026-11-13T02:33:57.5648697Z [command]"<runner-path>" version
+2026-11-13T02:33:57.5649545Z git version 2.56.0.windows.4
+2026-11-13T02:33:57.5652112Z ##[endgroup]
+2026-11-13T02:33:57.5657898Z Temporarily overriding HOME='<runner-path>' before making global git config changes
+2026-11-13T02:33:57.5659551Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-13T02:33:57.5661005Z [command]"<runner-path>" config --global --add safe.directory <runner-path>
+2026-11-13T02:33:57.5662977Z Deleting the contents of '<runner-path>'
+2026-11-13T02:33:57.5664194Z ##[group]Initializing the repository
+2026-11-13T02:33:58.4543641Z [command]"<runner-path>" init <runner-path>
+2026-11-13T02:33:58.4549686Z Initialized empty Git repository in <runner-path>
+2026-11-13T02:33:58.4554061Z [command]"<runner-path>" remote add origin http<runner-path>
+2026-11-13T02:33:58.4558054Z ##[endgroup]
+2026-11-13T02:33:58.4559678Z ##[group]Disabling automatic garbage collection
+2026-11-13T02:33:58.4561281Z [command]"<runner-path>" config --local gc.auto 0
+2026-11-13T02:33:58.4564925Z ##[endgroup]
+2026-11-13T02:33:58.4566579Z ##[group]Setting up auth
+2026-11-13T02:33:58.4568819Z [command]"<runner-path>" config --local --name-only --get-regexp core\.sshCommand
+2026-11-13T02:33:58.4575504Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-13T02:33:59.0137972Z [command]"<runner-path>" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-13T02:33:59.1156952Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.http<runner-path>' || :\""
+2026-11-13T02:33:59.8783953Z [command]"<runner-path>" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-13T02:33:59.9265699Z [command]"<runner-path>" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-13T02:34:00.6666223Z [command]"<runner-path>" config --local http.http<runner-path>"AUTHORIZATION: basic ***"
+2026-11-13T02:34:00.7112193Z ##[endgroup]
+2026-11-13T02:34:00.7113607Z ##[group]Fetching the repository
+2026-11-13T02:34:00.7132656Z [command]"<runner-path>" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +02f4a1ad706012e7ba48578eaa01f865830cb9ba:refs/remotes/pull/56/merge
+2026-11-13T02:34:02.0466639Z From http<runner-path>
+2026-11-13T02:34:02.0468453Z  * [new ref]         02f4a1ad706012e7ba48578eaa01f865830cb9ba -> pull/56/merge
+2026-11-13T02:34:02.0553403Z ##[endgroup]
+2026-11-13T02:34:02.0557639Z ##[group]Determining the checkout info
+2026-11-13T02:34:02.0575446Z ##[endgroup]
+2026-11-13T02:34:02.0583418Z [command]"<runner-path>" sparse-checkout disable
+2026-11-13T02:34:02.1204151Z [command]"<runner-path>" config --local --unset-all extensions.worktreeConfig
+2026-11-13T02:34:02.1661506Z ##[group]Checking out the ref
+2026-11-13T02:34:02.1663171Z [command]"<runner-path>" checkout --progress --force refs/remotes/pull/56/merge
+2026-11-13T02:34:02.4699411Z Note: switching to 'refs/remotes/pull/56/merge'.
+2026-11-13T02:34:02.4700994Z
+2026-11-13T02:34:02.4701552Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-13T02:34:02.4702634Z changes and commit them, and you can discard any commits you make in this
+2026-11-13T02:34:02.4703705Z state without impacting any branches by switching back to a branch.
+2026-11-13T02:34:02.4704370Z
+2026-11-13T02:34:02.4704940Z If you want to create a new branch to retain commits you create, you may
+2026-11-13T02:34:02.4706089Z do so (now or later) by using -c with the switch command. Example:
+2026-11-13T02:34:02.4708259Z
+2026-11-13T02:34:02.4708513Z   git switch -c <new-branch-name>
+2026-11-13T02:34:02.4708849Z
+2026-11-13T02:34:02.4709019Z Or undo this operation with:
+2026-11-13T02:34:02.4709354Z
+2026-11-13T02:34:02.4709500Z   git switch -
+2026-11-13T02:34:02.4709728Z
+2026-11-13T02:34:02.4710102Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-13T02:34:02.4710742Z
+2026-11-13T02:34:02.4711539Z HEAD is now at 02f4a1a Merge 51ef0871e8e67a045fa73c3706e9952750ad789d into eab14c79b7b8fbc63f3c19831eafde4e78c61dc4
+2026-11-13T02:34:02.5183442Z ##[endgroup]
+2026-11-13T02:34:02.5772589Z [command]"<runner-path>" log -1 --format=%H
+2026-11-13T02:34:02.6169457Z 02f4a1ad706012e7ba48578eaa01f865830cb9ba
+2026-11-13T02:34:02.6298048Z ##[group]Removing auth
+2026-11-13T02:34:02.6302527Z [command]"<runner-path>" config --local --name-only --get-regexp core\.sshCommand
+2026-11-13T02:34:02.6849343Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-13T02:34:03.4080513Z [command]"<runner-path>" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-13T02:34:03.4531803Z http.http<runner-path>
+2026-11-13T02:34:03.4783825Z [command]"<runner-path>" config --local --unset-all http.http<runner-path>
+2026-11-13T02:34:03.5121480Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.http<runner-path>' || :\""
+2026-11-13T02:34:04.2359458Z [command]"<runner-path>" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-13T02:34:04.2822632Z [command]"<runner-path>" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-13T02:34:05.0661046Z ##[endgroup]
+2026-11-13T02:34:05.1354186Z ##[group]Run actions/setup-python@v5
+2026-11-13T02:34:05.1354721Z with:
+2026-11-13T02:34:05.1355024Z   python-version: 3.12
+2026-11-13T02:34:05.1355377Z   check-latest: false
+2026-11-13T02:34:05.1362739Z   token: ***
+2026-11-13T02:34:05.1363088Z   update-environment: true
+2026-11-13T02:34:05.1363516Z   allow-prereleases: false
+2026-11-13T02:34:05.1363876Z   freethreaded: false
+2026-11-13T02:34:05.1470810Z env:
+2026-11-13T02:34:05.1471338Z   AWS_EC2_METADATA_DISABLED: true
+2026-11-13T02:34:05.1471810Z ##[endgroup]
+2026-11-13T02:34:05.3741973Z ##[group]Installed versions
+2026-11-13T02:34:05.3906039Z (node:6248) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-13T02:34:05.3982404Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-13T02:34:05.4102630Z Successfully set up CPython (3.12.10)
+2026-11-13T02:34:05.4104984Z ##[endgroup]
+2026-11-13T02:34:05.4343086Z ##[group]Run python -m pip install -r scripts/requirements-dr-precheck.txt
+2026-11-13T02:34:05.4344008Z python -m pip install -r scripts/requirements-dr-precheck.txt
+2026-11-13T02:34:05.4673005Z shell: <runner-path>". '{0}'"
+2026-11-13T02:34:05.4673717Z env:
+2026-11-13T02:34:05.4674113Z   AWS_EC2_METADATA_DISABLED: true
+2026-11-13T02:34:05.4674784Z   pythonLocation: <runner-path>
+2026-11-13T02:34:05.4675809Z   PKG_CONFIG_PATH: <runner-path>
+2026-11-13T02:34:05.4676804Z   Python_ROOT_DIR: <runner-path>
+2026-11-13T02:34:05.4677651Z   Python2_ROOT_DIR: <runner-path>
+2026-11-13T02:34:05.4678491Z   Python3_ROOT_DIR: <runner-path>
+2026-11-13T02:34:05.4679195Z ##[endgroup]
+2026-11-13T02:34:10.6689231Z Collecting boto3==1.43.127 (from -r scripts/requirements-dr-precheck.txt (line 2))
+2026-11-13T02:34:10.9315864Z   Downloading boto3-1.43.127-py3-none-any.whl.metadata (6.6 kB)
+2026-11-13T02:34:11.2482725Z Collecting botocore==1.43.127 (from -r scripts/requirements-dr-precheck.txt (line 3))
+2026-11-13T02:34:11.2668684Z   Downloading botocore-1.43.127-py3-none-any.whl.metadata (5.6 kB)
+2026-11-13T02:34:11.3348820Z Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.43.127->-r scripts/requirements-dr-precheck.txt (line 2))
+2026-11-13T02:34:11.3485616Z   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+2026-11-13T02:34:11.4139958Z Collecting s3transfer<0.20.0,>=0.19.0 (from boto3==1.43.127->-r scripts/requirements-dr-precheck.txt (line 2))
+2026-11-13T02:34:11.4280419Z   Downloading s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+2026-11-13T02:34:11.4877191Z Collecting python-dateutil<3.0.0,>=2.1 (from botocore==1.43.127->-r scripts/requirements-dr-precheck.txt (line 3))
+2026-11-13T02:34:11.5022847Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-11-13T02:34:11.5889828Z Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore==1.43.127->-r scripts/requirements-dr-precheck.txt (line 3))
+2026-11-13T02:34:11.6025789Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-13T02:34:11.6751362Z Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore==1.43.127->-r scripts/requirements-dr-precheck.txt (line 3))
+2026-11-13T02:34:11.6897058Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-13T02:34:11.7390887Z Downloading boto3-1.43.127-py3-none-any.whl (140 kB)
+2026-11-13T02:34:11.8119724Z Downloading botocore-1.43.127-py3-none-any.whl (16.3 MB)
+2026-11-13T02:34:12.3556976Z    ---------------------------------------- 16.3/16.3 MB 31.0 MB/s  0:00:00
+2026-11-13T02:34:12.3744838Z Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+2026-11-13T02:34:12.4075665Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-11-13T02:34:12.4423755Z Downloading s3transfer-0.19.3-py3-none-any.whl (90 kB)
+2026-11-13T02:34:12.4731797Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-13T02:34:12.5039029Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-11-13T02:34:12.8165696Z Installing collected packages: urllib3, six, jmespath, python-dateutil, botocore, s3transfer, boto3
+2026-11-13T02:34:17.8158263Z
+2026-11-13T02:34:17.8160372Z Successfully installed boto3-1.43.127 botocore-1.43.127 jmespath-1.1.0 python-dateutil-2.9.0.post0 s3transfer-0.19.3 six-1.17.0 urllib3-2.8.0
+2026-11-13T02:34:18.1308641Z ##[group]Run python -m unittest discover -s scripts/tests -p test_dr_cloudwatch_collector.py -v
+2026-11-13T02:34:18.1309541Z python -m unittest discover -s scripts/tests -p test_dr_cloudwatch_collector.py -v
+2026-11-13T02:34:18.1400665Z shell: <runner-path>". '{0}'"
+2026-11-13T02:34:18.1401127Z env:
+2026-11-13T02:34:18.1401372Z   AWS_EC2_METADATA_DISABLED: true
+2026-11-13T02:34:18.1401793Z   pythonLocation: <runner-path>
+2026-11-13T02:34:18.1402403Z   PKG_CONFIG_PATH: <runner-path>
+2026-11-13T02:34:18.1402998Z   Python_ROOT_DIR: <runner-path>
+2026-11-13T02:34:18.1403525Z   Python2_ROOT_DIR: <runner-path>
+2026-11-13T02:34:18.1404071Z   Python3_ROOT_DIR: <runner-path>
+2026-11-13T02:34:18.1404490Z ##[endgroup]
+2026-11-13T02:34:19.6519580Z test_advancing_clock_capture_is_replay_verifiable (test_dr_cloudwatch_collector.CollectorTests.test_advancing_clock_capture_is_replay_verifiable) ... ok
+2026-11-13T02:34:19.8298381Z test_budget_is_not_reset_by_restart (test_dr_cloudwatch_collector.CollectorTests.test_budget_is_not_reset_by_restart) ... ok
+2026-11-13T02:34:20.2541737Z test_completed_reopen_has_no_identity_or_log_calls (test_dr_cloudwatch_collector.CollectorTests.test_completed_reopen_has_no_identity_or_log_calls) ... ok
+2026-11-13T02:34:20.5855894Z test_cross_page_backwards_clock_never_seals_final_and_reopen_does_not_call (test_dr_cloudwatch_collector.CollectorTests.test_cross_page_backwards_clock_never_seals_final_and_reopen_does_not_call) ... ok
+2026-11-13T02:34:20.7457849Z test_expired_window_or_resume_age_prevents_even_sts (test_dr_cloudwatch_collector.CollectorTests.test_expired_window_or_resume_age_prevents_even_sts) ... ok
+2026-11-13T02:34:20.8765454Z test_failure_before_log_intent_commit_prevents_log_call (test_dr_cloudwatch_collector.CollectorTests.test_failure_before_log_intent_commit_prevents_log_call) ... ok
+2026-11-13T02:34:20.8781829Z test_false_execution_gate_or_missing_references_rejected_before_store (test_dr_cloudwatch_collector.CollectorTests.test_false_execution_gate_or_missing_references_rejected_before_store) ... ok
+2026-11-13T02:34:20.8794708Z test_live_entry_rejects_preparation_input_before_windows_or_sdk (test_dr_cloudwatch_collector.CollectorTests.test_live_entry_rejects_preparation_input_before_windows_or_sdk) ... ok
+2026-11-13T02:34:21.0358877Z test_malformed_page_is_preserved_but_never_resumed (test_dr_cloudwatch_collector.CollectorTests.test_malformed_page_is_preserved_but_never_resumed) ... ok
+2026-11-13T02:34:21.3712456Z test_mutated_scope_collection_approval_or_role_cannot_reuse_store (test_dr_cloudwatch_collector.CollectorTests.test_mutated_scope_collection_approval_or_role_cannot_reuse_store) ... ok
+2026-11-13T02:34:21.7599954Z test_normal_capture_matches_core_and_safety (test_dr_cloudwatch_collector.CollectorTests.test_normal_capture_matches_core_and_safety) ... ok
+2026-11-13T02:34:22.2012118Z test_page_commit_then_interrupt_is_recoverable (test_dr_cloudwatch_collector.CollectorTests.test_page_commit_then_interrupt_is_recoverable) ... ok
+2026-11-13T02:34:22.3622006Z test_provider_timeout_or_private_error_is_not_retried_or_copied (test_dr_cloudwatch_collector.CollectorTests.test_provider_timeout_or_private_error_is_not_retried_or_copied) ... ok
+2026-11-13T02:34:24.3526072Z test_resume_after_each_committed_page_fetches_only_missing_responses (test_dr_cloudwatch_collector.CollectorTests.test_resume_after_each_committed_page_fetches_only_missing_responses) ... ok
+2026-11-13T02:34:24.6887085Z test_resume_after_final_commit_never_reissues_sdk_calls (test_dr_cloudwatch_collector.CollectorTests.test_resume_after_final_commit_never_reissues_sdk_calls) ... ok
+2026-11-13T02:34:24.8712014Z test_resume_rechecks_new_session_identity (test_dr_cloudwatch_collector.CollectorTests.test_resume_rechecks_new_session_identity) ... ok
+2026-11-13T02:34:25.4874586Z test_subprocess_death_releases_lock_and_replays_committed_page (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_releases_lock_and_replays_committed_page) ... ok
+2026-11-13T02:34:25.7887614Z test_subprocess_death_with_intent_holds_without_calls (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_with_intent_holds_without_calls) ... ok
+2026-11-13T02:34:25.9486966Z test_transaction_failure_before_page_commit_leaves_unknown_intent (test_dr_cloudwatch_collector.CollectorTests.test_transaction_failure_before_page_commit_leaves_unknown_intent) ... ok
+2026-11-13T02:34:26.3405524Z test_unknown_intent_never_auto_retries (test_dr_cloudwatch_collector.CollectorTests.test_unknown_intent_never_auto_retries) ... ok
+2026-11-13T02:34:26.4518918Z test_wrong_identity_preserves_attempt_and_stops_before_logs (test_dr_cloudwatch_collector.CollectorTests.test_wrong_identity_preserves_attempt_and_stops_before_logs) ... ok
+2026-11-13T02:34:26.5753744Z test_cipher_tamper_and_wrong_context_rejected (test_dr_cloudwatch_collector.JournalTests.test_cipher_tamper_and_wrong_context_rejected) ... ok
+2026-11-13T02:34:26.6385422Z test_close_failure_still_releases_os_lock (test_dr_cloudwatch_collector.JournalTests.test_close_failure_still_releases_os_lock) ... ok
+2026-11-13T02:34:26.7001923Z test_database_hardlink_is_rejected (test_dr_cloudwatch_collector.JournalTests.test_database_hardlink_is_rejected) ... ok
+2026-11-13T02:34:26.7010683Z test_local_unc_and_reparse_paths_are_rejected_before_open (test_dr_cloudwatch_collector.JournalTests.test_local_unc_and_reparse_paths_are_rejected_before_open) ... ok
+2026-11-13T02:34:26.7038373Z test_preexisting_create_unexpected_file_and_missing_store_rejected (test_dr_cloudwatch_collector.JournalTests.test_preexisting_create_unexpected_file_and_missing_store_rejected) ... ok
+2026-11-13T02:34:26.7788797Z test_rollback_sidecar_hardlink_is_rejected_before_sqlite_recovery (test_dr_cloudwatch_collector.JournalTests.test_rollback_sidecar_hardlink_is_rejected_before_sqlite_recovery) ... ok
+2026-11-13T02:34:26.8634939Z test_seal_failure_before_commit_leaves_previous_record (test_dr_cloudwatch_collector.JournalTests.test_seal_failure_before_commit_leaves_previous_record) ... ok
+2026-11-13T02:34:27.0562713Z test_tail_removal_detected_by_encrypted_head (test_dr_cloudwatch_collector.JournalTests.test_tail_removal_detected_by_encrypted_head) ... ok
+2026-11-13T02:34:27.1628392Z test_two_writers_cannot_acquire_same_journal (test_dr_cloudwatch_collector.JournalTests.test_two_writers_cannot_acquire_same_journal) ... ok
+2026-11-13T02:34:27.1655607Z test_windows_dpapi_dacl_and_journal_roundtrip (test_dr_cloudwatch_collector.JournalTests.test_windows_dpapi_dacl_and_journal_roundtrip) ... ERROR
+2026-11-13T02:34:27.1676624Z test_windows_permissive_child_dacl_blocks_reopen (test_dr_cloudwatch_collector.JournalTests.test_windows_permissive_child_dacl_blocks_reopen) ... ERROR
+2026-11-13T02:34:27.5465181Z test_direct_sdk_provider_exception_does_not_expose_private_message (test_dr_cloudwatch_collector.SDKTests.test_direct_sdk_provider_exception_does_not_expose_private_message) ... ok
+2026-11-13T02:34:27.7231838Z test_even_direct_sdk_reader_requires_verified_identity (test_dr_cloudwatch_collector.SDKTests.test_even_direct_sdk_reader_requires_verified_identity) ... ok
+2026-11-13T02:34:27.8687946Z test_factory_makes_no_api_calls_and_ignores_ambient_configuration (test_dr_cloudwatch_collector.SDKTests.test_factory_makes_no_api_calls_and_ignores_ambient_configuration) ... ok
+2026-11-13T02:34:28.8990477Z test_full_sdk_stubber_collection_persists_derived_json_and_keeps_hold (test_dr_cloudwatch_collector.SDKTests.test_full_sdk_stubber_collection_persists_derived_json_and_keeps_hold) ... ok
+2026-11-13T02:34:28.8993231Z test_low_level_reader_cannot_widen_window_fields_or_page_limits (test_dr_cloudwatch_collector.SDKTests.test_low_level_reader_cannot_widen_window_fields_or_page_limits) ... ok
+2026-11-13T02:34:28.8997106Z test_no_default_credentials_and_no_mutation_dispatch (test_dr_cloudwatch_collector.SDKTests.test_no_default_credentials_and_no_mutation_dispatch) ... ok
+2026-11-13T02:34:28.8999304Z test_stubber_sts_and_logs_dispatch_without_network (test_dr_cloudwatch_collector.SDKTests.test_stubber_sts_and_logs_dispatch_without_network) ... ok
+2026-11-13T02:34:28.9001871Z test_wire_rejects_wrong_host_get_query_and_mutating_target (test_dr_cloudwatch_collector.SDKTests.test_wire_rejects_wrong_host_get_query_and_mutating_target) ... ok
+2026-11-13T02:34:28.9003076Z
+2026-11-13T02:34:28.9003282Z ======================================================================
+2026-11-13T02:34:28.9004547Z ERROR: test_windows_dpapi_dacl_and_journal_roundtrip (test_dr_cloudwatch_collector.JournalTests.test_windows_dpapi_dacl_and_journal_roundtrip)
+2026-11-13T02:34:28.9005888Z ----------------------------------------------------------------------
+2026-11-13T02:34:28.9006550Z Traceback (most recent call last):
+2026-11-13T02:34:28.9016044Z   File "<runner-path>", line 361, in test_windows_dpapi_dacl_and_journal_roundtrip
+2026-11-13T02:34:28.9017835Z     with Journal(self.path,self.binding,protection,create=True) as journal: journal.append('HEADER',dict(log=plaintext.decode()))
+2026-11-13T02:34:28.9018932Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-13T02:34:28.9019806Z   File "<runner-path>", line 132, in __init__
+2026-11-13T02:34:28.9020674Z     protection.directory(self.root, create=create)
+2026-11-13T02:34:28.9022231Z   File "<runner-path>", line 81, in directory
+2026-11-13T02:34:28.9023103Z     self._acl(path, create=create, directory=True)
+2026-11-13T02:34:28.9023881Z   File "<runner-path>", line 110, in _acl
+2026-11-13T02:34:28.9025572Z     require(text.value in allowed, 'PRIVATE_DACL_REQUIRED')
+2026-11-13T02:34:28.9026820Z   File "<runner-path>", line 40, in require
+2026-11-13T02:34:28.9027577Z     raise Rejected(code)
+2026-11-13T02:34:28.9028007Z dr_storage_verify.Rejected: PRIVATE_DACL_REQUIRED
+2026-11-13T02:34:28.9028432Z
+2026-11-13T02:34:28.9028618Z ======================================================================
+2026-11-13T02:34:28.9029831Z ERROR: test_windows_permissive_child_dacl_blocks_reopen (test_dr_cloudwatch_collector.JournalTests.test_windows_permissive_child_dacl_blocks_reopen)
+2026-11-13T02:34:28.9031039Z ----------------------------------------------------------------------
+2026-11-13T02:34:28.9031603Z Traceback (most recent call last):
+2026-11-13T02:34:28.9032795Z   File "<runner-path>", line 371, in test_windows_permissive_child_dacl_blocks_reopen
+2026-11-13T02:34:28.9034142Z     with Journal(self.path,self.binding,protection,create=True): pass
+2026-11-13T02:34:28.9034836Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-13T02:34:28.9035699Z   File "<runner-path>", line 132, in __init__
+2026-11-13T02:34:28.9036924Z     protection.directory(self.root, create=create)
+2026-11-13T02:34:28.9037811Z   File "<runner-path>", line 81, in directory
+2026-11-13T02:34:28.9038674Z     self._acl(path, create=create, directory=True)
+2026-11-13T02:34:28.9039654Z   File "<runner-path>", line 110, in _acl
+2026-11-13T02:34:28.9040615Z     require(text.value in allowed, 'PRIVATE_DACL_REQUIRED')
+2026-11-13T02:34:28.9041982Z   File "<runner-path>", line 40, in require
+2026-11-13T02:34:28.9042778Z     raise Rejected(code)
+2026-11-13T02:34:28.9043240Z dr_storage_verify.Rejected: PRIVATE_DACL_REQUIRED
+2026-11-13T02:34:28.9043618Z
+2026-11-13T02:34:28.9043857Z ----------------------------------------------------------------------
+2026-11-13T02:34:28.9044749Z Ran 40 tests in 9.526s
+2026-11-13T02:34:28.9044988Z
+2026-11-13T02:34:28.9045115Z FAILED (errors=2)
+2026-11-13T02:34:28.9663801Z ##[error]Process completed with exit code 1.
+2026-11-13T02:34:28.9946385Z Post job cleanup.
+2026-11-13T02:34:29.2934030Z [command]"<runner-path>" version
+2026-11-13T02:34:29.3490692Z git version 2.56.0.windows.4
+2026-11-13T02:34:29.3494427Z Temporarily overriding HOME='<runner-path>' before making global git config changes
+2026-11-13T02:34:29.3495631Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-13T02:34:29.3496761Z [command]"<runner-path>" config --global --add safe.directory <runner-path>
+2026-11-13T02:34:29.4369278Z [command]"<runner-path>" config --local --name-only --get-regexp core\.sshCommand
+2026-11-13T02:34:29.4755040Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-13T02:34:30.1994811Z [command]"<runner-path>" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-13T02:34:30.2439463Z [command]"<runner-path>" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.http<runner-path>' || :\""
+2026-11-13T02:34:30.9009461Z [command]"<runner-path>" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-13T02:34:30.9399429Z [command]"<runner-path>" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-13T02:34:31.6143193Z Cleaning up orphan processes
+2026-11-13T02:34:31.6434581Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: http<runner-path>
+

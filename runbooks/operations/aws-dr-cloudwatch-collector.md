@@ -60,7 +60,7 @@ Reader 자체도 Describe의 전체 이름순 열거·limit50와 Get의 정확�
 ## 페이지별 안전한 저장
 
 1. 새 디렉터리에 현재 사용자만 허용한 protected DACL을 설정한다. 재개 시 폴더뿐 아니라 DB·잠금·rollback 파일의 DACL도 검사한다.
-   넓은 명시 권한·UNC/네트워크/비고정 drive·reparse/link·hardlink·알 수 없는 파일은 거부한다. Windows chmod를 ACL 증거로 사용하지 않는다.
+   넓은 명시 권한·UNC/네트워크/비고정 drive·reparse/link·hardlink·알 수 없는 파일은 거부한다. Windows chmod를 ACL 증거로 사용하지 않는다. SDDL 문자열 대신 단일 Allow ACE·정확한 사용자 SID·권한/상속 flag·protected bit를 검사한다.
 2. `writer.lock`의 OS byte-range lock을 잡는다. 다른 협력 프로세스는 대기/중복 실행 없이 HOLD한다. 프로세스 종료 시 OS가 잠금을 해제하므로
    오래된 lock 파일을 수동 삭제하거나 PID만 믿고 잠금을 탈취하지 않는다.
 3. SQLite DELETE journal + synchronous FULL transaction으로 호출 **INTENT를 먼저 commit**한다.
@@ -112,8 +112,8 @@ python -m pip install -r scripts/requirements-dr-precheck.txt
 python -m unittest discover -s scripts/tests -p test_dr_cloudwatch_collector.py -v
 ```
 
-신규40개: 각 페이지/FINAL 전후 중단·실제 subprocess 강제 종료·UNKNOWN/변조/신원/TTL/상한·SQL실패·잠금·SDK경계 등을 검사한다.
-Windows에서는 네이티브 DPAPI/DACL2개도 **합성 데이터로 실제 로컬 OS 실행**한다. Linux에서는 이2개가 skip되며 별도 Windows CI에서 확인한다.
+신규41개: 각 페이지/FINAL 전후 중단·실제 subprocess 강제 종료·UNKNOWN/변조/신원/TTL/상한·SQL실패·잠금·SDK경계 등을 검사한다.
+Windows에서는 네이티브 DPAPI/DACL3개도 **합성 데이터로 실제 로컬 OS 실행**한다. Linux에서는 이3개가 skip되며 별도 Windows CI에서 확인한다.
 CI에 실제 credentials/Secrets·AWS 상태는 제공하지 않는다. [Audit·초기 실패/최종 결과](../evidence/2026-11-13-LBT-60-archive-collector/audit.md)에 연결한다.
 
 근거: AWS [GetLogEvents](https://docs.aws.amazon.com/boto3/latest/reference/services/logs/client/get_log_events.html),
@@ -121,3 +121,5 @@ CI에 실제 credentials/Secrets·AWS 상태는 제공하지 않는다. [Audit·
 [SDK Config](https://docs.aws.amazon.com/botocore/latest/reference/config.html),
 Microsoft [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata),
 SQLite [synchronous](https://www.sqlite.org/pragma.html#pragma_synchronous).
+
+Windows CI 최초 실패와 ACL 표기 호환 수정·추가 회귀는 [후속 audit](../evidence/2026-11-13-LBT-60-collector-windows-acl/audit.md)에 기록한다.

@@ -383,6 +383,53 @@ class JournalTests(unittest.TestCase):
         finally:
             protection.file(self.path/'journal.sqlite',create=True)
 
+    @unittest.skipUnless(os.name=='nt','Windows native ACL control-flag compatibility; synthetic data only')
+    def test_windows_protected_auto_inherited_acl_accepts_only_exact_user(self):
+        import ctypes
+        from ctypes import wintypes
+        protection=WindowsProtection()
+        with Journal(self.path,self.binding,protection,create=True): pass
+        def set_acl(path,sddl):
+            sd=ctypes.c_void_p()
+            convert=protection.advapi.ConvertStringSecurityDescriptorToSecurityDescriptorW
+            convert.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,ctypes.POINTER(ctypes.c_void_p),ctypes.c_void_p]
+            self.assertTrue(convert(sddl,1,ctypes.byref(sd),None))
+            try:
+                self.assertTrue(protection.advapi.SetFileSecurityW(str(path),0x80000004,sd))
+            finally: protection.kernel.LocalFree(sd)
+        sid=protection._sid()
+        set_acl(self.path,'D:PAI(A;OICI;FA;;;'+sid+')')
+        set_acl(self.path/'journal.sqlite','D:PAI(A;;FA;;;'+sid+')')
+        with Journal(self.path,self.binding,protection): pass
+        try:
+            for sddl in ['D:PAI(A;;FA;;;'+sid+')(A;;FR;;;WD)', 'D:PAI(A;;FR;;;'+sid+')']:
+                set_acl(self.path/'journal.sqlite',sddl)
+                with self.assertRaisesRegex(ValueError,'PRIVATE_DACL_REQUIRED'):
+                    Journal(self.path,self.binding,protection)
+        finally: protection.file(self.path/'journal.sqlite',create=True)
+
+        # Parse real Windows descriptors without SetFileSecurity's protected flag:
+        # missing protection, extra/deny trustees, bad masks and inheritance fail.
+        convert=protection.advapi.ConvertStringSecurityDescriptorToSecurityDescriptorW
+        for directory,sddl,expected in [(True,'D:PAI(A;OICI;FA;;;'+sid+')',sid),
+                (False,'D:PAI(A;;FA;;;'+sid+')',sid), (False,'D:AI(A;ID;FA;;;'+sid+')',sid),
+                (True,'D:PAI(A;OICI;FA;;;SY)','S-1-5-18')]:
+            sd=ctypes.c_void_p()
+            self.assertTrue(convert(sddl,1,ctypes.byref(sd),None))
+            try: protection._verify_acl(sd,expected,directory=directory)
+            finally: protection.kernel.LocalFree(sd)
+        for directory,sddl in [(True,'D:AI(A;OICI;FA;;;'+sid+')'),
+                (True,'D:P(A;;FA;;;'+sid+')'), (True,'D:P(A;OICIID;FA;;;'+sid+')'),
+                (False,'D:(A;;FA;;;'+sid+')'), (False,'D:P(D;;FA;;;'+sid+')'),
+                (False,'D:P(A;OI;FA;;;'+sid+')'), (False,'D:P(A;;FA;;;WD)'),
+                (False,'D:P(A;;FR;;;'+sid+')'), (False,'D:P')]:
+            sd=ctypes.c_void_p()
+            self.assertTrue(convert(sddl,1,ctypes.byref(sd),None))
+            try:
+                with self.assertRaisesRegex(ValueError,'PRIVATE_DACL_REQUIRED'):
+                    protection._verify_acl(sd,sid,directory=directory)
+            finally: protection.kernel.LocalFree(sd)
+
 
 class SDKTests(unittest.TestCase):
     def setUp(self):
