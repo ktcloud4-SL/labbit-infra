@@ -16,7 +16,7 @@
 | [요청 예제](../inputs/dr-cloudwatch-collector.request.example.json) | 비실행 template. mode DISABLED·read=false·필수 값 null이므로 실제 실행에서 거부 |
 
 실계정 연결부는 **라이브러리 `collect_live(scope_raw, request_raw, path, credentials, create=False)`**다.
-실행 CLI·Lambda/SFN·Slack·S3 uploader에 연결하지 않았으며 import만으로 client/파일/API를 만들지 않는다.
+실행 CLI·Lambda/SFN·Slack·자동 S3 uploader에 연결하지 않았으며 import만으로 client/파일/API를 만들지 않는다.
 실제 사용할 때 별도로 승인된 호출자가 입력을 준비하고 이 함수를 명시적으로 호출해야 한다. 이번 작업에서는 호출하지 않았다.
 
 `build_reader`는 저수준 SDK 생성 경계다. 실제 페이지 보존을 수행하지 않으므로 실행 entry로 사용하지 않는다.
@@ -98,7 +98,8 @@ SQLite fsync/FULL과 subprocess 종료 시험은 OS·파일시스템·디스크�
 실패 시 public entry는 원본 오류/경로 대신 일반 HOLD receipt만 반환하며, 승인된 운영자가 제한 저널의 상태를 검토한다.
 
 DPAPI 저널을 S3에 올리는 것만으로 독립 QA가 읽을 수 있는 Archive가 되지 않는다. 승인된 별도 Writer 호출자가
-복호화된 논리 원본을 원격 암호화 저장하고 지정 VersionId/SHA를 재조회한 뒤 독립 Reader가 확인하는 과정은 **아직 미연결/미실행**이다.
+복호화된 논리 원본을 원격 암호화 저장하고 지정 VersionId/SHA를 재조회하는 [별도 Writer/QA 라이브러리](aws-dr-cloudwatch-archive-storage.md)를
+추가해 모의 연결했다. 자동 실행·실제 호출·독립 QA 인수는 **미실행/미완료**다.
 2B 실제 배포·Principal/권한 허용/거부·비서울 경로·보관처/비용/승인·retention30 Readback·정확한 UTC 종료 시각은 여전히 필요하다.
 30일 late-start·QA7일검토·11/18목표·대체 보관처 조건과12자원7/1/4제안은 [실행안](aws-dr-cloudwatch-archive-execution.md)을 따른다.
 **네 가지 NOT_VERIFIED / 전체 HOLD / recovery_authorized=false**를 유지한다.

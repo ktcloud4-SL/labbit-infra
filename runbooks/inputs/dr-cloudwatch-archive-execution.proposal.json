@@ -51,7 +51,12 @@
     "date_prefix_filter": false,
     "unmask": false,
     "retry_status": "NO_AUTOMATIC_RETRY_ON_UNKNOWN_OR_PARTIAL",
-    "limits": {"calls": 32, "streams": 20, "page_bytes": 1200000, "raw_bytes": 8000000},
+    "limits": {
+      "calls": 32,
+      "streams": 20,
+      "page_bytes": 1200000,
+      "raw_bytes": 8000000
+    },
     "sdk_connect_timeout_seconds": 3,
     "sdk_read_timeout_seconds": 5,
     "hard_wall_clock_timeout": false,
@@ -76,10 +81,14 @@
     "approved_fallback_destination": null
   },
   "receipts_required": [
-    "STS_IDENTITY_AND_NON_SEOUL_PATH", "COLLECTION_STREAMS_AND_ALL_PAGES_OR_PARTIAL_REASON",
-    "ORIGINAL_BYTES_FORMAT_AND_SHA256", "UPLOAD_BUCKET_KEY_VERSION_ID_SHA256_AND_UTC",
-    "WRITER_VERSION_PINNED_READBACK", "INDEPENDENT_QA_VERSION_PINNED_READBACK",
-    "CLOSED_VERSION_MANIFEST_AND_UTC_RETENTION_DEADLINE", "OWNER_COST_APPROVAL_AND_RESIDUAL_RESOURCES"
+    "STS_IDENTITY_AND_NON_SEOUL_PATH",
+    "COLLECTION_STREAMS_AND_ALL_PAGES_OR_PARTIAL_REASON",
+    "ORIGINAL_BYTES_FORMAT_AND_SHA256",
+    "UPLOAD_BUCKET_KEY_VERSION_ID_SHA256_AND_UTC",
+    "WRITER_VERSION_PINNED_READBACK",
+    "INDEPENDENT_QA_VERSION_PINNED_READBACK",
+    "CLOSED_VERSION_MANIFEST_AND_UTC_RETENTION_DEADLINE",
+    "OWNER_COST_APPROVAL_AND_RESIDUAL_RESOURCES"
   ],
   "execute_aws_read": false,
   "execute_aws_change": false,
@@ -88,5 +97,21 @@
   "execute_slack_send": false,
   "recovery_authorized": false,
   "execution_gate": "HOLD",
-  "remaining_not_verified": ["REQUIRED_SETTINGS", "RUNTIME_PROVENANCE", "SERVICE_FUNCTIONS", "SINGLE_WRITER"]
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "archive_storage": {
+    "status": "EXPLICIT_LIBRARY_MOCK_TESTED_NOT_LIVE_VERIFIED",
+    "library_entry": "scripts/dr_archive_storage.py:store_live",
+    "writer_request_template": "runbooks/inputs/dr-cloudwatch-archive-writer.request.example.json",
+    "qa_request_template": "runbooks/inputs/dr-cloudwatch-archive-qa-reader.request.example.json",
+    "automatic_collector_to_upload": false,
+    "key_template": "cloudwatch-archive/<archive_id>/<collection_id>/archive.json",
+    "maximum_package_bytes": 16100000,
+    "unknown_result": "HOLD_NO_AUTOMATIC_RETRY",
+    "independent_qa": "EXPLICIT_SEPARATE_PRINCIPAL_AND_JOURNAL_NOT_AUTOMATIC_ACCEPTANCE"
+  }
 }

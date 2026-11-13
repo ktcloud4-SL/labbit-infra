@@ -59,6 +59,8 @@ storage의 destroy guard는 IAM 제거까지 막는 기능이 아니다. backend
 아래는 **미래 승인된 작업의 실행안**이다. 현 CLI는 MemoryLogs 합성 전용이며 실계정 수집기를 제공하지 않는다.
 별도 [Collector 라이브러리](aws-dr-cloudwatch-collector.md)에 SDK 연결·Windows 암호화 페이지 저장·중단 후 재개를 추가하고 모의 검증했다.
 실제 호출은 하지 않았으며, Principal·보관처·승인 확정과 새 증분 독립 QA/실환경 검증이 먼저 필요하다.
+별도 [Archive Writer/QA 라이브러리](aws-dr-cloudwatch-archive-storage.md)는 package·조건부 생성·지정 버전 재조회·메타데이터 저널의
+모의 연결까지 추가했다. Collector에서 자동 호출하지 않으며 실제 업로드/독립 Readback은 미실행이다.
 기존 `dr_storage_transport.py`는 합성 2B 시험 경로용이므로 Archive prefix로 입력만 바꾸어 사용하지 않는다.
 
 | 순서 | 실행 전 조건 및 미래 작업 | 남길 Evidence / 중단 조건 |
