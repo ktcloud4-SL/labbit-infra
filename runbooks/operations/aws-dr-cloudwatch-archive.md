@@ -8,6 +8,10 @@
 기존 scope Plan과 이 코어의 합성 전용 경계는 그대로 유지한다. 최신 Jira #11217의 **2A-03 PASS_SCOPED**와
 아래 과거 근거의 Slack 수신 미확인 상태를 구분한다. 원본 보존·2A-06은 미완료다.
 
+이후 [SDK Collector·암호화 저널/재개](aws-dr-cloudwatch-collector.md)를 별도 라이브러리로 추가했다.
+아래는 기존 in-memory 코어/합성 CLI 자체의 경계이며 바뀌지 않았다. 실제 연결 호출은 하지 않았고,
+최신 Jira11218·Confluence footer64782338의 실환경 미완료 판정과 별도 증분으로 관리한다.
+
 ## 보관 대상과 기존 근거
 
 [시험 Plan](../inputs/dr-cloudwatch-archive.plan.json)은 Osaka `ap-northeast-3`, 계정 `299311846289`,
@@ -33,7 +37,7 @@ CloudWatch 30일 연장 방향은 실제 적용·Readback이 확인되지 않았
 
 `scripts/dr_cloudwatch_archive.py:run(plan_raw, reader, clock)`는 승인된 미래 호출자가 제공할
 읽기 전용 `reader(operation, parameters) -> bytes`를 주입받는다. 현재 CLI는 **MemoryLogs 합성 응답만** 제공한다.
-`execute_aws_read=false`, `execute_upload=false`, `HOLD`인 준비 Plan만 받는다. 실계정 실행 경로는 후속 구현이다.
+`execute_aws_read=false`, `execute_upload=false`, `HOLD`인 준비 Plan만 받는다. 별도 Collector는 독립 opt-in request를 요구한다.
 
 - DescribeLogStreams를 이름순으로 전부 페이지 조회한다. 시험일 이전에 생성된 warm Lambda stream도 포함하기 위해
   날짜 prefix나 eventually-consistent `lastEventTimestamp`로 제외하지 않는다.
@@ -85,7 +89,7 @@ python -S scripts/dr_cloudwatch_archive.py verify --archive .local/cloudwatch-sy
    IAM 추가는 별도 검토하며 `logs:Unmask`, retention 변경, export task 생성 권한은 요구하지 않는다.
 2. 민감 로그가 포함될 제한 로컬/원격 보관처·암호화·접근통제·Owner·정확한 30일 계산 기준 및 UTC 기한.
    미완료 QA의 추가 보존·비용은 담당자 확인을 거친다. 2B 신규 S3 생성 승인으로 간주하지 않는다.
-3. 실제 transport와 페이지별 durable 보관 구현 후, 제한 원본 수집·hash manifest·원격 업로드를 각각 승인받는다.
+3. 별도 Collector의 transport/암호화 페이지 보관·재개 증분을 검토한 뒤 제한 원본 수집·hash manifest·원격 업로드를 각각 승인받는다.
    기존 [2B 저장소 시험](aws-dr-evidence-storage-trial.md)의 합성 객체 경로에 민감 로그를 섞어 넣지 않는다.
 4. `local_collected`, `remote_uploaded`, `version_pinned_readback`, `independent_qa`를 구분한 receipt를 남긴다.
    업로드 HTTP 성공만으로 보관 인수하지 않고 bytes/SHA/버전·보존 정책·독립 읽기를 확인한다.

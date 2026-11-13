@@ -15,6 +15,8 @@ name: DR preflight contract offline CI
       - 'scripts/dr_storage_transport.py'
       - 'scripts/dr_storage_plan.py'
       - 'scripts/dr_cloudwatch_archive.py'
+      - 'scripts/dr_cloudwatch_collector.py'
+      - 'scripts/dr_archive_journal.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'
@@ -33,6 +35,22 @@ name: DR preflight contract offline CI
 permissions:
   contents: read
 jobs:
+  windows-archive-journal:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned SDK for fake credentials and Stubber only
+        run: python -m pip install -r scripts/requirements-dr-precheck.txt
+      - name: Test Collector crash recovery and native user DPAPI ACL with synthetic data
+        run: python -m unittest discover -s scripts/tests -p test_dr_cloudwatch_collector.py -v
   offline-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 10

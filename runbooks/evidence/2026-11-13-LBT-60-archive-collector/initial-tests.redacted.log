@@ -1,0 +1,98 @@
+test_advancing_clock_capture_is_replay_verifiable (test_dr_cloudwatch_collector.CollectorTests.test_advancing_clock_capture_is_replay_verifiable) ... ERROR
+test_budget_is_not_reset_by_restart (test_dr_cloudwatch_collector.CollectorTests.test_budget_is_not_reset_by_restart) ... ok
+test_completed_reopen_has_no_identity_or_log_calls (test_dr_cloudwatch_collector.CollectorTests.test_completed_reopen_has_no_identity_or_log_calls) ... ok
+test_expired_window_or_resume_age_prevents_even_sts (test_dr_cloudwatch_collector.CollectorTests.test_expired_window_or_resume_age_prevents_even_sts) ... ok
+test_false_execution_gate_or_missing_references_rejected_before_store (test_dr_cloudwatch_collector.CollectorTests.test_false_execution_gate_or_missing_references_rejected_before_store) ... ok
+test_live_entry_rejects_preparation_input_before_windows_or_sdk (test_dr_cloudwatch_collector.CollectorTests.test_live_entry_rejects_preparation_input_before_windows_or_sdk) ... ok
+test_malformed_page_is_preserved_but_never_resumed (test_dr_cloudwatch_collector.CollectorTests.test_malformed_page_is_preserved_but_never_resumed) ... ok
+test_mutated_scope_collection_approval_or_role_cannot_reuse_store (test_dr_cloudwatch_collector.CollectorTests.test_mutated_scope_collection_approval_or_role_cannot_reuse_store) ... ok
+test_normal_capture_matches_core_and_safety (test_dr_cloudwatch_collector.CollectorTests.test_normal_capture_matches_core_and_safety) ... ok
+test_page_commit_then_interrupt_is_recoverable (test_dr_cloudwatch_collector.CollectorTests.test_page_commit_then_interrupt_is_recoverable) ... ok
+test_provider_timeout_or_private_error_is_not_retried_or_copied (test_dr_cloudwatch_collector.CollectorTests.test_provider_timeout_or_private_error_is_not_retried_or_copied) ... ok
+test_resume_after_each_committed_page_fetches_only_missing_responses (test_dr_cloudwatch_collector.CollectorTests.test_resume_after_each_committed_page_fetches_only_missing_responses) ... ok
+test_resume_rechecks_new_session_identity (test_dr_cloudwatch_collector.CollectorTests.test_resume_rechecks_new_session_identity) ... ok
+test_subprocess_death_releases_lock_and_replays_committed_page (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_releases_lock_and_replays_committed_page) ... ok
+test_subprocess_death_with_intent_holds_without_calls (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_with_intent_holds_without_calls) ... ok
+test_transaction_failure_before_page_commit_leaves_unknown_intent (test_dr_cloudwatch_collector.CollectorTests.test_transaction_failure_before_page_commit_leaves_unknown_intent) ... ok
+test_unknown_intent_never_auto_retries (test_dr_cloudwatch_collector.CollectorTests.test_unknown_intent_never_auto_retries) ... ok
+test_wrong_identity_preserves_attempt_and_stops_before_logs (test_dr_cloudwatch_collector.CollectorTests.test_wrong_identity_preserves_attempt_and_stops_before_logs) ... ok
+test_cipher_tamper_and_wrong_context_rejected (test_dr_cloudwatch_collector.JournalTests.test_cipher_tamper_and_wrong_context_rejected) ... ERROR
+test_database_hardlink_is_rejected (test_dr_cloudwatch_collector.JournalTests.test_database_hardlink_is_rejected) ... ok
+test_local_unc_and_reparse_paths_are_rejected_before_open (test_dr_cloudwatch_collector.JournalTests.test_local_unc_and_reparse_paths_are_rejected_before_open) ... ok
+test_preexisting_create_unexpected_file_and_missing_store_rejected (test_dr_cloudwatch_collector.JournalTests.test_preexisting_create_unexpected_file_and_missing_store_rejected) ... ok
+test_seal_failure_before_commit_leaves_previous_record (test_dr_cloudwatch_collector.JournalTests.test_seal_failure_before_commit_leaves_previous_record) ... ok
+test_tail_removal_detected_by_encrypted_head (test_dr_cloudwatch_collector.JournalTests.test_tail_removal_detected_by_encrypted_head) ... ERROR
+test_two_writers_cannot_acquire_same_journal (test_dr_cloudwatch_collector.JournalTests.test_two_writers_cannot_acquire_same_journal) ... ok
+test_windows_dpapi_dacl_and_journal_roundtrip (test_dr_cloudwatch_collector.JournalTests.test_windows_dpapi_dacl_and_journal_roundtrip) ... ok
+test_factory_makes_no_api_calls_and_ignores_ambient_configuration (test_dr_cloudwatch_collector.SDKTests.test_factory_makes_no_api_calls_and_ignores_ambient_configuration) ... ok
+test_no_default_credentials_and_no_mutation_dispatch (test_dr_cloudwatch_collector.SDKTests.test_no_default_credentials_and_no_mutation_dispatch) ... ok
+test_stubber_sts_and_logs_dispatch_without_network (test_dr_cloudwatch_collector.SDKTests.test_stubber_sts_and_logs_dispatch_without_network) ... ok
+test_wire_rejects_wrong_host_get_query_and_mutating_target (test_dr_cloudwatch_collector.SDKTests.test_wire_rejects_wrong_host_get_query_and_mutating_target) ... ok
+
+======================================================================
+ERROR: test_advancing_clock_capture_is_replay_verifiable (test_dr_cloudwatch_collector.CollectorTests.test_advancing_clock_capture_is_replay_verifiable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 103, in test_advancing_clock_capture_is_replay_verifiable
+    self.run_collect(clock=Tick())
+  File "<repo-or-runtime>", line 90, in run_collect
+    return collector.collect(SCOPE, self.raw, journal, reader, clock=clock, fault=fault)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 213, in collect
+    require(result is not None and core.digest(core.encode(result)) == final['archive_sha256'], 'FINAL_HASH')
+  File "<repo-or-runtime>", line 40, in require
+    raise Rejected(code)
+dr_storage_verify.Rejected: FINAL_HASH
+
+======================================================================
+ERROR: test_cipher_tamper_and_wrong_context_rejected (test_dr_cloudwatch_collector.JournalTests.test_cipher_tamper_and_wrong_context_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] �ٸ� ���μ����� ������ ��� ���̱� ������ ���μ����� �׼��� �� �� �����ϴ�: '<repo-or-runtime>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "<repo-or-runtime>", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "<repo-or-runtime>", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "<repo-or-runtime>", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] �ٸ� ���μ����� ������ ��� ���̱� ������ ���μ����� �׼��� �� �� �����ϴ�: '<repo-or-runtime>'
+
+======================================================================
+ERROR: test_tail_removal_detected_by_encrypted_head (test_dr_cloudwatch_collector.JournalTests.test_tail_removal_detected_by_encrypted_head)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] �ٸ� ���μ����� ������ ��� ���̱� ������ ���μ����� �׼��� �� �� �����ϴ�: '<repo-or-runtime>'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "<repo-or-runtime>", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "<repo-or-runtime>", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "<repo-or-runtime>", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] �ٸ� ���μ����� ������ ��� ���̱� ������ ���μ����� �׼��� �� �� �����ϴ�: '<repo-or-runtime>'
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.799s
+
+FAILED (errors=3)

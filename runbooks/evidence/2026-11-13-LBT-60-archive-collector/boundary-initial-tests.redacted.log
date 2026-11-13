@@ -1,0 +1,78 @@
+test_advancing_clock_capture_is_replay_verifiable (test_dr_cloudwatch_collector.CollectorTests.test_advancing_clock_capture_is_replay_verifiable) ... ok
+test_budget_is_not_reset_by_restart (test_dr_cloudwatch_collector.CollectorTests.test_budget_is_not_reset_by_restart) ... ok
+test_completed_reopen_has_no_identity_or_log_calls (test_dr_cloudwatch_collector.CollectorTests.test_completed_reopen_has_no_identity_or_log_calls) ... ok
+test_cross_page_backwards_clock_never_seals_final_and_reopen_does_not_call (test_dr_cloudwatch_collector.CollectorTests.test_cross_page_backwards_clock_never_seals_final_and_reopen_does_not_call) ... ok
+test_expired_window_or_resume_age_prevents_even_sts (test_dr_cloudwatch_collector.CollectorTests.test_expired_window_or_resume_age_prevents_even_sts) ... ok
+test_failure_before_log_intent_commit_prevents_log_call (test_dr_cloudwatch_collector.CollectorTests.test_failure_before_log_intent_commit_prevents_log_call) ... ok
+test_false_execution_gate_or_missing_references_rejected_before_store (test_dr_cloudwatch_collector.CollectorTests.test_false_execution_gate_or_missing_references_rejected_before_store) ... ok
+test_live_entry_rejects_preparation_input_before_windows_or_sdk (test_dr_cloudwatch_collector.CollectorTests.test_live_entry_rejects_preparation_input_before_windows_or_sdk) ... ok
+test_malformed_page_is_preserved_but_never_resumed (test_dr_cloudwatch_collector.CollectorTests.test_malformed_page_is_preserved_but_never_resumed) ... ok
+test_mutated_scope_collection_approval_or_role_cannot_reuse_store (test_dr_cloudwatch_collector.CollectorTests.test_mutated_scope_collection_approval_or_role_cannot_reuse_store) ... ok
+test_normal_capture_matches_core_and_safety (test_dr_cloudwatch_collector.CollectorTests.test_normal_capture_matches_core_and_safety) ... ok
+test_page_commit_then_interrupt_is_recoverable (test_dr_cloudwatch_collector.CollectorTests.test_page_commit_then_interrupt_is_recoverable) ... ok
+test_provider_timeout_or_private_error_is_not_retried_or_copied (test_dr_cloudwatch_collector.CollectorTests.test_provider_timeout_or_private_error_is_not_retried_or_copied) ... ok
+test_resume_after_each_committed_page_fetches_only_missing_responses (test_dr_cloudwatch_collector.CollectorTests.test_resume_after_each_committed_page_fetches_only_missing_responses) ... ok
+test_resume_after_final_commit_never_reissues_sdk_calls (test_dr_cloudwatch_collector.CollectorTests.test_resume_after_final_commit_never_reissues_sdk_calls) ... ok
+test_resume_rechecks_new_session_identity (test_dr_cloudwatch_collector.CollectorTests.test_resume_rechecks_new_session_identity) ... ok
+test_subprocess_death_releases_lock_and_replays_committed_page (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_releases_lock_and_replays_committed_page) ... ok
+test_subprocess_death_with_intent_holds_without_calls (test_dr_cloudwatch_collector.CollectorTests.test_subprocess_death_with_intent_holds_without_calls) ... ok
+test_transaction_failure_before_page_commit_leaves_unknown_intent (test_dr_cloudwatch_collector.CollectorTests.test_transaction_failure_before_page_commit_leaves_unknown_intent) ... ok
+test_unknown_intent_never_auto_retries (test_dr_cloudwatch_collector.CollectorTests.test_unknown_intent_never_auto_retries) ... ok
+test_wrong_identity_preserves_attempt_and_stops_before_logs (test_dr_cloudwatch_collector.CollectorTests.test_wrong_identity_preserves_attempt_and_stops_before_logs) ... ok
+test_cipher_tamper_and_wrong_context_rejected (test_dr_cloudwatch_collector.JournalTests.test_cipher_tamper_and_wrong_context_rejected) ... ok
+test_close_failure_still_releases_os_lock (test_dr_cloudwatch_collector.JournalTests.test_close_failure_still_releases_os_lock) ... FAIL
+test_database_hardlink_is_rejected (test_dr_cloudwatch_collector.JournalTests.test_database_hardlink_is_rejected) ... ok
+test_local_unc_and_reparse_paths_are_rejected_before_open (test_dr_cloudwatch_collector.JournalTests.test_local_unc_and_reparse_paths_are_rejected_before_open) ... ok
+test_preexisting_create_unexpected_file_and_missing_store_rejected (test_dr_cloudwatch_collector.JournalTests.test_preexisting_create_unexpected_file_and_missing_store_rejected) ... ok
+test_rollback_sidecar_hardlink_is_rejected_before_sqlite_recovery (test_dr_cloudwatch_collector.JournalTests.test_rollback_sidecar_hardlink_is_rejected_before_sqlite_recovery) ... ok
+test_seal_failure_before_commit_leaves_previous_record (test_dr_cloudwatch_collector.JournalTests.test_seal_failure_before_commit_leaves_previous_record) ... ok
+test_tail_removal_detected_by_encrypted_head (test_dr_cloudwatch_collector.JournalTests.test_tail_removal_detected_by_encrypted_head) ... ok
+test_two_writers_cannot_acquire_same_journal (test_dr_cloudwatch_collector.JournalTests.test_two_writers_cannot_acquire_same_journal) ... ok
+test_windows_dpapi_dacl_and_journal_roundtrip (test_dr_cloudwatch_collector.JournalTests.test_windows_dpapi_dacl_and_journal_roundtrip) ... ok
+test_windows_permissive_child_dacl_blocks_reopen (test_dr_cloudwatch_collector.JournalTests.test_windows_permissive_child_dacl_blocks_reopen) ... ok
+test_direct_sdk_provider_exception_does_not_expose_private_message (test_dr_cloudwatch_collector.SDKTests.test_direct_sdk_provider_exception_does_not_expose_private_message) ... ERROR
+test_even_direct_sdk_reader_requires_verified_identity (test_dr_cloudwatch_collector.SDKTests.test_even_direct_sdk_reader_requires_verified_identity) ... ok
+test_factory_makes_no_api_calls_and_ignores_ambient_configuration (test_dr_cloudwatch_collector.SDKTests.test_factory_makes_no_api_calls_and_ignores_ambient_configuration) ... ok
+test_full_sdk_stubber_collection_persists_derived_json_and_keeps_hold (test_dr_cloudwatch_collector.SDKTests.test_full_sdk_stubber_collection_persists_derived_json_and_keeps_hold) ... ok
+test_low_level_reader_cannot_widen_window_fields_or_page_limits (test_dr_cloudwatch_collector.SDKTests.test_low_level_reader_cannot_widen_window_fields_or_page_limits) ... ok
+test_no_default_credentials_and_no_mutation_dispatch (test_dr_cloudwatch_collector.SDKTests.test_no_default_credentials_and_no_mutation_dispatch) ... ok
+test_stubber_sts_and_logs_dispatch_without_network (test_dr_cloudwatch_collector.SDKTests.test_stubber_sts_and_logs_dispatch_without_network) ... ok
+test_wire_rejects_wrong_host_get_query_and_mutating_target (test_dr_cloudwatch_collector.SDKTests.test_wire_rejects_wrong_host_get_query_and_mutating_target) ... ok
+
+======================================================================
+ERROR: test_direct_sdk_provider_exception_does_not_expose_private_message (test_dr_cloudwatch_collector.SDKTests.test_direct_sdk_provider_exception_does_not_expose_private_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 439, in test_direct_sdk_provider_exception_does_not_expose_private_message
+    reader('DescribeLogStreams',dict(logGroupName=core.GROUP,orderBy='LogStreamName',descending=False,limit=50))
+  File "<repo-or-runtime>", line 91, in __call__
+    return core.encode(self.gates['logs'].call('POST', lambda: method(**parameters)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 64, in call
+    return callback()
+           ^^^^^^^^^^
+  File "<repo-or-runtime>", line 91, in <lambda>
+    return core.encode(self.gates['logs'].call('POST', lambda: method(**parameters)))
+                                                               ^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-or-runtime>", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: SYNTHETIC_PRIVATE_PROVIDER_BODY
+
+======================================================================
+FAIL: test_close_failure_still_releases_os_lock (test_dr_cloudwatch_collector.JournalTests.test_close_failure_still_releases_os_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo-or-runtime>", line 343, in test_close_failure_still_releases_os_lock
+    self.assertIsNone(journal.lock)
+AssertionError: <_io.FileIO name=3 mode='rb+' closefd=True> is not None
+
+----------------------------------------------------------------------
+Ran 40 tests in 3.066s
+
+FAILED (failures=1, errors=1)

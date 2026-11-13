@@ -57,12 +57,13 @@ storage의 destroy guard는 IAM 제거까지 막는 기능이 아니다. backend
 ## 실제 실행 순서와 단계별 중단 기준
 
 아래는 **미래 승인된 작업의 실행안**이다. 현 CLI는 MemoryLogs 합성 전용이며 실계정 수집기를 제공하지 않는다.
-실제 transport·페이지별 durable 저장·재시작 receipt·timeout 제어·제한 저장소 접근통제 구현 및 별도 검토가 먼저 필요하다.
+별도 [Collector 라이브러리](aws-dr-cloudwatch-collector.md)에 SDK 연결·Windows 암호화 페이지 저장·중단 후 재개를 추가하고 모의 검증했다.
+실제 호출은 하지 않았으며, Principal·보관처·승인 확정과 새 증분 독립 QA/실환경 검증이 먼저 필요하다.
 기존 `dr_storage_transport.py`는 합성 2B 시험 경로용이므로 Archive prefix로 입력만 바꾸어 사용하지 않는다.
 
 | 순서 | 실행 전 조건 및 미래 작업 | 남길 Evidence / 중단 조건 |
 | --- | --- | --- |
-| 0. 확정 | Infra 배포자, Collector/Writer, 독립 QA Principal·비서울 경로, 작업창, 제한 로컬 보관처, Owner·비용·보존 승인 확정 | 각 승인 참조·정확한 범위. null/충돌·실행기 미구현이면 HOLD |
+| 0. 확정 | Infra 배포자, Collector/Writer, 독립 QA Principal·RoleId·비서울 경로, 작업창, 제한 로컬 보관처, Owner·비용·보존 승인 확정 | 각 승인 참조·정확한 범위. null/충돌·독립 QA/실행 승인 미충족이면 HOLD |
 | 1. 배포 | 별도 backend/key 소유권·잠금 확인. 기존 2B 입력 + Archive ID/collection/정확한 trust 입력. 승인된 실제 저장 Plan SHA 검토 후 별도 적용 승인 | 신규 root 예상16개, 기존2A/공유 자원 변경·삭제0. 기존 배포가 있다면 실제 diff만 재검토. 예상 밖 변경이면 중단 |
 | 2. 읽기 검증 | 승인된 설정 조회자가 STS/계정/리전·로그 존재/retention·버킷 보호 설정·정확한 역할 trust 확인 | CW30일 적용은 실제 Readback 없으면 NV. Collector는 DescribeLogGroups·GetBucket 설정 권한이 없으므로 별도 담당이 확인 |
 | 3. 수집 | 별도 read 승인 후 Collector identity 기록. scope SHA/작업창/상한 고정, 모든 stream과 모든 GetLogEvents 페이지 수집 | 요청 인수·UTC·RequestId·응답 형식·각 페이지 바이트/SHA·stream/페이지 목록·종료 근거. 오류·권한 부족·상한·부분 조회는 NV, 부분 결과 보존 |
@@ -74,7 +75,7 @@ storage의 destroy guard는 IAM 제거까지 막는 기능이 아니다. backend
 
 Collector/Writer/QA를 한 세션에서 체인 AssumeRole하는 방식을 전제하지 않는다. 각 승인된 source Principal에서
 역할을 독립적으로 얻고 STS 신원을 기록한다. 새 역할의 Deny는 다른 역할을 다시 AssumeRole하는 권한도 허용하지 않는다.
-실제 timeout·재시도 상한·자격증명 만료·디스크 부족·프로세스 중단의 페이지 receipt 복구 시험은 live 수집기 구현 때 추가한다.
+SDK timeout/시도1회·신원/작업창·저장 실패·프로세스 중단의 페이지 복구는 모의/로컬 OS 시험으로 구분한다. 실환경 효과는 미검증이다.
 기존 코어 한도는 32호출/20stream/1.2MB페이지/8MB원본이다. 상한 초과 때 범위를 조용히 줄이거나 자동 확대하지 않는다.
 민감 원본·토큰·Webhook·로그 본문은 Git/Slack에 게시하지 않고 제한 보관처만 사용한다. Base64는 암호화가 아니다.
 
@@ -104,7 +105,8 @@ CloudWatch retention 자체와 Archive 원본 보존 기간은 별개다.
 Terraform Mock42개(신규Archive20+기존22), fmt/validate 및 별도 reviewer의 audit를
 [검토 기록](../evidence/2026-11-13-LBT-60-archive-terraform/audit.md)에 연결한다.
 이 결과는 IAM JSON·입력 거부·opt-in 구조의 오프라인 검증이다. 실제 권한 거부/조건부 생성·Readback·원본 보존 인수는 미실행이다.
-실제2B/Archive 미배포, live 수집기·durable 저장 미구현, 실행 승인·역할 ARN·보관처·backend·시간·보존 UTC·비용 담당은 미확정이다.
+실제2B/Archive 미배포, Collector/durable 저장은 신규 코드·모의 검증만 수행했고 실제 연결 효과는 미검증이다.
+실행 승인·역할 ARN/RoleId·보관처·backend·시간·보존 UTC·비용 담당은 미확정이다.
 **네 가지 NOT_VERIFIED / 전체 HOLD / recovery_authorized=false**를 유지하며 전체 DR 승인을 뜻하지 않는다.
 
 정책 의미의 기준은 AWS [CloudWatch Logs actions/resources](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html),

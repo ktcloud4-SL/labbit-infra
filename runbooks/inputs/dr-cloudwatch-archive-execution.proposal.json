@@ -43,14 +43,18 @@
     "fallback_storage": null
   },
   "collection": {
-    "transport_status": "LIVE_TRANSPORT_AND_DURABLE_PAGE_STORAGE_NOT_IMPLEMENTED",
+    "transport_status": "EXPLICIT_LIBRARY_AND_WINDOWS_ENCRYPTED_JOURNAL_IMPLEMENTED_MOCK_ONLY_NOT_LIVE_VERIFIED",
+    "library_entry": "scripts/dr_cloudwatch_collector.py:collect_live",
+    "disabled_request_template": "runbooks/inputs/dr-cloudwatch-collector.request.example.json",
     "existing_cli": "SYNTHETIC_ONLY_DO_NOT_USE_FOR_REAL_COLLECTION",
     "discover_all_streams": true,
     "date_prefix_filter": false,
     "unmask": false,
     "retry_status": "NO_AUTOMATIC_RETRY_ON_UNKNOWN_OR_PARTIAL",
     "limits": {"calls": 32, "streams": 20, "page_bytes": 1200000, "raw_bytes": 8000000},
-    "timeout_seconds": null,
+    "sdk_connect_timeout_seconds": 3,
+    "sdk_read_timeout_seconds": 5,
+    "hard_wall_clock_timeout": false,
     "encrypted_restricted_local_path": null,
     "approved_work_window_utc": null,
     "page_receipt_and_manifest": null

@@ -1,0 +1,19 @@
+{
+  "schema": "labbit.dr.cloudwatch-collector-request.v1",
+  "scope_sha256": "ef6becc0bea8b95c5e3b355500a3072353c8e65e23bd200fb8df2459d0575751",
+  "mode": "DISABLED",
+  "collection_id": null,
+  "collector_role_arn": null,
+  "collector_role_id": null,
+  "read_approval_reference": null,
+  "local_storage_approval_reference": null,
+  "non_seoul_path_reference": null,
+  "work_start_utc": null,
+  "work_end_utc": null,
+  "max_resume_age_seconds": 1800,
+  "execute_aws_read": false,
+  "execute_upload": false,
+  "execute_delete": false,
+  "recovery_authorized": false,
+  "execution_gate": "HOLD"
+}

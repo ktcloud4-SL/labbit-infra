@@ -1,0 +1,17 @@
+[
+  {
+    "path": "scripts/dr_archive_journal.py",
+    "bytes": 10751,
+    "sha256": "b8cbb4346ed7821cc2de4596c4c606067c5b3544526aa4ac368373a582836570"
+  },
+  {
+    "path": "scripts/dr_cloudwatch_collector.py",
+    "bytes": 16460,
+    "sha256": "ce62257cc39ebb2010440ee67cbd36be6485df52155885119f805bffe80b3268"
+  },
+  {
+    "path": "scripts/tests/test_dr_cloudwatch_collector.py",
+    "bytes": 20296,
+    "sha256": "a302c49ef7bf8357c7ca7ccd6ac5a7f9d51d4671914883880b64e0b3647b0fc6"
+  }
+]
