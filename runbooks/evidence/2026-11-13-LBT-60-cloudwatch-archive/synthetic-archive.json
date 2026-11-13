@@ -1,0 +1,116 @@
+{
+  "cloud_verified": false,
+  "event_count": 4,
+  "execution_gate": "HOLD",
+  "expected_request_ids_seen": [
+    "7a843b86-e2d7-488f-9e12-f8a468fc0694",
+    "93d910bf-f1f1-49b6-bec0-e353ef33ba24",
+    "9fa037f0-3c3b-4c43-a42c-bb3c3647a7d6",
+    "ec243981-e3be-43fa-9333-784539f4183d"
+  ],
+  "independent_qa_verified": false,
+  "observation_finished_utc": "2026-11-13T00:21:29.733250+00:00",
+  "observation_started_utc": "2026-11-13T00:21:29.732250+00:00",
+  "pages": [
+    {
+      "bytes": 198,
+      "finished_utc": "2026-11-13T00:21:29.732250+00:00",
+      "operation": "DescribeLogStreams",
+      "parameters": {
+        "descending": false,
+        "limit": 50,
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "orderBy": "LogStreamName"
+      },
+      "response_base64": "ewogICJSZXNwb25zZU1ldGFkYXRhIjogewogICAgIkhUVFBTdGF0dXNDb2RlIjogMjAwLAogICAgIlJlcXVlc3RJZCI6ICJzeW50aGV0aWMtcmVxdWVzdCIKICB9LAogICJsb2dTdHJlYW1zIjogWwogICAgewogICAgICAibG9nU3RyZWFtTmFtZSI6ICJzeW50aGV0aWMtc3RyZWFtIgogICAgfQogIF0sCiAgIm5leHRUb2tlbiI6ICJsaXN0LTEiCn0K",
+      "sha256": "512465b2c72bdc544c5985e773eb6d4edd61941408717371712dfb865f77019e",
+      "started_utc": "2026-11-13T00:21:29.732250+00:00"
+    },
+    {
+      "bytes": 116,
+      "finished_utc": "2026-11-13T00:21:29.732250+00:00",
+      "operation": "DescribeLogStreams",
+      "parameters": {
+        "descending": false,
+        "limit": 50,
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "nextToken": "list-1",
+        "orderBy": "LogStreamName"
+      },
+      "response_base64": "ewogICJSZXNwb25zZU1ldGFkYXRhIjogewogICAgIkhUVFBTdGF0dXNDb2RlIjogMjAwLAogICAgIlJlcXVlc3RJZCI6ICJzeW50aGV0aWMtcmVxdWVzdCIKICB9LAogICJsb2dTdHJlYW1zIjogW10KfQo=",
+      "sha256": "c9e6959e7aa1c8be04c59236faba5642d85b2028f35b068f94694ced535b5b8e",
+      "started_utc": "2026-11-13T00:21:29.732250+00:00"
+    },
+    {
+      "bytes": 146,
+      "finished_utc": "2026-11-13T00:21:29.732250+00:00",
+      "operation": "GetLogEvents",
+      "parameters": {
+        "endTime": 1794450600000,
+        "limit": 1000,
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "logStreamName": "synthetic-stream",
+        "startFromHead": true,
+        "startTime": 1794448800000,
+        "unmask": false
+      },
+      "response_base64": "ewogICJSZXNwb25zZU1ldGFkYXRhIjogewogICAgIkhUVFBTdGF0dXNDb2RlIjogMjAwLAogICAgIlJlcXVlc3RJZCI6ICJzeW50aGV0aWMtcmVxdWVzdCIKICB9LAogICJldmVudHMiOiBbXSwKICAibmV4dEZvcndhcmRUb2tlbiI6ICJldmVudHMtMSIKfQo=",
+      "sha256": "aecd77c82d7b7e409d06e4bf4dbdbedd935aff600cb38a5e6f1bab2e73eeae93",
+      "started_utc": "2026-11-13T00:21:29.732250+00:00"
+    },
+    {
+      "bytes": 820,
+      "finished_utc": "2026-11-13T00:21:29.732250+00:00",
+      "operation": "GetLogEvents",
+      "parameters": {
+        "endTime": 1794450600000,
+        "limit": 1000,
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "logStreamName": "synthetic-stream",
+        "nextToken": "events-1",
+        "startFromHead": true,
+        "startTime": 1794448800000,
+        "unmask": false
+      },
+      "response_base64": "ewogICJSZXNwb25zZU1ldGFkYXRhIjogewogICAgIkhUVFBTdGF0dXNDb2RlIjogMjAwLAogICAgIlJlcXVlc3RJZCI6ICJzeW50aGV0aWMtcmVxdWVzdCIKICB9LAogICJldmVudHMiOiBbCiAgICB7CiAgICAgICJpbmdlc3Rpb25UaW1lIjogMTc5NDQ0ODgwMDEwMCwKICAgICAgIm1lc3NhZ2UiOiAiU1lOVEhFVElDIFNUQVJUIFJlcXVlc3RJZDogZWMyNDM5ODEtZTNiZS00M2ZhLTkzMzMtNzg0NTM5ZjQxODNkIiwKICAgICAgInRpbWVzdGFtcCI6IDE3OTQ0NDg4MDAwMDAKICAgIH0sCiAgICB7CiAgICAgICJpbmdlc3Rpb25UaW1lIjogMTc5NDQ0ODgwMDEwMCwKICAgICAgIm1lc3NhZ2UiOiAiU1lOVEhFVElDIFNUQVJUIFJlcXVlc3RJZDogOTNkOTEwYmYtZjFmMS00OWI2LWJlYzAtZTM1M2VmMzNiYTI0IiwKICAgICAgInRpbWVzdGFtcCI6IDE3OTQ0NDg4MDAwMDEKICAgIH0sCiAgICB7CiAgICAgICJpbmdlc3Rpb25UaW1lIjogMTc5NDQ0ODgwMDEwMCwKICAgICAgIm1lc3NhZ2UiOiAiU1lOVEhFVElDIFNUQVJUIFJlcXVlc3RJZDogOWZhMDM3ZjAtM2MzYi00YzQzLWE0MmMtYmIzYzM2NDdhN2Q2IiwKICAgICAgInRpbWVzdGFtcCI6IDE3OTQ0NDg4MDAwMDIKICAgIH0sCiAgICB7CiAgICAgICJpbmdlc3Rpb25UaW1lIjogMTc5NDQ0ODgwMDEwMCwKICAgICAgIm1lc3NhZ2UiOiAiU1lOVEhFVElDIFNUQVJUIFJlcXVlc3RJZDogN2E4NDNiODYtZTJkNy00ODhmLTllMTItZjhhNDY4ZmMwNjk0IiwKICAgICAgInRpbWVzdGFtcCI6IDE3OTQ0NDg4MDAwMDMKICAgIH0KICBdLAogICJuZXh0Rm9yd2FyZFRva2VuIjogImV2ZW50cy0yIgp9Cg==",
+      "sha256": "7939ac3835d538d212335de93295dc8171e87edd4d49235a5578f163b00edb77",
+      "started_utc": "2026-11-13T00:21:29.732250+00:00"
+    },
+    {
+      "bytes": 146,
+      "finished_utc": "2026-11-13T00:21:29.733250+00:00",
+      "operation": "GetLogEvents",
+      "parameters": {
+        "endTime": 1794450600000,
+        "limit": 1000,
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "logStreamName": "synthetic-stream",
+        "nextToken": "events-2",
+        "startFromHead": true,
+        "startTime": 1794448800000,
+        "unmask": false
+      },
+      "response_base64": "ewogICJSZXNwb25zZU1ldGFkYXRhIjogewogICAgIkhUVFBTdGF0dXNDb2RlIjogMjAwLAogICAgIlJlcXVlc3RJZCI6ICJzeW50aGV0aWMtcmVxdWVzdCIKICB9LAogICJldmVudHMiOiBbXSwKICAibmV4dEZvcndhcmRUb2tlbiI6ICJldmVudHMtMiIKfQo=",
+      "sha256": "192e32a7a0b9c320edb6d0e8e545f87c5e93692ccf13f054e95107604105dbe5",
+      "started_utc": "2026-11-13T00:21:29.733250+00:00"
+    }
+  ],
+  "pagination": "TERMINATED_FOR_OBSERVATION",
+  "plan_base64": "ewogICJzY2hlbWEiOiAibGFiYml0LmRyLmNsb3Vkd2F0Y2gtYXJjaGl2ZS1wbGFuLnYxIiwKICAidHJpYWxfaWQiOiAic2xhY2stMmEtMjAyNjExMTItZjM3Zjg1M2EiLAogICJhY2NvdW50X2lkIjogIjI5OTMxMTg0NjI4OSIsCiAgInJlZ2lvbiI6ICJhcC1ub3J0aGVhc3QtMyIsCiAgImxvZ19ncm91cCI6ICIvYXdzL2xhbWJkYS9sYWJiaXQtZHItc2xhY2stdHJpYWwtc2VuZGVyIiwKICAic3RhcnRfdXRjIjogIjIwMjYtMTEtMTJUMDI6MDA6MDBaIiwKICAiZW5kX3V0YyI6ICIyMDI2LTExLTEyVDAyOjMwOjAwWiIsCiAgImV4cGVjdGVkX3JlcXVlc3RfaWRzIjogWwogICAgImVjMjQzOTgxLWUzYmUtNDNmYS05MzMzLTc4NDUzOWY0MTgzZCIsCiAgICAiOTNkOTEwYmYtZjFmMS00OWI2LWJlYzAtZTM1M2VmMzNiYTI0IiwKICAgICI5ZmEwMzdmMC0zYzNiLTRjNDMtYTQyYy1iYjNjMzY0N2E3ZDYiLAogICAgIjdhODQzYjg2LWUyZDctNDg4Zi05ZTEyLWY4YTQ2OGZjMDY5NCIKICBdLAogICJleGVjdXRlX2F3c19yZWFkIjogZmFsc2UsCiAgImV4ZWN1dGVfdXBsb2FkIjogZmFsc2UsCiAgInJlY292ZXJ5X2F1dGhvcml6ZWQiOiBmYWxzZSwKICAiZXhlY3V0aW9uX2dhdGUiOiAiSE9MRCIsCiAgIm93bmVyX2RpcmVjdGlvbiI6ICJQTV9BQ0NFUFRFRF9TRU9CSU5fRVhFQ1VUSU9OX1BSRVNFUlZBVElPTl9DT1NUX0NMRUFOVVBfSEVFQ0hFT0xfUUEiLAogICJyZXRlbnRpb25fZGlyZWN0aW9uIjogIk5FQ0VTU0FSWV9FVklERU5DRV9PTkxZXzMwX0RBWVNfRVhBQ1RfU0NPUEVfQU5EX1VUQ19ERUFETElORV9QRU5ESU5HIiwKICAibGFzdF9vYnNlcnZlZF9jbG91ZHdhdGNoX3JldGVudGlvbl9kYXlzIjogNywKICAiY2xvdWR3YXRjaF8zMF9kYXlfYXBwbGljYXRpb24iOiAiTk9UX1ZFUklGSUVEX1BNX0RJUkVDVElPTl9PTkxZIiwKICAicmVzdHJpY3RlZF9hcmNoaXZlX2Rlc3RpbmF0aW9uIjogbnVsbCwKICAiYXBwcm92ZWRfcmVhZGVyX3ByaW5jaXBhbCI6IG51bGwsCiAgInJlYWRfYXBwcm92YWxfcmVmZXJlbmNlIjogbnVsbCwKICAidXBsb2FkX2FwcHJvdmFsX3JlZmVyZW5jZSI6IG51bGwsCiAgInByZXNlcnZlX3VudGlsX3V0YyI6IG51bGwsCiAgInJlc291cmNlX2tlZXBfZGVsZXRlX2hvbGRfZGVjaXNpb24iOiAiSU5GUkFfRFJfSklOSEVFX1JFVklFV19CRUZPUkVfMjAyNl8xMV8xNl9QRU5ESU5HIiwKICAiY29zdCI6ICJFWElTVElOR18yQV8yQl81X1VTRF9NT05USF9NQU5BR0VNRU5UX1RBUkdFVF9OT1RfSEFSRF9DQVBfT1JfTkVXX0FQUFJPVkFMIgp9Cg==",
+  "plan_sha256": "ef6becc0bea8b95c5e3b355500a3072353c8e65e23bd200fb8df2459d0575751",
+  "reason_code": "PAGINATION_ONLY_NOT_ARCHIVE_ACCEPTANCE",
+  "recovery_authorized": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "remote_archive_verified": false,
+  "representation": "EXACT_CALLER_SUPPLIED_JSON_BYTES_NOT_AWS_WIRE_ATTESTATION",
+  "schema": "labbit.dr.cloudwatch-archive.v1",
+  "status": "NOT_VERIFIED",
+  "streams": [
+    "synthetic-stream"
+  ]
+}

@@ -14,6 +14,7 @@ name: DR preflight contract offline CI
       - 'scripts/dr_storage_verify.py'
       - 'scripts/dr_storage_transport.py'
       - 'scripts/dr_storage_plan.py'
+      - 'scripts/dr_cloudwatch_archive.py'
       - 'scripts/dr_precheck_readiness.py'
       - 'scripts/dr_notifications_mock.py'
       - 'runbooks/inputs/dr-*.json'
@@ -66,6 +67,12 @@ jobs:
         run: |
           STORAGE_PLAN_SHA=$(sha256sum runbooks/inputs/dr-stage2b-storage.plan.json | cut -d ' ' -f 1)
           python -S scripts/dr_storage_plan.py --plan runbooks/inputs/dr-stage2b-storage.plan.json --plan-sha256 "$STORAGE_PLAN_SHA"
+      - name: Rehearse CloudWatch archive with synthetic bytes only
+        run: |
+          python -S scripts/dr_cloudwatch_archive.py simulate --plan runbooks/inputs/dr-cloudwatch-archive.plan.json --output .local/cloudwatch-synthetic.json
+          LOG_ARCHIVE_SHA=$(sha256sum .local/cloudwatch-synthetic.json | cut -d ' ' -f 1)
+          LOG_PLAN_SHA=$(sha256sum runbooks/inputs/dr-cloudwatch-archive.plan.json | cut -d ' ' -f 1)
+          python -S scripts/dr_cloudwatch_archive.py verify --archive .local/cloudwatch-synthetic.json --sha256 "$LOG_ARCHIVE_SHA" --plan-sha256 "$LOG_PLAN_SHA"
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip

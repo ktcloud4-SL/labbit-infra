@@ -90,6 +90,11 @@
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/*.log -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /scripts/dr_storage_plan.py text eol=lf
+/scripts/dr_cloudwatch_archive.py text eol=lf
+/scripts/tests/test_dr_cloudwatch_archive.py text eol=lf
+/runbooks/inputs/dr-cloudwatch-archive.plan.json text eol=lf
+/runbooks/operations/aws-dr-cloudwatch-archive.md text eol=lf
+/runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /scripts/tests/test_dr_storage_plan.py text eol=lf
 /runbooks/operations/aws-dr-evidence-storage-plan.md text eol=lf
 /runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/*.md text eol=lf
