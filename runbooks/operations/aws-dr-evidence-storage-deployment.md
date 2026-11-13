@@ -6,6 +6,11 @@
 실제 backend/계정 Plan·IAM 정책 배포·AWS 호출은 없으며, 생성·쓰기·부정 시험·정리는 각각 실행 전 승인 대상으로 남긴다.
 4개 NOT_VERIFIED와 HOLD, recovery_authorized=false를 유지한다.
 
+11/13 Archive 확장: 아래10개는 합성 저장소 기준이다. 별도 `enable_archive=true`는 전용 Collector/Writer/QA
+역할·inline policy6개를 추가해 총16개를 계획한다. 기본false·합성 경로 정책은 유지한다.
+별도 prefix·실행 승인·보존 기준은 [Archive 실행안](aws-dr-cloudwatch-archive-execution.md)을 따른다.
+Archive 원본은 수집/무결성 완료와 최종 버전 생성 중 늦은 UTC부터 최소30일 보존하는 제안이며 실제 적용하지 않았다.
+
 [보관 시험 도구](aws-dr-evidence-storage-tool.md)도 구현했다. CLI는 MemoryS3만 사용하며
 원본/재조회 SHA256·VersionId·충돌·불명 결과를 모의 검증한다. 실제 SDK 실행기/배포 승인으로 해석하지 않는다.
 

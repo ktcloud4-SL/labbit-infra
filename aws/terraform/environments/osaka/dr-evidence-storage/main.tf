@@ -66,7 +66,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "evidence" {
 resource "aws_s3_bucket_policy" "evidence" {
   count  = var.provision_storage ? 1 : 0
   bucket = aws_s3_bucket.evidence[0].id
-  policy = jsonencode({ Version = "2012-10-17", Statement = [
+  policy = jsonencode({ Version = "2012-10-17", Statement = concat([
     {
       Sid       = "DenyInsecureTransport", Effect = "Deny", Principal = "*", Action = "s3:*",
       Resource  = [local.bucket_arn, "${local.bucket_arn}/*"],
@@ -89,7 +89,7 @@ resource "aws_s3_bucket_policy" "evidence" {
         Bool            = { "s3:ObjectCreationOperation" = "true" }
       }
     }
-  ] })
+  ], local.archive_bucket_denies) })
   depends_on = [aws_s3_bucket_public_access_block.evidence, aws_s3_bucket_ownership_controls.evidence, aws_s3_bucket_versioning.evidence, aws_s3_bucket_server_side_encryption_configuration.evidence]
   lifecycle { prevent_destroy = true }
 }

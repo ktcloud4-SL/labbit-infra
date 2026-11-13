@@ -3,6 +3,11 @@
 상태: **오프라인 준비 / 실제 수집·업로드 미실행 / HOLD**. LBT-60, Draft PR #56의 후속 작업이다.
 새 SDK 클라이언트, 실제 조회 CLI, S3 업로드, IAM·retention 변경을 연결하지 않는다.
 
+11/13 후속: [Archive 전용 Terraform·권한/실행안](aws-dr-cloudwatch-archive-execution.md)을 추가했다.
+전용 prefix·별도 Collector/Writer/QA 역할은 opt-in 설계와 Mock 검증이며 미배포다.
+기존 scope Plan과 이 코어의 합성 전용 경계는 그대로 유지한다. 최신 Jira #11217의 **2A-03 PASS_SCOPED**와
+아래 과거 근거의 Slack 수신 미확인 상태를 구분한다. 원본 보존·2A-06은 미완료다.
+
 ## 보관 대상과 기존 근거
 
 [시험 Plan](../inputs/dr-cloudwatch-archive.plan.json)은 Osaka `ap-northeast-3`, 계정 `299311846289`,

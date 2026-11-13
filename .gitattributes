@@ -93,6 +93,9 @@
 /scripts/dr_cloudwatch_archive.py text eol=lf
 /scripts/tests/test_dr_cloudwatch_archive.py text eol=lf
 /runbooks/inputs/dr-cloudwatch-archive.plan.json text eol=lf
+/runbooks/inputs/dr-cloudwatch-archive-execution.proposal.json text eol=lf
+/runbooks/operations/aws-dr-cloudwatch-archive-execution.md text eol=lf
+/runbooks/evidence/2026-11-13-LBT-60-archive-terraform/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/operations/aws-dr-cloudwatch-archive.md text eol=lf
 /runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
 /scripts/tests/test_dr_storage_plan.py text eol=lf

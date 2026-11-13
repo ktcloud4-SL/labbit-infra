@@ -7,3 +7,11 @@ writer_principal_arns    = []
 qa_reader_principal_arns = []
 enable_qa_inventory      = false
 approval_references      = null
+
+# Archive is a separate review opt-in; no live Principal or approval defaults.
+enable_archive              = false
+archive_id                  = null
+archive_collection_id       = null
+archive_principals          = null
+archive_approval_references = null
+enable_archive_qa_inventory = false

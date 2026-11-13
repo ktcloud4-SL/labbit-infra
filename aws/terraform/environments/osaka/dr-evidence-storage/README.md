@@ -10,6 +10,15 @@ writer의 현재 버전 조회와 QA의 VersionId 고정 조회를 분리했으�
 
 ## 생성 범위
 
+Archive 후속 구성은 [전용 실행안](../../../../../runbooks/operations/aws-dr-cloudwatch-archive-execution.md)과
+[비실행 제안 입력](../../../../../runbooks/inputs/dr-cloudwatch-archive-execution.proposal.json)을 따른다.
+`enable_archive=false`가 기본이며, 별도 opt-in하면 같은 새 전용 버킷에 Collector/Writer/QA의 역할·정책 **6개**를 추가한다.
+따라서 저장소만10개, 저장소+Archive16개다. Archive는 `cloudwatch-archive/<archive_id>/<collection_id>/`로 분리하며
+합성 역할·기존 Slack Sender 권한을 확대하지 않는다. 실제 수집·업로드·retention 변경 기능은 만들지 않는다.
+Archive QA는 지정 버전 읽기만, 선택 inventory는 정확한 prefix만 허용한다. 일반 역할의 삭제/범위 밖 권한은 명시적 Deny다.
+정확한 trust·승인 참조는 별도 입력하며 QA와 실행자 trust는 겹칠 수 없다. 승인 문자열은 진짜 승인 확인을 대신하지 않는다.
+archive ID/collection 변경·opt-out은 역할/접근 경로 제거를 유발할 수 있어 보존 중 종료 절차로 사용하지 않는다.
+
 명시적 생성 입력과 승인 참조를 채운 경우 S3 6개와 IAM 4개를 계획한다.
 
 - S3: 새 전용 bucket, 공개차단4종, BucketOwnerEnforced, Versioning, SSE-S3/AES256, TLS/조건부 생성 bucket policy.
@@ -41,7 +50,7 @@ terraform -chdir=aws/terraform/environments/osaka/dr-evidence-storage test -no-c
 `terraform plan/apply`를 직접 실행하는 것은 위 오프라인 시험 명령이 아니며, 기본false여도 real provider 초기화/조회를
 시도할 수 있다. credentials 없이 호출하지 않는다는 보장은 **Mock test 경로**에 한정된다.
 
-Mock은 생성 수/입력 거부·trust·prefix·IAM action/condition·보호 설정을 검사한다.
+Mock42개(기존22+Archive20)는 생성 수/입력 거부·trust·prefix·IAM action/condition·보호 설정을 검사한다.
 S3 실제 조건부 쓰기/복제/원본 무결성·IAM/SCP/Boundary의 실제 효과·버킷 이름 가용성·서울 비의존 접근은 미검증이다.
 
 ## 적용 전 별도 확정할 입력

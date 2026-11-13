@@ -1,0 +1,67 @@
+terraform init -backend=false -input=false -lockfile=readonly -no-color
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+
+
+Terraform has been successfully initialized!
+terraform validate -no-color
+Success! The configuration is valid.
+
+terraform test -no-color
+tests\archive.tftest.hcl... in progress
+  run "default_has_no_archive_roles_or_output"... pass
+  run "storage_only_keeps_previous_ten_and_three_bucket_statements"... pass
+  run "archive_opt_in_adds_six_iam_objects_only"... pass
+  run "archive_bucket_requires_create_condition_on_exact_separate_prefix"... pass
+  run "collector_reads_only_fixed_log_group_and_no_retention_or_s3"... pass
+  run "writer_condition_readback_and_explicit_denies"... pass
+  run "qa_reads_pinned_versions_only_and_cannot_write_or_read_current"... pass
+  run "qa_inventory_opt_in_requires_exact_prefix_even_under_extra_allow"... pass
+  run "trust_is_exact_and_qa_is_separate_but_executor_can_use_two_roles"... fail
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Terraform crashed! This is always indicative of a bug within Terraform.
+Please report the crash with Terraform[1] so that we can fix this.
+
+When reporting bugs, please include your terraform version, the stack trace
+shown below, and any additional information which may help replicate the issue.
+
+[1]: https://github.com/hashicorp/terraform/issues
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+panic: unexpected error marshalling value: value has marks, so it cannot be serialized as JSON
+goroutine 145 [running]:
+runtime/debug.Stack()
+	runtime/debug/stack.go:26 +0x5e
+github.com/hashicorp/terraform/internal/logging.PanicHandler()
+	github.com/hashicorp/terraform/internal/logging/panic.go:84 +0x18a
+panic({0x7ff794192ae0?, 0xc00751c6b0?})
+	runtime/panic.go:783 +0x132
+github.com/hashicorp/terraform/internal/moduletest/graph.Walk.func1.1()
+	github.com/hashicorp/terraform/internal/moduletest/graph/test_graph_builder.go:117 +0x19b
+panic({0x7ff794192ae0?, 0xc00751c6b0?})
+	runtime/panic.go:783 +0x132
+github.com/hashicorp/terraform/internal/command/views/json.NewDiagnostic({0x7ff79524bca0, 0xc0006773e0}, 0xc002769230)
+	github.com/hashicorp/terraform/internal/command/views/json/diagnostic.go:270 +0x18fe
+github.com/hashicorp/terraform/internal/command/format.DiagnosticPlain({0x7ff79524bca0?, 0xc0006773e0?}, 0x1?, 0x4e)
+	github.com/hashicorp/terraform/internal/command/format/diagnostic.go:132 +0x25
+github.com/hashicorp/terraform/internal/command/views.(*View).Diagnostics(0xc000449bc0, {0xc006fd1070, 0x1, 0x1})
+	github.com/hashicorp/terraform/internal/command/views/view.go:115 +0x16f
+github.com/hashicorp/terraform/internal/command/views.(*TestHuman).Diagnostics(...)
+	github.com/hashicorp/terraform/internal/command/views/test.go:299
+github.com/hashicorp/terraform/internal/command/views.(*TestHuman).Run(0xc0006c5d60, 0xc000d97780, 0xc000a2cd20, 0xc000d19c18?, 0x7ff7907fbac5?)
+	github.com/hashicorp/terraform/internal/command/views/test.go:247 +0x9af
+github.com/hashicorp/terraform/internal/moduletest/graph.(*NodeTestRun).Execute.func1()
+	github.com/hashicorp/terraform/internal/moduletest/graph/node_test_run.go:97 +0x45
+github.com/hashicorp/terraform/internal/moduletest/graph.(*NodeTestRun).Execute(0xc000129c20, 0xc000c88d20)
+	github.com/hashicorp/terraform/internal/moduletest/graph/node_test_run.go:147 +0x4e3
+github.com/hashicorp/terraform/internal/moduletest/graph.Walk.func1({0x7ff7947506e0, 0xc000129c20})
+	github.com/hashicorp/terraform/internal/moduletest/graph/test_graph_builder.go:130 +0x277
+github.com/hashicorp/terraform/internal/dag.(*Walker).walkVertex(0xc006b001e0, {0x7ff7947506e0, 0xc000129c20}, 0xc0055f85c0)
+	github.com/hashicorp/terraform/internal/dag/walk.go:393 +0x2d1
+created by github.com/hashicorp/terraform/internal/dag.(*Walker).Update in goroutine 50
+	github.com/hashicorp/terraform/internal/dag/walk.go:316 +0xf13
