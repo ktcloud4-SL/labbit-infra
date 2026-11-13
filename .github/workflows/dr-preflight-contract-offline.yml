@@ -18,6 +18,8 @@ name: DR preflight contract offline CI
       - 'aws/terraform/environments/osaka/dr-precheck/**'
       - 'aws/terraform/environments/osaka/dr-slack-trial/**'
       - 'scripts/dr_precheck_executor.py'
+      - 'scripts/dr_recovery_simulator.py'
+      - 'scripts/dr_recovery_rehearsal.py'
       - 'scripts/requirements-dr-precheck.txt'
       - 'scripts/requirements-capacity.txt'
       - 'runbooks/automation/dr-precheck.asl.json'
@@ -26,6 +28,18 @@ name: DR preflight contract offline CI
 permissions:
   contents: read
 jobs:
+  windows-recovery-simulation:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test SQLite recovery simulation and real local subprocess exits without SDK
+        run: python -S -m unittest discover -s scripts/tests -p test_dr_recovery_simulator.py -v
   offline-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -49,6 +63,10 @@ jobs:
           python -m unittest discover -s . -p 'test_*.py' -v
           python verify_examples.py
           python -m compileall -q .
+      - name: Rehearse seven synthetic approval and recovery flows without SDK
+        run: |
+          mkdir -p .local
+          python -S scripts/dr_recovery_rehearsal.py --output .local/recovery-rehearsal.json
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip

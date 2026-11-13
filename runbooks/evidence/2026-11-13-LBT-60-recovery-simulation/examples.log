@@ -1,0 +1,4 @@
+prepared: PASS (offline only; execution HOLD)
+source_mismatch: PASS (offline only; execution HOLD)
+identity_unavailable: PASS (offline only; execution HOLD)
+evidence_missing: PASS (offline only; execution HOLD)
