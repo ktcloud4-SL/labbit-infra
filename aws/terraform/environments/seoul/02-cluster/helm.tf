@@ -143,3 +143,42 @@ resource "helm_release" "argocd" {
     module.eks_cluster
   ]
 }
+
+# ------------------------------------------------------------------
+# 8. Tailscale Operator 배포 (사설 접근 제어 및 Ingress 연동)
+# ------------------------------------------------------------------
+resource "helm_release" "tailscale_operator" {
+  name       = "tailscale-operator"
+  repository = "https://pkgs.tailscale.com/helmcharts"
+  chart      = "tailscale-operator"
+  namespace  = kubernetes_namespace.tailscale.metadata[0].name
+  version    = "1.104.1"
+
+  # 오퍼레이터 Pod의 호스트명 및 관리자 태그 지정
+  set {
+    name  = "operatorConfig.hostname"
+    value = "labbit-aws-operator"
+  }
+
+  set {
+    name  = "operatorConfig.defaultTags[0]"
+    value = "tag:labbit-aws-operator"
+  }
+
+  # Ingress 프록시 Pod가 생성될 때 자동으로 부여될 Tailnet 태그
+  set {
+    name  = "proxyConfig.defaultTags"
+    value = "tag:labbit-aws-ops-ui"
+  }
+
+  # API 서버 프록시는 비활성화 (순수 Ingress/Service 라우팅 목적)
+  set {
+    name  = "apiServerProxyConfig.mode"
+    value = "false"
+  }
+
+  depends_on = [
+    module.eks_cluster,
+    kubernetes_secret.tailscale_operator_oauth
+  ]
+}

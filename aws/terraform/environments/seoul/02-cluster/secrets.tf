@@ -11,6 +11,10 @@ data "aws_secretsmanager_secret_version" "argocd_deploy_key" {
   secret_id = "labbit/common/argocd-deploy-key"
 }
 
+data "aws_secretsmanager_secret_version" "tailscale_oauth" {
+  secret_id = "labbit/common/tailscale-oauth"
+}
+
 # ------------------------------------------------------------------
 # 2. 필수 네임스페이스 선언
 # ------------------------------------------------------------------
@@ -108,4 +112,29 @@ resource "kubernetes_service_account" "backend" {
   }
 
   depends_on = [kubernetes_namespace.labbit]
+}
+
+# ------------------------------------------------------------------
+# 6. Tailscale Operator 전용 네임스페이스 및 OAuth Secret
+# ------------------------------------------------------------------
+resource "kubernetes_namespace" "tailscale" {
+  metadata {
+    name = "tailscale"
+  }
+  depends_on = [module.eks_cluster]
+}
+
+resource "kubernetes_secret" "tailscale_operator_oauth" {
+  metadata {
+    name      = "operator-oauth"
+    namespace = kubernetes_namespace.tailscale.metadata[0].name
+  }
+  type = "Opaque"
+
+  data = {
+    client_id     = jsondecode(data.aws_secretsmanager_secret_version.tailscale_oauth.secret_string)["client_id"]
+    client_secret = jsondecode(data.aws_secretsmanager_secret_version.tailscale_oauth.secret_string)["client_secret"]
+  }
+
+  depends_on = [kubernetes_namespace.tailscale]
 }
