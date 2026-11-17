@@ -144,16 +144,6 @@ resource "helm_release" "argocd" {
   ]
 }
 
-# 9. Prometheus Operator CRDs 사전 설치
-resource "helm_release" "prometheus_crds" {
-  name        = "prometheus-operator-crds"
-  repository  = "https://prometheus-community.github.io/helm-charts"
-  chart       = "prometheus-operator-crds"
-  namespace   = "kube-system"
-  version     = "17.0.2"
-
-  depends_on = [module.eks_cluster]
-}
 # ------------------------------------------------------------------
 # 8. Tailscale Operator 배포 (사설 접근 제어 및 Ingress 연동)
 # ------------------------------------------------------------------
@@ -191,4 +181,19 @@ resource "helm_release" "tailscale_operator" {
     module.eks_cluster,
     kubernetes_secret.tailscale_operator_oauth
   ]
+}
+
+# ------------------------------------------------------------------
+# 9. Prometheus Operator CRDs 사전 설치 (ServiceMonitor CRD 지원)
+# ------------------------------------------------------------------
+# 주의: kube-prometheus-stack(91.8.0, operator v0.94.1)과 버전을 동기화해야 합니다.
+# prometheus-operator-crds 32.0.1 = operator v0.94.1 기준 CRD
+# 향후 관측성 스택(kube-prometheus-stack) 업그레이드 시 이 차트 버전도 함께 올려야 합니다.
+resource "helm_release" "prometheus_crds" {
+  name        = "prometheus-operator-crds"
+  repository  = "https://prometheus-community.github.io/helm-charts"
+  chart       = "prometheus-operator-crds"
+  namespace   = "kube-system"
+  version     = "32.0.1"
+  depends_on = [module.eks_cluster]
 }
