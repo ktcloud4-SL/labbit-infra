@@ -1,0 +1,40 @@
+{
+  "schema_version": "labbit.dr.stage1-historical-reference.v1-proposal",
+  "source_run_id": "osaka-app-trial-20261111-01",
+  "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+  "evidence_class": "HISTORICAL_MANUAL_TRIAL_OBSERVATION_RECORD_REFERENCE_ONLY",
+  "collected_this_increment": false,
+  "current_run_evidence": false,
+  "source_observed_at_utc": {
+    "runtime": "2026-11-11T02:08:29.144568+00:00",
+    "health_started": "2026-11-11T02:07:58.167769+00:00",
+    "health_finished": "2026-11-11T02:08:03.264968+00:00"
+  },
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "items": [
+    {
+      "path": "runtime-identity-and-mount.json",
+      "source_local_reference": ".local/osaka-app-trial-20261111-01/runtime-identity-and-mount.json",
+      "sha256": "0734dbb9990847e37876f0c86cb182edb70b93ff7c06784c2a6845d9d7bc1961",
+      "bytes": 1143,
+      "copy": "EXACT_EXISTING_OBSERVATION_RECORD_BYTES_NOT_RAW_PROVIDER_RESPONSE"
+    },
+    {
+      "path": "portforward-health.json",
+      "source_local_reference": ".local/osaka-app-trial-20261111-01/portforward-health.json",
+      "sha256": "04af55c9313111c3263cb4266ef6d8234feaa3551759d7c2b9c9a70b7cf5a728",
+      "bytes": 945,
+      "copy": "EXACT_EXISTING_OBSERVATION_RECORD_BYTES_NOT_RAW_PROVIDER_RESPONSE"
+    }
+  ],
+  "limits": [
+    "Boolean owner/digest/mount observations are historical manual-trial records, not raw provider responses or independently recalculated attestations.",
+    "CSI mounted status does not establish complete required settings, application DB pool use or all Secret mounts.",
+    "Local byte hashes identify copies, not issuer authenticity, immutable cloud storage or signatures.",
+    "Localhost health HTTP200 is not public auth/Connector/Terminal/Worker E2E.",
+    "Never relabel as RUN03, attach as current RUN evidence, import into DELIVERY_CONFIG or promote the four NOT_VERIFIED checks."
+  ],
+  "related_run03_manifest": "../2026-11-11-LBT-60-delivery-phase-live/manifest.json"
+}

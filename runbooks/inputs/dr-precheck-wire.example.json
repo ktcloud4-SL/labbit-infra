@@ -1,0 +1,77 @@
+{
+  "run_id": "synthetic-contract-01",
+  "target": {
+    "account_id": "000000000000",
+    "region": "ap-northeast-3",
+    "db_instance_id": "synthetic-osaka-replica",
+    "eks_cluster_name": "synthetic-osaka-eks",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "stage": "prepared"
+  },
+  "checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "run_id": "synthetic-contract-01",
+      "target": {
+        "account_id": "000000000000",
+        "region": "ap-northeast-3",
+        "db_instance_id": "synthetic-osaka-replica",
+        "eks_cluster_name": "synthetic-osaka-eks",
+        "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+        "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stage": "prepared"
+      },
+      "source": "AWS_STS_RDS_EKS",
+      "status": "NOT_VERIFIED",
+      "reason_code": "SYNTHETIC_NO_LIVE_ATTESTATION",
+      "observed_at_utc": "2026-11-10T03:45:00Z",
+      "evidence": {
+        "ref": "synthetic/identity.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "run_id": "synthetic-contract-01",
+      "target": {
+        "account_id": "000000000000",
+        "region": "ap-northeast-3",
+        "db_instance_id": "synthetic-osaka-replica",
+        "eks_cluster_name": "synthetic-osaka-eks",
+        "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+        "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stage": "prepared"
+      },
+      "source": "AWS_RDS",
+      "status": "NOT_VERIFIED",
+      "reason_code": "SYNTHETIC_NO_LIVE_ATTESTATION",
+      "observed_at_utc": "2026-11-10T03:45:00Z",
+      "evidence": {
+        "ref": "synthetic/replica.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "run_id": "synthetic-contract-01",
+      "target": {
+        "account_id": "000000000000",
+        "region": "ap-northeast-3",
+        "db_instance_id": "synthetic-osaka-replica",
+        "eks_cluster_name": "synthetic-osaka-eks",
+        "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+        "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stage": "prepared"
+      },
+      "source": "GITOPS_OR_K8S",
+      "status": "NOT_VERIFIED",
+      "reason_code": "SYNTHETIC_NO_LIVE_ATTESTATION",
+      "observed_at_utc": "2026-11-10T03:45:00Z",
+      "evidence": {
+        "ref": "synthetic/delivery.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

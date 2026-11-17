@@ -2,3 +2,56 @@
 /runbooks/evidence/dr/LBT-60/** -text -ident -filter -working-tree-encoding
 # Candidate SHA256 binds exact reviewed bytes across Windows/Linux handoff.
 /runbooks/inputs/seoul-dr-product-candidate.json -text -ident -filter -working-tree-encoding
+# Keep reviewed DR task/fixture bytes stable across Windows/Linux checkouts.
+/.gitattributes text eol=lf
+/aws/lambda/dr_precheck/*.py text eol=lf
+/scripts/dr_precheck_executor.py text eol=lf
+/scripts/package_dr_precheck.py text eol=lf
+/scripts/dr_delivery_inputs.py text eol=lf
+/scripts/dr_precheck_readiness.py text eol=lf
+/scripts/dr_notifications_mock.py text eol=lf
+/scripts/tests/test_dr_notifications.py text eol=lf
+/runbooks/inputs/dr-notifications.example.json text eol=lf
+/runbooks/operations/aws-dr-notifications.md text eol=lf
+/scripts/tests/test_dr_precheck_readiness.py text eol=lf
+/runbooks/inputs/dr-precheck-plan.example.json text eol=lf
+/runbooks/operations/aws-dr-first-read.md text eol=lf
+/scripts/requirements-dr-lambda.txt text eol=lf
+/scripts/tests/test_replica_metadata.py text eol=lf
+/scripts/tests/test_dr_delivery_inputs.py text eol=lf
+/scripts/tests/test_delivery_adapter.py text eol=lf
+/scripts/tests/test_dr_lambda_package.py text eol=lf
+/aws/terraform/environments/osaka/dr-precheck/** text eol=lf
+/scripts/requirements-dr-precheck.txt text eol=lf
+/scripts/tests/test_dr_precheck_executor.py text eol=lf
+/scripts/tests/test_target_identity.py text eol=lf
+/scripts/tests/test_identity_adapter.py text eol=lf
+/scripts/dr_preflight_contract/** text eol=lf
+/.github/workflows/dr-preflight-contract-offline.yml text eol=lf
+/runbooks/inputs/dr-precheck-read-only.example.json text eol=lf
+/runbooks/automation/dr-precheck.asl.json text eol=lf
+/runbooks/inputs/dr-precheck-wire.example.json text eol=lf
+/runbooks/inputs/target-identity-request.example.json text eol=lf
+/runbooks/operations/aws-dr-precheck-executor.md text eol=lf
+/runbooks/evidence/2026-11-10-LBT-60-*-audit.md text eol=lf
+# SHA256 in later validation records also covers earlier evidence files verbatim.
+/runbooks/evidence/2026-11-10-LBT-60-*.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/scripts/dr_delivery_phases.py text eol=lf
+/scripts/tests/test_dr_delivery_phases.py text eol=lf
+/runbooks/operations/aws-dr-delivery-phases.md text eol=lf
+/runbooks/evidence/2026-11-11-LBT-60-*-audit.md text eol=lf
+/runbooks/evidence/2026-11-11-LBT-60-*.validation.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/scripts/tests/test_slack_delivery.py text eol=lf
+/runbooks/operations/aws-dr-slack-delivery.md text eol=lf
+/scripts/tests/test_trial_phase_delivery.py text eol=lf
+/runbooks/operations/aws-dr-trial-phases.md text eol=lf
+/scripts/dr_trial_handoff_samples.py text eol=lf
+/scripts/tests/test_dr_trial_handoff_samples.py text eol=lf
+/runbooks/inputs/dr-trial-handoff/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+/runbooks/inputs/dr-trial-handoff/README.md text eol=lf
+/aws/terraform/environments/osaka/dr-slack-trial/** text eol=lf
+/runbooks/operations/aws-dr-slack-trial.md text eol=lf
+/scripts/tests/test_stage1_acceptance.py text eol=lf
+/runbooks/inputs/dr-stage1-limited-trial.plan.json text eol=lf
+/runbooks/evidence/2026-11-11-LBT-60-stage1-reference/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol

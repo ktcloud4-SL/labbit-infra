@@ -1,0 +1,35 @@
+{
+  "check_results": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "declared_evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_at_utc": "2026-11-10T05:05:00Z",
+      "probe_reason_code": "READONLY_OBSERVATION_INCOMPLETE",
+      "reason_code": "PROBE_UNVERIFIED",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "declared_evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_at_utc": "2026-11-10T05:05:00Z",
+      "probe_reason_code": "REPLICA_METADATA_AND_LAG_FIELDS_CONSISTENT_ONLY",
+      "reason_code": "CLAIM_PRESENT_NOT_ATTESTED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "declared_evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_at_utc": "2026-11-10T05:05:00Z",
+      "probe_reason_code": "DELIVERY_PROFILE_FIELDS_CONSISTENT_ONLY",
+      "reason_code": "CLAIM_PRESENT_NOT_ATTESTED",
+      "status": "PASS"
+    }
+  ],
+  "contract_review": "HOLD",
+  "dr_approved": false,
+  "execution_gate": "HOLD",
+  "live_cloud_state_verified": false,
+  "reason": "OFFLINE_CLAIMS_ONLY",
+  "schema_version": "labbit.dr.preflight-contract.v0.1",
+  "unrecognized_check_count": 0
+}

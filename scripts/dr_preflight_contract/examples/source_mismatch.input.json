@@ -1,0 +1,130 @@
+{
+  "delivery_plan": {
+    "account_id": "000000000000",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "region": "ap-northeast-3",
+    "stage": "prepared",
+    "workloads": {
+      "backend": {
+        "image_tag": "sha-aaaaaaaa",
+        "replicas": 0,
+        "secret_refs": [
+          "synthetic-backend-secret"
+        ]
+      },
+      "web": {
+        "image_tag": "sha-bbbbbbbb",
+        "replicas": 0,
+        "secret_refs": [
+          "synthetic-web-secret"
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "DELIVERY_CONFIG": {
+      "ref": "synthetic/offline/DELIVERY_CONFIG.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "OSAKA_REPLICA_METADATA": {
+      "ref": "synthetic/offline/OSAKA_REPLICA_METADATA.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "TARGET_IDENTITY": {
+      "ref": "synthetic/offline/TARGET_IDENTITY.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "identity_plan": {
+    "account_id": "000000000000",
+    "db_instance_id": "synthetic-osaka-replica",
+    "eks_cluster_name": "synthetic-osaka-eks",
+    "region": "ap-northeast-3"
+  },
+  "observations": {
+    "delivery": {
+      "apps": {
+        "backend": {
+          "health_status": "Healthy",
+          "image_tag": "sha-aaaaaaaa",
+          "ready_replicas": 0,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "secret_refs": [
+            "synthetic-backend-secret"
+          ],
+          "spec_replicas": 0,
+          "sync_status": "Synced"
+        },
+        "web": {
+          "health_status": "Healthy",
+          "image_tag": "sha-bbbbbbbb",
+          "ready_replicas": 0,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "secret_refs": [
+            "synthetic-web-secret"
+          ],
+          "spec_replicas": 0,
+          "sync_status": "Synced"
+        }
+      },
+      "gitops": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "identity": {
+      "eks": {
+        "cluster": {
+          "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+          "name": "synthetic-osaka-eks"
+        }
+      },
+      "rds": {
+        "DBInstances": [
+          {
+            "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+            "DBInstanceIdentifier": "synthetic-osaka-replica"
+          }
+        ]
+      },
+      "sts": {
+        "Account": "000000000000",
+        "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/offline"
+      }
+    },
+    "replica": {
+      "rds": {
+        "DBInstances": [
+          {
+            "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+            "DBInstanceIdentifier": "synthetic-osaka-replica",
+            "DBInstanceStatus": "available",
+            "Engine": "postgres",
+            "ReadReplicaSourceDBInstanceIdentifier": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-other-source"
+          }
+        ]
+      },
+      "replica_lag": {
+        "db_instance_identifier": "synthetic-osaka-replica",
+        "metric_name": "ReplicaLag",
+        "namespace": "AWS/RDS",
+        "timestamp_utc": "2026-11-10T05:05:00Z",
+        "unit": "Seconds",
+        "value": 3
+      }
+    }
+  },
+  "observed_at_utc": {
+    "DELIVERY_CONFIG": "2026-11-10T05:05:00Z",
+    "OSAKA_REPLICA_METADATA": "2026-11-10T05:05:00Z",
+    "TARGET_IDENTITY": "2026-11-10T05:05:00Z"
+  },
+  "replica_plan": {
+    "account_id": "000000000000",
+    "max_lag_seconds": 15,
+    "max_observation_age_seconds": 180,
+    "region": "ap-northeast-3",
+    "replica_id": "synthetic-osaka-replica",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source"
+  },
+  "run_id": "synthetic-handoff-run-01"
+}

@@ -1,0 +1,1057 @@
+{
+  "artifacts": {
+    "synthetic-trial-01-cleanup/checks/DELIVERY_CONFIG.json": {
+      "body": {
+        "claim": {
+          "check_id": "DELIVERY_CONFIG",
+          "evidence": {
+            "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/DELIVERY_CONFIG.json",
+            "sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353"
+          },
+          "observed_at_utc": "2026-11-11T00:02:00Z",
+          "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+          "run_id": "synthetic-trial-01-cleanup",
+          "source": "GITOPS_OR_K8S",
+          "status": "NOT_VERIFIED",
+          "target": {
+            "account_id": "000000000000",
+            "db_instance_id": "synthetic-osaka-replica",
+            "eks_cluster_name": "synthetic-osaka-eks",
+            "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+            "region": "ap-northeast-3",
+            "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+            "stage": "prepared"
+          }
+        },
+        "collected_at_utc": "2026-11-11T00:02:10Z",
+        "executor_issues": []
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/checks/DELIVERY_CONFIG.json",
+      "sha256": "763ca6f6e84d73266c1287bd363098671931d0d9461a9911f5a33a02ecf2d6bc"
+    },
+    "synthetic-trial-01-cleanup/checks/OSAKA_REPLICA_METADATA.json": {
+      "body": {
+        "claim": {
+          "check_id": "OSAKA_REPLICA_METADATA",
+          "evidence": {
+            "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/OSAKA_REPLICA_METADATA.json",
+            "sha256": "a3362465ba211b26f38d62a9a32de004b9723527a43a68eec11930c05bd75490"
+          },
+          "observed_at_utc": "2026-11-11T00:01:30Z",
+          "reason_code": "REPLICA_METADATA_AND_LAG_FIELDS_CONSISTENT_ONLY",
+          "run_id": "synthetic-trial-01-cleanup",
+          "source": "AWS_RDS",
+          "status": "PASS",
+          "target": {
+            "account_id": "000000000000",
+            "db_instance_id": "synthetic-osaka-replica",
+            "eks_cluster_name": "synthetic-osaka-eks",
+            "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+            "region": "ap-northeast-3",
+            "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+            "stage": "prepared"
+          }
+        },
+        "collected_at_utc": "2026-11-11T00:02:10Z",
+        "executor_issues": []
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/checks/OSAKA_REPLICA_METADATA.json",
+      "sha256": "330a47be2e56ab9dc89941590daea65eb7e6b95634b1018daba031a9094f32d9"
+    },
+    "synthetic-trial-01-cleanup/checks/TARGET_IDENTITY.json": {
+      "body": {
+        "claim": {
+          "check_id": "TARGET_IDENTITY",
+          "evidence": {
+            "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/TARGET_IDENTITY.json",
+            "sha256": "fcaae509075972904d67acefc598a72919120c2f7b156651f14a20c873b5f6ee"
+          },
+          "observed_at_utc": "2026-11-11T00:02:00Z",
+          "reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+          "run_id": "synthetic-trial-01-cleanup",
+          "source": "AWS_STS_RDS_EKS",
+          "status": "PASS",
+          "target": {
+            "account_id": "000000000000",
+            "db_instance_id": "synthetic-osaka-replica",
+            "eks_cluster_name": "synthetic-osaka-eks",
+            "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+            "region": "ap-northeast-3",
+            "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+            "stage": "prepared"
+          }
+        },
+        "collected_at_utc": "2026-11-11T00:02:10Z",
+        "executor_issues": []
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/checks/TARGET_IDENTITY.json",
+      "sha256": "9f52c9cfce3e031482f22ad1fdd13e70d89144b6e5e3d7aa0db486e0faefd18d"
+    },
+    "synthetic-trial-01-cleanup/evidence/DELIVERY_CONFIG.json": {
+      "body": {
+        "input_evidence": {
+          "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/inputs/delivery.json",
+          "sha256": "7174b4e126d34e3062f1dc38781f936f96396bf9e22a3a3620f1110f7cc7d331"
+        },
+        "input_state": "OBSERVED",
+        "reason_code": "PHASE_IMPORTED_METADATA_ONLY",
+        "run_id": "synthetic-trial-01-cleanup",
+        "schema_version": "labbit.dr.delivery-phase-evidence.v0.1-proposal",
+        "snapshot": {
+          "checks": [
+            {
+              "check_id": "PINNED_STANDBY_SOURCE",
+              "reason_code": "GIT_REVISION_AND_ZERO_REPLICA_SOURCE_READ",
+              "status": "PASS"
+            },
+            {
+              "check_id": "ARGO_API",
+              "reason_code": "API_OR_NAMESPACE_OBSERVED",
+              "status": "PASS"
+            },
+            {
+              "check_id": "NAMESPACE_ARGOCD",
+              "reason_code": "API_OR_NAMESPACE_OBSERVED",
+              "status": "PASS"
+            },
+            {
+              "check_id": "NAMESPACE_LABBIT",
+              "reason_code": "API_OR_NAMESPACE_OBSERVED",
+              "status": "PASS"
+            },
+            {
+              "check_id": "BACKEND_APPLICATION",
+              "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "BACKEND_DEPLOYMENT",
+              "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "BACKEND_PODS",
+              "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "WEB_APPLICATION",
+              "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "WEB_DEPLOYMENT",
+              "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "WEB_PODS",
+              "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+              "status": "PASS"
+            },
+            {
+              "check_id": "REQUIRED_SETTINGS",
+              "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "RUNTIME_PROVENANCE",
+              "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "SERVICE_FUNCTIONS",
+              "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "SINGLE_WRITER",
+              "reason_code": "WRITE_FENCING_NOT_PROBED",
+              "status": "NOT_VERIFIED"
+            }
+          ],
+          "collected_at_utc": "2026-11-11T00:02:00Z",
+          "git_source_sha256": {
+            "apps/aws-osaka/backend.yaml": "3d08d336bbcd4d42ccda1d21583d8825d72f8aba671da4549425bc33944880c4",
+            "apps/aws-osaka/web.yaml": "eee1a30253f3f4f50e6487485fa70455f63f5603c5be9c1537eeea610816785d",
+            "environments/aws-osaka/apps/backend-values.yaml": "173113b06f80972e7b05d9f23261f1c60a33f0eb882675230e017d461989b5d7",
+            "environments/aws-osaka/apps/web-values.yaml": "f74b300f3da3cd3b3741103f6f3b7defc36183ffba769dc2c9fb8340e6735fb8"
+          },
+          "phase_status": "NOT_VERIFIED",
+          "queries": [
+            {
+              "name_or_selector": "argoproj.io/v1alpha1",
+              "namespace": "",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "OBSERVED",
+              "reason_code": "QUERY_SUCCEEDED",
+              "resource": "api"
+            },
+            {
+              "name_or_selector": "argocd",
+              "namespace": "",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "OBSERVED",
+              "reason_code": "QUERY_SUCCEEDED",
+              "resource": "namespace"
+            },
+            {
+              "name_or_selector": "labbit",
+              "namespace": "",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "OBSERVED",
+              "reason_code": "QUERY_SUCCEEDED",
+              "resource": "namespace"
+            },
+            {
+              "name_or_selector": "backend",
+              "namespace": "argocd",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "ABSENT",
+              "reason_code": "NAMED_OBJECT_NOT_FOUND",
+              "resource": "applications.argoproj.io"
+            },
+            {
+              "name_or_selector": "backend",
+              "namespace": "labbit",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "ABSENT",
+              "reason_code": "NAMED_OBJECT_NOT_FOUND",
+              "resource": "deployment"
+            },
+            {
+              "name_or_selector": "app.kubernetes.io/instance=backend",
+              "namespace": "labbit",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "OBSERVED",
+              "reason_code": "QUERY_SUCCEEDED",
+              "resource": "pods"
+            },
+            {
+              "name_or_selector": "web",
+              "namespace": "argocd",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "ABSENT",
+              "reason_code": "NAMED_OBJECT_NOT_FOUND",
+              "resource": "applications.argoproj.io"
+            },
+            {
+              "name_or_selector": "web",
+              "namespace": "labbit",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "ABSENT",
+              "reason_code": "NAMED_OBJECT_NOT_FOUND",
+              "resource": "deployment"
+            },
+            {
+              "name_or_selector": "app.kubernetes.io/instance=web",
+              "namespace": "labbit",
+              "observed_at_utc": "2026-11-11T00:02:00Z",
+              "query_state": "OBSERVED",
+              "reason_code": "QUERY_SUCCEEDED",
+              "resource": "pods"
+            }
+          ]
+        },
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "trial": {
+          "activation_replicas": {
+            "backend": 1,
+            "web": 1
+          },
+          "phase": "post-cleanup",
+          "run_ids": {
+            "post-activation": "synthetic-trial-01-active",
+            "post-cleanup": "synthetic-trial-01-cleanup",
+            "pre-activation": "synthetic-trial-01-pre"
+          },
+          "trial_id": "synthetic-trial-01"
+        },
+        "trial_evidence": {
+          "ref": "s3://synthetic-dr-evidence/precheck/trials/synthetic-trial-01/trial.json",
+          "sha256": "c0c5bad0a47a17d5c735391ca782bf34dfb16205508a404eb0f7086da5e6da72"
+        }
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/DELIVERY_CONFIG.json",
+      "sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353"
+    },
+    "synthetic-trial-01-cleanup/evidence/OSAKA_REPLICA_METADATA.json": {
+      "body": {
+        "check_id": "OSAKA_REPLICA_METADATA",
+        "collected_at_utc": "2026-11-11T00:02:00Z",
+        "execution_gate": "HOLD",
+        "observations": {
+          "cloudwatch": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "db_instance_identifier": "synthetic-osaka-replica",
+              "metric_name": "ReplicaLag",
+              "namespace": "AWS/RDS",
+              "timestamp_utc": "2026-11-11T00:01:30Z",
+              "unit": "Seconds",
+              "value": 2.0
+            },
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "get_metric_statistics",
+            "parameters": {
+              "Dimensions": [
+                {
+                  "Name": "DBInstanceIdentifier",
+                  "Value": "synthetic-osaka-replica"
+                }
+              ],
+              "EndTime": "2026-11-11T00:02:00Z",
+              "MetricName": "ReplicaLag",
+              "Namespace": "AWS/RDS",
+              "Period": 60,
+              "StartTime": "2026-11-10T23:57:00Z",
+              "Statistics": [
+                "Maximum"
+              ],
+              "Unit": "Seconds"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          },
+          "rds": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+              "DBInstanceIdentifier": "synthetic-osaka-replica",
+              "DBInstanceStatus": "available",
+              "Engine": "postgres",
+              "ReadReplicaSourceDBInstanceIdentifier": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source"
+            },
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "describe_db_instances",
+            "parameters": {
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          },
+          "sts": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "Account": "000000000000",
+              "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/session"
+            },
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "get_caller_identity",
+            "parameters": {},
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          }
+        },
+        "plan_ref": "synthetic-plan-r1",
+        "recovery_authorized": false,
+        "replica_policy": {
+          "max_lag_seconds": 15,
+          "max_observation_age_seconds": 180
+        },
+        "run_id": "synthetic-trial-01-cleanup",
+        "schema_version": "labbit.dr.replica-observation.v0.1-proposal",
+        "source": "AWS_RDS",
+        "started_at_utc": "2026-11-11T00:02:00Z",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        }
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/OSAKA_REPLICA_METADATA.json",
+      "sha256": "a3362465ba211b26f38d62a9a32de004b9723527a43a68eec11930c05bd75490"
+    },
+    "synthetic-trial-01-cleanup/evidence/TARGET_IDENTITY.json": {
+      "body": {
+        "check_id": "TARGET_IDENTITY",
+        "collected_at_utc": "2026-11-11T00:02:00Z",
+        "collection_complete": true,
+        "execution_gate": "HOLD",
+        "observations": {
+          "eks": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+              "name": "synthetic-osaka-eks"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "describe_cluster",
+            "parameters": {
+              "name": "synthetic-osaka-eks"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          },
+          "rds": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "describe_db_instances",
+            "parameters": {
+              "DBInstanceIdentifier": "synthetic-osaka-replica"
+            },
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          },
+          "sts": {
+            "completed_at_utc": "2026-11-11T00:02:00Z",
+            "data": {
+              "Account": "000000000000",
+              "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/session"
+            },
+            "missing_fields": [],
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "operation": "get_caller_identity",
+            "parameters": {},
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "requested_region": "ap-northeast-3",
+            "retryable": false,
+            "started_at_utc": "2026-11-11T00:02:00Z"
+          }
+        },
+        "plan_ref": "synthetic-plan-r1",
+        "recovery_authorized": false,
+        "run_id": "synthetic-trial-01-cleanup",
+        "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+        "source": "AWS_STS_RDS_EKS",
+        "started_at_utc": "2026-11-11T00:02:00Z",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        }
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/TARGET_IDENTITY.json",
+      "sha256": "fcaae509075972904d67acefc598a72919120c2f7b156651f14a20c873b5f6ee"
+    },
+    "synthetic-trial-01-cleanup/inputs/delivery.json": {
+      "body": {
+        "activation_profile": "git-source",
+        "activation_replicas": null,
+        "checks": [
+          {
+            "check_id": "PINNED_STANDBY_SOURCE",
+            "reason_code": "GIT_REVISION_AND_ZERO_REPLICA_SOURCE_READ",
+            "status": "PASS"
+          },
+          {
+            "check_id": "ARGO_API",
+            "reason_code": "API_OR_NAMESPACE_OBSERVED",
+            "status": "PASS"
+          },
+          {
+            "check_id": "NAMESPACE_ARGOCD",
+            "reason_code": "API_OR_NAMESPACE_OBSERVED",
+            "status": "PASS"
+          },
+          {
+            "check_id": "NAMESPACE_LABBIT",
+            "reason_code": "API_OR_NAMESPACE_OBSERVED",
+            "status": "PASS"
+          },
+          {
+            "check_id": "BACKEND_APPLICATION",
+            "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "BACKEND_DEPLOYMENT",
+            "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "BACKEND_PODS",
+            "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "WEB_APPLICATION",
+            "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "WEB_DEPLOYMENT",
+            "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "WEB_PODS",
+            "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "REQUIRED_SETTINGS",
+            "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "RUNTIME_PROVENANCE",
+            "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "SERVICE_FUNCTIONS",
+            "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "SINGLE_WRITER",
+            "reason_code": "WRITE_FENCING_NOT_PROBED",
+            "status": "NOT_VERIFIED"
+          }
+        ],
+        "cloud_verified": false,
+        "collected_at_utc": "2026-11-11T00:02:00Z",
+        "delivery_config_status": "NOT_VERIFIED",
+        "execution_gate": "HOLD",
+        "freshness_policy_verified": false,
+        "git_source_sha256": {
+          "apps/aws-osaka/backend.yaml": "3d08d336bbcd4d42ccda1d21583d8825d72f8aba671da4549425bc33944880c4",
+          "apps/aws-osaka/web.yaml": "eee1a30253f3f4f50e6487485fa70455f63f5603c5be9c1537eeea610816785d",
+          "environments/aws-osaka/apps/backend-values.yaml": "173113b06f80972e7b05d9f23261f1c60a33f0eb882675230e017d461989b5d7",
+          "environments/aws-osaka/apps/web-values.yaml": "f74b300f3da3cd3b3741103f6f3b7defc36183ffba769dc2c9fb8340e6735fb8"
+        },
+        "legacy_adapter_compatible": false,
+        "phase": "post-cleanup",
+        "phase_status": "NOT_VERIFIED",
+        "plan_ref": "synthetic-plan-r1",
+        "post_activation_execution": "READ_ONLY_OBSERVATION",
+        "queries": [
+          {
+            "name_or_selector": "argoproj.io/v1alpha1",
+            "namespace": "",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "resource": "api"
+          },
+          {
+            "name_or_selector": "argocd",
+            "namespace": "",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "resource": "namespace"
+          },
+          {
+            "name_or_selector": "labbit",
+            "namespace": "",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "resource": "namespace"
+          },
+          {
+            "name_or_selector": "backend",
+            "namespace": "argocd",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "ABSENT",
+            "reason_code": "NAMED_OBJECT_NOT_FOUND",
+            "resource": "applications.argoproj.io"
+          },
+          {
+            "name_or_selector": "backend",
+            "namespace": "labbit",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "ABSENT",
+            "reason_code": "NAMED_OBJECT_NOT_FOUND",
+            "resource": "deployment"
+          },
+          {
+            "name_or_selector": "app.kubernetes.io/instance=backend",
+            "namespace": "labbit",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "pod_count": 0,
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "resource": "pods"
+          },
+          {
+            "name_or_selector": "web",
+            "namespace": "argocd",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "ABSENT",
+            "reason_code": "NAMED_OBJECT_NOT_FOUND",
+            "resource": "applications.argoproj.io"
+          },
+          {
+            "name_or_selector": "web",
+            "namespace": "labbit",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "query_state": "ABSENT",
+            "reason_code": "NAMED_OBJECT_NOT_FOUND",
+            "resource": "deployment"
+          },
+          {
+            "name_or_selector": "app.kubernetes.io/instance=web",
+            "namespace": "labbit",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "pod_count": 0,
+            "query_state": "OBSERVED",
+            "reason_code": "QUERY_SUCCEEDED",
+            "resource": "pods"
+          }
+        ],
+        "recovery_authorized": false,
+        "requested_context": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks",
+        "run_id": "synthetic-trial-01-cleanup",
+        "schema_version": "labbit.dr.delivery-phase-report.v0.2-proposal",
+        "standby_workloads": {
+          "backend": {
+            "image_repository": "ghcr.io/ktcloud4-sl/backend",
+            "image_tag": "sha-123abcd",
+            "replicas": 0,
+            "secret_refs": [
+              "db-provider",
+              "ghcr-secret"
+            ]
+          },
+          "web": {
+            "image_repository": "ghcr.io/ktcloud4-sl/web",
+            "image_tag": "sha-123abcd",
+            "replicas": 0,
+            "secret_refs": [
+              "db-provider",
+              "ghcr-secret"
+            ]
+          }
+        },
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "trial": {
+          "activation_replicas": {
+            "backend": 1,
+            "web": 1
+          },
+          "phase": "post-cleanup",
+          "run_ids": {
+            "post-activation": "synthetic-trial-01-active",
+            "post-cleanup": "synthetic-trial-01-cleanup",
+            "pre-activation": "synthetic-trial-01-pre"
+          },
+          "trial_id": "synthetic-trial-01"
+        }
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/inputs/delivery.json",
+      "sha256": "7174b4e126d34e3062f1dc38781f936f96396bf9e22a3a3620f1110f7cc7d331"
+    },
+    "synthetic-trial-01-cleanup/manifest.json": {
+      "body": {
+        "created_at_utc": "2026-11-11T00:02:10Z",
+        "delivery_input": {
+          "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/inputs/delivery.json",
+          "sha256": "7174b4e126d34e3062f1dc38781f936f96396bf9e22a3a3620f1110f7cc7d331"
+        },
+        "delivery_plan": null,
+        "execution_gate": "HOLD",
+        "extensions": {
+          "plan_ref": "synthetic-plan-r1",
+          "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+          "schema_version": "labbit.dr.preflight.v0.1-proposal"
+        },
+        "max_age_seconds": 300,
+        "mode": "READ_ONLY",
+        "owner": "0cb91d3fff8c7cf622d01346e63575e15e809f1dc0e20488313226729459e312",
+        "recovery_authorized": false,
+        "replica_policy": {
+          "max_lag_seconds": 15,
+          "max_observation_age_seconds": 180
+        },
+        "run_id": "synthetic-trial-01-cleanup",
+        "scenario": "not-verified",
+        "target": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+          "stage": "prepared"
+        },
+        "trial": {
+          "activation_replicas": {
+            "backend": 1,
+            "web": 1
+          },
+          "phase": "post-cleanup",
+          "run_ids": {
+            "post-activation": "synthetic-trial-01-active",
+            "post-cleanup": "synthetic-trial-01-cleanup",
+            "pre-activation": "synthetic-trial-01-pre"
+          },
+          "trial_id": "synthetic-trial-01"
+        },
+        "trial_evidence": {
+          "ref": "s3://synthetic-dr-evidence/precheck/trials/synthetic-trial-01/trial.json",
+          "sha256": "c0c5bad0a47a17d5c735391ca782bf34dfb16205508a404eb0f7086da5e6da72"
+        }
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/manifest.json",
+      "sha256": "a56680d03e7c1ac95c51a7596167c530248deb6c277f8f85fb52b7f64b2bd3c6"
+    },
+    "synthetic-trial-01-cleanup/reports/00000000000000000000000000000000.json": {
+      "body": {
+        "checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "contract_issues": [],
+            "declared_evidence_sha256": "fcaae509075972904d67acefc598a72919120c2f7b156651f14a20c873b5f6ee",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+            "reason_code": "CONDITION_PASSED",
+            "status": "PASS"
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "contract_issues": [],
+            "declared_evidence_sha256": "a3362465ba211b26f38d62a9a32de004b9723527a43a68eec11930c05bd75490",
+            "observed_at_utc": "2026-11-11T00:01:30Z",
+            "probe_reason_code": "REPLICA_METADATA_AND_LAG_FIELDS_CONSISTENT_ONLY",
+            "reason_code": "CONDITION_PASSED",
+            "status": "PASS"
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "contract_issues": [],
+            "declared_evidence_sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353",
+            "observed_at_utc": "2026-11-11T00:02:00Z",
+            "probe_reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+            "reason_code": "PROBE_UNVERIFIED",
+            "status": "NOT_VERIFIED"
+          }
+        ],
+        "cloud_verified": false,
+        "contract_issues": [],
+        "evidence_checks": [
+          {
+            "check_id": "TARGET_IDENTITY",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "OSAKA_REPLICA_METADATA",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+            "status": "PASS"
+          },
+          {
+            "check_id": "DELIVERY_CONFIG",
+            "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+            "status": "PASS"
+          }
+        ],
+        "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+        "execution_gate": "HOLD",
+        "extensions": {
+          "plan_ref": "synthetic-plan-r1",
+          "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+          "schema_version": "labbit.dr.preflight.v0.1-proposal"
+        },
+        "mode": "READ_ONLY",
+        "phase_evidence": {
+          "cleanup_ownership_verified": false,
+          "collected_at_utc": "2026-11-11T00:02:00Z",
+          "cross_phase_order_verified": false,
+          "input_evidence": {
+            "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/inputs/delivery.json",
+            "sha256": "7174b4e126d34e3062f1dc38781f936f96396bf9e22a3a3620f1110f7cc7d331"
+          },
+          "input_state": "OBSERVED",
+          "observed_at_utc": "2026-11-11T00:02:00Z",
+          "provider_provenance_verified": false,
+          "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+          "required_unverified_checks": [
+            {
+              "check_id": "REQUIRED_SETTINGS",
+              "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "RUNTIME_PROVENANCE",
+              "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "SERVICE_FUNCTIONS",
+              "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+              "status": "NOT_VERIFIED"
+            },
+            {
+              "check_id": "SINGLE_WRITER",
+              "reason_code": "WRITE_FENCING_NOT_PROBED",
+              "status": "NOT_VERIFIED"
+            }
+          ],
+          "status": "NOT_VERIFIED",
+          "trial": {
+            "activation_replicas": {
+              "backend": 1,
+              "web": 1
+            },
+            "phase": "post-cleanup",
+            "run_ids": {
+              "post-activation": "synthetic-trial-01-active",
+              "post-cleanup": "synthetic-trial-01-cleanup",
+              "pre-activation": "synthetic-trial-01-pre"
+            },
+            "trial_id": "synthetic-trial-01"
+          },
+          "trial_evidence": {
+            "ref": "s3://synthetic-dr-evidence/precheck/trials/synthetic-trial-01/trial.json",
+            "sha256": "c0c5bad0a47a17d5c735391ca782bf34dfb16205508a404eb0f7086da5e6da72"
+          }
+        },
+        "precheck_status": "HOLD",
+        "recovery_authorized": false,
+        "review_status": "HOLD",
+        "reviewed_at_utc": "2026-11-11T00:02:10Z",
+        "run_id": "synthetic-trial-01-cleanup"
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/reports/00000000000000000000000000000000.json",
+      "sha256": "7216a900707f9ea2c9654d3f4b2c936c761d553af263799a525e75a817d1e072"
+    },
+    "trials/synthetic-trial-01/trial.json": {
+      "body": {
+        "activation_replicas": {
+          "backend": 1,
+          "web": 1
+        },
+        "max_age_seconds": 300,
+        "plan_ref": "synthetic-plan-r1",
+        "run_ids": {
+          "post-activation": "synthetic-trial-01-active",
+          "post-cleanup": "synthetic-trial-01-cleanup",
+          "pre-activation": "synthetic-trial-01-pre"
+        },
+        "schema_version": "labbit.dr.trial.v0.1-proposal",
+        "target_identity": {
+          "account_id": "000000000000",
+          "db_instance_id": "synthetic-osaka-replica",
+          "eks_cluster_name": "synthetic-osaka-eks",
+          "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+          "region": "ap-northeast-3",
+          "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source"
+        },
+        "trial_id": "synthetic-trial-01"
+      },
+      "ref": "s3://synthetic-dr-evidence/precheck/trials/synthetic-trial-01/trial.json",
+      "sha256": "c0c5bad0a47a17d5c735391ca782bf34dfb16205508a404eb0f7086da5e6da72"
+    }
+  },
+  "begin": {
+    "run": {
+      "owner": "0cb91d3fff8c7cf622d01346e63575e15e809f1dc0e20488313226729459e312",
+      "run_id": "synthetic-trial-01-cleanup"
+    },
+    "status": "ACCEPTED"
+  },
+  "case_id": "normal-cleanup",
+  "delivery_claim": {
+    "check_id": "DELIVERY_CONFIG",
+    "evidence": {
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/DELIVERY_CONFIG.json",
+      "sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353"
+    },
+    "observed_at_utc": "2026-11-11T00:02:00Z",
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "run_id": "synthetic-trial-01-cleanup",
+    "source": "GITOPS_OR_K8S",
+    "status": "NOT_VERIFIED",
+    "target": {
+      "account_id": "000000000000",
+      "db_instance_id": "synthetic-osaka-replica",
+      "eks_cluster_name": "synthetic-osaka-eks",
+      "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+      "stage": "prepared"
+    }
+  },
+  "finalize": {
+    "report": {
+      "checks": [
+        {
+          "check_id": "TARGET_IDENTITY",
+          "contract_issues": [],
+          "declared_evidence_sha256": "fcaae509075972904d67acefc598a72919120c2f7b156651f14a20c873b5f6ee",
+          "observed_at_utc": "2026-11-11T00:02:00Z",
+          "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+          "reason_code": "CONDITION_PASSED",
+          "status": "PASS"
+        },
+        {
+          "check_id": "OSAKA_REPLICA_METADATA",
+          "contract_issues": [],
+          "declared_evidence_sha256": "a3362465ba211b26f38d62a9a32de004b9723527a43a68eec11930c05bd75490",
+          "observed_at_utc": "2026-11-11T00:01:30Z",
+          "probe_reason_code": "REPLICA_METADATA_AND_LAG_FIELDS_CONSISTENT_ONLY",
+          "reason_code": "CONDITION_PASSED",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DELIVERY_CONFIG",
+          "contract_issues": [],
+          "declared_evidence_sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353",
+          "observed_at_utc": "2026-11-11T00:02:00Z",
+          "probe_reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+          "reason_code": "PROBE_UNVERIFIED",
+          "status": "NOT_VERIFIED"
+        }
+      ],
+      "cloud_verified": false,
+      "contract_issues": [],
+      "evidence_checks": [
+        {
+          "check_id": "TARGET_IDENTITY",
+          "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "status": "PASS"
+        },
+        {
+          "check_id": "OSAKA_REPLICA_METADATA",
+          "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DELIVERY_CONFIG",
+          "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "status": "PASS"
+        }
+      ],
+      "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "execution_gate": "HOLD",
+      "extensions": {
+        "plan_ref": "synthetic-plan-r1",
+        "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+        "schema_version": "labbit.dr.preflight.v0.1-proposal"
+      },
+      "mode": "READ_ONLY",
+      "phase_evidence": {
+        "cleanup_ownership_verified": false,
+        "collected_at_utc": "2026-11-11T00:02:00Z",
+        "cross_phase_order_verified": false,
+        "input_evidence": {
+          "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/inputs/delivery.json",
+          "sha256": "7174b4e126d34e3062f1dc38781f936f96396bf9e22a3a3620f1110f7cc7d331"
+        },
+        "input_state": "OBSERVED",
+        "observed_at_utc": "2026-11-11T00:02:00Z",
+        "provider_provenance_verified": false,
+        "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+        "required_unverified_checks": [
+          {
+            "check_id": "REQUIRED_SETTINGS",
+            "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "RUNTIME_PROVENANCE",
+            "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "SERVICE_FUNCTIONS",
+            "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+            "status": "NOT_VERIFIED"
+          },
+          {
+            "check_id": "SINGLE_WRITER",
+            "reason_code": "WRITE_FENCING_NOT_PROBED",
+            "status": "NOT_VERIFIED"
+          }
+        ],
+        "status": "NOT_VERIFIED",
+        "trial": {
+          "activation_replicas": {
+            "backend": 1,
+            "web": 1
+          },
+          "phase": "post-cleanup",
+          "run_ids": {
+            "post-activation": "synthetic-trial-01-active",
+            "post-cleanup": "synthetic-trial-01-cleanup",
+            "pre-activation": "synthetic-trial-01-pre"
+          },
+          "trial_id": "synthetic-trial-01"
+        },
+        "trial_evidence": {
+          "ref": "s3://synthetic-dr-evidence/precheck/trials/synthetic-trial-01/trial.json",
+          "sha256": "c0c5bad0a47a17d5c735391ca782bf34dfb16205508a404eb0f7086da5e6da72"
+        }
+      },
+      "precheck_status": "HOLD",
+      "recovery_authorized": false,
+      "review_status": "HOLD",
+      "reviewed_at_utc": "2026-11-11T00:02:10Z",
+      "run_id": "synthetic-trial-01-cleanup"
+    },
+    "report_ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/reports/00000000000000000000000000000000.json",
+    "report_sha256": "7216a900707f9ea2c9654d3f4b2c936c761d553af263799a525e75a817d1e072"
+  },
+  "schema_version": "labbit.dr.synthetic-handoff-output.v1-proposal",
+  "stored_delivery_claim": {
+    "check_id": "DELIVERY_CONFIG",
+    "evidence": {
+      "ref": "s3://synthetic-dr-evidence/precheck/synthetic-trial-01-cleanup/evidence/DELIVERY_CONFIG.json",
+      "sha256": "07bfe1e32e1457ba43124c4e3ec9a11014e08761b7374da963e41d8cfbd5d353"
+    },
+    "observed_at_utc": "2026-11-11T00:02:00Z",
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "run_id": "synthetic-trial-01-cleanup",
+    "source": "GITOPS_OR_K8S",
+    "status": "NOT_VERIFIED",
+    "target": {
+      "account_id": "000000000000",
+      "db_instance_id": "synthetic-osaka-replica",
+      "eks_cluster_name": "synthetic-osaka-eks",
+      "gitops_revision": "11d2491e7f87a9e41d87baced14a019a134c110a",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+      "stage": "prepared"
+    }
+  },
+  "synthetic": true
+}

@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-11-11T02:07:58.167769+00:00",
+  "transport": "kubectl port-forward localhost only",
+  "health": [
+    {
+      "role": "backend",
+      "pod_uid": "f452215f-4a68-47ce-b5c2-62cb5549be9f",
+      "path": "/livez",
+      "state": "OBSERVED",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-11T02:08:00.803927+00:00"
+    },
+    {
+      "role": "backend",
+      "pod_uid": "f452215f-4a68-47ce-b5c2-62cb5549be9f",
+      "path": "/readyz",
+      "state": "OBSERVED",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-11T02:08:00.929096+00:00"
+    },
+    {
+      "role": "web",
+      "pod_uid": "72f393ed-6a43-4036-87e7-40a21eab492d",
+      "path": "/healthz",
+      "state": "OBSERVED",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-11T02:08:03.254001+00:00"
+    }
+  ],
+  "tunnels_terminated": true,
+  "finished_at_utc": "2026-11-11T02:08:03.264968+00:00"
+}

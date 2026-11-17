@@ -1,0 +1,750 @@
+{
+  "schema": "labbit.dr.activation-profile-audit.v1",
+  "date": "2026-11-11",
+  "base": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "head": "d6c7dfaceec45d96e3adf158840ca1f82d1205a2",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "source_uncommitted": true,
+  "git_status": [
+    "M .github/workflows/dr-preflight-contract-offline.yml",
+    " M runbooks/operations/aws-dr-precheck-executor.md",
+    "?? runbooks/evidence/2026-11-11-LBT-60-activation-profile-audit.md",
+    "?? runbooks/evidence/2026-11-11-LBT-60-activation-profile.validation.json",
+    "?? runbooks/evidence/2026-11-11-LBT-60-delivery-phases-audit.md",
+    "?? runbooks/evidence/2026-11-11-LBT-60-delivery-phases.validation.json",
+    "?? runbooks/operations/aws-dr-delivery-phases.md",
+    "?? scripts/dr_delivery_phases.py",
+    "?? scripts/tests/test_dr_delivery_phases.py"
+  ],
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "sha256": "777710a133bbdc7a3f11bd4c79808caa61c33a3317675bb55ecfcc75b417bf21",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "3ed29ab0ad7b1ee0c835573cc38c8636603e8391bdab5b8fb549dee1634e1a3e",
+      "purpose_and_boundary": "offline_CI_scope_and_checks",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/__init__.py",
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/contract.py",
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+      "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "sha256": "8a75bb320d78602599823f1d7b6748848e060e6bb7097ac9082ffe68162f6c32",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/identity_adapter.py",
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/notifications.py",
+      "sha256": "6f4a86d132c95ff0ead1daab7d20ca62edaf90bc474a44a7e4ab8600c8c66710",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/replica_metadata.py",
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/target_identity.py",
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "sha256": "540aa035b585ba750b83d92e03bb91c2cb1c3a59c40d0fed14eebd512b6a94aa",
+      "purpose_and_boundary": "read_only_collectors_adapters_storage_notifications_and_HOLD_contract",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "purpose_and_boundary": "unapplied_deployment_and_permission_configuration",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "sha256": "4a07f9b61f8f020a9ff2adaab231ac67d4cb5c95484cefc0b8728fe06c427429",
+      "purpose_and_boundary": "unapplied_deployment_and_permission_configuration",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/main.tf",
+      "sha256": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+      "purpose_and_boundary": "unapplied_deployment_and_permission_configuration",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/notifications.tf",
+      "sha256": "71f5306388265c331c70d7c8abd91e43a720236128c279fecfc8891d3d747da1",
+      "purpose_and_boundary": "unapplied_deployment_and_permission_configuration",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "sha256": "0e2bf96bfed6d94cf6d2edff368d8f0f4891400751357b515c39718fb31dbf98",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366",
+      "purpose_and_boundary": "operational_reproduction_scope_and_limits",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform-audit.md",
+      "sha256": "df14a37515a7dd4f273def8208493d8cbd2aa6e1f8b5f594b6fbd03ace05fc5e",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform.validation.json",
+      "sha256": "4e30cd6c9dde3137759523a12cb2845047be8e29af88c1926abfb4ae64529de6",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml-audit.md",
+      "sha256": "6055a26266252c22a72dd287bfe59bd50002c0268e4580d1456742718e40dc5c",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml.validation.json",
+      "sha256": "ca036def06bdc1548e88d48b3a3159e4bc7b62ae4a77197008036be9c007872a",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter-audit.md",
+      "sha256": "96b1f00796148beefce90d65d7d51ada2c2dfbe206dadc9bf34add0a66b8b9c9",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter.validation.json",
+      "sha256": "5b39bc8b78d657f8e1277b3f9212a8e80e8294370a1a55af29a831f3fc67c6da",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md",
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json",
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md",
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json",
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md",
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness-audit.md",
+      "sha256": "2049e4e1862c6c167fcac821158414583afe17dc6c3462277c19cc66d52290ce",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness.validation.json",
+      "sha256": "bfda22a3ce14a05d642e5fa5edb6c5389b91f4df315f4c8d0545f28825c8fe4b",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md",
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json",
+      "sha256": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications-audit.md",
+      "sha256": "25c544c2be686bc1a2951d731cc1307a8d477966eefdbe4430f9f053c6a4e4f2",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications.validation.json",
+      "sha256": "971cb13bc5c77eaa495224c8bb364ff3ee70a9dd2c7586c0e161200a76af7f4d",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md",
+      "sha256": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json",
+      "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md",
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json",
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-audit.md",
+      "sha256": "87e6e9cbfd56c817ad92d0d1d30233a026c314fdc5c47ddecf59ce244232cc86",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases-audit.md",
+      "sha256": "a1bd48884b49dc23ffde26487509c9b8f7718798106babcaa4998c314e532b6a",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases.validation.json",
+      "sha256": "76c08ef61b8e591d0350c10763bada4c5dc633aad9ba9505357deb33b0751893",
+      "purpose_and_boundary": "audit_or_historical_evidence; claims_only_for_recorded_source",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "runbooks/inputs/dr-notifications.example.json",
+      "sha256": "2f2154a8ad0169620f4f3bda81927ffd2cda8261038ec260f3b0d253caab9d5d",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-plan.example.json",
+      "sha256": "ea94d232ef04350e33a2e2e44df9b7e1f012af78bb61e91dd94203f512083b60",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-read-only.example.json",
+      "sha256": "99cc1cc8a418b7313b4f4fd615dd9b8d45c997c746921aa236ba407c832632ba",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-wire.example.json",
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/inputs/target-identity-request.example.json",
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-delivery-phases.md",
+      "sha256": "86edc46537a1f1a88607dfdd46cb19c6686e991b4718a0748c59d77085ba1746",
+      "purpose_and_boundary": "operational_reproduction_scope_and_limits",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "sha256": "ad84a347f332265384220780a50a40c68aa99af397d7309a2abcd9948b50afdf",
+      "purpose_and_boundary": "operational_reproduction_scope_and_limits",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-notifications.md",
+      "sha256": "15f1aedc3cde4e62fd9bb1799f852c2fd2f2dbd479be8c1d5588b5e184a2d776",
+      "purpose_and_boundary": "operational_reproduction_scope_and_limits",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-precheck-executor.md",
+      "sha256": "7589290644a8f37ee6c7b3c081d400796555431fa895fbb79e2da2bef108a2d3",
+      "purpose_and_boundary": "operational_reproduction_scope_and_limits",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "scripts/dr_delivery_inputs.py",
+      "sha256": "f1810fd89a8d07995f7555b759e82ea9d658e6457cf05c717f142e9728193cf9",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_delivery_phases.py",
+      "sha256": "652ae0bd714f6a0c0feeffca5aeae7060bfb3a39e98c69c11988ed635fc16bb9",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "scripts/dr_notifications_mock.py",
+      "sha256": "1d8482623507948bfde7faa898bfc035f678ffb453f8995f690d9192ea925d34",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_precheck_executor.py",
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_precheck_readiness.py",
+      "sha256": "2e35dcfd2c2159d38d3863f562d6d969ac89746fcffba15495702924249554a7",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/HANDOFF.md",
+      "sha256": "89c37b5d64a0ee924f4c1befc77335818827f22a1aecd85b9f4b0378b85a3f80",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/README.md",
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/__init__.py",
+      "sha256": "25ed42a524102508d53a30ee88c0e03b1cc992f452cd788b4e89ca1abcc8ce34",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/assemble_preflight.py",
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/delivery_verdict.py",
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/evidence_bundle.py",
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.expected.json",
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.input.json",
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "purpose_and_boundary": "synthetic_input_output; not_operating_policy",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/handoff-source.sha256.json",
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/offline_runner.py",
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/preflight_contract.py",
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/read_only_verdict.py",
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/replica_verdict.py",
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/sample_preflight_input.json",
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_assemble_preflight.py",
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_delivery_verdict.py",
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_evidence_bundle.py",
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_offline_runner.py",
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_preflight_contract.py",
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_read_only_verdict.py",
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_replica_verdict.py",
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/verify_examples.py",
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/package_dr_precheck.py",
+      "sha256": "1b39972f0860428a0727691230cee4d76b5f0b03340ee6dd7f988ef41116751b",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/requirements-dr-lambda.txt",
+      "sha256": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/requirements-dr-precheck.txt",
+      "sha256": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+      "purpose_and_boundary": "offline_input_contract_packaging_or_readiness_boundary",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_delivery_adapter.py",
+      "sha256": "82b891e39d696779466a6203687a114e2fbbe36c66da3c2813c0109308d9430a",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_inputs.py",
+      "sha256": "6b6a3e2a4cfdf1f74eedff82e03a0f42f396b1a37e997d446ec08965349cf012",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_phases.py",
+      "sha256": "b5b6025cb08af92ddbec0833e324671d6294890a394ee713fc41a6024b28cf57",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "current_increment_source_and_affected_boundary"
+    },
+    {
+      "path": "scripts/tests/test_dr_lambda_package.py",
+      "sha256": "a634787a1f9dddc8b392f9ae33c8ed0a6c2d0be9307d84ada502685bb990dd49",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_dr_notifications.py",
+      "sha256": "cfaaf337fa5a9c4212895af792fd6d29c821be830351aaeb0fb936e58d25f0ef",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_readiness.py",
+      "sha256": "8ac4ee80fa6981f88828f276656c8e4e1bf15e4d786833f279b174f1e4d3a96d",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_identity_adapter.py",
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_replica_metadata.py",
+      "sha256": "7500e4c03ab1c99163b9f7f040dbe440e7402b112ccb4b66b3267bc046bbca80",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    },
+    {
+      "path": "scripts/tests/test_target_identity.py",
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "purpose_and_boundary": "offline_regression; not_live_service_validation",
+      "review_basis": "unchanged_prior_audits_plus_current_boundary_comparison"
+    }
+  ],
+  "inventory_excludes_self": true,
+  "ssot": {
+    "cache": ".local/activation-profile-ssot.json",
+    "cache_sha256": "46d1060a486756342f3ae8810da6b31a2a842852c59180cfa56d9fab0970bf0f",
+    "pages": [
+      {
+        "id": "60850179",
+        "version": 10
+      },
+      {
+        "id": "60260353",
+        "version": 3
+      }
+    ],
+    "jira": {
+      "key": "LBT-60",
+      "latest_comment": "11191",
+      "prior_handoff": "11183"
+    },
+    "personal_contract_update_164_tests_applied": false
+  },
+  "automated_tests": {
+    "activation-profile-current-full-tests.log": {
+      "passed": 264,
+      "skip": 0,
+      "sha256": "bb4c42810af2a8f290aed57482beddb85cfc6aad942ab1839ccab5f555871638",
+      "path": ".local/activation-profile-current-full-tests.log"
+    },
+    "activation-profile-contract-tests.log": {
+      "passed": 138,
+      "skip": 0,
+      "sha256": "2bf4b79c1eb14e4e6b15c59f166677ec5bd56b4dd3fab586e7f11002557d5188",
+      "path": ".local/activation-profile-contract-tests.log"
+    }
+  },
+  "phase_tests_included_in_full": 28,
+  "examples": {
+    "pairs": 4,
+    "result": "PASS",
+    "kind": "offline_existing_examples"
+  },
+  "actual_trial_prior_separate_source": {
+    "path": ".local/osaka-app-trial-20261111-01",
+    "run_id": "osaka-app-trial-20261111-01",
+    "manifest_sha256": "2f485f504f87a958cb9f9ec48959a949ee07f186bfc41e6bf20d910712db87f6",
+    "verified_manifest_files": 43,
+    "selected_artifact_hashes": {
+      "plan.json": "fbf05f02d9d5fcc2904ee86270ee8be1cbb6e275764b0dfeae2ac4fc24b51aaf",
+      "latest-observation.json": "363890929a138e4c49e3131cbff86222f158b0c05600d113b777d2292d22b950",
+      "final-summary.json": "a7f3bc5062088028d582cc3c565c0db4981246bb59f88e74ae1ff7389ad5fe11",
+      "final-audit.json": "b7d65141d64e69bbb4c010cf6773a364dc41c249e416af5f0c411509658fad7f",
+      "final-environment-check.json": "08c359f1636c30ce07a14b6106f2eeb0f539ee5c5cc1313d45f399ff4d6458f8"
+    },
+    "sources": {
+      "start_driver_sha256": "88ef4e1e99fb0d7b87523f86effa8bc3db3933c0a27aebc1e66c9fab1299aafe",
+      "cleanup_driver_sha256": "e3eb1a0a456a31dbd2be02dd0b5760230441449597451f01b08d8189c94a1e4d",
+      "credential_driver_sha256": "b923ae2440f5e9d85b8b4a31c57764b6eb566e4ea3d8d4731697603015e7ecaf",
+      "start_snapshot_reconstruction": "Reconstructed prior cleanup block and verified exact hash against original start plan; sources/osaka_app_trial_start_source.py"
+    },
+    "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+    "timings": [
+      {
+        "role": "backend",
+        "pod_created_at_utc": "2026-11-11T02:05:40Z",
+        "pod_ready_at_utc": "2026-11-11T02:06:08Z",
+        "seconds_from_trial_start_to_ready": 34.401,
+        "seconds_from_pod_creation_to_ready": 28.0
+      },
+      {
+        "role": "web",
+        "pod_created_at_utc": "2026-11-11T02:05:40Z",
+        "pod_ready_at_utc": "2026-11-11T02:06:10Z",
+        "seconds_from_trial_start_to_ready": 36.401,
+        "seconds_from_pod_creation_to_ready": 30.0
+      }
+    ],
+    "cleanup": {
+      "test_apps_removed": true,
+      "applications": 0,
+      "deployments": 0,
+      "services": 0,
+      "pods": 0,
+      "existing_service_account_names": [
+        "default"
+      ]
+    },
+    "limitations": [
+      "Single run on already-running EKS/RDS and three existing nodes; not full DR RTO",
+      "Initial direct Kubernetes Pod proxy health attempts timed out; temporary localhost port-forward produced observed HTTP200",
+      "Public unauthenticated200/401 do not prove complete business-service health",
+      "Deployment credentials are initially sourced from Seoul common Secrets Manager; regional-outage credential rotation/source availability remains a follow-up"
+    ],
+    "not_current_checker_live_post_validation": true,
+    "raw_evidence_available_in_clone": false
+  },
+  "current_run_live_reads": 0,
+  "current_run_cloud_mutations": 0,
+  "not_run": [
+    "new_checker_live_post",
+    "new_checker_live_pre",
+    "remote_CI",
+    "Lambda_StepFunctions_deployment",
+    "Terraform_mock_plan_apply_no_TF_changes",
+    "S3_KMS_Slack_integration",
+    "full_DR_RTO_RPO_failback"
+  ],
+  "findings": [
+    {
+      "id": "F-PROFILE-0",
+      "severity": "P2",
+      "state": "resolved_explicit_post_profile"
+    },
+    {
+      "id": "F-PROFILE-1",
+      "severity": "P2",
+      "state": "resolved_Git_and_Live_multi_source_guards"
+    }
+  ],
+  "independent_review": {
+    "agent": "/root/review_delivery_phases",
+    "phase_tests_independently_passed": 28,
+    "scope": "new_source_tests_docs_affected_cumulative_boundaries_and_selected_saved_evidence",
+    "new_full_93_file_line_by_line_review": false,
+    "cloud_secret_access": false,
+    "final_crosscheck": "PASS; inventory99_current_hashes_full264_contract138_phase28_examples4_trial_manifest43_verified; no_remaining_confirmed_scoped_defect"
+  },
+  "sensitive_scan": {
+    "selected_changed_paths": 8,
+    "result": "NO_KEY_TOKEN_PATTERN_MATCH"
+  },
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "decision": "SCOPED_LOCAL_PROFILE_REGRESSION_VERIFIED; LIVE_POST_INTEGRATION_PENDING; GLOBAL_PR_READINESS_NOT_REASSESSED",
+  "commit_push_PR_update_external_message": false
+}

@@ -1,0 +1,1308 @@
+{
+  "schema_version": "labbit.dr.trial-phase-audit.v0.1-proposal",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "base": "f346e4432c32edfa3c2c6b47f9dfc3bf46e16fbd",
+  "head_before_local_changes": "003d50198b44f1993da72da8f8579b287869a6c0",
+  "latest_main_checked": "960470ebbe8221fb8152df10a0f26a7bc5439f42",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "scope": "Cumulative base->HEAD + all staged/unstaged/untracked; current JSON self excluded to avoid recursive hash. Historical exact bytes reuse prior reviews.",
+  "inventory_count": 124,
+  "unchanged_from_head": 102,
+  "exact_prior_slack_inventory_bytes": 111,
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "sha256": "de53cae7978d8a4d5855f5fac26ce2135700660c05e4502d87f182f68c14dfb5",
+      "bytes": 2902,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Preserve deterministic bytes for new trial test/runbook and existing Slack local additions",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "00cb1016b7b197486926ae2521f11423e9e574bee6940c3fc3dcc494adc92fe6",
+      "bytes": 2975,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/__init__.py",
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "bytes": 85,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/contract.py",
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "bytes": 6100,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+      "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+      "bytes": 10690,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+      "bytes": 1818,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/identity_adapter.py",
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "bytes": 6618,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/notifications.py",
+      "sha256": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+      "bytes": 9601,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/phase_delivery.py",
+      "sha256": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+      "bytes": 12217,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Trial identity/immutable anchor; selected phase input/schema/hash/time verification; conservative verdict/Finalize projection; no cloud mutation",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/replica_metadata.py",
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "bytes": 12917,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/slack_delivery.py",
+      "sha256": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+      "bytes": 7835,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "bytes": 3833,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/target_identity.py",
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "bytes": 8357,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e",
+      "bytes": 16921,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Optional READ_ONLY trial request, immutable per-phase manifest and routing into DELIVERY_CONFIG/finalize/hold; legacy path preserved",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/.terraform.lock.hcl",
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "bytes": 1462,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "sha256": "5e5343e397518299fc353b74ce8fc44f33c86c2547d7b5fbf2d19efb582a515a",
+      "bytes": 5921,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "New trial runbook link; existing Slack local opt-in instructions preserved; no new IAM/apply",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/main.tf",
+      "sha256": "f2e04595e431b7cf160b74161c463472a11dadb12bb0818fc29cdedfb0c14257",
+      "bytes": 7574,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/notifications.tf",
+      "sha256": "71f5306388265c331c70d7c8abd91e43a720236128c279fecfc8891d3d747da1",
+      "bytes": 3693,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/slack-delivery.tf",
+      "sha256": "c13e3725c8c768939cd401a87929289594135df6d460fc11bae52c6ed3721368",
+      "bytes": 5296,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "sha256": "545d3a40bdb4ee7420692a17f38204b2a1d0c8fd47a9389b276d33ba89bdb2dc",
+      "bytes": 6467,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366",
+      "bytes": 3172,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform-audit.md",
+      "sha256": "df14a37515a7dd4f273def8208493d8cbd2aa6e1f8b5f594b6fbd03ace05fc5e",
+      "bytes": 3162,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-platform.validation.json",
+      "sha256": "4e30cd6c9dde3137759523a12cb2845047be8e29af88c1926abfb4ae64529de6",
+      "bytes": 25623,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml-audit.md",
+      "sha256": "6055a26266252c22a72dd287bfe59bd50002c0268e4580d1456742718e40dc5c",
+      "bytes": 3091,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-ci-yaml.validation.json",
+      "sha256": "ca036def06bdc1548e88d48b3a3159e4bc7b62ae4a77197008036be9c007872a",
+      "bytes": 26893,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter-audit.md",
+      "sha256": "96b1f00796148beefce90d65d7d51ada2c2dfbe206dadc9bf34add0a66b8b9c9",
+      "bytes": 12152,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-delivery-adapter.validation.json",
+      "sha256": "5b39bc8b78d657f8e1277b3f9212a8e80e8294370a1a55af29a831f3fc67c6da",
+      "bytes": 111966,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor-audit.md",
+      "sha256": "4eff2c6523cc831494e3b3ff53df211b097a4303c0d5fde05b0cdc7c9d4fed72",
+      "bytes": 12164,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-executor.validation.json",
+      "sha256": "549b3834ef411baa38e72453e1dd57fb25a4fac3291e36436180ea9ae10e4a10",
+      "bytes": 46880,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda-audit.md",
+      "sha256": "f538c8bfc9ef9326d908f6d1c87a57b81b95e3617df795e8f4ed1e2b4e9e6747",
+      "bytes": 14420,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-dr-precheck-lambda.validation.json",
+      "sha256": "49c39c8575231de8ab46f28c3900705b614a06e27ff9da05bc99d13cd0d80e46",
+      "bytes": 86372,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-draft-publication-audit.md",
+      "sha256": "4272143eb5dabed8dec2bfb31cdd935dc99bdad436297b26a3ddbc72cbc03f45",
+      "bytes": 5484,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness-audit.md",
+      "sha256": "2049e4e1862c6c167fcac821158414583afe17dc6c3462277c19cc66d52290ce",
+      "bytes": 11236,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-first-read-readiness.validation.json",
+      "sha256": "bfda22a3ce14a05d642e5fa5edb6c5389b91f4df315f4c8d0545f28825c8fe4b",
+      "bytes": 125839,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter-audit.md",
+      "sha256": "d91e4a4beef57316fd3baaa89c1b3128d36149614ee67f8c51afae1ab9e705ca",
+      "bytes": 13503,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-identity-adapter.validation.json",
+      "sha256": "5258e1e1d901766ae90644175c74473c6ccf63ea1e343c86c28ac2587f999e22",
+      "bytes": 87891,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications-audit.md",
+      "sha256": "25c544c2be686bc1a2951d731cc1307a8d477966eefdbe4430f9f053c6a4e4f2",
+      "bytes": 10920,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-notifications.validation.json",
+      "sha256": "971cb13bc5c77eaa495224c8bb364ff3ee70a9dd2c7586c0e161200a76af7f4d",
+      "bytes": 174576,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion-audit.md",
+      "sha256": "1a1bd8b5ffb34294302a5335c4fc89256ff7fbbe5b35488101f59177c63c9128",
+      "bytes": 12891,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-preflight-expansion.validation.json",
+      "sha256": "b09d240e884909242a44cfeabe2529dd8f25c41edbb5037f281192c1778b6ac3",
+      "bytes": 90899,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity-audit.md",
+      "sha256": "10aa3957cf01952042ad9bf13cb597bf9db638435d49c75c381b4c1252d8b44d",
+      "bytes": 15944,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-10-LBT-60-target-identity.validation.json",
+      "sha256": "c4ea03f7bd1955b98a124553cd4876c26f4dead1f302ff9f4dd949a656a16197",
+      "bytes": 40726,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-audit.md",
+      "sha256": "87e6e9cbfd56c817ad92d0d1d30233a026c314fdc5c47ddecf59ce244232cc86",
+      "bytes": 9882,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live-audit.md",
+      "sha256": "f7824cc12da0216dfdbefddb864921122b6deb3f24828cf40385de952362d3af",
+      "bytes": 10180,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile-live.validation.json",
+      "sha256": "01eb66975aa6f0d96d143f66c771b33a3f5e0e4f682ca95b1077fad9a5b759d5",
+      "bytes": 49617,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-activation-profile.validation.json",
+      "sha256": "d1218b33c601d2a23cf423a094f622fe73081d1284cb2d5afad69d8f99bc1793",
+      "bytes": 39772,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/aws-read-sanitized.json",
+      "sha256": "699723d0831a6654df95f858a4c82c27fdec918c439697de3b1dc16641412b8b",
+      "bytes": 6864,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/cleanup.json",
+      "sha256": "88bdb0931625057399e5d0491e0de35fea84e6debb2e34de59922cfb57d66911",
+      "bytes": 2237,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-cleanup.json",
+      "sha256": "7fcd230135c450ed6ecca02aa39c8af273cc12fef7f46155020b255d1e3401a0",
+      "bytes": 402,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/failure02-observation.json",
+      "sha256": "9ab848a03641ac493e32531c75432ced78bf35732ac997fdcadf42daafce20c4",
+      "bytes": 517,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/manifest.json",
+      "sha256": "e851933b549359bfefb029752f99a8e563d72fc9288a14d190caff7d8fc1b5f0",
+      "bytes": 2973,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/post.json",
+      "sha256": "df3fcfa2410bad68d75aadf2344e9906741e94cccca532b9b4e55ce9d77c0b43",
+      "bytes": 10810,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-after.json",
+      "sha256": "395a0e6e699b3d5dacc1ef4222065f331182f5e6f7e234da7c675d346ae4d335",
+      "bytes": 10826,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/pre-before.json",
+      "sha256": "e71ffbc2c3d61929fb4199861120ad7d551a5287431b31b13a2c9010496e8540",
+      "bytes": 10826,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/summary.json",
+      "sha256": "c8d84ae2e7c74c4d73483b7f2274dbe80364fc4064e708c82090fc5553d91c3c",
+      "bytes": 3645,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phase-live/workload-observation.json",
+      "sha256": "3f5a60d1a40cf0dc4481e63a43e46b45a26e710701b1fb9822ee37e383a4f005",
+      "bytes": 3516,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases-audit.md",
+      "sha256": "a1bd48884b49dc23ffde26487509c9b8f7718798106babcaa4998c314e532b6a",
+      "bytes": 10007,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-delivery-phases.validation.json",
+      "sha256": "76c08ef61b8e591d0350c10763bada4c5dc633aad9ba9505357deb33b0751893",
+      "bytes": 35195,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-publication-audit.md",
+      "sha256": "a3d28b8e7a50aeb225bba562d8317a0623213b4a13eb108535b00588d400a004",
+      "bytes": 12960,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-publication.validation.json",
+      "sha256": "379db06eec0b1c00e045a5d895212092ba4d15c4d0235f218bf1d7f8861f1266",
+      "bytes": 52386,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-delivery-audit.md",
+      "sha256": "2b2e8c31b5281f5a5ab348a46451b5f7ef58c7538bb73aefec786bf0a83829f6",
+      "bytes": 11757,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "Evidence/traceability/security and scope, not live re-execution",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-slack-delivery.validation.json",
+      "sha256": "4552225c6dc51d3ae437af387952ac2466baad0b486833c872f28288e772df1f",
+      "bytes": 55264,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Historical Slack audit receipt; frozen source and mock/live boundaries retained",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-trial-phases-audit.md",
+      "sha256": "4c05fd2bce1727f071244dfa8a5fab5ce54763ac6b5dbc1b4b4956d54b9e3e59",
+      "bytes": 11850,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Current cumulative premerge review/SSOT traceability, pre-fix finding, final offline results and limits",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "runbooks/inputs/dr-notifications.example.json",
+      "sha256": "2f2154a8ad0169620f4f3bda81927ffd2cda8261038ec260f3b0d253caab9d5d",
+      "bytes": 280,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-plan.example.json",
+      "sha256": "ea94d232ef04350e33a2e2e44df9b7e1f012af78bb61e91dd94203f512083b60",
+      "bytes": 1353,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-read-only.example.json",
+      "sha256": "99cc1cc8a418b7313b4f4fd615dd9b8d45c997c746921aa236ba407c832632ba",
+      "bytes": 580,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/inputs/dr-precheck-wire.example.json",
+      "sha256": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+      "bytes": 2858,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/inputs/target-identity-request.example.json",
+      "sha256": "e41c73681a656a84a50dd015d6b4c4175885df5153832a786d594c9ba0ba69ef",
+      "bytes": 437,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-delivery-phases.md",
+      "sha256": "cc22b522a927ed7b2bbc6bec50cb376d514b80af13dd8a0b4aaac0090e1b7552",
+      "bytes": 9335,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Separate historic v0.1 supplemental evidence from new v0.2 adapter path",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "sha256": "f880b5a7ff0b4594b69c836090ed94f9a7e9b380db5ab30d6fd8ecdc1864f5b8",
+      "bytes": 10387,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-notifications.md",
+      "sha256": "5f63c9979aae1b275b1a37dca9c69a66556d3b03c93a3c5bd72801a13d1e5cd5",
+      "bytes": 8513,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-precheck-executor.md",
+      "sha256": "f33cfe1e4bbfc4aa53a1881d64315ac72aef8ea515614bda16f5892f3cbceafc",
+      "bytes": 33644,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Link executor consumers to optional trial input and phase-specific immutable RUNs",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-delivery.md",
+      "sha256": "fde9bd6535b0aab4ddc5345e7ac3f70d3b8d14edfa343e9fb1b9ef6a2aa4115b",
+      "bytes": 7374,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-trial-phases.md",
+      "sha256": "0834c50e64c39bb862968336fab38006a655d6aae2276e0c0cfa3c91ce936736",
+      "bytes": 6543,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "New trial/phase input usage, required checks, Evidence limits, manual order/cleanup and actual-cloud follow-up",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "scripts/dr_delivery_inputs.py",
+      "sha256": "f1810fd89a8d07995f7555b759e82ea9d658e6457cf05c717f142e9728193cf9",
+      "bytes": 10282,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_delivery_phases.py",
+      "sha256": "cc0c34fe27d6a9ac8b6ab28aa089cdc1713c336eb327a4a7e82ba0f6b9dc4be9",
+      "bytes": 17460,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Read-only producer: trial-bound v0.2 report, post-cleanup prepared observation, phase/profile/replica plan binding; historical v0.1 retained",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "scripts/dr_notifications_mock.py",
+      "sha256": "1d8482623507948bfde7faa898bfc035f678ffb453f8995f690d9192ea925d34",
+      "bytes": 1376,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_precheck_executor.py",
+      "sha256": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+      "bytes": 2257,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_precheck_readiness.py",
+      "sha256": "2e35dcfd2c2159d38d3863f562d6d969ac89746fcffba15495702924249554a7",
+      "bytes": 12453,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/HANDOFF.md",
+      "sha256": "89c37b5d64a0ee924f4c1befc77335818827f22a1aecd85b9f4b0378b85a3f80",
+      "bytes": 3058,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/README.md",
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "bytes": 7788,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/__init__.py",
+      "sha256": "25ed42a524102508d53a30ee88c0e03b1cc992f452cd788b4e89ca1abcc8ce34",
+      "bytes": 273,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/assemble_preflight.py",
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "bytes": 3730,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/delivery_verdict.py",
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "bytes": 6761,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/evidence_bundle.py",
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "bytes": 3261,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "bytes": 1261,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "bytes": 3889,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "bytes": 1312,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "bytes": 3789,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.expected.json",
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "bytes": 1342,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.input.json",
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "bytes": 3927,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "bytes": 1291,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "bytes": 3927,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/handoff-source.sha256.json",
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "bytes": 3638,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/offline_runner.py",
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "bytes": 3348,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "bytes": 4410,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/preflight_contract.py",
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "bytes": 7721,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/read_only_verdict.py",
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "bytes": 6318,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/replica_verdict.py",
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "bytes": 7051,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/sample_preflight_input.json",
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "bytes": 3927,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_assemble_preflight.py",
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "bytes": 6756,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_delivery_verdict.py",
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "bytes": 8364,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_evidence_bundle.py",
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "bytes": 6904,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_offline_runner.py",
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "bytes": 7414,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "bytes": 5003,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_preflight_contract.py",
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "bytes": 11395,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_read_only_verdict.py",
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "bytes": 8249,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_replica_verdict.py",
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "bytes": 8726,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/verify_examples.py",
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "bytes": 802,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/package_dr_precheck.py",
+      "sha256": "45754f2d1d397c2902ecf971a0333013ea44103e94d5b25b7ef604117feaf547",
+      "bytes": 4173,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "Include phase adapter in generated Lambda ZIP, preserving local Slack members and pinned SDK",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "scripts/requirements-dr-lambda.txt",
+      "sha256": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0",
+      "bytes": 197,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/requirements-dr-precheck.txt",
+      "sha256": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+      "bytes": 128,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_delivery_adapter.py",
+      "sha256": "82b891e39d696779466a6203687a114e2fbbe36c66da3c2813c0109308d9430a",
+      "bytes": 15263,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_inputs.py",
+      "sha256": "6b6a3e2a4cfdf1f74eedff82e03a0f42f396b1a37e997d446ec08965349cf012",
+      "bytes": 6773,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_dr_delivery_phases.py",
+      "sha256": "b5b6025cb08af92ddbec0833e324671d6294890a394ee713fc41a6024b28cf57",
+      "bytes": 24119,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_dr_lambda_package.py",
+      "sha256": "f82630aafba1ea1306e0db45ac37531669c5fddfef8ed5ea22e7e0c7c1d3941f",
+      "bytes": 4291,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "SDK archive source/member/hash and isolated import including new phase adapter",
+      "review": "new parent + independent runtime/deployment consumer review"
+    },
+    {
+      "path": "scripts/tests/test_dr_notifications.py",
+      "sha256": "cfaaf337fa5a9c4212895af792fd6d29c821be830351aaeb0fb936e58d25f0ef",
+      "bytes": 13031,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "sha256": "9921f3bbb4107c57b67857cb3831a7df437cde716d8f9108bb4fc87fcf617fde",
+      "bytes": 21278,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "RUN/Target/owner, verdict/claim, immutable bytes, HOLD, producer/consumer and sender security",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_readiness.py",
+      "sha256": "8ac4ee80fa6981f88828f276656c8e4e1bf15e4d786833f279b174f1e4d3a96d",
+      "bytes": 11769,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_identity_adapter.py",
+      "sha256": "618a465691cc7b6d54d6cb98f60887546f15bc39cbd0ece891f8905b3f3bd56c",
+      "bytes": 15716,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_replica_metadata.py",
+      "sha256": "7500e4c03ab1c99163b9f7f040dbe440e7402b112ccb4b66b3267bc046bbca80",
+      "bytes": 12193,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_slack_delivery.py",
+      "sha256": "dd8a548b4742f8f5465c29443f1c6c29e2cb85b2648733f9d7e7686096966b31",
+      "bytes": 15796,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_target_identity.py",
+      "sha256": "58d136c29d2169267f953db00b9dcd4ecaa52ae7351846c405235c00cf78ad11",
+      "bytes": 13871,
+      "identical_to_head": true,
+      "identical_to_prior_slack_audit": true,
+      "purpose_and_boundary": "packaging/readiness/IAM/TF/mock/CI/attrs/inputs/operational handoff",
+      "review": "prior independent audit reused after exact byte comparison; current regression coverage"
+    },
+    {
+      "path": "scripts/tests/test_trial_phase_delivery.py",
+      "sha256": "bb7ce35e7c99d3374963cce08f9613c0d20903c622f2d5b515558af0fc3f0914",
+      "bytes": 17692,
+      "identical_to_head": false,
+      "identical_to_prior_slack_audit": false,
+      "purpose_and_boundary": "20 offline regressions: 3 phases, plan/RUN binding, fail/expiry/tamper, partial restart/competing winner, redaction, handler/ASL/ZIP",
+      "review": "new parent + independent runtime/deployment consumer review"
+    }
+  ],
+  "ssot": {
+    "cache": {
+      "local_reference": ".local/trial-phase-ssot-20261111.json",
+      "sha256": "b9a0cc3882674f2e862865722ae2bb9e2e3bb64ccac4c150a0e62fe1fa07dcef",
+      "bytes": 479543
+    },
+    "common_contract": "60850179 v10",
+    "first_read_handoff": "61276178 v10",
+    "jira": "LBT-60 body/AC and latest11192",
+    "new_requirement": "User: common trial + distinct phase RUN_ID, DELIVERY_CONFIG/Finalize, four NV +HOLD; local implementation not operations approval"
+  },
+  "tests": {
+    "scripts": {
+      "passed": 302,
+      "skipped": 0
+    },
+    "trial_subset": {
+      "passed": 20,
+      "included_in_scripts": true
+    },
+    "contract": {
+      "passed": 138,
+      "skipped": 0
+    },
+    "examples": {
+      "passed_pairs": 4
+    },
+    "terraform_mock": {
+      "passed": 6,
+      "failed": 0
+    },
+    "terraform_fmt_validate": "PASS",
+    "sdk_package_isolated_import": "PASS",
+    "readiness_prepare_verify": "PASS",
+    "independent_packaging_legacy_readiness": {
+      "passed": 47,
+      "overlaps_scripts": true
+    },
+    "independent_trial": {
+      "passed": 20,
+      "overlaps_scripts": true
+    }
+  },
+  "test_logs": [
+    {
+      "local_reference": ".local/trial-phase-final-full-tests.log",
+      "sha256": "3f7dc3fe766582564c1f4b89a6f3061bdf830addf7c2947057b423934120a9ea",
+      "bytes": 50676
+    },
+    {
+      "local_reference": ".local/trial-phase-contract-tests.log",
+      "sha256": "d8f6489efef95cb67ae36a484f703ad2de528c98d1d50395c2a611acaf666c64",
+      "bytes": 20284
+    },
+    {
+      "local_reference": ".local/trial-phase-examples.log",
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "bytes": 215
+    },
+    {
+      "local_reference": ".local/trial-phase-tf-static.log",
+      "sha256": "f7997225125835fdd14060ac776d273f394b874f9a481b9e2122c83dc8adc5c1",
+      "bytes": 38
+    },
+    {
+      "local_reference": ".local/trial-phase-tf-mock.log",
+      "sha256": "0d9ac791a1278a0165e7b9b34452e14a0e65edd25e2f793bbbda7a5f6b6b37ed",
+      "bytes": 496
+    },
+    {
+      "local_reference": ".local/trial-phase-tf-initial-invocation.log",
+      "sha256": "2f65b381e4fed9889670eff1db287bd80f352a45606ee61578c90dcab4d91bf9",
+      "bytes": 131
+    },
+    {
+      "local_reference": ".local/trial-phase-readiness.log",
+      "sha256": "75ee784424c8e278cccb0f3d49dc64b8d908006deef29faf6c83097862cd1ebe",
+      "bytes": 332
+    },
+    {
+      "local_reference": ".local/trial-packaging-review-tests.log",
+      "sha256": "db912ac90e76e441da9350abcf124108d6274a716dcea1b9b5be85c19a8b1475",
+      "bytes": 8045
+    },
+    {
+      "local_reference": ".local/trial-phase-full-tests-01.log",
+      "sha256": "79fb57fe84c134cf8f5b3d8a95bfb7cce9c2e1857c9793e53a927db385ae916f",
+      "bytes": 49734
+    }
+  ],
+  "initial_failures": [
+    {
+      "scope": "initial new trial tests",
+      "failed": 1,
+      "total": 15,
+      "cause": "test expected HumanReviewRequired, but NOT_VERIFIED/HOLD correctly terminates Held; expectation corrected; task transcript retains initial output"
+    },
+    {
+      "scope": "initial Terraform invocation",
+      "executed_tests": 0,
+      "cause": "PowerShell argument passed literal variable name; not counted as success; preserved log; corrected rerun6/6"
+    },
+    {
+      "scope": "intermediate full297",
+      "status": "PASS, superseded; source edits occurred during execution, use final302 only"
+    }
+  ],
+  "package": {
+    "sha256": "a021dd7e0aea64ee7e3bb7e4f72e910f406e157676cae65f5d08e3563857987a",
+    "members": 2224,
+    "manifest": {
+      "local_reference": ".local/trial-phase-sdk-final.zip.manifest.json",
+      "sha256": "485117c3849b76c839624c47066a593133a657fec30562c06261f2f34268d624",
+      "bytes": 287283
+    },
+    "all_runtime_members_match_candidate": true
+  },
+  "derived_tf_fixture": {
+    "receipt": {
+      "local_reference": ".local/trial-phase-tf-tests/offline.tftest.hcl",
+      "sha256": "f260b88031c3a0764f046185bec26c9c49088830b7e9506bfc83b2f0ae7ce96a",
+      "bytes": 6474
+    },
+    "change": "only SDK path to fresh create-only package",
+    "temporary_module_directory_removed": true
+  },
+  "readiness": {
+    "local_reference": ".local/trial-phase-readiness/readiness.json",
+    "sha256": "c97adcf81b158ebe6d7b06321364fd0a52d55f88f4f8c6b4cfc2ae706731bdfc",
+    "bytes": 1385
+  },
+  "findings": [
+    {
+      "id": "F-PHASE-01",
+      "severity": "P2",
+      "before_fix": "phase_delivery.py:90-98/120-124/201 at f09f217289f9a9ddda27de8bf163170b9dc564326bdafc204193169f7e9bff3f; arbitrary reason/invalid timestamp copied into derived Evidence/Report",
+      "reported_before_fix": true,
+      "state": "RESOLVED",
+      "fix": "fixed CHECK_REASONS + normalized_time",
+      "regressions": [
+        "test_invalid_timestamp_values_are_not_copied_to_derived_evidence_or_report",
+        "test_unknown_check_reason_is_rejected_without_copying_original_value"
+      ],
+      "independent_recheck": "20/20 PASS; no unresolved confirmed blocker"
+    }
+  ],
+  "review_scope": {
+    "runtime": "New5files + storage/contract/ASL/legacy Adapter/package consumer; latest SSOT directly reread; 20independent; no code edits",
+    "packaging": "Package/readiness/TF IAM/ASL/legacy Adapter/docs/attrs and prior inventory byte comparison;47 independent; no code edits",
+    "limitations": "Historical unchanged cumulative114 not all freshly line-reviewed; exact byte matches reuse prior publication/Slack independent audits"
+  },
+  "security": {
+    "literal_credential_pattern_findings": [],
+    "git_clean_filter_bytes_unchanged": 124,
+    "own_json_filter_check": "checked after generation"
+  },
+  "live_actions": {
+    "aws_reads": 0,
+    "kubernetes_changes": 0,
+    "slack_posts": 0,
+    "deployments": 0,
+    "iam_or_shared_settings_changes": 0,
+    "commit_push_pr_update": 0
+  },
+  "not_verified": [
+    "actual v0.2 Argo/Pod collection and S3/Lambda/SFN/KMS integration",
+    "source provenance/signatures/storage availability",
+    "cross-phase ordering/previous completion",
+    "cleanup ownership/deletion",
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER",
+    "DR recovery mutation/approval/RTO/time-RPO/failback/reprotection"
+  ],
+  "decision": "Local requested integration complete / scoped PR-ready; no publish authorization inferred; full LBT-60 and live DR remain incomplete"
+}

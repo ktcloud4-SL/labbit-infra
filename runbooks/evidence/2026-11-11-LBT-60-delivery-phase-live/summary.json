@@ -1,0 +1,89 @@
+{
+  "schema_version": "labbit.dr.publication-summary.v0.1-proposal",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "derived_from_local_sha256": {
+    ".local/osaka-phase-live-20261111-03/environment-before.json": "e4ad922ef11123a677cd9b9aefa28314ec82f317d8c0f922730be9a42814ac77",
+    ".local/osaka-phase-live-20261111-03/environment-after.json": "89a11ab06d04e673748339334a12b71718954e0ad5ed2c17bf529e6b200f7951"
+  },
+  "note": "Curated summary; private node addresses, config paths, credentials and raw provider payloads excluded. Hashes establish local byte identity only, not authenticity or immutable remote storage.",
+  "observed_at_utc": "2026-11-11T02:35:36.614589+00:00",
+  "db_available_replica_of_seoul": true,
+  "shared_config_unchanged": true,
+  "nodes": {
+    "count": 3,
+    "uids": [
+      "208d35ba-0b95-4030-a81d-6a59d9f8bc83",
+      "7958d1c1-194b-4066-9b70-a32a6243bc9d",
+      "bccb0692-262f-413d-9365-9854f6e06c6f"
+    ]
+  },
+  "retained_credential_secret_metadata": [
+    {
+      "namespace": "labbit",
+      "name": "ghcr-secret",
+      "uid": "cb8fe39e-6c37-4c8e-91fb-a4582665b3df"
+    },
+    {
+      "namespace": "argocd",
+      "name": "repo-labbit-gitops",
+      "uid": "bcee460f-b5cb-45ea-900b-cfccb580353b"
+    }
+  ],
+  "absence": {
+    "observed_at_utc": "2026-11-11T02:35:30.781131+00:00",
+    "applications_absent": true,
+    "app_resources_absent": true,
+    "external_routes_absent": true
+  },
+  "dns_targets": [
+    {
+      "Name": "labbit.jinnythecloud.cloud.",
+      "Type": "A",
+      "AliasTarget": {
+        "HostedZoneId": "ZWKZPGTI48KDX",
+        "DNSName": "labbit-seoul-alb-457649972.ap-northeast-2.elb.amazonaws.com.",
+        "EvaluateTargetHealth": false
+      }
+    }
+  ],
+  "public_baseline_only_not_business_e2e": [
+    {
+      "path": "/",
+      "http_status": 200,
+      "observed_at_utc": "2026-11-11T02:35:36.529275+00:00"
+    },
+    {
+      "path": "/api/v1/me",
+      "http_status": 401,
+      "observed_at_utc": "2026-11-11T02:35:36.614589+00:00"
+    }
+  ],
+  "source_sha256": {
+    "scripts/dr_delivery_phases.py": "652ae0bd714f6a0c0feeffca5aeae7060bfb3a39e98c69c11988ed635fc16bb9",
+    "scripts/dr_delivery_inputs.py": "f1810fd89a8d07995f7555b759e82ea9d658e6457cf05c717f142e9728193cf9",
+    "aws/lambda/dr_precheck/contract.py": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+    "aws/lambda/dr_precheck/delivery_adapter.py": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+    "scripts/requirements-dr-precheck.txt": "31b82841f058c8b8a6d9b139a92aa321f5b887c8b679e359685f9ceba0745568",
+    "scripts/requirements-dr-lambda.txt": "97c3406462d313d84e6992dd82c3c6ab975ead9ed63a881b3051602dc242cce0"
+  },
+  "not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER",
+    "S3/KMS",
+    "Lambda Linux/ASL deployed execution",
+    "Slack delivery",
+    "official RTO/RPO",
+    "failover/failback/reprotection"
+  ],
+  "failure02": {
+    "reason": "K8S_PATCH_422",
+    "exact_cause": "UNCONFIRMED",
+    "cleanup": "one owned Application removed; no residual app resources/pods"
+  },
+  "trial_transport": "Verified account/cluster ARN/TLS CA+hostname reader injection; not kubectl CLI transport. Manual start/cleanup helper is not part of the production collector or automated recovery.",
+  "reproducibility": "Published collector, source hashes and non-sensitive observations support read-only inspection. Full live mutation trial is not clone-only reproducible: local helper, approved plan, credentials and environment are intentionally not published."
+}

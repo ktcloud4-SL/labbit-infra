@@ -1,0 +1,571 @@
+{
+  "executed_at_utc": "2026-11-10T05:44:22.104259+00:00",
+  "scope": "LAMBDA_TASKS_SYNTHETIC_ONLY",
+  "base_head": "641d41e5b74ee7435e8690586df3f59a4effc155",
+  "branch": "codex/feat/LBT-60-dr-precheck-executor",
+  "requirements": {
+    "confluence_page": "60850179",
+    "version": 8,
+    "decision_page": "6815749",
+    "decision_version": 13,
+    "jira": "LBT-60",
+    "private_predicate_source": "PR #24 returned 404; no source import or compatibility claim"
+  },
+  "environment": {
+    "system": "Windows",
+    "python": "3.12.14",
+    "test_dependencies": "existing requirements-capacity.txt only in ignored .local/test-dependencies; Lambda SDK not exercised"
+  },
+  "source_sha256": {
+    "aws/lambda/dr_precheck/__init__.py": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+    "aws/lambda/dr_precheck/contract.py": "734ad6fc1b3845d13ecf8f83fa655cd25d6a4b44879250a3b6efd736669eb4ff",
+    "aws/lambda/dr_precheck/handlers.py": "69c8854d2b169de978872002514ab84b1ef038631498c9ddaccef410b8a73352",
+    "aws/lambda/dr_precheck/storage.py": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+    "aws/lambda/dr_precheck/workflow.py": "048c1825ff12028f5de04a838f60a961fae07ffd9b403bd62dc751bb51802c4f",
+    "runbooks/automation/dr-precheck.asl.json": "39e2635f23868d277aa25c7f1dfbf96f0771b6c647120f2fcf1752dc296ba5ad",
+    "runbooks/inputs/dr-precheck-wire.example.json": "f2830234913988a4b51a3c88a665aba5e8a48c23bd43310fb1140702411dabb6",
+    "runbooks/operations/aws-dr-precheck-executor.md": "62f6f0900dade705580280b06ac84ce5af05afc9eeb65ccb99b1c460cab9aacc",
+    "scripts/dr_precheck_executor.py": "173a03c85645f00e6e7793d33ad20df7b8f28ea7b7949a084f02c9f657939a02",
+    "scripts/package_dr_precheck.py": "70c2c938b6cbdff7713f886f4c60caaac770ef8665266f96d5d61c8d9ba0c927",
+    "scripts/tests/test_dr_precheck_executor.py": "083e5ad6f128c49c299de647db22264070a4b60a451311b8bcf65c661b045300"
+  },
+  "tests": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_dr_precheck_executor.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_four_real_handlers_with_fresh_store_instances_and_s3_fake (test_dr_precheck_executor.LambdaAndStorageTests.test_four_real_handlers_with_fresh_store_instances_and_s3_fake) ... ok\ntest_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak (test_dr_precheck_executor.LambdaAndStorageTests.test_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak) ... ok\ntest_s3_no_overwrite_access_denied_conflict_and_size_bound (test_dr_precheck_executor.LambdaAndStorageTests.test_s3_no_overwrite_access_denied_conflict_and_size_bound) ... ok\ntest_zip_import_and_handler_execution_in_clean_process (test_dr_precheck_executor.LambdaAndStorageTests.test_zip_import_and_handler_execution_in_clean_process) ... ok\ntest_all_pass_is_only_human_review_and_nested_evidence_wire (test_dr_precheck_executor.TasksTests.test_all_pass_is_only_human_review_and_nested_evidence_wire) ... ok\ntest_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected (test_dr_precheck_executor.TasksTests.test_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected) ... ok\ntest_check_retry_does_not_requery_but_finalize_rechecks_expiry (test_dr_precheck_executor.TasksTests.test_check_retry_does_not_requery_but_finalize_rechecks_expiry) ... ok\ntest_confirmed_fail_preserved_when_another_contract_field_is_wrong (test_dr_precheck_executor.TasksTests.test_confirmed_fail_preserved_when_another_contract_field_is_wrong) ... ok\ntest_default_and_fail_timeout_permission_scenarios (test_dr_precheck_executor.TasksTests.test_default_and_fail_timeout_permission_scenarios) ... ok\ntest_evidence_deleted_or_corrupted_before_review (test_dr_precheck_executor.TasksTests.test_evidence_deleted_or_corrupted_before_review) ... ok\ntest_fail_claim_cannot_be_relabelled_pass (test_dr_precheck_executor.TasksTests.test_fail_claim_cannot_be_relabelled_pass) ... ok\ntest_foreign_handle_cannot_read_or_write_run (test_dr_precheck_executor.TasksTests.test_foreign_handle_cannot_read_or_write_run) ... ok\ntest_invalid_observation_never_persists_raw_string (test_dr_precheck_executor.TasksTests.test_invalid_observation_never_persists_raw_string) ... ok\ntest_invalid_requests_rejected (test_dr_precheck_executor.TasksTests.test_invalid_requests_rejected) ... ok\ntest_missing_checks_stay_hold_and_manifest_survives_interruption (test_dr_precheck_executor.TasksTests.test_missing_checks_stay_hold_and_manifest_survives_interruption) ... ok\ntest_no_ttl_is_unverified_not_implicit_policy (test_dr_precheck_executor.TasksTests.test_no_ttl_is_unverified_not_implicit_policy) ... ok\ntest_partial_evidence_write_then_retry_is_hold_not_overwrite (test_dr_precheck_executor.TasksTests.test_partial_evidence_write_then_retry_is_hold_not_overwrite) ... ok\ntest_raw_exception_and_unknown_fields_not_in_ledger (test_dr_precheck_executor.TasksTests.test_raw_exception_and_unknown_fields_not_in_ledger) ... ok\ntest_report_write_failure_does_not_return_success (test_dr_precheck_executor.TasksTests.test_report_write_failure_does_not_return_success) ... ok\ntest_wire_binding_or_metadata_invalid_keeps_evidence_review_hold (test_dr_precheck_executor.TasksTests.test_wire_binding_or_metadata_invalid_keeps_evidence_review_hold) ... ok\ntest_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass (test_dr_precheck_executor.WireContractTests.test_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass) ... ok\ntest_exact_document_section_11_sample_is_accepted_as_unverified_claims (test_dr_precheck_executor.WireContractTests.test_exact_document_section_11_sample_is_accepted_as_unverified_claims) ... ok\ntest_reason_code_redaction_and_fail_preservation (test_dr_precheck_executor.WireContractTests.test_reason_code_redaction_and_fail_preservation) ... ok\ntest_wrong_run_target_stale_future_and_non_utc_rejected (test_dr_precheck_executor.WireContractTests.test_wrong_run_target_stale_future_and_non_utc_rejected) ... ok\ntest_actual_definition_parameters_work_with_handlers (test_dr_precheck_executor.WorkflowDefinitionTests.test_actual_definition_parameters_work_with_handlers) ... ok\ntest_no_mutation_or_unbounded_task_in_definition (test_dr_precheck_executor.WorkflowDefinitionTests.test_no_mutation_or_unbounded_task_in_definition) ... ok\ntest_task_error_records_hold_and_begin_failure_has_no_foreign_run_write (test_dr_precheck_executor.WorkflowDefinitionTests.test_task_error_records_hold_and_begin_failure_has_no_foreign_run_write) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 1.016s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"selected_hourly_subtotal_usd_range\": [0.62, 0.62], \"24h_usd_range_at_observed_rates\": [14.88, 14.88], \"730h_usd_range_at_observed_rates\": [452.6, 452.6], \"missing_rates\": [], \"warning\": \"Selected platform1 OnDemand +gitops1 OnDemand +service1 Spot; no observability. Not deployment/budget approval or full bill. Spot varies; extrapolation at observed rates only, not forecast. No automatic OnDemand fallback; Spot interruption/capacity shortage can stop service.\"}\n",
+      "stderr": "test_incomplete_and_duplicate_rejected (test_db_fence_plan.FencePlanTests.test_incomplete_and_duplicate_rejected) ... ok\ntest_normal_sg_appended_to_quarantine_rejected (test_db_fence_plan.FencePlanTests.test_normal_sg_appended_to_quarantine_rejected) ... ok\ntest_skipped_or_missing_consumer_rejected (test_db_fence_plan.FencePlanTests.test_skipped_or_missing_consumer_rejected) ... ok\ntest_valid_consumers (test_db_fence_plan.FencePlanTests.test_valid_consumers) ... ok\ntest_wrong_consumer_rejected (test_db_fence_plan.FencePlanTests.test_wrong_consumer_rejected) ... ok\ntest_four_real_handlers_with_fresh_store_instances_and_s3_fake (test_dr_precheck_executor.LambdaAndStorageTests.test_four_real_handlers_with_fresh_store_instances_and_s3_fake) ... ok\ntest_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak (test_dr_precheck_executor.LambdaAndStorageTests.test_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak) ... ok\ntest_s3_no_overwrite_access_denied_conflict_and_size_bound (test_dr_precheck_executor.LambdaAndStorageTests.test_s3_no_overwrite_access_denied_conflict_and_size_bound) ... ok\ntest_zip_import_and_handler_execution_in_clean_process (test_dr_precheck_executor.LambdaAndStorageTests.test_zip_import_and_handler_execution_in_clean_process) ... ok\ntest_all_pass_is_only_human_review_and_nested_evidence_wire (test_dr_precheck_executor.TasksTests.test_all_pass_is_only_human_review_and_nested_evidence_wire) ... ok\ntest_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected (test_dr_precheck_executor.TasksTests.test_begin_same_execution_idempotent_and_foreign_execution_or_plan_rejected) ... ok\ntest_check_retry_does_not_requery_but_finalize_rechecks_expiry (test_dr_precheck_executor.TasksTests.test_check_retry_does_not_requery_but_finalize_rechecks_expiry) ... ok\ntest_confirmed_fail_preserved_when_another_contract_field_is_wrong (test_dr_precheck_executor.TasksTests.test_confirmed_fail_preserved_when_another_contract_field_is_wrong) ... ok\ntest_default_and_fail_timeout_permission_scenarios (test_dr_precheck_executor.TasksTests.test_default_and_fail_timeout_permission_scenarios) ... ok\ntest_evidence_deleted_or_corrupted_before_review (test_dr_precheck_executor.TasksTests.test_evidence_deleted_or_corrupted_before_review) ... ok\ntest_fail_claim_cannot_be_relabelled_pass (test_dr_precheck_executor.TasksTests.test_fail_claim_cannot_be_relabelled_pass) ... ok\ntest_foreign_handle_cannot_read_or_write_run (test_dr_precheck_executor.TasksTests.test_foreign_handle_cannot_read_or_write_run) ... ok\ntest_invalid_observation_never_persists_raw_string (test_dr_precheck_executor.TasksTests.test_invalid_observation_never_persists_raw_string) ... ok\ntest_invalid_requests_rejected (test_dr_precheck_executor.TasksTests.test_invalid_requests_rejected) ... ok\ntest_missing_checks_stay_hold_and_manifest_survives_interruption (test_dr_precheck_executor.TasksTests.test_missing_checks_stay_hold_and_manifest_survives_interruption) ... ok\ntest_no_ttl_is_unverified_not_implicit_policy (test_dr_precheck_executor.TasksTests.test_no_ttl_is_unverified_not_implicit_policy) ... ok\ntest_partial_evidence_write_then_retry_is_hold_not_overwrite (test_dr_precheck_executor.TasksTests.test_partial_evidence_write_then_retry_is_hold_not_overwrite) ... ok\ntest_raw_exception_and_unknown_fields_not_in_ledger (test_dr_precheck_executor.TasksTests.test_raw_exception_and_unknown_fields_not_in_ledger) ... ok\ntest_report_write_failure_does_not_return_success (test_dr_precheck_executor.TasksTests.test_report_write_failure_does_not_return_success) ... ok\ntest_wire_binding_or_metadata_invalid_keeps_evidence_review_hold (test_dr_precheck_executor.TasksTests.test_wire_binding_or_metadata_invalid_keeps_evidence_review_hold) ... ok\ntest_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass (test_dr_precheck_executor.WireContractTests.test_arrays_objects_null_unknown_and_duplicate_checks_never_raise_or_pass) ... ok\ntest_exact_document_section_11_sample_is_accepted_as_unverified_claims (test_dr_precheck_executor.WireContractTests.test_exact_document_section_11_sample_is_accepted_as_unverified_claims) ... ok\ntest_reason_code_redaction_and_fail_preservation (test_dr_precheck_executor.WireContractTests.test_reason_code_redaction_and_fail_preservation) ... ok\ntest_wrong_run_target_stale_future_and_non_utc_rejected (test_dr_precheck_executor.WireContractTests.test_wrong_run_target_stale_future_and_non_utc_rejected) ... ok\ntest_actual_definition_parameters_work_with_handlers (test_dr_precheck_executor.WorkflowDefinitionTests.test_actual_definition_parameters_work_with_handlers) ... ok\ntest_no_mutation_or_unbounded_task_in_definition (test_dr_precheck_executor.WorkflowDefinitionTests.test_no_mutation_or_unbounded_task_in_definition) ... ok\ntest_task_error_records_hold_and_begin_failure_has_no_foreign_run_write (test_dr_precheck_executor.WorkflowDefinitionTests.test_task_error_records_hold_and_begin_failure_has_no_foreign_run_write) ... ok\ntest_checked_in_candidate_is_byte_preserved_and_has_ten_fixed_migrations (test_dr_product_baseline.ProductCandidateTests.test_checked_in_candidate_is_byte_preserved_and_has_ten_fixed_migrations) ... ok\ntest_duplicate_versions_and_execution_approval_in_candidate_are_rejected (test_dr_product_baseline.ProductCandidateTests.test_duplicate_versions_and_execution_approval_in_candidate_are_rejected) ... ok\ntest_explicit_different_digest_is_not_silently_overridden (test_dr_product_baseline.ProductCandidateTests.test_explicit_different_digest_is_not_silently_overridden) ... ok\ntest_missing_added_renamed_or_modified_migration_is_rejected_before_output (test_dr_product_baseline.ProductCandidateTests.test_missing_added_renamed_or_modified_migration_is_rejected_before_output) ... ok\ntest_new_commit_with_identical_migrations_is_not_the_fixed_app (test_dr_product_baseline.ProductCandidateTests.test_new_commit_with_identical_migrations_is_not_the_fixed_app) ... ok\ntest_real_git_checkout_binds_digest_sql_bytes_and_candidate_without_db (test_dr_product_baseline.ProductCandidateTests.test_real_git_checkout_binds_digest_sql_bytes_and_candidate_without_db) ... ok\ntest_deterministic_ids_and_tenant_relations (test_generate_osaka_synthetic.GenerationTests.test_deterministic_ids_and_tenant_relations) ... ok\ntest_generator_only_runs_read_only_git_commands (test_generate_osaka_synthetic.GenerationTests.test_generator_only_runs_read_only_git_commands) ... ok\ntest_invalid_inputs (test_generate_osaka_synthetic.GenerationTests.test_invalid_inputs) ... ok\ntest_rejects_dirty_migrations_before_output (test_generate_osaka_synthetic.GenerationTests.test_rejects_dirty_migrations_before_output) ... ok\ntest_rejects_mutable_or_wrong_backend_image (test_generate_osaka_synthetic.GenerationTests.test_rejects_mutable_or_wrong_backend_image) ... ok\ntest_application_overrides_paths_and_namespace_ownership_rejected (test_osaka_backend_contract.BackendContractTests.test_application_overrides_paths_and_namespace_ownership_rejected) ... ok\ntest_backend_chart_cannot_hide_sa_by_omitting_namespace (test_osaka_backend_contract.BackendContractTests.test_backend_chart_cannot_hide_sa_by_omitting_namespace) ... ok\ntest_consumer_missing_duplicate_sa_and_wrong_pod_sa_rejected (test_osaka_backend_contract.BackendContractTests.test_consumer_missing_duplicate_sa_and_wrong_pod_sa_rejected) ... ok\ntest_create_false_or_different_name_rejected (test_osaka_backend_contract.BackendContractTests.test_create_false_or_different_name_rejected) ... ok\ntest_current_values_and_rendered_consumer_accepted (test_osaka_backend_contract.BackendContractTests.test_current_values_and_rendered_consumer_accepted) ... ok\ntest_file_mount_guards_and_inactive_candidate_preserved (test_osaka_backend_contract.BackendContractTests.test_file_mount_guards_and_inactive_candidate_preserved) ... ok\ntest_gitops_namespace_or_spc_ownership_rejected (test_osaka_backend_contract.BackendContractTests.test_gitops_namespace_or_spc_ownership_rejected) ... ok\ntest_infra_backend_sa_rejected (test_osaka_backend_contract.BackendContractTests.test_infra_backend_sa_rejected) ... ok\ntest_infra_keeps_spc_without_backend_sa (test_osaka_backend_contract.BackendContractTests.test_infra_keeps_spc_without_backend_sa) ... ok\ntest_missing_duplicate_or_wrong_namespace_spc_rejected (test_osaka_backend_contract.BackendContractTests.test_missing_duplicate_or_wrong_namespace_spc_rejected) ... ok\ntest_official_and_legacy_inputs_keep_current_ownership_requirement (test_osaka_backend_contract.BackendContractTests.test_official_and_legacy_inputs_keep_current_ownership_requirement) ... ok\ntest_wrong_namespace_or_sa_name_rejected (test_osaka_backend_contract.BackendContractTests.test_wrong_namespace_or_sa_name_rejected) ... ok\ntest_active_changes_only_backend_roles_and_does_not_mutate_standby (test_osaka_capacity.CapacityTests.test_active_changes_only_backend_roles_and_does_not_mutate_standby) ... ok\ntest_init_peak_is_max_not_sum_with_app (test_osaka_capacity.CapacityTests.test_init_peak_is_max_not_sum_with_app) ... ok\ntest_request_above_limit_is_rejected (test_osaka_capacity.CapacityTests.test_request_above_limit_is_rejected) ... ok\ntest_unbudgeted_main_container_is_not_zero_cost (test_osaka_capacity.CapacityTests.test_unbudgeted_main_container_is_not_zero_cost) ... ok\ntest_changed_nat_or_db_model_is_rejected_before_price_reads (test_osaka_cost.CostTests.test_changed_nat_or_db_model_is_rejected_before_price_reads) ... ok\ntest_missing_catalog_rate_is_not_silently_zero (test_osaka_cost.CostTests.test_missing_catalog_rate_is_not_silently_zero) ... ok\ntest_missing_selected_az_is_not_a_cheap_estimate (test_osaka_cost.CostTests.test_missing_selected_az_is_not_a_cheap_estimate) ... ok\ntest_only_selected_azs_and_latest_prices_are_extrapolated (test_osaka_cost.CostTests.test_only_selected_azs_and_latest_prices_are_extrapolated) ... ok\ntest_price_az_must_match_actual_compute_placement (test_osaka_cost.CostTests.test_price_az_must_match_actual_compute_placement) ... ok\ntest_ack_fsync_failure_stops_no_completed_collection (test_osaka_dr_ledger.LedgerTests.test_ack_fsync_failure_stops_no_completed_collection) ... ok\ntest_ack_record_contains_actual_response_receipt_not_server_timestamp (test_osaka_dr_ledger.LedgerTests.test_ack_record_contains_actual_response_receipt_not_server_timestamp) ... ok\ntest_commit_response_loss_remains_unknown_even_with_recovered_row (test_osaka_dr_ledger.LedgerTests.test_commit_response_loss_remains_unknown_even_with_recovered_row) ... ok\ntest_elapsed_deadline_prevents_next_request (test_osaka_dr_ledger.LedgerTests.test_elapsed_deadline_prevents_next_request) ... ok\ntest_hash_chain_truncation_and_changed_payload_are_rejected (test_osaka_dr_ledger.LedgerTests.test_hash_chain_truncation_and_changed_payload_are_rejected) ... ok\ntest_intent_fsync_failure_sends_no_request_and_blocks_restart (test_osaka_dr_ledger.LedgerTests.test_intent_fsync_failure_sends_no_request_and_blocks_restart) ... ok\ntest_inventory_rejects_outside_directory_link_before_hashing (test_osaka_dr_ledger.LedgerTests.test_inventory_rejects_outside_directory_link_before_hashing) ... ok\ntest_marker_match_cannot_hide_missing_or_changed_baseline (test_osaka_dr_ledger.LedgerTests.test_marker_match_cannot_hide_missing_or_changed_baseline) ... ok\ntest_missing_middle_sequence_is_not_hidden_by_highest_sequence (test_osaka_dr_ledger.LedgerTests.test_missing_middle_sequence_is_not_hidden_by_highest_sequence) ... ok\ntest_missing_or_out_of_order_ack_receipt_and_duplicate_end_rejected (test_osaka_dr_ledger.LedgerTests.test_missing_or_out_of_order_ack_receipt_and_duplicate_end_rejected) ... ok\ntest_pending_deployment_digest_refuses_live_write_before_intent (test_osaka_dr_ledger.LedgerTests.test_pending_deployment_digest_refuses_live_write_before_intent) ... ok\ntest_prelaunch_failure_not_sent_no_retry (test_osaka_dr_ledger.LedgerTests.test_prelaunch_failure_not_sent_no_retry) ... ok\ntest_prepare_offline_finite_scope_and_no_overwrite (test_osaka_dr_ledger.LedgerTests.test_prepare_offline_finite_scope_and_no_overwrite) ... ok\ntest_same_count_payload_drift_duplicate_and_extra_all_hold (test_osaka_dr_ledger.LedgerTests.test_same_count_payload_drift_duplicate_and_extra_all_hold) ... ok\ntest_seal_hashes_originals_without_claiming_shared_upload_or_second_review (test_osaka_dr_ledger.LedgerTests.test_seal_hashes_originals_without_claiming_shared_upload_or_second_review) ... ok\ntest_single_collector_exclusive_lock (test_osaka_dr_ledger.LedgerTests.test_single_collector_exclusive_lock) ... ok\ntest_snapshot_identity_or_schema_mismatch_is_error_not_empty_pass (test_osaka_dr_ledger.LedgerTests.test_snapshot_identity_or_schema_mismatch_is_error_not_empty_pass) ... ok\ntest_verification_output_inside_evidence_is_refused_without_new_file (test_osaka_dr_ledger.LedgerTests.test_verification_output_inside_evidence_is_refused_without_new_file) ... ok\ntest_aws_write_and_secret_value_apis_are_rejected (test_osaka_prepare.PreparationTests.test_aws_write_and_secret_value_apis_are_rejected) ... ok\ntest_block_mode_requires_separate_approval_reference (test_osaka_prepare.PreparationTests.test_block_mode_requires_separate_approval_reference) ... ok\ntest_changed_replica_request_invalidates_old_inventory (test_osaka_prepare.PreparationTests.test_changed_replica_request_invalidates_old_inventory) ... ok\ntest_check_requires_nonempty_inventory_even_with_approved_config (test_osaka_prepare.PreparationTests.test_check_requires_nonempty_inventory_even_with_approved_config) ... ok\ntest_customer_overlap_is_rejected (test_osaka_prepare.PreparationTests.test_customer_overlap_is_rejected) ... ok\ntest_existing_package_cannot_be_overwritten (test_osaka_prepare.PreparationTests.test_existing_package_cannot_be_overwritten) ... ok\ntest_foreign_authenticated_account_stops_inventory (test_osaka_prepare.PreparationTests.test_foreign_authenticated_account_stops_inventory) ... ok\ntest_foreign_prerequisite_rejects_package (test_osaka_prepare.PreparationTests.test_foreign_prerequisite_rejects_package) ... ok\ntest_full_state_file_is_not_a_handoff (test_osaka_prepare.PreparationTests.test_full_state_file_is_not_a_handoff) ... ok\ntest_generated_stages_keep_exact_identity_and_state_boundaries (test_osaka_prepare.PreparationTests.test_generated_stages_keep_exact_identity_and_state_boundaries) ... ok\ntest_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_global_api_allowlist_is_rejected) ... ok\ntest_live_zero_backup_and_failed_reads_remain_blockers (test_osaka_prepare.PreparationTests.test_live_zero_backup_and_failed_reads_remain_blockers) ... ok\ntest_old_inventory_cannot_claim_current_readiness (test_osaka_prepare.PreparationTests.test_old_inventory_cannot_claim_current_readiness) ... ok\ntest_omitted_waf_mode_defaults_to_count (test_osaka_prepare.PreparationTests.test_omitted_waf_mode_defaults_to_count) ... ok\ntest_output_outside_ignored_workspace_is_rejected (test_osaka_prepare.PreparationTests.test_output_outside_ignored_workspace_is_rejected) ... ok\ntest_proposal_missing_approval_is_not_pass (test_osaka_prepare.PreparationTests.test_proposal_missing_approval_is_not_pass) ... ok\ntest_rds_key_cannot_be_reused_for_backend_secret (test_osaka_prepare.PreparationTests.test_rds_key_cannot_be_reused_for_backend_secret) ... ok\ntest_reserved_backend_namespace_is_rejected (test_osaka_prepare.PreparationTests.test_reserved_backend_namespace_is_rejected) ... ok\ntest_service_account_mismatch_rejects_bootstrap_package (test_osaka_prepare.PreparationTests.test_service_account_mismatch_rejects_bootstrap_package) ... ok\ntest_split_global_api_allowlist_is_rejected (test_osaka_prepare.PreparationTests.test_split_global_api_allowlist_is_rejected) ... ok\ntest_wrong_db_or_region_inventory_is_rejected (test_osaka_prepare.PreparationTests.test_wrong_db_or_region_inventory_is_rejected) ... ok\ntest_default_candidate_rejects_generic_unbound_fixture (test_prepare_seoul_db_jobs.JobPreparationTests.test_default_candidate_rejects_generic_unbound_fixture) ... ok\ntest_invalid_ca_is_rejected_without_output (test_prepare_seoul_db_jobs.JobPreparationTests.test_invalid_ca_is_rejected_without_output) ... ok\ntest_missing_digest_mutable_images_and_wrong_region_rejected_before_output (test_prepare_seoul_db_jobs.JobPreparationTests.test_missing_digest_mutable_images_and_wrong_region_rejected_before_output) ... ok\ntest_private_credentials_are_decoded_and_never_part_of_public_service (test_prepare_seoul_db_jobs.JobPreparationTests.test_private_credentials_are_decoded_and_never_part_of_public_service) ... ok\ntest_self_consistent_fixture_cannot_replace_independent_candidate (test_prepare_seoul_db_jobs.JobPreparationTests.test_self_consistent_fixture_cannot_replace_independent_candidate) ... ok\ntest_separate_jobs_keep_runtime_secret_psa_and_manual_lifecycle (test_prepare_seoul_db_jobs.JobPreparationTests.test_separate_jobs_keep_runtime_secret_psa_and_manual_lifecycle) ... ok\ntest_sql_mutation_is_rejected_even_if_hash_is_recomputed (test_prepare_seoul_db_jobs.JobPreparationTests.test_sql_mutation_is_rejected_even_if_hash_is_recomputed) ... ok\ntest_ssm_tunnel_keeps_rds_hostname_and_uses_local_port_in_passfile (test_prepare_seoul_db_jobs.JobPreparationTests.test_ssm_tunnel_keeps_rds_hostname_and_uses_local_port_in_passfile) ... ok\ntest_wrong_target_multiline_and_injected_options_do_not_create_credentials (test_prepare_seoul_db_jobs.JobPreparationTests.test_wrong_target_multiline_and_injected_options_do_not_create_credentials) ... ok\ntest_only_canonical_readback_is_exported_from_private_psql_output (test_prepare_seoul_db_jobs.ShellResultBoundaryTests.test_only_canonical_readback_is_exported_from_private_psql_output) ... ok\ntest_sql_failure_or_missing_or_duplicate_readback_never_reports_success (test_prepare_seoul_db_jobs.ShellResultBoundaryTests.test_sql_failure_or_missing_or_duplicate_readback_never_reports_success) ... ok\n\n----------------------------------------------------------------------\nRan 114 tests in 7.345s\n\nOK\n"
+    }
+  ],
+  "cli_runs": [
+    {
+      "command": [
+        "python",
+        "scripts/dr_precheck_executor.py",
+        "--run-id",
+        "lambda-audit-not-verified-81ed47dd86",
+        "--scenario",
+        "not-verified"
+      ],
+      "scenario": "not-verified",
+      "exit_code": 1,
+      "summary": {
+        "report": {
+          "run_id": "lambda-audit-not-verified-81ed47dd86",
+          "review_status": "HOLD",
+          "checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "NOT_VERIFIED",
+              "reason_code": "PROBE_UNVERIFIED",
+              "probe_reason_code": "SYNTHETIC_NOT_VERIFIED",
+              "observed_at_utc": "2026-11-10T05:44:20.619236Z",
+              "declared_evidence_sha256": "233454bfe3e132625c8b67a9f966fb54a7c5a661277473cde4ac6b12bb371cea",
+              "contract_issues": []
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "NOT_VERIFIED",
+              "reason_code": "PROBE_UNVERIFIED",
+              "probe_reason_code": "SYNTHETIC_NOT_VERIFIED",
+              "observed_at_utc": "2026-11-10T05:44:20.645000Z",
+              "declared_evidence_sha256": "2e61079caf44c74dae7f20b50e6abc0aefb1857925c6f5cbe7176e5fe56552ff",
+              "contract_issues": []
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "NOT_VERIFIED",
+              "reason_code": "PROBE_UNVERIFIED",
+              "probe_reason_code": "SYNTHETIC_NOT_VERIFIED",
+              "observed_at_utc": "2026-11-10T05:44:20.666396Z",
+              "declared_evidence_sha256": "941c545e33c90ff6723c2bda3ef7cfced3a2167fbf61e259e92adbfd4623b342",
+              "contract_issues": []
+            }
+          ],
+          "contract_issues": [],
+          "execution_gate": "HOLD",
+          "recovery_authorized": false,
+          "cloud_verified": false,
+          "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "precheck_status": "HOLD",
+          "evidence_checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            }
+          ],
+          "mode": "SIMULATION",
+          "reviewed_at_utc": "2026-11-10T05:44:20.699134Z",
+          "extensions": {
+            "plan_ref": "synthetic-plan-r1",
+            "policy_version": "UNAPPROVED_SIMULATION",
+            "schema_version": "labbit.dr.preflight.v0.1-proposal"
+          }
+        },
+        "report_ref": "local-artifact/lambda-audit-not-verified-81ed47dd86/reports/556480243dd149a5805cf56485491e4e.json",
+        "report_sha256": "4d0f26211a5e111676a110e4d5f376b21b2102e4bcd1759cc67c7ef3a6569816"
+      },
+      "synthetic_artifacts_utf8": {
+        "lambda-audit-not-verified-81ed47dd86/checks/DELIVERY_CONFIG.json": "{\n  \"claim\": {\n    \"check_id\": \"DELIVERY_CONFIG\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-not-verified-81ed47dd86/evidence/DELIVERY_CONFIG.json\",\n      \"sha256\": \"941c545e33c90ff6723c2bda3ef7cfced3a2167fbf61e259e92adbfd4623b342\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.666396Z\",\n    \"reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n    \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n    \"source\": \"GITOPS_OR_K8S\",\n    \"status\": \"NOT_VERIFIED\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.666396Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/checks/OSAKA_REPLICA_METADATA.json": "{\n  \"claim\": {\n    \"check_id\": \"OSAKA_REPLICA_METADATA\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-not-verified-81ed47dd86/evidence/OSAKA_REPLICA_METADATA.json\",\n      \"sha256\": \"2e61079caf44c74dae7f20b50e6abc0aefb1857925c6f5cbe7176e5fe56552ff\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.645000Z\",\n    \"reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n    \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n    \"source\": \"AWS_RDS\",\n    \"status\": \"NOT_VERIFIED\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.645000Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/checks/TARGET_IDENTITY.json": "{\n  \"claim\": {\n    \"check_id\": \"TARGET_IDENTITY\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-not-verified-81ed47dd86/evidence/TARGET_IDENTITY.json\",\n      \"sha256\": \"233454bfe3e132625c8b67a9f966fb54a7c5a661277473cde4ac6b12bb371cea\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.619236Z\",\n    \"reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n    \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n    \"source\": \"AWS_STS_RDS_EKS\",\n    \"status\": \"NOT_VERIFIED\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.619236Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/evidence/DELIVERY_CONFIG.json": "{\n  \"check_id\": \"DELIVERY_CONFIG\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.666396Z\",\n  \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n  \"scenario\": \"not-verified\",\n  \"status\": \"NOT_VERIFIED\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/evidence/OSAKA_REPLICA_METADATA.json": "{\n  \"check_id\": \"OSAKA_REPLICA_METADATA\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.645000Z\",\n  \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n  \"scenario\": \"not-verified\",\n  \"status\": \"NOT_VERIFIED\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/evidence/TARGET_IDENTITY.json": "{\n  \"check_id\": \"TARGET_IDENTITY\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.619236Z\",\n  \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n  \"scenario\": \"not-verified\",\n  \"status\": \"NOT_VERIFIED\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/manifest.json": "{\n  \"created_at_utc\": \"2026-11-10T05:44:20.607830Z\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"SIMULATION\",\n  \"owner\": \"2a8849e766f4383fa27b7b266dc4dc60019d01bd95817040f903f26fd3e818e6\",\n  \"recovery_authorized\": false,\n  \"run_id\": \"lambda-audit-not-verified-81ed47dd86\",\n  \"scenario\": \"not-verified\",\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-not-verified-81ed47dd86/reports/556480243dd149a5805cf56485491e4e.json": "{\n  \"checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"233454bfe3e132625c8b67a9f966fb54a7c5a661277473cde4ac6b12bb371cea\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.619236Z\",\n      \"probe_reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n      \"reason_code\": \"PROBE_UNVERIFIED\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"2e61079caf44c74dae7f20b50e6abc0aefb1857925c6f5cbe7176e5fe56552ff\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.645000Z\",\n      \"probe_reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n      \"reason_code\": \"PROBE_UNVERIFIED\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"941c545e33c90ff6723c2bda3ef7cfced3a2167fbf61e259e92adbfd4623b342\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.666396Z\",\n      \"probe_reason_code\": \"SYNTHETIC_NOT_VERIFIED\",\n      \"reason_code\": \"PROBE_UNVERIFIED\",\n      \"status\": \"NOT_VERIFIED\"\n    }\n  ],\n  \"cloud_verified\": false,\n  \"contract_issues\": [],\n  \"evidence_checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"evidence_review\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"mode\": \"SIMULATION\",\n  \"precheck_status\": \"HOLD\",\n  \"recovery_authorized\": false,\n  \"review_status\": \"HOLD\",\n  \"reviewed_at_utc\": \"2026-11-10T05:44:20.699134Z\",\n  \"run_id\": \"lambda-audit-not-verified-81ed47dd86\"\n}\n"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "scripts/dr_precheck_executor.py",
+        "--run-id",
+        "lambda-audit-all-pass-8b179f8fb4",
+        "--scenario",
+        "all-pass"
+      ],
+      "scenario": "all-pass",
+      "exit_code": 0,
+      "summary": {
+        "report": {
+          "run_id": "lambda-audit-all-pass-8b179f8fb4",
+          "review_status": "CLAIMS_COMPLETE_FOR_HUMAN_REVIEW",
+          "checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:20.915852Z",
+              "declared_evidence_sha256": "2d92438fd367f53af7415dbc2679c8375efe165d6c7bbb8c8581aca123648293",
+              "contract_issues": []
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:20.940628Z",
+              "declared_evidence_sha256": "32fbe6b419a288a044c328e157e62176d0446ccd62f03c1063d81f3fcd1efa52",
+              "contract_issues": []
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:20.964576Z",
+              "declared_evidence_sha256": "80603d407cbfe598c5ef9c3e7135b0898f370c6d7f856738e970a8143e0bb1ed",
+              "contract_issues": []
+            }
+          ],
+          "contract_issues": [],
+          "execution_gate": "HOLD",
+          "recovery_authorized": false,
+          "cloud_verified": false,
+          "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "precheck_status": "READY_FOR_HUMAN_REVIEW",
+          "evidence_checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            }
+          ],
+          "mode": "SIMULATION",
+          "reviewed_at_utc": "2026-11-10T05:44:20.994736Z",
+          "extensions": {
+            "plan_ref": "synthetic-plan-r1",
+            "policy_version": "UNAPPROVED_SIMULATION",
+            "schema_version": "labbit.dr.preflight.v0.1-proposal"
+          }
+        },
+        "report_ref": "local-artifact/lambda-audit-all-pass-8b179f8fb4/reports/536b7a73077b4ea39acbf9641ccc32eb.json",
+        "report_sha256": "6f1ac7676d5afb420e3d9b2b85218fcb0ebc65d5ec01d6215871ac6d6d0c9d90"
+      },
+      "synthetic_artifacts_utf8": {
+        "lambda-audit-all-pass-8b179f8fb4/checks/DELIVERY_CONFIG.json": "{\n  \"claim\": {\n    \"check_id\": \"DELIVERY_CONFIG\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-all-pass-8b179f8fb4/evidence/DELIVERY_CONFIG.json\",\n      \"sha256\": \"80603d407cbfe598c5ef9c3e7135b0898f370c6d7f856738e970a8143e0bb1ed\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.964576Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n    \"source\": \"GITOPS_OR_K8S\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.964576Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/checks/OSAKA_REPLICA_METADATA.json": "{\n  \"claim\": {\n    \"check_id\": \"OSAKA_REPLICA_METADATA\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-all-pass-8b179f8fb4/evidence/OSAKA_REPLICA_METADATA.json\",\n      \"sha256\": \"32fbe6b419a288a044c328e157e62176d0446ccd62f03c1063d81f3fcd1efa52\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.940628Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n    \"source\": \"AWS_RDS\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.940628Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/checks/TARGET_IDENTITY.json": "{\n  \"claim\": {\n    \"check_id\": \"TARGET_IDENTITY\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-all-pass-8b179f8fb4/evidence/TARGET_IDENTITY.json\",\n      \"sha256\": \"2d92438fd367f53af7415dbc2679c8375efe165d6c7bbb8c8581aca123648293\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:20.915852Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n    \"source\": \"AWS_STS_RDS_EKS\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:20.915852Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/evidence/DELIVERY_CONFIG.json": "{\n  \"check_id\": \"DELIVERY_CONFIG\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.964576Z\",\n  \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n  \"scenario\": \"all-pass\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/evidence/OSAKA_REPLICA_METADATA.json": "{\n  \"check_id\": \"OSAKA_REPLICA_METADATA\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.940628Z\",\n  \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n  \"scenario\": \"all-pass\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/evidence/TARGET_IDENTITY.json": "{\n  \"check_id\": \"TARGET_IDENTITY\",\n  \"observed_at_utc\": \"2026-11-10T05:44:20.915852Z\",\n  \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n  \"scenario\": \"all-pass\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/manifest.json": "{\n  \"created_at_utc\": \"2026-11-10T05:44:20.903605Z\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"SIMULATION\",\n  \"owner\": \"50b7c343a676df15f20acab4947ff303e0c9cbd3819151280f4a0dec6d0b5923\",\n  \"recovery_authorized\": false,\n  \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\",\n  \"scenario\": \"all-pass\",\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-all-pass-8b179f8fb4/reports/536b7a73077b4ea39acbf9641ccc32eb.json": "{\n  \"checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"2d92438fd367f53af7415dbc2679c8375efe165d6c7bbb8c8581aca123648293\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.915852Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"32fbe6b419a288a044c328e157e62176d0446ccd62f03c1063d81f3fcd1efa52\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.940628Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"80603d407cbfe598c5ef9c3e7135b0898f370c6d7f856738e970a8143e0bb1ed\",\n      \"observed_at_utc\": \"2026-11-10T05:44:20.964576Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"cloud_verified\": false,\n  \"contract_issues\": [],\n  \"evidence_checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"evidence_review\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"mode\": \"SIMULATION\",\n  \"precheck_status\": \"READY_FOR_HUMAN_REVIEW\",\n  \"recovery_authorized\": false,\n  \"review_status\": \"CLAIMS_COMPLETE_FOR_HUMAN_REVIEW\",\n  \"reviewed_at_utc\": \"2026-11-10T05:44:20.994736Z\",\n  \"run_id\": \"lambda-audit-all-pass-8b179f8fb4\"\n}\n"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "scripts/dr_precheck_executor.py",
+        "--run-id",
+        "lambda-audit-fail-c73902dd26",
+        "--scenario",
+        "fail"
+      ],
+      "scenario": "fail",
+      "exit_code": 1,
+      "summary": {
+        "report": {
+          "run_id": "lambda-audit-fail-c73902dd26",
+          "review_status": "HOLD",
+          "checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.210722Z",
+              "declared_evidence_sha256": "27b08ff16b8700b166aba50c695dec9cecf548be403df580853f3c5d09365797",
+              "contract_issues": []
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "FAIL",
+              "reason_code": "CONDITION_FAILED",
+              "probe_reason_code": "SYNTHETIC_FAIL",
+              "observed_at_utc": "2026-11-10T05:44:21.234981Z",
+              "declared_evidence_sha256": "69fd21f11e7b79796eb864c873a08e96d09b15da283c4851ba7f2add907377e9",
+              "contract_issues": []
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.254746Z",
+              "declared_evidence_sha256": "55b5958945e7185ed68b1f48d7bcef632d8b0b70cd1d6404df74c3bd70359d93",
+              "contract_issues": []
+            }
+          ],
+          "contract_issues": [],
+          "execution_gate": "HOLD",
+          "recovery_authorized": false,
+          "cloud_verified": false,
+          "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+          "precheck_status": "HOLD",
+          "evidence_checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            }
+          ],
+          "mode": "SIMULATION",
+          "reviewed_at_utc": "2026-11-10T05:44:21.284667Z",
+          "extensions": {
+            "plan_ref": "synthetic-plan-r1",
+            "policy_version": "UNAPPROVED_SIMULATION",
+            "schema_version": "labbit.dr.preflight.v0.1-proposal"
+          }
+        },
+        "report_ref": "local-artifact/lambda-audit-fail-c73902dd26/reports/a7f6c8315c584a34845ce65279530a7b.json",
+        "report_sha256": "eb51645b23303cc1697cc31c6c4344afb27c27a17c98d57b0edb046d041798d0"
+      },
+      "synthetic_artifacts_utf8": {
+        "lambda-audit-fail-c73902dd26/checks/DELIVERY_CONFIG.json": "{\n  \"claim\": {\n    \"check_id\": \"DELIVERY_CONFIG\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-fail-c73902dd26/evidence/DELIVERY_CONFIG.json\",\n      \"sha256\": \"55b5958945e7185ed68b1f48d7bcef632d8b0b70cd1d6404df74c3bd70359d93\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.254746Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-fail-c73902dd26\",\n    \"source\": \"GITOPS_OR_K8S\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.254746Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-fail-c73902dd26/checks/OSAKA_REPLICA_METADATA.json": "{\n  \"claim\": {\n    \"check_id\": \"OSAKA_REPLICA_METADATA\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-fail-c73902dd26/evidence/OSAKA_REPLICA_METADATA.json\",\n      \"sha256\": \"69fd21f11e7b79796eb864c873a08e96d09b15da283c4851ba7f2add907377e9\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.234981Z\",\n    \"reason_code\": \"SYNTHETIC_FAIL\",\n    \"run_id\": \"lambda-audit-fail-c73902dd26\",\n    \"source\": \"AWS_RDS\",\n    \"status\": \"FAIL\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.234981Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-fail-c73902dd26/checks/TARGET_IDENTITY.json": "{\n  \"claim\": {\n    \"check_id\": \"TARGET_IDENTITY\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-fail-c73902dd26/evidence/TARGET_IDENTITY.json\",\n      \"sha256\": \"27b08ff16b8700b166aba50c695dec9cecf548be403df580853f3c5d09365797\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.210722Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-fail-c73902dd26\",\n    \"source\": \"AWS_STS_RDS_EKS\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.210722Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-fail-c73902dd26/evidence/DELIVERY_CONFIG.json": "{\n  \"check_id\": \"DELIVERY_CONFIG\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.254746Z\",\n  \"run_id\": \"lambda-audit-fail-c73902dd26\",\n  \"scenario\": \"fail\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-fail-c73902dd26/evidence/OSAKA_REPLICA_METADATA.json": "{\n  \"check_id\": \"OSAKA_REPLICA_METADATA\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.234981Z\",\n  \"run_id\": \"lambda-audit-fail-c73902dd26\",\n  \"scenario\": \"fail\",\n  \"status\": \"FAIL\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-fail-c73902dd26/evidence/TARGET_IDENTITY.json": "{\n  \"check_id\": \"TARGET_IDENTITY\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.210722Z\",\n  \"run_id\": \"lambda-audit-fail-c73902dd26\",\n  \"scenario\": \"fail\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-fail-c73902dd26/manifest.json": "{\n  \"created_at_utc\": \"2026-11-10T05:44:21.199412Z\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"SIMULATION\",\n  \"owner\": \"e8f9824e509aaa94f00104fc6b45ab112e833d98948c7ee73caea111a95609f9\",\n  \"recovery_authorized\": false,\n  \"run_id\": \"lambda-audit-fail-c73902dd26\",\n  \"scenario\": \"fail\",\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-fail-c73902dd26/reports/a7f6c8315c584a34845ce65279530a7b.json": "{\n  \"checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"27b08ff16b8700b166aba50c695dec9cecf548be403df580853f3c5d09365797\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.210722Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"69fd21f11e7b79796eb864c873a08e96d09b15da283c4851ba7f2add907377e9\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.234981Z\",\n      \"probe_reason_code\": \"SYNTHETIC_FAIL\",\n      \"reason_code\": \"CONDITION_FAILED\",\n      \"status\": \"FAIL\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"55b5958945e7185ed68b1f48d7bcef632d8b0b70cd1d6404df74c3bd70359d93\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.254746Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"cloud_verified\": false,\n  \"contract_issues\": [],\n  \"evidence_checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"evidence_review\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"mode\": \"SIMULATION\",\n  \"precheck_status\": \"HOLD\",\n  \"recovery_authorized\": false,\n  \"review_status\": \"HOLD\",\n  \"reviewed_at_utc\": \"2026-11-10T05:44:21.284667Z\",\n  \"run_id\": \"lambda-audit-fail-c73902dd26\"\n}\n"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "scripts/dr_precheck_executor.py",
+        "--run-id",
+        "lambda-audit-timeout-b0663e4c1a",
+        "--scenario",
+        "timeout"
+      ],
+      "scenario": "timeout",
+      "exit_code": 1,
+      "summary": {
+        "report": {
+          "run_id": "lambda-audit-timeout-b0663e4c1a",
+          "review_status": "HOLD",
+          "checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.497844Z",
+              "declared_evidence_sha256": "395a864dd42ec845d942ade987540ea3984a616657d5c1137de6036f4c5eb143",
+              "contract_issues": []
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "NOT_VERIFIED",
+              "reason_code": "PROBE_TIMEOUT",
+              "probe_reason_code": "PROBE_REASON_UNAVAILABLE",
+              "observed_at_utc": null,
+              "declared_evidence_sha256": null,
+              "contract_issues": [
+                "EVIDENCE_METADATA_MISSING",
+                "INVALID_OBSERVATION"
+              ]
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.534784Z",
+              "declared_evidence_sha256": "d4a91a5f8fdf9df0b31c1be0f244253eb515b3afaaf6761cc262f4a312e30ae1",
+              "contract_issues": []
+            }
+          ],
+          "contract_issues": [],
+          "execution_gate": "HOLD",
+          "recovery_authorized": false,
+          "cloud_verified": false,
+          "evidence_review": "HOLD",
+          "precheck_status": "HOLD",
+          "evidence_checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "NOT_VERIFIED",
+              "reason_code": "EVIDENCE_RUN_BINDING_MISMATCH"
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            }
+          ],
+          "mode": "SIMULATION",
+          "reviewed_at_utc": "2026-11-10T05:44:21.557677Z",
+          "extensions": {
+            "plan_ref": "synthetic-plan-r1",
+            "policy_version": "UNAPPROVED_SIMULATION",
+            "schema_version": "labbit.dr.preflight.v0.1-proposal"
+          }
+        },
+        "report_ref": "local-artifact/lambda-audit-timeout-b0663e4c1a/reports/1b317856e5f24be39e4374204715d061.json",
+        "report_sha256": "8581dc325267095e75cc66c102f12c13f3e19bb4e6d24bf90ddc228faa38bc6c"
+      },
+      "synthetic_artifacts_utf8": {
+        "lambda-audit-timeout-b0663e4c1a/checks/DELIVERY_CONFIG.json": "{\n  \"claim\": {\n    \"check_id\": \"DELIVERY_CONFIG\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-timeout-b0663e4c1a/evidence/DELIVERY_CONFIG.json\",\n      \"sha256\": \"d4a91a5f8fdf9df0b31c1be0f244253eb515b3afaaf6761cc262f4a312e30ae1\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.534784Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n    \"source\": \"GITOPS_OR_K8S\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.534784Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/checks/OSAKA_REPLICA_METADATA.json": "{\n  \"claim\": {\n    \"check_id\": \"OSAKA_REPLICA_METADATA\",\n    \"evidence\": {\n      \"ref\": null,\n      \"sha256\": null\n    },\n    \"observed_at_utc\": null,\n    \"reason_code\": \"PROBE_REASON_UNAVAILABLE\",\n    \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n    \"source\": \"AWS_RDS\",\n    \"status\": \"NOT_VERIFIED\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.523251Z\",\n  \"executor_issues\": [\n    \"PROBE_TIMEOUT\"\n  ]\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/checks/TARGET_IDENTITY.json": "{\n  \"claim\": {\n    \"check_id\": \"TARGET_IDENTITY\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-timeout-b0663e4c1a/evidence/TARGET_IDENTITY.json\",\n      \"sha256\": \"395a864dd42ec845d942ade987540ea3984a616657d5c1137de6036f4c5eb143\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.497844Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n    \"source\": \"AWS_STS_RDS_EKS\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.497844Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/evidence/DELIVERY_CONFIG.json": "{\n  \"check_id\": \"DELIVERY_CONFIG\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.534784Z\",\n  \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n  \"scenario\": \"timeout\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/evidence/TARGET_IDENTITY.json": "{\n  \"check_id\": \"TARGET_IDENTITY\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.497844Z\",\n  \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n  \"scenario\": \"timeout\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/manifest.json": "{\n  \"created_at_utc\": \"2026-11-10T05:44:21.483507Z\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"SIMULATION\",\n  \"owner\": \"8f278271ec5e7af1813d14b2662a8feef3e32112aa48f570a24900e1ff548ac4\",\n  \"recovery_authorized\": false,\n  \"run_id\": \"lambda-audit-timeout-b0663e4c1a\",\n  \"scenario\": \"timeout\",\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-timeout-b0663e4c1a/reports/1b317856e5f24be39e4374204715d061.json": "{\n  \"checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"395a864dd42ec845d942ade987540ea3984a616657d5c1137de6036f4c5eb143\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.497844Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"contract_issues\": [\n        \"EVIDENCE_METADATA_MISSING\",\n        \"INVALID_OBSERVATION\"\n      ],\n      \"declared_evidence_sha256\": null,\n      \"observed_at_utc\": null,\n      \"probe_reason_code\": \"PROBE_REASON_UNAVAILABLE\",\n      \"reason_code\": \"PROBE_TIMEOUT\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"d4a91a5f8fdf9df0b31c1be0f244253eb515b3afaaf6761cc262f4a312e30ae1\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.534784Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"cloud_verified\": false,\n  \"contract_issues\": [],\n  \"evidence_checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"reason_code\": \"EVIDENCE_RUN_BINDING_MISMATCH\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"evidence_review\": \"HOLD\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"mode\": \"SIMULATION\",\n  \"precheck_status\": \"HOLD\",\n  \"recovery_authorized\": false,\n  \"review_status\": \"HOLD\",\n  \"reviewed_at_utc\": \"2026-11-10T05:44:21.557677Z\",\n  \"run_id\": \"lambda-audit-timeout-b0663e4c1a\"\n}\n"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "scripts/dr_precheck_executor.py",
+        "--run-id",
+        "lambda-audit-permission-denied-34a57905f2",
+        "--scenario",
+        "permission-denied"
+      ],
+      "scenario": "permission-denied",
+      "exit_code": 1,
+      "summary": {
+        "report": {
+          "run_id": "lambda-audit-permission-denied-34a57905f2",
+          "review_status": "HOLD",
+          "checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.796206Z",
+              "declared_evidence_sha256": "6d55ebea51e3f8850b76ac3557f33529b53a53e161fd4a3561bf698118473bb4",
+              "contract_issues": []
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "NOT_VERIFIED",
+              "reason_code": "PROBE_ACCESS_DENIED",
+              "probe_reason_code": "PROBE_REASON_UNAVAILABLE",
+              "observed_at_utc": null,
+              "declared_evidence_sha256": null,
+              "contract_issues": [
+                "EVIDENCE_METADATA_MISSING",
+                "INVALID_OBSERVATION"
+              ]
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "CONDITION_PASSED",
+              "probe_reason_code": "SYNTHETIC_PASS",
+              "observed_at_utc": "2026-11-10T05:44:21.831544Z",
+              "declared_evidence_sha256": "d3f7698e3c8eb5190dcdf0d0f9bc410eab07e599e05b6b38af8b8ff0d168d4e2",
+              "contract_issues": []
+            }
+          ],
+          "contract_issues": [],
+          "execution_gate": "HOLD",
+          "recovery_authorized": false,
+          "cloud_verified": false,
+          "evidence_review": "HOLD",
+          "precheck_status": "HOLD",
+          "evidence_checks": [
+            {
+              "check_id": "TARGET_IDENTITY",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            },
+            {
+              "check_id": "OSAKA_REPLICA_METADATA",
+              "status": "NOT_VERIFIED",
+              "reason_code": "EVIDENCE_RUN_BINDING_MISMATCH"
+            },
+            {
+              "check_id": "DELIVERY_CONFIG",
+              "status": "PASS",
+              "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY"
+            }
+          ],
+          "mode": "SIMULATION",
+          "reviewed_at_utc": "2026-11-10T05:44:21.863073Z",
+          "extensions": {
+            "plan_ref": "synthetic-plan-r1",
+            "policy_version": "UNAPPROVED_SIMULATION",
+            "schema_version": "labbit.dr.preflight.v0.1-proposal"
+          }
+        },
+        "report_ref": "local-artifact/lambda-audit-permission-denied-34a57905f2/reports/cdbb3f3b35284505969c3c519a56a4c2.json",
+        "report_sha256": "49ea8e73f37a42a9d5e2773bc5dba3a95512904a74b20d58dd269cb52439034d"
+      },
+      "synthetic_artifacts_utf8": {
+        "lambda-audit-permission-denied-34a57905f2/checks/DELIVERY_CONFIG.json": "{\n  \"claim\": {\n    \"check_id\": \"DELIVERY_CONFIG\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-permission-denied-34a57905f2/evidence/DELIVERY_CONFIG.json\",\n      \"sha256\": \"d3f7698e3c8eb5190dcdf0d0f9bc410eab07e599e05b6b38af8b8ff0d168d4e2\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.831544Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n    \"source\": \"GITOPS_OR_K8S\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.831544Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/checks/OSAKA_REPLICA_METADATA.json": "{\n  \"claim\": {\n    \"check_id\": \"OSAKA_REPLICA_METADATA\",\n    \"evidence\": {\n      \"ref\": null,\n      \"sha256\": null\n    },\n    \"observed_at_utc\": null,\n    \"reason_code\": \"PROBE_REASON_UNAVAILABLE\",\n    \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n    \"source\": \"AWS_RDS\",\n    \"status\": \"NOT_VERIFIED\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.819973Z\",\n  \"executor_issues\": [\n    \"PROBE_ACCESS_DENIED\"\n  ]\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/checks/TARGET_IDENTITY.json": "{\n  \"claim\": {\n    \"check_id\": \"TARGET_IDENTITY\",\n    \"evidence\": {\n      \"ref\": \"local-artifact/lambda-audit-permission-denied-34a57905f2/evidence/TARGET_IDENTITY.json\",\n      \"sha256\": \"6d55ebea51e3f8850b76ac3557f33529b53a53e161fd4a3561bf698118473bb4\"\n    },\n    \"observed_at_utc\": \"2026-11-10T05:44:21.796206Z\",\n    \"reason_code\": \"SYNTHETIC_PASS\",\n    \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n    \"source\": \"AWS_STS_RDS_EKS\",\n    \"status\": \"PASS\",\n    \"target\": {\n      \"account_id\": \"000000000000\",\n      \"db_instance_id\": \"synthetic-osaka-replica\",\n      \"eks_cluster_name\": \"synthetic-osaka-eks\",\n      \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"region\": \"ap-northeast-3\",\n      \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n      \"stage\": \"prepared\"\n    }\n  },\n  \"collected_at_utc\": \"2026-11-10T05:44:21.796206Z\",\n  \"executor_issues\": []\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/evidence/DELIVERY_CONFIG.json": "{\n  \"check_id\": \"DELIVERY_CONFIG\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.831544Z\",\n  \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n  \"scenario\": \"permission-denied\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/evidence/TARGET_IDENTITY.json": "{\n  \"check_id\": \"TARGET_IDENTITY\",\n  \"observed_at_utc\": \"2026-11-10T05:44:21.796206Z\",\n  \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n  \"scenario\": \"permission-denied\",\n  \"status\": \"PASS\",\n  \"synthetic\": true,\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/manifest.json": "{\n  \"created_at_utc\": \"2026-11-10T05:44:21.779754Z\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"SIMULATION\",\n  \"owner\": \"5e0bf6f9a84255ba221ac5e4c1b307bcafe63718a6c161fa9dde0f092d719f0f\",\n  \"recovery_authorized\": false,\n  \"run_id\": \"lambda-audit-permission-denied-34a57905f2\",\n  \"scenario\": \"permission-denied\",\n  \"target\": {\n    \"account_id\": \"000000000000\",\n    \"db_instance_id\": \"synthetic-osaka-replica\",\n    \"eks_cluster_name\": \"synthetic-osaka-eks\",\n    \"gitops_revision\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source\",\n    \"stage\": \"prepared\"\n  }\n}\n",
+        "lambda-audit-permission-denied-34a57905f2/reports/cdbb3f3b35284505969c3c519a56a4c2.json": "{\n  \"checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"6d55ebea51e3f8850b76ac3557f33529b53a53e161fd4a3561bf698118473bb4\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.796206Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"contract_issues\": [\n        \"EVIDENCE_METADATA_MISSING\",\n        \"INVALID_OBSERVATION\"\n      ],\n      \"declared_evidence_sha256\": null,\n      \"observed_at_utc\": null,\n      \"probe_reason_code\": \"PROBE_REASON_UNAVAILABLE\",\n      \"reason_code\": \"PROBE_ACCESS_DENIED\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"contract_issues\": [],\n      \"declared_evidence_sha256\": \"d3f7698e3c8eb5190dcdf0d0f9bc410eab07e599e05b6b38af8b8ff0d168d4e2\",\n      \"observed_at_utc\": \"2026-11-10T05:44:21.831544Z\",\n      \"probe_reason_code\": \"SYNTHETIC_PASS\",\n      \"reason_code\": \"CONDITION_PASSED\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"cloud_verified\": false,\n  \"contract_issues\": [],\n  \"evidence_checks\": [\n    {\n      \"check_id\": \"TARGET_IDENTITY\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"check_id\": \"OSAKA_REPLICA_METADATA\",\n      \"reason_code\": \"EVIDENCE_RUN_BINDING_MISMATCH\",\n      \"status\": \"NOT_VERIFIED\"\n    },\n    {\n      \"check_id\": \"DELIVERY_CONFIG\",\n      \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"evidence_review\": \"HOLD\",\n  \"execution_gate\": \"HOLD\",\n  \"extensions\": {\n    \"plan_ref\": \"synthetic-plan-r1\",\n    \"policy_version\": \"UNAPPROVED_SIMULATION\",\n    \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"\n  },\n  \"mode\": \"SIMULATION\",\n  \"precheck_status\": \"HOLD\",\n  \"recovery_authorized\": false,\n  \"review_status\": \"HOLD\",\n  \"reviewed_at_utc\": \"2026-11-10T05:44:21.863073Z\",\n  \"run_id\": \"lambda-audit-permission-denied-34a57905f2\"\n}\n"
+      }
+    }
+  ],
+  "duplicate_cli": {
+    "exit_code": 2,
+    "stdout": "{\"execution_gate\": \"HOLD\", \"reason_code\": \"INPUT_OR_STORAGE_ERROR\", \"recovery_authorized\": false, \"cloud_verified\": false}\n"
+  },
+  "lambda_zip": {
+    "path": ".local/dr-precheck-lambda.zip",
+    "sha256": "05ba3a919c4c6a0283cbdf3d5b95aff2edbe2d46ff336c187a6a91530e8bc5da",
+    "member_sha256": {
+      "dr_precheck/__init__.py": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "dr_precheck/contract.py": "734ad6fc1b3845d13ecf8f83fa655cd25d6a4b44879250a3b6efd736669eb4ff",
+      "dr_precheck/storage.py": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "dr_precheck/workflow.py": "048c1825ff12028f5de04a838f60a961fae07ffd9b403bd62dc751bb51802c4f",
+      "dr_precheck/handlers.py": "69c8854d2b169de978872002514ab84b1ef038631498c9ddaccef410b8a73352"
+    },
+    "runtime_sdk": "Boto3/Botocore supplied by Lambda runtime, not vendored or live-verified"
+  },
+  "review_findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "revision": "initial new Lambda draft",
+      "location": "workflow.py:130",
+      "finding": "invalid observed timestamp string could enter check record",
+      "resolution": "parse UTC before persistence; regression test_invalid_observation_never_persists_raw_string"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "revision": "initial Lambda draft",
+      "location": "workflow.py:189-192",
+      "finding": "expired contract yielded evidence_review bytes-match instead of HOLD",
+      "resolution": "contract and bytes validity both required; expiry/noTTL/RUN/metadata regression"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "result": "initial Lambda draft: 25 tests PASS before F1/R2 fixes"
+    },
+    {
+      "result": "after F1:26 tests PASS; reviewer reproduced R2"
+    },
+    {
+      "result": "after R2:27 targeted and114 full-suite PASS; final source-pinned rerun retained above"
+    }
+  ],
+  "cloud_calls_executed": [],
+  "deployed": false,
+  "recovery_authorized": false,
+  "limitations": [
+    "All provider observations and business verdicts are synthetic",
+    "S3 client is Fake, handlers exercised in-process and ZIP in isolated Python process",
+    "ASL subset test interpreter is not AWS validation or service execution",
+    "No actual private predicate module, no cloud authentication/provenance/DR/RTO/RPO proof"
+  ]
+}

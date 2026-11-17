@@ -1,0 +1,122 @@
+{
+  "observed_at_utc": "2026-11-11T02:35:05.440509+00:00",
+  "apps": [
+    {
+      "name": "backend",
+      "uid": "bd20aed1-3750-4794-89f9-2975b7bf73e7",
+      "source_matches_plan": true,
+      "sync": "Synced",
+      "revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+      "health": "Healthy",
+      "operation_phase": "Succeeded"
+    },
+    {
+      "name": "web",
+      "uid": "7eeca7a7-88ad-4342-98a1-17803843ddc7",
+      "source_matches_plan": true,
+      "sync": "Synced",
+      "revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+      "health": "Healthy",
+      "operation_phase": "Succeeded"
+    }
+  ],
+  "resources": [
+    {
+      "kind": "ServiceAccount",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "dc10f32a-31dd-4811-b0b7-203b6e52a094",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "Service",
+      "name": "backend-metrics",
+      "namespace": "labbit",
+      "uid": "40165186-5e1f-4a40-a200-321245ab06b7",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "Service",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "03f4311b-48e9-4169-88fc-2707039e20a0",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "Deployment",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "1f83a067-f834-41d2-86d6-6a525e2c1f6c",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "f84353c2-d70f-4e47-ab99-c006dcdbd88d",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "Service",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "d1189d20-f13c-4c59-bb3c-56658d86e9c9",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    },
+    {
+      "kind": "Deployment",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "1e17d881-0041-4a37-ac5c-21fe67b58f4b",
+      "created_at_utc": "2026-11-11T02:34:29Z"
+    }
+  ],
+  "pods": [
+    {
+      "role": "backend",
+      "name": "backend-5bcfdc886b-hcbvm",
+      "uid": "9ecf9d72-483e-43d7-a99b-7ed4a831d6e0",
+      "created_at_utc": "2026-11-11T02:34:29Z",
+      "phase": "Running",
+      "ready_conditions": [
+        {
+          "type": "Ready",
+          "status": "True",
+          "lastTransitionTime": "2026-11-11T02:34:41Z"
+        }
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "image": "ghcr.io/ktcloud4-sl/backend:sha-8778584",
+          "imageID": "ghcr.io/ktcloud4-sl/backend@sha256:22499ba6514450c89aba5c041a8d5182f504780315e9ce78614b2d501b924651",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    },
+    {
+      "role": "web",
+      "name": "web-9b785bbb6-jblxq",
+      "uid": "b438d16c-7e18-4c2f-a8cb-2f2f60dc8078",
+      "created_at_utc": "2026-11-11T02:34:29Z",
+      "phase": "Running",
+      "ready_conditions": [
+        {
+          "type": "Ready",
+          "status": "True",
+          "lastTransitionTime": "2026-11-11T02:34:40Z"
+        }
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "image": "ghcr.io/ktcloud4-sl/web:sha-2d8f000",
+          "imageID": "ghcr.io/ktcloud4-sl/web@sha256:57c5f7e8a23981a05989781af0b4e74ad248497b56bbeb1f0a5fc8d5e2620477",
+          "ready": true,
+          "restartCount": 0
+        }
+      ]
+    }
+  ]
+}

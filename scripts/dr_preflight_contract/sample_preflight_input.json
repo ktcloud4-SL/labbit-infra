@@ -1,0 +1,130 @@
+{
+  "run_id": "synthetic-handoff-run-01",
+  "identity_plan": {
+    "account_id": "000000000000",
+    "region": "ap-northeast-3",
+    "db_instance_id": "synthetic-osaka-replica",
+    "eks_cluster_name": "synthetic-osaka-eks"
+  },
+  "replica_plan": {
+    "account_id": "000000000000",
+    "region": "ap-northeast-3",
+    "replica_id": "synthetic-osaka-replica",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+    "max_lag_seconds": 15,
+    "max_observation_age_seconds": 180
+  },
+  "delivery_plan": {
+    "account_id": "000000000000",
+    "region": "ap-northeast-3",
+    "gitops_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "stage": "prepared",
+    "workloads": {
+      "backend": {
+        "image_tag": "sha-aaaaaaaa",
+        "replicas": 0,
+        "secret_refs": [
+          "synthetic-backend-secret"
+        ]
+      },
+      "web": {
+        "image_tag": "sha-bbbbbbbb",
+        "replicas": 0,
+        "secret_refs": [
+          "synthetic-web-secret"
+        ]
+      }
+    }
+  },
+  "observations": {
+    "identity": {
+      "sts": {
+        "Account": "000000000000",
+        "Arn": "arn:aws:sts::000000000000:assumed-role/synthetic-role/offline"
+      },
+      "rds": {
+        "DBInstances": [
+          {
+            "DBInstanceIdentifier": "synthetic-osaka-replica",
+            "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica"
+          }
+        ]
+      },
+      "eks": {
+        "cluster": {
+          "name": "synthetic-osaka-eks",
+          "arn": "arn:aws:eks:ap-northeast-3:000000000000:cluster/synthetic-osaka-eks"
+        }
+      }
+    },
+    "replica": {
+      "rds": {
+        "DBInstances": [
+          {
+            "DBInstanceIdentifier": "synthetic-osaka-replica",
+            "DBInstanceArn": "arn:aws:rds:ap-northeast-3:000000000000:db:synthetic-osaka-replica",
+            "ReadReplicaSourceDBInstanceIdentifier": "arn:aws:rds:ap-northeast-2:000000000000:db:synthetic-seoul-source",
+            "Engine": "postgres",
+            "DBInstanceStatus": "available"
+          }
+        ]
+      },
+      "replica_lag": {
+        "metric_name": "ReplicaLag",
+        "namespace": "AWS/RDS",
+        "db_instance_identifier": "synthetic-osaka-replica",
+        "unit": "Seconds",
+        "timestamp_utc": "2026-11-10T05:05:00Z",
+        "value": 3
+      }
+    },
+    "delivery": {
+      "gitops": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "apps": {
+        "backend": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sync_status": "Synced",
+          "health_status": "Healthy",
+          "image_tag": "sha-aaaaaaaa",
+          "spec_replicas": 0,
+          "ready_replicas": 0,
+          "secret_refs": [
+            "synthetic-backend-secret"
+          ]
+        },
+        "web": {
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sync_status": "Synced",
+          "health_status": "Healthy",
+          "image_tag": "sha-bbbbbbbb",
+          "spec_replicas": 0,
+          "ready_replicas": 0,
+          "secret_refs": [
+            "synthetic-web-secret"
+          ]
+        }
+      }
+    }
+  },
+  "observed_at_utc": {
+    "TARGET_IDENTITY": "2026-11-10T05:05:00Z",
+    "OSAKA_REPLICA_METADATA": "2026-11-10T05:05:00Z",
+    "DELIVERY_CONFIG": "2026-11-10T05:05:00Z"
+  },
+  "evidence": {
+    "TARGET_IDENTITY": {
+      "ref": "synthetic/offline/TARGET_IDENTITY.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "OSAKA_REPLICA_METADATA": {
+      "ref": "synthetic/offline/OSAKA_REPLICA_METADATA.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "DELIVERY_CONFIG": {
+      "ref": "synthetic/offline/DELIVERY_CONFIG.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}

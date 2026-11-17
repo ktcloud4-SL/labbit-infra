@@ -1,0 +1,6 @@
+# PROPOSED dedicated state key. Do not reuse EKS/RDS/precheck state.
+bucket       = "labbit-tfstate-ktcloud4-sl"
+key          = "osaka/dr-slack-trial/terraform.tfstate"
+region       = "ap-northeast-2"
+encrypt      = true
+use_lockfile = true

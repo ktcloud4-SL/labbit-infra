@@ -1,0 +1,11 @@
+{
+  "expected_qa_status": "HOLD",
+  "explanation": "Active observation precedes pre-activation. Independent QA must reject ordered-series acceptance.",
+  "personal_qa_execution_performed": false,
+  "reason_code_is_team_wire_contract": false,
+  "schema_version": "labbit.dr.independent-qa-order-expectation.v1-proposal",
+  "scope": "INDEPENDENT_QA_EXPECTATION_ONLY",
+  "synthetic": true,
+  "team_cross_phase_order_verified": false,
+  "team_executor_enforces_phase_order": false
+}

@@ -1,0 +1,15 @@
+{
+  "started_at_utc": "2026-11-11T02:30:56.344342+00:00",
+  "deleted": [
+    {
+      "kind": "Application",
+      "name": "backend",
+      "uid": "3c8ddfec-65fd-4ad6-907f-e26e06415e2c"
+    }
+  ],
+  "resource_receipts": [],
+  "delete_requests_finished_at_utc": "2026-11-11T02:30:57.910168+00:00",
+  "remaining_resources": [],
+  "remaining_pod_names": [],
+  "restored_app_absence": true
+}
