@@ -1,0 +1,8 @@
+test_different_resource_name_with_same_count_is_rejected (test_validate.CleanupIdentityTests.test_different_resource_name_with_same_count_is_rejected) ... ok
+test_other_trial_uid_with_same_count_is_rejected (test_validate.CleanupIdentityTests.test_other_trial_uid_with_same_count_is_rejected) ... ok
+test_resource_receipt_uid_must_match_observed_resource (test_validate.CleanupIdentityTests.test_resource_receipt_uid_must_match_observed_resource) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.563s
+
+OK

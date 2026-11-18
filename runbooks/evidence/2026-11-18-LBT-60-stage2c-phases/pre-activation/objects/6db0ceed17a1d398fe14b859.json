@@ -1,0 +1,213 @@
+{
+  "activation_profile": "git-source",
+  "activation_replicas": null,
+  "checks": [
+    {
+      "check_id": "PINNED_STANDBY_SOURCE",
+      "reason_code": "GIT_REVISION_AND_ZERO_REPLICA_SOURCE_READ",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ARGO_API",
+      "reason_code": "API_OR_NAMESPACE_OBSERVED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "NAMESPACE_ARGOCD",
+      "reason_code": "API_OR_NAMESPACE_OBSERVED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "NAMESPACE_LABBIT",
+      "reason_code": "API_OR_NAMESPACE_OBSERVED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "BACKEND_APPLICATION",
+      "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "BACKEND_DEPLOYMENT",
+      "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "BACKEND_PODS",
+      "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "WEB_APPLICATION",
+      "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "WEB_DEPLOYMENT",
+      "reason_code": "APP_NOT_REGISTERED_IN_STANDBY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "WEB_PODS",
+      "reason_code": "COMPLETE_SELECTOR_LIST_EMPTY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REQUIRED_SETTINGS",
+      "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "check_id": "RUNTIME_PROVENANCE",
+      "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "check_id": "SERVICE_FUNCTIONS",
+      "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "check_id": "SINGLE_WRITER",
+      "reason_code": "WRITE_FENCING_NOT_PROBED",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "cloud_verified": false,
+  "collected_at_utc": "2026-11-18T06:12:35.415246Z",
+  "delivery_config_status": "NOT_VERIFIED",
+  "execution_gate": "HOLD",
+  "freshness_policy_verified": false,
+  "git_source_sha256": {
+    "apps/aws-osaka/backend.yaml": "d6e3ad23b663f35164b1e86106406062ba71e1a4fc9aba92cbfba0d2029c1680",
+    "apps/aws-osaka/web.yaml": "ca16662796d835be2646e7d4260b80ba6c0d5980c3685c54c7b9a9df2ccdf510",
+    "environments/aws-osaka/apps/backend-values.yaml": "442badbd31f414054681c6d8d0d1b4b2d272cbe76599d419990cbf34cdeba77b",
+    "environments/aws-osaka/apps/web-values.yaml": "2d49b0816118bcee6cff3e55da775b895286396ce3882838287c7908f0d7027d"
+  },
+  "legacy_adapter_compatible": false,
+  "phase": "pre-activation",
+  "phase_status": "NOT_VERIFIED",
+  "plan_ref": "s2c-phases-readonly-20261118",
+  "post_activation_execution": "DEFERRED_UNTIL_MANUAL_ACTIVATION",
+  "queries": [
+    {
+      "name_or_selector": "argoproj.io/v1alpha1",
+      "namespace": "",
+      "observed_at_utc": "2026-11-18T06:12:26.636673Z",
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "resource": "api"
+    },
+    {
+      "name_or_selector": "argocd",
+      "namespace": "",
+      "observed_at_utc": "2026-11-18T06:12:27.700987Z",
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "resource": "namespace"
+    },
+    {
+      "name_or_selector": "labbit",
+      "namespace": "",
+      "observed_at_utc": "2026-11-18T06:12:28.758677Z",
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "resource": "namespace"
+    },
+    {
+      "name_or_selector": "backend",
+      "namespace": "argocd",
+      "observed_at_utc": "2026-11-18T06:12:29.967262Z",
+      "query_state": "ABSENT",
+      "reason_code": "NAMED_OBJECT_NOT_FOUND",
+      "resource": "applications.argoproj.io"
+    },
+    {
+      "name_or_selector": "backend",
+      "namespace": "labbit",
+      "observed_at_utc": "2026-11-18T06:12:31.094861Z",
+      "query_state": "ABSENT",
+      "reason_code": "NAMED_OBJECT_NOT_FOUND",
+      "resource": "deployment"
+    },
+    {
+      "name_or_selector": "app.kubernetes.io/instance=backend",
+      "namespace": "labbit",
+      "observed_at_utc": "2026-11-18T06:12:32.134243Z",
+      "pod_count": 0,
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "resource": "pods"
+    },
+    {
+      "name_or_selector": "web",
+      "namespace": "argocd",
+      "observed_at_utc": "2026-11-18T06:12:33.344579Z",
+      "query_state": "ABSENT",
+      "reason_code": "NAMED_OBJECT_NOT_FOUND",
+      "resource": "applications.argoproj.io"
+    },
+    {
+      "name_or_selector": "web",
+      "namespace": "labbit",
+      "observed_at_utc": "2026-11-18T06:12:34.388452Z",
+      "query_state": "ABSENT",
+      "reason_code": "NAMED_OBJECT_NOT_FOUND",
+      "resource": "deployment"
+    },
+    {
+      "name_or_selector": "app.kubernetes.io/instance=web",
+      "namespace": "labbit",
+      "observed_at_utc": "2026-11-18T06:12:35.415246Z",
+      "pod_count": 0,
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "resource": "pods"
+    }
+  ],
+  "recovery_authorized": false,
+  "requested_context": "arn:aws:eks:ap-northeast-3:299311846289:cluster/labbit-osaka-cluster",
+  "run_id": "s2c-phases-20261118T061225Z-pre",
+  "schema_version": "labbit.dr.delivery-phase-report.v0.2-proposal",
+  "standby_workloads": {
+    "backend": {
+      "image_repository": "ghcr.io/ktcloud4-sl/backend",
+      "image_tag": "sha-8778584",
+      "replicas": 0,
+      "secret_refs": [
+        "ghcr-secret",
+        "labbit-db-secret-provider"
+      ]
+    },
+    "web": {
+      "image_repository": "ghcr.io/ktcloud4-sl/web",
+      "image_tag": "sha-2d8f000",
+      "replicas": 0,
+      "secret_refs": [
+        "ghcr-secret"
+      ]
+    }
+  },
+  "target": {
+    "account_id": "299311846289",
+    "db_instance_id": "labbit-osaka-replica",
+    "eks_cluster_name": "labbit-osaka-cluster",
+    "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+    "region": "ap-northeast-3",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "stage": "prepared"
+  },
+  "trial": {
+    "activation_replicas": {
+      "backend": 1,
+      "web": 1
+    },
+    "phase": "pre-activation",
+    "run_ids": {
+      "post-activation": "s2c-phases-20261118T061225Z-active",
+      "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+      "pre-activation": "s2c-phases-20261118T061225Z-pre"
+    },
+    "trial_id": "s2c-phases-20261118T061225Z"
+  }
+}

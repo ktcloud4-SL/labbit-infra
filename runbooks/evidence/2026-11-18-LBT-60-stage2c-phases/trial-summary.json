@@ -1,0 +1,59 @@
+{
+  "tested_source": "208a11436afdc7b1f826a582537c39e3e3e8c7a9",
+  "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+  "trial_id": "s2c-phases-20261118T061225Z",
+  "executed_at_utc": "2026-11-18T06:12:25Z/2026-11-18T06:17:54Z",
+  "scope": "ACTUAL_READ_ONLY_PRECHECK_WITH_SEPARATELY_AUTHORIZED_OSAKA_APP_TRIAL",
+  "qa_acceptance": "PENDING",
+  "phases": [
+    {
+      "phase": "pre-activation",
+      "run_id": "s2c-phases-20261118T061225Z-pre",
+      "execution_status": "SUCCEEDED",
+      "duration_seconds": 25.707,
+      "lag_seconds": 101.0,
+      "metadata_pass_count": 10,
+      "required_not_verified_count": 4,
+      "replica_check": "FAIL",
+      "delivery_check": "NOT_VERIFIED",
+      "execution_gate": "HOLD",
+      "recovery_authorized": false,
+      "cloud_verified": false,
+      "pinned_objects": 12
+    },
+    {
+      "phase": "post-activation",
+      "run_id": "s2c-phases-20261118T061225Z-active",
+      "execution_status": "SUCCEEDED",
+      "duration_seconds": 8.13,
+      "lag_seconds": 221.0,
+      "metadata_pass_count": 10,
+      "required_not_verified_count": 4,
+      "replica_check": "FAIL",
+      "delivery_check": "NOT_VERIFIED",
+      "execution_gate": "HOLD",
+      "recovery_authorized": false,
+      "cloud_verified": false,
+      "pinned_objects": 12
+    },
+    {
+      "phase": "post-cleanup",
+      "run_id": "s2c-phases-20261118T061225Z-cleanup",
+      "execution_status": "SUCCEEDED",
+      "duration_seconds": 7.437,
+      "lag_seconds": 41.0,
+      "metadata_pass_count": 10,
+      "required_not_verified_count": 4,
+      "replica_check": "FAIL",
+      "delivery_check": "NOT_VERIFIED",
+      "execution_gate": "HOLD",
+      "recovery_authorized": false,
+      "cloud_verified": false,
+      "pinned_objects": 12
+    }
+  ],
+  "stage2b_independent_reader": "NOT_VERIFIED",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false
+}

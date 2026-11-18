@@ -1,0 +1,98 @@
+[
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/checks/DELIVERY_CONFIG.json",
+    "version_id": "PSfqdWM32AY_UuCch1OmQqoHamNWVVZp",
+    "sha256": "c9db15da9a2bab95c5f93f1a7c974b4815c16812773ba56224319ebfe90eb671",
+    "bytes": 991,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/93206514f57fb03dde4c6833.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/checks/OSAKA_REPLICA_METADATA.json",
+    "version_id": "e7dHCHBLMCOKI4U_yiSnCd9x_Vek0RCT",
+    "sha256": "d8863043b87f7f96a1c6f89bdef1c3ef18771f05bcd4360c3c31ef94f50c91e5",
+    "bytes": 974,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/b9f493afd12f3815f1238c39.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/checks/TARGET_IDENTITY.json",
+    "version_id": "dDriuLZNc7dE5mh3fiPHANqRwjpiavCU",
+    "sha256": "a31b0c659c662c65ee54562bab4727e87f068f398c59ca995470b16aaa2fce2c",
+    "bytes": 979,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/ae4b850a3b645530950ca125.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/evidence/DELIVERY_CONFIG.json",
+    "version_id": "ryPeRCbCubH4hdoHDFLAi5QXB8k5H2pP",
+    "sha256": "8d45ba62c82f0ad4e28991ab0928509e85d9f2683c378b75373107a922f5d053",
+    "bytes": 6366,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/fb618cda1e9016cf517a890f.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/evidence/OSAKA_REPLICA_METADATA.json",
+    "version_id": "bDfkI44IKcDUIcf0YCrGX_KsmgSJaagW",
+    "sha256": "553cc086823933289f7d3db276f8eec7ff2290cbfac4b731baa0cddd359b1af4",
+    "bytes": 3340,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/1d4eefc50ed8af0700d9809e.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/evidence/TARGET_IDENTITY.json",
+    "version_id": "Q3AJ_i.BbzN9yrDcjfHjL6iAtFeldUia",
+    "sha256": "aaf2880b0e08beab1405f84ecbbc4ad4ec816efc762ae3db947b006a4513a465",
+    "bytes": 2696,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/113a7b3620470ce5361eff68.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/inputs/delivery.json",
+    "version_id": "aBP__mWRh7EPpWtYgAubV9FPA71EwM.L",
+    "sha256": "5699aba48c29498a42c1e0216d250472c4757fb8da46d63dc60ba1092f5c82ce",
+    "bytes": 6455,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/64794e8e3068305dd7b44ab1.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/manifest.json",
+    "version_id": "GwGnxxO8cUl.e8sjGnd2DW0i9BIYmIxU",
+    "sha256": "ad3792e9fa5b798565361c550a8c92ba4039d368db208c066193082b35919c83",
+    "bytes": 1826,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/90a5c40bcf18a61f5b4278db.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/notifications/46eb03e45c1773fdfc056c09f5b25558708997acef1a2a63b13872509d87073f/notice.json",
+    "version_id": "9ndyjrJOr12e00AxbxPqWCoVPEr0MAB8",
+    "sha256": "297235bdd262ccf88d3161ec37ea7cf321176166f140e2b45f7d7e6b2ff8d332",
+    "bytes": 559,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/ab5a2e97b71dc5cc9e90d8d1.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/notifications/a1a9ee8e378c5816420152bbeba54ce175e3431e37d117d3fad540b5a8a85135/notice.json",
+    "version_id": "dwQFk.1zoMFFHuITYt8qYtcvdxFjkP7d",
+    "sha256": "0c78dc3d0ce8aacb0319d0541c906a2d08234800fd6c86b3182316d79e6956c2",
+    "bytes": 1005,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/0470ad6e3f0e427eeffc4725.json"
+  },
+  {
+    "key": "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/reports/c86587fb9ce54cc79c5ae72737f0e3d1.json",
+    "version_id": "6b5wF5_GU2xn8YCRUPLSkZ14Oi9rPqyw",
+    "sha256": "8d58e4c9c28aecfc3e845b936f3beaa9a9b8225631a5e8a0f5e1d0c90897d807",
+    "bytes": 3972,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/d7caf01ed2c26c8f3b12be15.json"
+  },
+  {
+    "key": "precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+    "version_id": "E3tBD8R3TVV51I7zI8VPJPBIPzfjk51q",
+    "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938",
+    "bytes": 770,
+    "sse": "AES256",
+    "local_path": "post-cleanup/objects/0a6f3cd95479e1fad42ca70e.json"
+  }
+]

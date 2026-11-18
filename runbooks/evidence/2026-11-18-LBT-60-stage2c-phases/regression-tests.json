@@ -1,0 +1,29 @@
+[
+  {
+    "suite": "test_dr_delivery_phases.py",
+    "tests_discovered": 28,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "scope": "OFFLINE_FAKE_OR_IN_PROCESS_NOT_LIVE_AWS"
+  },
+  {
+    "suite": "test_trial_phase_delivery.py",
+    "tests_discovered": 20,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "scope": "OFFLINE_FAKE_OR_IN_PROCESS_NOT_LIVE_AWS"
+  },
+  {
+    "suite": "test_dr_precheck_executor.py",
+    "tests_discovered": 29,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "scope": "OFFLINE_FAKE_OR_IN_PROCESS_NOT_LIVE_AWS"
+  }
+]

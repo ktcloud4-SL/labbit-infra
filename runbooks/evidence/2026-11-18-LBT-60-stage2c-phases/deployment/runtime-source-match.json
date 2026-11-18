@@ -1,0 +1,74 @@
+[
+  {
+    "path": "aws/lambda/dr_precheck/__init__.py",
+    "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+    "deployed_package_source_sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/contract.py",
+    "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+    "deployed_package_source_sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+    "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+    "deployed_package_source_sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/handlers.py",
+    "sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+    "deployed_package_source_sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/identity_adapter.py",
+    "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+    "deployed_package_source_sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/notifications.py",
+    "sha256": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+    "deployed_package_source_sha256": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/phase_delivery.py",
+    "sha256": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+    "deployed_package_source_sha256": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/replica_metadata.py",
+    "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+    "deployed_package_source_sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/slack_delivery.py",
+    "sha256": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+    "deployed_package_source_sha256": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/storage.py",
+    "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+    "deployed_package_source_sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/target_identity.py",
+    "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+    "deployed_package_source_sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+    "equal": true
+  },
+  {
+    "path": "aws/lambda/dr_precheck/workflow.py",
+    "sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e",
+    "deployed_package_source_sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e",
+    "equal": true
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "plan_ref": "s2c-phases-readonly-20261118",
+  "run_id": "s2c-phases-20261118T061225Z-cleanup",
+  "target": {
+    "account_id": "299311846289",
+    "db_instance_id": "labbit-osaka-replica",
+    "eks_cluster_name": "labbit-osaka-cluster",
+    "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+    "region": "ap-northeast-3",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "stage": "prepared"
+  },
+  "trial": {
+    "activation_replicas": {
+      "backend": 1,
+      "web": 1
+    },
+    "phase": "post-cleanup",
+    "run_ids": {
+      "post-activation": "s2c-phases-20261118T061225Z-active",
+      "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+      "pre-activation": "s2c-phases-20261118T061225Z-pre"
+    },
+    "trial_id": "s2c-phases-20261118T061225Z"
+  }
+}

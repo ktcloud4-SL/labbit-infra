@@ -1,0 +1,75 @@
+{
+  "check_id": "TARGET_IDENTITY",
+  "collected_at_utc": "2026-11-18T06:13:01.463304Z",
+  "collection_complete": true,
+  "execution_gate": "HOLD",
+  "observations": {
+    "eks": {
+      "completed_at_utc": "2026-11-18T06:13:01.462401Z",
+      "data": {
+        "arn": "arn:aws:eks:ap-northeast-3:299311846289:cluster/labbit-osaka-cluster",
+        "name": "labbit-osaka-cluster"
+      },
+      "missing_fields": [],
+      "observed_at_utc": "2026-11-18T06:13:01.461845Z",
+      "operation": "describe_cluster",
+      "parameters": {
+        "name": "labbit-osaka-cluster"
+      },
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "requested_region": "ap-northeast-3",
+      "retryable": false,
+      "started_at_utc": "2026-11-18T06:13:00.727523Z"
+    },
+    "rds": {
+      "completed_at_utc": "2026-11-18T06:13:00.726703Z",
+      "data": {
+        "DBInstanceArn": "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica",
+        "DBInstanceIdentifier": "labbit-osaka-replica"
+      },
+      "missing_fields": [],
+      "observed_at_utc": "2026-11-18T06:13:00.726177Z",
+      "operation": "describe_db_instances",
+      "parameters": {
+        "DBInstanceIdentifier": "labbit-osaka-replica"
+      },
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "requested_region": "ap-northeast-3",
+      "retryable": false,
+      "started_at_utc": "2026-11-18T06:12:59.599060Z"
+    },
+    "sts": {
+      "completed_at_utc": "2026-11-18T06:12:59.598360Z",
+      "data": {
+        "Account": "299311846289",
+        "Arn": "arn:aws:sts::299311846289:assumed-role/labbit-dr-precheck-trial01-check/labbit-dr-precheck-trial01-check"
+      },
+      "missing_fields": [],
+      "observed_at_utc": "2026-11-18T06:12:59.597837Z",
+      "operation": "get_caller_identity",
+      "parameters": {},
+      "query_state": "OBSERVED",
+      "reason_code": "QUERY_SUCCEEDED",
+      "requested_region": "ap-northeast-3",
+      "retryable": false,
+      "started_at_utc": "2026-11-18T06:12:58.953378Z"
+    }
+  },
+  "plan_ref": "s2c-phases-readonly-20261118",
+  "recovery_authorized": false,
+  "run_id": "s2c-phases-20261118T061225Z-pre",
+  "schema_version": "labbit.dr.target-identity-observation.v0.1-proposal",
+  "source": "AWS_STS_RDS_EKS",
+  "started_at_utc": "2026-11-18T06:12:58.953344Z",
+  "target": {
+    "account_id": "299311846289",
+    "db_instance_id": "labbit-osaka-replica",
+    "eks_cluster_name": "labbit-osaka-cluster",
+    "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+    "region": "ap-northeast-3",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "stage": "prepared"
+  }
+}

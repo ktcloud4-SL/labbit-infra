@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "cloud_verified": false,
+  "created_at_utc": "2026-11-18T06:15:58.838127Z",
+  "execution_gate": "HOLD",
+  "kind": "FAIL",
+  "mode": "READ_ONLY",
+  "notice_id": "63a46e2018f7a1bc9a5404aeb1b586e3e9dd6cfcac5cd9c26f83cc35fa8f38af",
+  "owner": "9298e52fd3070db3ff24f60ddfccf52cc4f636506f7305181b81362046a09895",
+  "recovery_authorized": false,
+  "report_ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-active/reports/cf09ce47aa354e18927c6661f256170d.json",
+  "report_sha256": "4312e4240768ecda49348d45879349c2f293dc6ebbc3cf95bf81f703b903b774",
+  "route": "critical",
+  "run_id": "s2c-phases-20261118T061225Z-active",
+  "schema_version": "labbit.dr.notice.v1-proposal",
+  "terminal_status": null
+}

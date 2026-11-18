@@ -1,0 +1,28 @@
+{
+  "command": [
+    "aws",
+    "stepfunctions",
+    "start-execution",
+    "--state-machine-arn",
+    "arn:aws:states:ap-northeast-3:299311846289:stateMachine:labbit-dr-precheck-trial01",
+    "--name",
+    "s2c-phases-20261118T061225Z-cleanup",
+    "--input",
+    "file://C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-cleanup\\request.json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "started_at_utc": "2026-11-18T06:17:47.096261+00:00",
+  "state": "COMPLETED",
+  "completed_at_utc": "2026-11-18T06:17:47.997313+00:00",
+  "exit_code": 0,
+  "response": {
+    "executionArn": "arn:aws:states:ap-northeast-3:299311846289:execution:labbit-dr-precheck-trial01:s2c-phases-20261118T061225Z-cleanup",
+    "startDate": "2026-11-18T15:17:47.427000+09:00"
+  }
+}

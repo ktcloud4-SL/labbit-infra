@@ -1,0 +1,21 @@
+{
+  "scope": "LOCAL_IGNORED_OPERATIONAL_HELPERS_MOCK_ONLY",
+  "suites": [
+    {
+      "source": ".local/test_stage2c_guard_helpers_20261118.py",
+      "tests": 5,
+      "pass": 5,
+      "skip": 0,
+      "dsn_invalid_subcases": 8
+    },
+    {
+      "source": ".local/test_trial_sync_guards_20261118.py",
+      "tests": 5,
+      "pass": 5,
+      "skip": 0
+    }
+  ],
+  "aws_calls": 0,
+  "actual_permission_denial_injected": false,
+  "not_additive_with_runtime_or_artifact_counts": true
+}

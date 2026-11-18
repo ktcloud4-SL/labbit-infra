@@ -1,0 +1,91 @@
+{
+  "started_at_utc": "2026-11-18T06:16:45.545996+00:00",
+  "deleted": [
+    {
+      "kind": "Application",
+      "name": "backend",
+      "uid": "bbb48d2f-9404-47a9-bcf9-c5f49e4f0fee"
+    },
+    {
+      "kind": "Application",
+      "name": "web",
+      "uid": "0b4d8fea-bc41-46e1-85f8-b5c9503ad598"
+    },
+    {
+      "kind": "Deployment",
+      "name": "backend",
+      "uid": "543b2f41-f2dd-4de3-a27d-88c04917943e"
+    },
+    {
+      "kind": "Deployment",
+      "name": "web",
+      "uid": "8dd052ec-edf6-4b64-b7c0-52229fbc1e91"
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "backend",
+      "uid": "acda14e7-c57a-4a4e-be12-6336511579dd"
+    },
+    {
+      "kind": "Service",
+      "name": "backend-metrics",
+      "uid": "9c2dc798-f828-46f6-9750-c2c2c9840285"
+    },
+    {
+      "kind": "Service",
+      "name": "backend",
+      "uid": "6e3da8c8-d20a-49bf-8640-02a27a370d17"
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "web",
+      "uid": "4e1606dd-1022-4270-8985-1dd0559e753d"
+    },
+    {
+      "kind": "Service",
+      "name": "web",
+      "uid": "fa647bd9-a31d-4c0b-b117-77a344965f2a"
+    }
+  ],
+  "resource_receipts": [
+    {
+      "kind": "ServiceAccount",
+      "name": "backend",
+      "uid": "acda14e7-c57a-4a4e-be12-6336511579dd"
+    },
+    {
+      "kind": "Service",
+      "name": "backend-metrics",
+      "uid": "9c2dc798-f828-46f6-9750-c2c2c9840285"
+    },
+    {
+      "kind": "Service",
+      "name": "backend",
+      "uid": "6e3da8c8-d20a-49bf-8640-02a27a370d17"
+    },
+    {
+      "kind": "Deployment",
+      "name": "backend",
+      "uid": "543b2f41-f2dd-4de3-a27d-88c04917943e"
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "web",
+      "uid": "4e1606dd-1022-4270-8985-1dd0559e753d"
+    },
+    {
+      "kind": "Service",
+      "name": "web",
+      "uid": "fa647bd9-a31d-4c0b-b117-77a344965f2a"
+    },
+    {
+      "kind": "Deployment",
+      "name": "web",
+      "uid": "8dd052ec-edf6-4b64-b7c0-52229fbc1e91"
+    }
+  ],
+  "delete_requests_finished_at_utc": "2026-11-18T06:16:49.948816+00:00",
+  "remaining_resources": [],
+  "remaining_pod_names": [],
+  "restored_app_absence": true
+}

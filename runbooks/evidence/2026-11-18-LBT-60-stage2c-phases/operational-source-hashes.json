@@ -1,0 +1,79 @@
+[
+  {
+    "path": ".local/osaka_app_trial_20261118.py",
+    "sha256": "5c699da891ded743ef08fb16a7e891ac1d57b48d511a90e50a3888812d25b5c3",
+    "bytes": 25273,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/register_osaka_team_credentials_20261118.py",
+    "sha256": "b67aad3004e6df07c998ebda86f91585c266ad49602014797f85a549a703928d",
+    "bytes": 9958,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/stage2c_guard_helpers_20261118.py",
+    "sha256": "e24e814d5074a671a1f7d883d2f70a961c8bb666f6d4c4d35c917c583767cfe8",
+    "bytes": 2028,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/cleanup_stage2c_credentials_20261118.py",
+    "sha256": "438b6867bbda99b1e7af2b364d985a1d21fe07c94bd31fe462feeecc38193fb8",
+    "bytes": 1676,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/test_stage2c_guard_helpers_20261118.py",
+    "sha256": "051e489a83f899240b39e96ed143ad67508269bdbc6781bc020bace4f381c770",
+    "bytes": 4663,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/test_trial_sync_guards_20261118.py",
+    "sha256": "58aec50204871e7c1267a4f734ff95f7f4e28454fa267e5a706b533967e428ba",
+    "bytes": 4214,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/check_actual_osaka_dsn_20261111.py",
+    "sha256": "78d98930a13897ca5010f99a6e351bfa2e1b5ef5ca72f6916acc480a70de84c3",
+    "bytes": 5101,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/stage2-osaka-reactivation-20261118/prepare_continuation_trial.py",
+    "sha256": "3262c081c04c2c38828922154aa00e3eb52dfcd8e04597f4bef277d5df287809",
+    "bytes": 2822,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/stage2-osaka-reactivation-20261118/collect_continuation_phase.py",
+    "sha256": "dd7bdd317b5d04e5826776463696159b92048929c1bc01b4de3a8b36f3ac8322",
+    "bytes": 1905,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/stage2-osaka-reactivation-20261118/start_continuation_trial.py",
+    "sha256": "37d1c74f8234839257e33495442ad0bf14ef02ef24dc90b68cefcfa4860c2d12",
+    "bytes": 2945,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  },
+  {
+    "path": ".local/stage2-osaka-reactivation-20261118/read_continuation_artifacts.py",
+    "sha256": "6e8523bfb47628ed9f7b01637b9ac1e7a40922cdb81c8fae90427e1de740beec",
+    "bytes": 2183,
+    "tracked": false,
+    "standalone_reproduction_bundle": false
+  }
+]

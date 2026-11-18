@@ -122,3 +122,5 @@
 /runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/operations/aws-dr-slack-retention.md text eol=lf
 /runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/evidence/2026-11-18-LBT-60-stage2a-accepted/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof

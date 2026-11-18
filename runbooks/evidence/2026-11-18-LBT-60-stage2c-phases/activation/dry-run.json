@@ -1,0 +1,52 @@
+{
+  "completed_at_utc": "2026-11-18T06:07:15.850042+00:00",
+  "results": [
+    {
+      "kind": "Application",
+      "name": "backend",
+      "http_status": 201
+    },
+    {
+      "kind": "Application",
+      "name": "web",
+      "http_status": 201
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "backend",
+      "http_status": 201
+    },
+    {
+      "kind": "Service",
+      "name": "backend-metrics",
+      "http_status": 201
+    },
+    {
+      "kind": "Service",
+      "name": "backend",
+      "http_status": 201
+    },
+    {
+      "kind": "Deployment",
+      "name": "backend",
+      "http_status": 201
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "web",
+      "http_status": 201
+    },
+    {
+      "kind": "Service",
+      "name": "web",
+      "http_status": 201
+    },
+    {
+      "kind": "Deployment",
+      "name": "web",
+      "http_status": 201
+    }
+  ],
+  "persisted_cloud_changes": false,
+  "plan_sha256": "bc7834671e20f8236250cb8ee186faa1b91573b6a5aee4828b5d6b50a407d399"
+}

@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "contract_issues": [],
+      "declared_evidence_sha256": "690c5b410d1478e33870b2c8a1887ed6413584379b2b6676852a57760c3d54ee",
+      "observed_at_utc": "2026-11-18T06:15:53.000618Z",
+      "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+      "reason_code": "CONDITION_PASSED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "contract_issues": [],
+      "declared_evidence_sha256": "b05cd403896e44d4d108896e5864d9db58841eb71bbef50499615f0fd3445ae2",
+      "observed_at_utc": "2026-11-18T06:14:00Z",
+      "probe_reason_code": "LAG_EXCEEDS_EXPLICIT_POLICY",
+      "reason_code": "CONDITION_FAILED",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "contract_issues": [],
+      "declared_evidence_sha256": "1ebbff5fd7dd558251c660867741d3a66d162046156d415a878c67a3c4872901",
+      "observed_at_utc": "2026-11-18T06:15:24.226335Z",
+      "probe_reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+      "reason_code": "PROBE_UNVERIFIED",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "cloud_verified": false,
+  "contract_issues": [],
+  "evidence_checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    }
+  ],
+  "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+  "execution_gate": "HOLD",
+  "extensions": {
+    "plan_ref": "s2c-phases-readonly-20261118",
+    "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+    "schema_version": "labbit.dr.preflight.v0.1-proposal"
+  },
+  "mode": "READ_ONLY",
+  "phase_evidence": {
+    "cleanup_ownership_verified": false,
+    "collected_at_utc": "2026-11-18T06:15:33.272066Z",
+    "cross_phase_order_verified": false,
+    "input_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-active/inputs/delivery.json",
+      "sha256": "6e7f6c1348b5c3fadb2ecea9c5655adf948f9fa1ee02697223e8c2bb98d12179"
+    },
+    "input_state": "OBSERVED",
+    "observed_at_utc": "2026-11-18T06:15:24.226335Z",
+    "provider_provenance_verified": false,
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "required_unverified_checks": [
+      {
+        "check_id": "REQUIRED_SETTINGS",
+        "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "RUNTIME_PROVENANCE",
+        "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SERVICE_FUNCTIONS",
+        "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SINGLE_WRITER",
+        "reason_code": "WRITE_FENCING_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      }
+    ],
+    "status": "NOT_VERIFIED",
+    "trial": {
+      "activation_replicas": {
+        "backend": 1,
+        "web": 1
+      },
+      "phase": "post-activation",
+      "run_ids": {
+        "post-activation": "s2c-phases-20261118T061225Z-active",
+        "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+        "pre-activation": "s2c-phases-20261118T061225Z-pre"
+      },
+      "trial_id": "s2c-phases-20261118T061225Z"
+    },
+    "trial_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938"
+    }
+  },
+  "precheck_status": "HOLD",
+  "recovery_authorized": false,
+  "review_status": "HOLD",
+  "reviewed_at_utc": "2026-11-18T06:15:58.376993Z",
+  "run_id": "s2c-phases-20261118T061225Z-active"
+}

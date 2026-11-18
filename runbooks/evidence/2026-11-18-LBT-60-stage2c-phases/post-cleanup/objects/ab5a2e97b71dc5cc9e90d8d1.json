@@ -1,0 +1,17 @@
+{
+  "checks": [],
+  "cloud_verified": false,
+  "created_at_utc": "2026-11-18T06:17:47.967074Z",
+  "execution_gate": "HOLD",
+  "kind": "STARTED",
+  "mode": "READ_ONLY",
+  "notice_id": "46eb03e45c1773fdfc056c09f5b25558708997acef1a2a63b13872509d87073f",
+  "owner": "757631776b8ef5694e87e1ebadcce9e907f22484ebbfe897e7f173e8b23c0b4d",
+  "recovery_authorized": false,
+  "report_ref": null,
+  "report_sha256": null,
+  "route": "info",
+  "run_id": "s2c-phases-20261118T061225Z-cleanup",
+  "schema_version": "labbit.dr.notice.v1-proposal",
+  "terminal_status": null
+}

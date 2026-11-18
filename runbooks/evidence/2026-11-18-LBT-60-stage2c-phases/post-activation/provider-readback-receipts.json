@@ -1,0 +1,989 @@
+{
+  "scope": "JSON_RECORDS_FROM_LOCAL_CLI_RECEIPTS_ORIGINAL_BYTES_IDENTIFIED_BY_SHA",
+  "objects": [
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/DELIVERY_CONFIG.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-040e573a79b6b1b763ea-head.json",
+          "source_sha256": "a5ba5a629ad023bb4d33e3651f975b5c8bcdfb5d008f88afad7b07bd5625876c",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:36.692969+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/DELIVERY_CONFIG.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:37.649470+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 987,
+              "ETag": "\"8fed5165ebe82a536bcea9ab2e99c8ed\"",
+              "VersionId": "jifj__yM75.xT9nPUMv7Oq28qH7RZs2o",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-040e573a79b6b1b763ea-get.json",
+          "source_sha256": "b679b8fc18e29540ca63d7319774b4a95e4194d7df1a8cc1bde78950a7112446",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:37.650470+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/DELIVERY_CONFIG.json",
+              "--version-id",
+              "jifj__yM75.xT9nPUMv7Oq28qH7RZs2o",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\dbf706a9642fd2bb12e2475d2cb22b716265388fc403cc8918fe91e4c481ae27.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:38.542375+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 987,
+              "ETag": "\"8fed5165ebe82a536bcea9ab2e99c8ed\"",
+              "ChecksumCRC32": "6lzBSg==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "jifj__yM75.xT9nPUMv7Oq28qH7RZs2o",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/OSAKA_REPLICA_METADATA.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-af835e93b7c708a03084-head.json",
+          "source_sha256": "4b06b185806a8b966a307cb3422e46a00ef886bcc961f7a294e22f7ac6372e2c",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:36.692969+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/OSAKA_REPLICA_METADATA.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:37.586023+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:58+00:00",
+              "ContentLength": 970,
+              "ETag": "\"b6460045ea31016e7fa1899818a1973e\"",
+              "VersionId": "4gf_84SqCuTfxDOH79fqzdhQdimhRUFp",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-af835e93b7c708a03084-get.json",
+          "source_sha256": "5cdb35712cea339329c77fdaeb2064dbcf9639a7dbe567a6f5edf880b29fc1b5",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:37.587023+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/OSAKA_REPLICA_METADATA.json",
+              "--version-id",
+              "4gf_84SqCuTfxDOH79fqzdhQdimhRUFp",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\025951e1dbf81873499d7a8afb741eabb46cc4503ba04432990447413a8b7304.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:38.507007+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:58+00:00",
+              "ContentLength": 970,
+              "ETag": "\"b6460045ea31016e7fa1899818a1973e\"",
+              "ChecksumCRC32": "X5M+RA==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "4gf_84SqCuTfxDOH79fqzdhQdimhRUFp",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/TARGET_IDENTITY.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-68e61d2e2da6ed856105-head.json",
+          "source_sha256": "6666c5c02e8715a69877d58d6afe0863bcfeb5c2de11f3aec1517de6feb2355a",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:36.693970+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/TARGET_IDENTITY.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:37.630458+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:55+00:00",
+              "ContentLength": 975,
+              "ETag": "\"3fd95f3de2991b90ccdd4ddc8ac4b2e8\"",
+              "VersionId": "R8plThUl.T26dnLWKlCQTn7R0NULF9HY",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-68e61d2e2da6ed856105-get.json",
+          "source_sha256": "128ce50234a5bc3b761a9d8f54b527aee225f7bd24b4c590e1bd7f15a61f1b46",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:37.630458+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/checks/TARGET_IDENTITY.json",
+              "--version-id",
+              "R8plThUl.T26dnLWKlCQTn7R0NULF9HY",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\c5bc0b8e513285bb78d9ddf51bd76f4e683b5234a1f5344f465f6fe0efaca80c.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:38.523976+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:55+00:00",
+              "ContentLength": 975,
+              "ETag": "\"3fd95f3de2991b90ccdd4ddc8ac4b2e8\"",
+              "ChecksumCRC32": "n6tweQ==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "R8plThUl.T26dnLWKlCQTn7R0NULF9HY",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/DELIVERY_CONFIG.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-eb936b5480f236867a38-head.json",
+          "source_sha256": "bb1ce728321f9d2e91247b146e08dfbb6714d2450a79a1fcb2de4179210b9590",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:36.693970+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/DELIVERY_CONFIG.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:37.579022+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 6307,
+              "ETag": "\"d449ad1ce35639afb8f9f1f5fb9be98a\"",
+              "VersionId": "IEGCHGVhCoq_ivu.r97t2_6rPTjOr6UN",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-eb936b5480f236867a38-get.json",
+          "source_sha256": "9999f8c192c702b00399882e9a63aed03721dda2b45cecc889ac4a1cecf29b23",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:37.580023+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/DELIVERY_CONFIG.json",
+              "--version-id",
+              "IEGCHGVhCoq_ivu.r97t2_6rPTjOr6UN",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\dc59ffd52f55db9929b573652fa6caae81f022dc5c6a40a46e0ebf2a6cdd04fd.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:38.497030+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 6307,
+              "ETag": "\"d449ad1ce35639afb8f9f1f5fb9be98a\"",
+              "ChecksumCRC32": "MZT4LQ==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "IEGCHGVhCoq_ivu.r97t2_6rPTjOr6UN",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/OSAKA_REPLICA_METADATA.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-4fcd7b623c7dd7014109-head.json",
+          "source_sha256": "7185004770a93451608102f3410fac645987884fde4af0b9b1c5a1edadc959b8",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:38.500032+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/OSAKA_REPLICA_METADATA.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:39.375684+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:58+00:00",
+              "ContentLength": 3338,
+              "ETag": "\"0aff0a8864725aed7442d4c989d3aae0\"",
+              "VersionId": "CGdkNSFzR305qsiIZ91ff6wd85EPD4HU",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-4fcd7b623c7dd7014109-get.json",
+          "source_sha256": "8bdf4e1316923fd06a179fcebb24e939d515deddcb389f9dbc124db4878bbfa8",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:39.376687+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/OSAKA_REPLICA_METADATA.json",
+              "--version-id",
+              "CGdkNSFzR305qsiIZ91ff6wd85EPD4HU",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\d5fb4197a5cd5817ee64a2a42d1757fc47152f157dfacb8376ae26d92b2e21f1.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:40.279700+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:58+00:00",
+              "ContentLength": 3338,
+              "ETag": "\"0aff0a8864725aed7442d4c989d3aae0\"",
+              "ChecksumCRC32": "rKfQZw==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "CGdkNSFzR305qsiIZ91ff6wd85EPD4HU",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/TARGET_IDENTITY.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-e360327a2617af999ae1-head.json",
+          "source_sha256": "81dc0c3fe7288e12599a13624708bbd8c892c153649a160a2e26daded4c19f4e",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:38.508017+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/TARGET_IDENTITY.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:39.408215+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:55+00:00",
+              "ContentLength": 2693,
+              "ETag": "\"efdf784b7c064b2676dde1bebd74b664\"",
+              "VersionId": "km1x3K5EASKCl7_rn2FIRowPFem_Fbal",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-e360327a2617af999ae1-get.json",
+          "source_sha256": "18f34ca299fe925a39a6ff229d83bd10a6ef8e3580df0d3b49878da7165b0aa3",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:39.410215+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/evidence/TARGET_IDENTITY.json",
+              "--version-id",
+              "km1x3K5EASKCl7_rn2FIRowPFem_Fbal",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\e433dca2a32599c4fbbeaabc260911a222995595d828f2fb0589bb913a3eb867.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:40.367638+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:55+00:00",
+              "ContentLength": 2693,
+              "ETag": "\"efdf784b7c064b2676dde1bebd74b664\"",
+              "ChecksumCRC32": "A5K/JQ==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "km1x3K5EASKCl7_rn2FIRowPFem_Fbal",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/inputs/delivery.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-9dd1f1c777a62c22cfe9-head.json",
+          "source_sha256": "05eb18dd109770da4a0afdcd521aaf8cee4847051024094cc72d7b1ea0bf6338",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:38.524976+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/inputs/delivery.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:39.419722+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:49+00:00",
+              "ContentLength": 6445,
+              "ETag": "\"1bf6a7d7faee966a941e9c67f67fc459\"",
+              "VersionId": "jaIZYB6ncjl_mw5atoa4EZmQGt.gy9yv",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-9dd1f1c777a62c22cfe9-get.json",
+          "source_sha256": "d5752039d5b15dfb8ce7c851952cd84597b4aa25f7ab0d433dfd36cbbe3c12a3",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:39.420722+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/inputs/delivery.json",
+              "--version-id",
+              "jaIZYB6ncjl_mw5atoa4EZmQGt.gy9yv",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\04431f3a26d90ec9cfa02e5f7c117960bddee8221d6505b49dc75d8471f2986a.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:40.338118+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:49+00:00",
+              "ContentLength": 6445,
+              "ETag": "\"1bf6a7d7faee966a941e9c67f67fc459\"",
+              "ChecksumCRC64NVME": "+zXL5tBAsdc=",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "jaIZYB6ncjl_mw5atoa4EZmQGt.gy9yv",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/manifest.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-6461406bc1898143be15-head.json",
+          "source_sha256": "ab865928ba411ed5c175cec835ee69a6d878a52d7e24d03a0f9704356f334653",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:38.543383+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/manifest.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:39.429730+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:52+00:00",
+              "ContentLength": 1825,
+              "ETag": "\"cbad1bab3e75a4974c8e9de0310d5e78\"",
+              "VersionId": "oKUFDrmWoZhr83soksJVhVtg_wxnfnRj",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-6461406bc1898143be15-get.json",
+          "source_sha256": "07846a6d9589b2ae137c4a10e0ee68675d025b3f866d93a78389d6a8e469afb1",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:39.443971+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/manifest.json",
+              "--version-id",
+              "oKUFDrmWoZhr83soksJVhVtg_wxnfnRj",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\7c63ec0731614d025485e1854b2b380387fb713c250af25ea92ba67970c17470.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:40.376982+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:52+00:00",
+              "ContentLength": 1825,
+              "ETag": "\"cbad1bab3e75a4974c8e9de0310d5e78\"",
+              "ChecksumCRC32": "K79+EQ==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "oKUFDrmWoZhr83soksJVhVtg_wxnfnRj",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/60d756f461b39c609c72b157a0f66dde808392e0a0a409cc2c4e1df7f4c53a4e/notice.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-c05ca83a5b45af2c95b0-head.json",
+          "source_sha256": "4940aeaf2c10d08a3ec63054208ec8bfd8362df051f017597f129f852c2513b0",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:40.281701+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/60d756f461b39c609c72b157a0f66dde808392e0a0a409cc2c4e1df7f4c53a4e/notice.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:41.320894+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:52+00:00",
+              "ContentLength": 558,
+              "ETag": "\"4a16a96972a509521d3fdf15c8db7381\"",
+              "VersionId": "R1Sj6s3gXdOpcYi6mEPrt9cC_fntWOlK",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-c05ca83a5b45af2c95b0-get.json",
+          "source_sha256": "75586b6569d284fc7e0719abc09a84239642f4ec114005c5948215f7187bc119",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:41.321895+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/60d756f461b39c609c72b157a0f66dde808392e0a0a409cc2c4e1df7f4c53a4e/notice.json",
+              "--version-id",
+              "R1Sj6s3gXdOpcYi6mEPrt9cC_fntWOlK",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\451a9f921e7816738c04c62bec9816b2abfa989b4ccc256f184db0bd60982c9a.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:42.281119+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:52+00:00",
+              "ContentLength": 558,
+              "ETag": "\"4a16a96972a509521d3fdf15c8db7381\"",
+              "ChecksumCRC32": "Xrxbjw==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "R1Sj6s3gXdOpcYi6mEPrt9cC_fntWOlK",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/63a46e2018f7a1bc9a5404aeb1b586e3e9dd6cfcac5cd9c26f83cc35fa8f38af/notice.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-b0cfab4a54b909d8465a-head.json",
+          "source_sha256": "e0798903939026d42d9dfcc1d3b3be72e0b2e2e88049bee86ff73e8e30d393ec",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:40.340121+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/63a46e2018f7a1bc9a5404aeb1b586e3e9dd6cfcac5cd9c26f83cc35fa8f38af/notice.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:41.320894+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 1003,
+              "ETag": "\"d033011b0403e939e4e0453a3d3d8b27\"",
+              "VersionId": "F9VI2KScbN6XkO_o9EGmWjyngd2TiiFu",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-b0cfab4a54b909d8465a-get.json",
+          "source_sha256": "db552fb0e0f351288e4896a2f33d38e213c37c289147fd30e741a86835e75228",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:41.322895+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/notifications/63a46e2018f7a1bc9a5404aeb1b586e3e9dd6cfcac5cd9c26f83cc35fa8f38af/notice.json",
+              "--version-id",
+              "F9VI2KScbN6XkO_o9EGmWjyngd2TiiFu",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\d25e8bb6854944b842b61acd00acb499a45ecc31d9e00d5d51e7687147831e30.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:42.256831+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 1003,
+              "ETag": "\"d033011b0403e939e4e0453a3d3d8b27\"",
+              "ChecksumCRC32": "Mv5t2A==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "F9VI2KScbN6XkO_o9EGmWjyngd2TiiFu",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/s2c-phases-20261118T061225Z-active/reports/cf09ce47aa354e18927c6661f256170d.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-d25241421e4f0559c650-head.json",
+          "source_sha256": "b8b75e9716a4ce937f56129a283d85fba413aafbc55f23734350877d68df4787",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:40.369642+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/reports/cf09ce47aa354e18927c6661f256170d.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:41.322895+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 3973,
+              "ETag": "\"156d34b9a78538c093cc8f52a11982f1\"",
+              "VersionId": "xLliOiIPbsuTxvhHQ2g70BMe7lnajNrE",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-d25241421e4f0559c650-get.json",
+          "source_sha256": "d03aa8db205c0d7a78ac5c942b837083f2be9fdcbb8efe2aed70b0b702b77742",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:41.323895+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/s2c-phases-20261118T061225Z-active/reports/cf09ce47aa354e18927c6661f256170d.json",
+              "--version-id",
+              "xLliOiIPbsuTxvhHQ2g70BMe7lnajNrE",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\4548a582766f77feb2a48cb30a9b8190b88de9555132fb622e9808ad747a1966.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:42.255831+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:15:59+00:00",
+              "ContentLength": 3973,
+              "ETag": "\"156d34b9a78538c093cc8f52a11982f1\"",
+              "ChecksumCRC32": "8uqcmQ==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "xLliOiIPbsuTxvhHQ2g70BMe7lnajNrE",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+      "receipts": {
+        "head": {
+          "source_receipt": "v2-477e8219f5d579765fac-head.json",
+          "source_sha256": "1feb3b245ff81ae13c224ab6d74e905356fa99e1fdb25867fcae2baafe010eed",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:40.378985+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "head-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:41.323895+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:12:53+00:00",
+              "ContentLength": 770,
+              "ETag": "\"e9aa4c8a6ea867abf432704473e1d024\"",
+              "VersionId": "E3tBD8R3TVV51I7zI8VPJPBIPzfjk51q",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        },
+        "get": {
+          "source_receipt": "v2-477e8219f5d579765fac-get.json",
+          "source_sha256": "e83fd71c224a90488b477c9feb9d7c92b97e92d98e74eafc4150ad644e15bfc6",
+          "record": {
+            "started_at_utc": "2026-11-18T06:16:41.324894+00:00",
+            "command": [
+              "aws",
+              "s3api",
+              "get-object",
+              "--bucket",
+              "labbit-osaka-dr-evidence-299311846289-trial01",
+              "--key",
+              "precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+              "--version-id",
+              "E3tBD8R3TVV51I7zI8VPJPBIPzfjk51q",
+              "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\readback-v2\\0a6f3cd95479e1fad42ca70ecd9e93b63bb69aa0c71a747455dec16f5dead237.json",
+              "--profile",
+              "labbit-admin3",
+              "--region",
+              "ap-northeast-3",
+              "--output",
+              "json",
+              "--no-cli-pager"
+            ],
+            "scope": "READ_ONLY",
+            "completed_at_utc": "2026-11-18T06:16:42.238322+00:00",
+            "exit_code": 0,
+            "response": {
+              "AcceptRanges": "bytes",
+              "LastModified": "2026-11-18T06:12:53+00:00",
+              "ContentLength": 770,
+              "ETag": "\"e9aa4c8a6ea867abf432704473e1d024\"",
+              "ChecksumCRC32": "Quse+A==",
+              "ChecksumType": "FULL_OBJECT",
+              "VersionId": "E3tBD8R3TVV51I7zI8VPJPBIPzfjk51q",
+              "ContentType": "application/json",
+              "ServerSideEncryption": "AES256",
+              "Metadata": {}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

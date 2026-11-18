@@ -1,0 +1,37 @@
+{
+  "command": [
+    "aws",
+    "s3api",
+    "get-object",
+    "--bucket",
+    "labbit-osaka-dr-evidence-299311846289-trial01",
+    "--key",
+    "precheck/trial01/s2c-phases-20261118T061225Z-active/inputs/delivery.json",
+    "--version-id",
+    "jaIZYB6ncjl_mw5atoa4EZmQGt.gy9yv",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-activation\\delivery.readback.json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "started_at_utc": "2026-11-18T06:15:49.651836+00:00",
+  "state": "COMPLETED",
+  "completed_at_utc": "2026-11-18T06:15:50.530674+00:00",
+  "exit_code": 0,
+  "response": {
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-18T06:15:49+00:00",
+    "ContentLength": 6445,
+    "ETag": "\"1bf6a7d7faee966a941e9c67f67fc459\"",
+    "ChecksumCRC64NVME": "+zXL5tBAsdc=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "jaIZYB6ncjl_mw5atoa4EZmQGt.gy9yv",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+  }
+}

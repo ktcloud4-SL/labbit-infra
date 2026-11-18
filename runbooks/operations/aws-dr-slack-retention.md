@@ -2,8 +2,10 @@
 
 ## 상태와 승인 근거
 
-**2A-03 PASS_SCOPED / 2A-06 BLOCKED / 전체 DR HOLD.** 이 문서는 코드 정합화와 실행 전 검토 절차다.
+**2A-03 PASS_SCOPED / 2A-06 최종 QA 인수 PASS_SCOPED / 전체 DR HOLD.** 제출 Evidence와 보존·비용·정리 관리 방식의 범위 한정 인수다.
 실제 AWS 변경·State 조작·Webhook 폐기·Secret 삭제 예약·Slack 전송 승인이 아니다.
+
+- [Jira11234](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11234), [Confluence62881813 v11](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/62881813): 희철이 정확 HEAD `208a11436afdc7b1f826a582537c39e3e3e8c7a9`의 제출 자료·소스·CI를 대조해 인수했다. 이전 `BLOCKED_PENDING_FINAL_QA`는 해소됐으며 독립 AWS 재실행·2B/2C·DR 승인은 포함하지 않는다. [인수 기록](../evidence/2026-11-18-LBT-60-stage2a-accepted/README.md).
 
 - [Jira 11230](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11230): HEAD `20ba5a9`의 현재 자원/기존 원본 메타데이터 정합 PASS_SCOPED. 독립 S3 바이트 조회와 전체 인수는 별도.
 - [Jira 11231](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11231), [Confluence 62881813 v10](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/62881813): 광근 PM 운영안 진행 동의가 **사용자 전달 근거**로 기록됨. PM 동의 자체를 미확정으로 되돌리지 않는다. 실제 처분 포괄 승인은 아님.
@@ -72,7 +74,7 @@ CloudWatch 30일은 이벤트 생성 시점 기준이다. 11/12 이벤트가 12/
 - 확인 기간 UTC·통화·집계 방식·Estimated 여부·세금/환율 범위·배부 근거와 담당을 기록한다. USD 1 초과가 예상되면 원인·유지 필요성을 재협의하며 자동 삭제로 맞추지 않는다.
 
 11/18 실제 Cost Explorer 조회는 `2026-11-12T00:00:00Z` 이상 `2026-11-18T00:00:00Z` 미만, 오사카 + Secrets Manager/S3/CloudWatch, 서비스·UsageType별 UnblendedCost이다. 모두 Estimated이며 서비스 전체에 다른 자원이 포함된다. 2A 8개 자원의 확정 청구액은 **NOT_VERIFIED**다.
-서빈이 11/20 18:00 KST에 재사용/비용을 재확인하고, 11/27 및 이후 7일 단위로 12/18까지 검토한다. USD 1은 잔여 8개 향후 30일 관리 목표이며 이 서비스 합계에 직접 비교하지 않는다. 비용 배부 불가·집계 지연을 명시한 관리 방식의 수용 여부는 희철 최종 QA에서 판단한다.
+서빈이 11/20 18:00 KST에 재사용/비용을 재확인하고, 11/27 및 이후 7일 단위로 12/18까지 검토한다. USD 1은 잔여 8개 향후 30일 관리 목표이며 이 서비스 합계에 직접 비교하지 않는다. 비용 배부 불가·집계 지연을 명시한 관리 방식은 Jira11234에서 수용됐으며 실제 비용 귀속은 계속 NOT_VERIFIED다.
 현재 Secret 1개 보관 단가는 공식 가격 예시 기준 약 USD 0.40/월이며 API·S3·로그 저장/조회 및 세금은 별도다. 이는 소규모 보존의 참고 추정이고 USD 1 미만을 보장하지 않는다. [AWS 가격 원문](https://aws.amazon.com/secrets-manager/pricing/).
 
 Secret은 현재 **추가 전송 없이 보존**하고 11/20 재사용 검토, 11/27 임시 보존 경계에서 QA·다른 사용처·관리자 처분 승인을 확인한다. 기한만으로 폐기/삭제하지 않는다. 앱 관리 권한은 확인했으나 개별 Webhook 폐기와 Secret 값의 URL 대조는 수행하지 않았다.
@@ -83,10 +85,10 @@ Secret은 현재 **추가 전송 없이 보존**하고 11/20 재사용 검토, 1
 
 - [x] Jira11231의 PM 진행 동의와 희철·진희 조건, 보존 UTC/비용 목표/별도 처분 경계를 연결
 - [x] 실제 State/전체 계획의 관리8·Sender 재생성0 및 예상 외 자원 변경0 근거
-- [x] 비용 조회·배부 불가 범위·담당·재확인 시점 정리 — 아래 최종 QA에서 수용 여부 확인
+- [x] 비용 조회·배부 불가 범위·담당·재확인 시점 정리 — Jira11234에서 관리 방식 수용
 - [x] 백서빈 앱 Collaborator 권한과 현재 보존/재사용 검토 일정 정리; 폐기는 별도 승인
-- [ ] 현재 자원·원본 Evidence와 위 결정/처리 내역에 대한 희철 독립 최종 QA
+- [x] 현재 자원·원본 Evidence와 위 결정/처리 내역에 대한 희철 독립 최종 QA — 정확 HEAD208a114, 제출 자료 대조 범위 PASS_SCOPED
 
-보존 기한이 남았다는 이유로 지금 보존 자원을 삭제할 필요는 없다. 최종 QA 전 **2A-06 BLOCKED** 유지.
+보존 기한이 남았다는 이유로 지금 보존 자원을 삭제할 필요는 없다. **2A-06 최종 QA 인수 완료(PASS_SCOPED)**이며 Secret 재사용·비용 재확인·보존·별도 처분 승인은 후속 관리로 유지한다.
 2B 독립 Reader는 별도이며 `REQUIRED_SETTINGS / RUNTIME_PROVENANCE / SERVICE_FUNCTIONS / SINGLE_WRITER = NOT_VERIFIED`,
 `execution_gate=HOLD`, `recovery_authorized=false`는 바꾸지 않는다. 실제 DR·RTO/RPO 완료로 표현하지 않는다.
