@@ -1,0 +1,14 @@
+{
+  "command": [
+    "terraform",
+    "init",
+    "-input=false",
+    "-lockfile=readonly",
+    "-backend-config=C:\\Users\\user\\Documents\\ChatGPT\\3차 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-final-readiness-20261118\\20261118T053023Z\\backend.hcl",
+    "-no-color"
+  ],
+  "started_at_utc": "2026-11-18T05:30:25.624106+00:00",
+  "completed_at_utc": "2026-11-18T05:30:29.425914+00:00",
+  "exit_code": 0,
+  "sha256": "5f90ae3e8f320fece5bdc7add16a63f318bfc4e371fdc51a8895bc1e88b2156b"
+}

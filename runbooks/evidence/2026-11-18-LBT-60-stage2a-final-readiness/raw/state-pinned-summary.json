@@ -1,0 +1,24 @@
+{
+  "started_at_utc": "2026-11-18T05:34:36.670318+00:00",
+  "completed_at_utc": "2026-11-18T05:34:36.920996+00:00",
+  "bucket": "labbit-tfstate-ktcloud4-sl",
+  "key": "osaka/dr-slack-trial/terraform.tfstate",
+  "requested_version": "G4G65_ZiBV9ldvjnATjfS1zjMbhxk9T2",
+  "returned_version": "G4G65_ZiBV9ldvjnATjfS1zjMbhxk9T2",
+  "lineage": "ea5d14ba-c37e-b2f4-a681-6c7304acb08d",
+  "serial": 6,
+  "managed_addresses": [
+    "aws_cloudwatch_log_group.trial[0]",
+    "aws_s3_bucket.trial[0]",
+    "aws_s3_bucket_ownership_controls.trial[0]",
+    "aws_s3_bucket_policy.trial[0]",
+    "aws_s3_bucket_public_access_block.trial[0]",
+    "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+    "aws_s3_bucket_versioning.trial[0]",
+    "aws_secretsmanager_secret.trial[0]"
+  ],
+  "state_sha256": "409dba06d17ec2686d5d4a96fec447da6ee0b958863c1e9eac959d6f4514971e",
+  "size_bytes": 11694,
+  "server_side_encryption": "AES256",
+  "raw_state_saved": false
+}

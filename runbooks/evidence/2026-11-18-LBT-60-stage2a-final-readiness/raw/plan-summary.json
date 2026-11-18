@@ -1,0 +1,231 @@
+{
+  "source_head": "a0d6b6628c0d8561cc4c113f463ef7a81010f6e8",
+  "source_main_sha256": "2ab43b0cde0679344246afa81fc635a98758829c54a75ad6e1384edd6b6b6d96",
+  "plan_exit_code": 2,
+  "plan_sha256": "84c86043f0876f8bb0a285789f136969f6daa427545771cfed2d90c6cd681016",
+  "resource_changes": [
+    {
+      "address": "aws_cloudwatch_log_group.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket_ownership_controls.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket_policy.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket_versioning.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    },
+    {
+      "address": "aws_secretsmanager_secret.trial[0]",
+      "actions": [
+        "no-op"
+      ]
+    }
+  ],
+  "resource_action_count": {
+    "create": 0,
+    "update": 0,
+    "delete": 0,
+    "no-op": 8,
+    "read": 0
+  },
+  "output_changes": {
+    "trial_resources": {
+      "actions": [
+        "update"
+      ],
+      "before": {
+        "delivery_enabled": false,
+        "evidence_bucket": "labbit-osaka-dr-slack-299311846289-trial01",
+        "evidence_prefix": "slack-trial/trial01",
+        "lambda_name": "labbit-dr-slack-trial-sender",
+        "secret_arn": "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV"
+      },
+      "after": {
+        "delivery_enabled": false,
+        "evidence_bucket": "labbit-osaka-dr-slack-299311846289-trial01",
+        "evidence_prefix": "slack-trial/trial01",
+        "lambda_name": null,
+        "secret_arn": "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV",
+        "sender_provisioned": false
+      },
+      "after_unknown": false,
+      "before_sensitive": false,
+      "after_sensitive": false
+    }
+  },
+  "errored": false,
+  "applyable": true,
+  "complete": true,
+  "checks": [
+    {
+      "address": {
+        "kind": "resource",
+        "mode": "managed",
+        "name": "sender",
+        "to_display": "aws_lambda_function.sender",
+        "type": "aws_lambda_function"
+      },
+      "status": "pass"
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "account_id",
+        "to_display": "var.account_id"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.account_id"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "deployment_name",
+        "to_display": "var.deployment_name"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.deployment_name"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "enable_delivery",
+        "to_display": "var.enable_delivery"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.enable_delivery"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "evidence_bucket_name",
+        "to_display": "var.evidence_bucket_name"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.evidence_bucket_name"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "evidence_prefix",
+        "to_display": "var.evidence_prefix"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.evidence_prefix"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "log_retention_days",
+        "to_display": "var.log_retention_days"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.log_retention_days"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "provision_sender",
+        "to_display": "var.provision_sender"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.provision_sender"
+          },
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "address": {
+        "kind": "var",
+        "name": "secret_name",
+        "to_display": "var.secret_name"
+      },
+      "status": "pass",
+      "instances": [
+        {
+          "address": {
+            "to_display": "var.secret_name"
+          },
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

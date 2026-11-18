@@ -1,0 +1,24 @@
+{
+  "command": [
+    "aws",
+    "s3api",
+    "head-object",
+    "--bucket",
+    "labbit-tfstate-ktcloud4-sl",
+    "--key",
+    "osaka/dr-slack-trial/terraform.tfstate.tflock",
+    "--expected-bucket-owner",
+    "299311846289",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "started_at_utc": "2026-11-18T05:30:24.842140+00:00",
+  "completed_at_utc": "2026-11-18T05:30:25.582786+00:00",
+  "exit_code": 254,
+  "explicit_absence": true
+}

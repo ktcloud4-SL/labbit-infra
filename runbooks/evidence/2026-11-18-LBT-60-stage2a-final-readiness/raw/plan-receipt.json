@@ -1,0 +1,17 @@
+{
+  "command": [
+    "terraform",
+    "plan",
+    "-input=false",
+    "-lock=false",
+    "-refresh=true",
+    "-detailed-exitcode",
+    "-var-file=C:\\Users\\user\\Documents\\ChatGPT\\3차 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-final-readiness-20261118\\20261118T053023Z\\retention-inputs.tfvars.json",
+    "-out=C:\\Users\\user\\Documents\\ChatGPT\\3차 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-final-readiness-20261118\\20261118T053023Z\\retention.plan",
+    "-no-color"
+  ],
+  "started_at_utc": "2026-11-18T05:30:29.426416+00:00",
+  "completed_at_utc": "2026-11-18T05:30:36.340007+00:00",
+  "exit_code": 2,
+  "sha256": "ddf5f23fc9cdbc3dd71cfedb3b40a73a663ca44dc125b3617f1a1c621566d13b"
+}

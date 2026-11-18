@@ -1,0 +1,733 @@
+{
+  "service": "ce",
+  "region": "us-east-1",
+  "operation": "get_cost_and_usage",
+  "parameters": {
+    "TimePeriod": {
+      "Start": "2026-11-12",
+      "End": "2026-11-18"
+    },
+    "Granularity": "DAILY",
+    "Metrics": [
+      "UnblendedCost",
+      "UsageQuantity"
+    ],
+    "Filter": {
+      "And": [
+        {
+          "Dimensions": {
+            "Key": "REGION",
+            "Values": [
+              "ap-northeast-3"
+            ]
+          }
+        },
+        {
+          "Dimensions": {
+            "Key": "SERVICE",
+            "Values": [
+              "AWS Secrets Manager",
+              "Amazon Simple Storage Service",
+              "AmazonCloudWatch"
+            ]
+          }
+        }
+      ]
+    },
+    "GroupBy": [
+      {
+        "Type": "DIMENSION",
+        "Key": "SERVICE"
+      },
+      {
+        "Type": "DIMENSION",
+        "Key": "USAGE_TYPE"
+      }
+    ]
+  },
+  "started_at_utc": "2026-11-18T05:34:38.623260+00:00",
+  "completed_at_utc": "2026-11-18T05:34:39.600414+00:00",
+  "response": {
+    "GroupDefinitions": [
+      {
+        "Type": "DIMENSION",
+        "Key": "SERVICE"
+      },
+      {
+        "Type": "DIMENSION",
+        "Key": "USAGE_TYPE"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-11-12",
+          "End": "2026-11-13"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0254874799",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0637186953",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManagerAPIRequest"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00009",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "18",
+                "Unit": "API Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-In-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000028344",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-Out-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000318604",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier1"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000611",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "13",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier2"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00004884",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "132",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-CW:MetricMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.242916645",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.8097221492",
+                "Unit": "Metrics"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0263869299",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-VendedLog-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "1.0163630133",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "1.337319754",
+                "Unit": "GB"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-13",
+          "End": "2026-11-14"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0266666688",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0666666672",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManagerAPIRequest"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00006",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "12",
+                "Unit": "API Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-In-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000283393",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-Out-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000788163",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier1"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0001034",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "22",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier2"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00005069",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "137",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000000018",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.00000007",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-CW:MetricMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.09291666",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.3097221997",
+                "Unit": "Metrics"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-CW:Requests"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0323934368",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-VendedLog-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.3914582982",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.515076708",
+                "Unit": "GB"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-14",
+          "End": "2026-11-15"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0266666688",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0666666672",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000000228",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000009096",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0347367685",
+                "Unit": "GB-Month"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-15",
+          "End": "2026-11-16"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0266666688",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0666666672",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000000228",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000009096",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0347367685",
+                "Unit": "GB-Month"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-16",
+          "End": "2026-11-17"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0266666688",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0666666672",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000000228",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000009096",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0347367685",
+                "Unit": "GB-Month"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-17",
+          "End": "2026-11-18"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManager-Secrets"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0133333344",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0333333336",
+                "Unit": "Secrets"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Secrets Manager",
+              "APN3-AWSSecretsManagerAPIRequest"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.000005",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "1",
+                "Unit": "API Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-In-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000014193",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-DataTransfer-Out-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000122456",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier1"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.000094",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "20",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-Requests-Tier2"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00002183",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "59",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000000228",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000009096",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0347367685",
+                "Unit": "GB-Month"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch",
+              "APN3-VendedLog-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.0000035948",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.00000473",
+                "Unit": "GB"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": []
+  }
+}
