@@ -43,6 +43,8 @@
 
 이 폴더에서 `python validate.py`, `python -m unittest -v test_validate.py`로 원본 SHA/크기와 결과·UID·정리·안전 조건을 오프라인 재검증한다. AWS/Slack을 호출하지 않는다. `manifest.json`은 자신과 파생 `verification.json`, Python 캐시만 제외한다. 자체 manifest는 무결성 비교 목록이며 서명된 독립 증명이 아니다.
 
+최초 게시 `eb437f1`의 원격 Windows CI에서 새 followup 검사는 통과했지만 기존 Phase 부정시험 3건이 임시 경로 정규화 문제로 실패했다. [실패 기록](ci-initial-windows-failure.json)을 보존하고 시험 fixture의 임시 폴더만 정규화했다. 운영 검증·기존 Phase 원본은 바꾸지 않았으며 수정 HEAD의 최종 CI 결과는 PR 본문에 별도로 기록한다.
+
 `operational-source-hashes.json`은 실제 사용한 로컬 helper의 해시를 기록한다. helper 소스·전용 kubeconfig·자격증명·실행 도구 전체는 배포하지 않으므로 이 자료는 **제출 Evidence 검증용이며 앱 재기동 실행 번들이 아니다**. 별도 실제 재시험에는 새 RUN, 승인된 현재 작업창, 계정·리전·Pod 신원·DSN·인증 재확인과 소유권 기반 정리가 필요하다.
 
 2B의 `admin5` 지정 VersionId 독립 Reader는 별도로 남아 있다. `REQUIRED_SETTINGS`, `RUNTIME_PROVENANCE`, `SERVICE_FUNCTIONS`, `SINGLE_WRITER`는 NOT_VERIFIED이고 `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false`다. 이번 후속 검증은 2C 전체 또는 반자동 복구 완료 판정이 아니다.

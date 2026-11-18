@@ -18,6 +18,14 @@
       "pass": true
     },
     {
+      "name": "safe_path:ci-initial-windows-failure.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:ci-initial-windows-failure.json",
+      "pass": true
+    },
+    {
       "name": "safe_path:http/baseline.json",
       "pass": true
     },
@@ -634,7 +642,7 @@
       "pass": true
     }
   ],
-  "passed": 158,
-  "total": 158,
+  "passed": 160,
+  "total": 160,
   "state": "PASS"
 }

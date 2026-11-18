@@ -11,8 +11,9 @@ import validate as v
 class CleanupIdentityTests(unittest.TestCase):
     def tampered(self, edit, reason):
         original = v.ROOT
-        with tempfile.TemporaryDirectory() as directory:
-            parent = Path(directory)
+        # Hosted Windows TEMP may resolve through an alias/junction; keep ROOT canonical.
+        with tempfile.TemporaryDirectory(dir=original.parent) as directory:
+            parent = Path(directory).resolve()
             bundle = parent / original.name
             shutil.copytree(original, bundle, ignore=shutil.ignore_patterns("__pycache__"))
             # The check reads the adjacent accepted record after cleanup validation.

@@ -11,6 +11,11 @@
       "sha256": "215564d6f18848c400299997538d96ab7ed1689c8c2635510ecdae45339c3891"
     },
     {
+      "file": "ci-initial-windows-failure.json",
+      "bytes": 1484,
+      "sha256": "5fc0098d566545d6522308a3599e4b8ceaa61dee3db76ecdcd8f8f1edae8e2c1"
+    },
+    {
       "file": "http/baseline.json",
       "bytes": 841,
       "sha256": "cae81508bc316772f5091ef2b2380b55fe87b051bf26a5004e9e8cccb26ae674"
@@ -117,18 +122,18 @@
     },
     {
       "file": "publication-audit.md",
-      "bytes": 7541,
-      "sha256": "a46417382422d3ddd070736ba1af7572cf8caf0ae6c995904440f2ca12d255fd"
+      "bytes": 8521,
+      "sha256": "8bb32292d40426e6939d1dc828dff3ea3920a1cb28560d8df508559d76fe66b2"
     },
     {
       "file": "publication-inventory.json",
-      "bytes": 166633,
-      "sha256": "fb2472df70067719de8517056a9e02940a7ba0c2a0a8ee54c691e87db2c8563b"
+      "bytes": 167016,
+      "sha256": "a596e3f80ea7eb60854e9a7ef95f756d3ec94b270a1b8eeaee1514fa2d33fb72"
     },
     {
       "file": "README.md",
-      "bytes": 7435,
-      "sha256": "3fe570ada4ff81aa4ba270cd47bb5e2b2f79de0e3a171762022aa3ed77938168"
+      "bytes": 7858,
+      "sha256": "f0b006f7752874950d4a4cecd3576060ab3f3c0e6b46c0eecb9cbdf5eb258652"
     },
     {
       "file": "replica/analysis.json",

@@ -4,9 +4,9 @@
   "parent": "3b366fd0603500f4d435d51e32039555c3395a2e",
   "latest_main": "2f34902b2c805bd39429ff0e49fd8f725a4f83f5",
   "publication_head": "commit containing this record; collection source remains parent",
-  "whole_pr_files": 420,
-  "increment_files": 62,
-  "baseline_files_unchanged": 358,
+  "whole_pr_files": 421,
+  "increment_files": 64,
+  "baseline_files_unchanged": 357,
   "baseline_review": "Inherited prior scoped audits and submitted QA; no claim to independently rerun all prior tests or approve full PR merge.",
   "files": [
     {
@@ -1805,9 +1805,9 @@
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/README.md",
       "parent_reviewed_head": "3b366fd0603500f4d435d51e32039555c3395a2e",
       "disposition": "ADDED",
-      "bytes": 7435,
-      "sha256": "3fe570ada4ff81aa4ba270cd47bb5e2b2f79de0e3a171762022aa3ed77938168",
-      "git_blob": "c551fb70bf4dda084df2222492064aac49fc3ec7"
+      "bytes": 7858,
+      "sha256": "f0b006f7752874950d4a4cecd3576060ab3f3c0e6b46c0eecb9cbdf5eb258652",
+      "git_blob": "31ba9a9464afeac51636bcdac15667683e9e28bc"
     },
     {
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/audit.md",
@@ -1816,6 +1816,14 @@
       "bytes": 10003,
       "sha256": "215564d6f18848c400299997538d96ab7ed1689c8c2635510ecdae45339c3891",
       "git_blob": "5307da1d1ee1a7ca070b3ffa52e87a3ce9277902"
+    },
+    {
+      "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/ci-initial-windows-failure.json",
+      "parent_reviewed_head": "3b366fd0603500f4d435d51e32039555c3395a2e",
+      "disposition": "ADDED",
+      "bytes": 1484,
+      "sha256": "5fc0098d566545d6522308a3599e4b8ceaa61dee3db76ecdcd8f8f1edae8e2c1",
+      "git_blob": "461507aa24195c66aea82cf40683a57e586f5add"
     },
     {
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/http/baseline.json",
@@ -1995,9 +2003,9 @@
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/publication-audit.md",
       "parent_reviewed_head": "3b366fd0603500f4d435d51e32039555c3395a2e",
       "disposition": "ADDED",
-      "bytes": 7541,
-      "sha256": "a46417382422d3ddd070736ba1af7572cf8caf0ae6c995904440f2ca12d255fd",
-      "git_blob": "551348e2b5999b3664f2c715ee3af43010e73db4"
+      "bytes": 8521,
+      "sha256": "8bb32292d40426e6939d1dc828dff3ea3920a1cb28560d8df508559d76fe66b2",
+      "git_blob": "c443e6ba16015dfac1cb5c0fcb87260a7e0caa81"
     },
     {
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/publication-inventory.json",
@@ -3030,10 +3038,10 @@
     {
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/test_validate.py",
       "parent_reviewed_head": "3b366fd0603500f4d435d51e32039555c3395a2e",
-      "disposition": "BASELINE_UNCHANGED",
-      "bytes": 1766,
-      "sha256": "536909b0c200e447a5aeed87e341ce134e8400cd43812f5ae3ade56134f1afe2",
-      "git_blob": "2cfe8cd6dedc768d7beebd6dc4c43ef809707bd8"
+      "disposition": "MODIFIED",
+      "bytes": 1885,
+      "sha256": "e4429f7004413a86f17ee62b2d8c95b6c5e2636898770a6a74634a4ddcef8c31",
+      "git_blob": "ab3d49dcc1d73a63357adfb9ba4154da2d85c4db"
     },
     {
       "file": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/trial-summary.json",
