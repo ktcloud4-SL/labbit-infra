@@ -1,0 +1,158 @@
+{
+  "source_head": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb",
+  "publication_parent": "be092ed5183633633f1b151e911f24cda30530d7",
+  "aws_calls_this_publication": 0,
+  "raw_copies": [
+    {
+      "path": "raw/get-bucket-versioning.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-bucket-versioning.json",
+      "bytes": 353,
+      "sha256": "a97d581ee9fca69515f7422d1d14909ca99d632ef8af0103fead81f9b82db366",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/get-bucket-encryption.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-bucket-encryption.json",
+      "bytes": 782,
+      "sha256": "c533e133bf027661e9100b8f0c2ae5637333ab911f9af96598561383629ec628",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/get-bucket-location.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-bucket-location.json",
+      "bytes": 370,
+      "sha256": "739ca753e6820a7d43b49468ab79cec6ff0871f727243884f215dd49b77bf96a",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/get-public-access-block.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-public-access-block.json",
+      "bytes": 528,
+      "sha256": "e00407c4166188ba22286139c9bc25f29e8f02800b79bd58eb6f94894409f2c0",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/get-bucket-ownership-controls.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-bucket-ownership-controls.json",
+      "bytes": 494,
+      "sha256": "f7c1385275cb60866059b2d9d952068d02689a97507f5cc7de79af7b5bffef2e",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/get-bucket-policy.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/get-bucket-policy.json",
+      "bytes": 2552,
+      "sha256": "387b6022e516ed3c71b88e2b58c1751274b4a4bfe542d83edba8241eb3a5bcae",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/s3-protection-review.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/s3-protection-review.json",
+      "bytes": 552,
+      "sha256": "63cee131d17e7c0a77dd741985aa13a97e89a21abf2097667a7e0eda23413940",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/plan-review.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/plan-review.json",
+      "bytes": 3565,
+      "sha256": "fa6db9bf08e256fbf6dbc542bbf6df864c6068f56458f45b7a7b2c9a0bdb7da0",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/apply.receipt.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/apply.receipt.json",
+      "bytes": 332,
+      "sha256": "bb3291df4845a45028ea14c74ae95345cd1dab253a0b8da68206c844ffcadcbb",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/after-plan.receipt.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/after-plan.receipt.json",
+      "bytes": 191,
+      "sha256": "44d2f4c48d138872ac08f7befc914b855e44bbde18b30da7619e95258c2bf338",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/state-addresses.txt",
+      "local_source": ".local/stage2b-live-20261113-admin5/state-addresses.txt",
+      "bytes": 597,
+      "sha256": "07b99ffa0bfef4dbf54ee0615a9efab408088b5cf7195be5da0251b365e23f09",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/readonly-permission-probes.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/readonly-permission-probes.json",
+      "bytes": 1161,
+      "sha256": "4cc8d2aa84a624d850597f3ecd16b3d44b6bca511c85ab5427c873c66bb8480f",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/readonly-permission-probes.provenance.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/readonly-permission-probes.provenance.json",
+      "bytes": 2124,
+      "sha256": "e801ff11aafc482b8f26cab8ed6645c2203e1636338a3914e383d8d3604bb932",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/independent-review.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/independent-review.json",
+      "bytes": 1906,
+      "sha256": "0699fedd585379356de76d1cb7b40173dc78ac962d4fd53264ebd935766262ee",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/outputs.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/outputs.json",
+      "bytes": 3316,
+      "sha256": "e79015d88749160dff3ccf47cd1d4bdf6c0ca141ce0991522613d295d9a31e1b",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/archive-roles.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/archive-operation-02/roles.json",
+      "bytes": 1239,
+      "sha256": "94143d22b11ae71debe413f8a5fbb428e9723682267d88c0e6f94e6c2cb80f95",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/archive-collection-metadata.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/archive-operation-02/collection-metadata.json",
+      "bytes": 593,
+      "sha256": "8591ab9d51c9142a74ceaf66ddedd3cd9f63f48960f56d0da85ff775de76fb4d",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/archive-collector-receipt.json",
+      "local_source": ".local/stage2b-live-20261113-admin5/archive-operation-02/collector-receipt.json",
+      "bytes": 741,
+      "sha256": "23cc9a6e11ff960385508e88832eb3a0b0d59254b86a80fb4ee801a22d701abe",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "raw/synthetic-summary.json",
+      "local_source": ".local/stage2b-synthetic-live-20261113-01/summary.json",
+      "bytes": 701,
+      "sha256": "d9b5e65555f1ac1f8d60ae3c3c9d1542386ee23d33a04d80c0d14e83aa9f3f6e",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "historical/AUDIT-AND-HANDOFF-20261113.md",
+      "local_source": ".local/stage2b-live-20261113-admin5/AUDIT-AND-HANDOFF.md",
+      "bytes": 9903,
+      "sha256": "26af848df3c96ec799cab6791e3415d4f8696fa17b8ba81d5a9a73281395203a",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    },
+    {
+      "path": "historical/SHUTDOWN-HANDOFF-20261113.md",
+      "local_source": ".local/stage2b-qa-handoff-20261113-01/SHUTDOWN-HANDOFF.md",
+      "bytes": 3054,
+      "sha256": "fa37b10e0228487ff8e31dec235a9337b8a49e79f1040efb11b8379acb1fa9b2",
+      "class": "EXISTING_OPERATOR_RECORD_NOT_FRESH_QUERY"
+    }
+  ],
+  "excluded": [
+    "Full Terraform State/plan, credential sessions, decrypted journal pages and original log bodies"
+  ],
+  "note": "Historical raw status fields remain unchanged; outputs execution flags are declarative, not execution attestations."
+}

@@ -51,4 +51,4 @@ Stage 2B 지정 VersionId 독립 Reader와 별개로, [2C 후속 Evidence](../ev
 4. 무결성·실패: manifest 바이트/SHA·초기 SQL 실패2·HTTP 사전 실패1, 기존 Phase 원본 불변을 대조한다. 오프라인 validator와 부정 시험을 실행하고 skip과 실제 AWS 관측을 분리한다.
 5. 판정: 기존 FAIL·네 NOT_VERIFIED·HOLD/false 유지, 새 실측의 한정 인수 가능 여부와 보조 LSN 제안의 수정 의견을 기록한다. 2B 독립 Reader 수행/전체 2단계 완료를 이 QA에 합산하지 않는다.
 
-2B 지정 버전 Reader 2건은 #11237에서 인수됐고, 2C 후속 Evidence와 내부 HTTP3건은 #11236에서 범위 한정 인수됐다. Reader RequestId·승인 원문/작업창은 아직 미확인이며 전체 운영 인수와 구분한다. 과거 Evidence의 당시 미검증 표기는 소급 수정하지 않는다. 이 문서 게시 자체는 담당자에게 QA 요청 메시지를 전송한 것이 아니다.
+2B 지정 버전 Reader 2건은 #11237에서 인수됐고, 2C 후속 Evidence와 내부 HTTP3건은 #11236에서 범위 한정 인수됐다. Reader RequestId2건은 미보존으로 확인됐고 승인 원문/작업창은 미확보다. [2B 운영 인수용 기존 설정·보존·권한·비용 Evidence](../evidence/2026-11-18-LBT-60-stage2b-operations-handoff/README.md)를 대조한 최종 QA와 PM의 승인 추적성 공백 예외 판단은 대기다. 전체 운영 인수와 구분한다. 과거 Evidence의 당시 미검증 표기는 소급 수정하지 않는다. 이 문서 게시 자체는 담당자에게 QA 요청 메시지를 전송한 것이 아니다.

@@ -1,0 +1,43 @@
+{
+  "reader_verdict": "FINAL_PASS_SCOPED_2_OF_2",
+  "completeStage2bAccepted": false,
+  "reader_request_ids": {
+    "archive": null,
+    "synthetic": null
+  },
+  "reader_request_id_status": "NOT_RETAINED_CONFIRMED_BY_OPERATOR",
+  "reader_request_id_acceptance": "NONBLOCKING_DISCLOSED_TRACEABILITY_EXCEPTION_PER_JIRA_11237",
+  "approval_original_url": null,
+  "approved_window_utc": null,
+  "approval_status": "NOT_AVAILABLE_USER_REPORTED_ONLY",
+  "pm_exception_acceptance": "PENDING_EXPLICIT_PM_DECISION_NOT_REQUESTED_BY_TOOL",
+  "operations_acceptance": "PENDING_OWNER_EVIDENCE_REVIEW_AND_FINAL_QA",
+  "storage": "labbit-osaka-dr-evidence-299311846289-trial01",
+  "region": "ap-northeast-3",
+  "archive_minimum_preserve_until_utc": "2026-12-13T07:45:20Z",
+  "synthetic_minimum_preserve_until_utc": "2026-12-13T08:02:44.869184Z",
+  "retention": "MANUAL_MINIMUM_PLUS_QA_HOLD_NOT_AUTO_DELETE_OR_WORM",
+  "execution_storage_cost_cleanup_owner": "백서빈",
+  "independent_qa": "박희철",
+  "infra_impact_consult": "이진희",
+  "budget_extension_final_disposal_approval": "광근 PM",
+  "owner_reference": "Jira LBT-60 #11216 PM role direction relayed by user; not per-run PM approval or finalized 2B budget",
+  "stage2a_forward_30_day_usd_1": "SEPARATE_RETAINED_EIGHT_RESOURCES_NOT_STAGE2B_BUDGET",
+  "stage2b_actual_cost": "NOT_VERIFIED_RESOURCE_LEVEL_ATTRIBUTION",
+  "new_aws_calls": 0,
+  "new_uploads": 0,
+  "slack_sends": 0,
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "replica_lag_policy": "EXISTING_FAIL_UNCHANGED",
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "historical_monthly_usd_5_scope": "DEDICATED_2A_AND_2B_TRIAL_RESOURCES_ONLY_DESIGN_NOT_FINAL_BUDGET",
+  "stage2b_dedicated_budget_allocation": "NOT_DECIDED_PM_SCOPE_ALLOCATION_CONFIRMATION_REQUIRED",
+  "usd5_plus_usd1_is_usd6_budget": false
+}

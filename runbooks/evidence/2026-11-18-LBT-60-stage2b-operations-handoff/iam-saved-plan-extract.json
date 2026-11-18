@@ -1,0 +1,185 @@
+{
+  "evidence_class": "EXTRACT_FROM_EXISTING_SAVED_PLAN_NOT_LIVE_GET_ROLE_POLICY",
+  "source_plan_json_sha256": "ddcb29fa0686ffeb8e61f1d05f8ab9ac690172bb9ecfec0f4c010bcc89b91860",
+  "source_head": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb",
+  "policies": [
+    {
+      "address": "aws_iam_role_policy.archive[\"collector\"]",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "logs:DescribeLogStreams"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender",
+            "Sid": "ListExactGroupStreams"
+          },
+          {
+            "Action": [
+              "logs:GetLogEvents"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:log-stream:*",
+            "Sid": "ReadExactGroupEvents"
+          },
+          {
+            "Effect": "Deny",
+            "NotAction": [
+              "logs:DescribeLogStreams",
+              "logs:GetLogEvents",
+              "sts:GetCallerIdentity"
+            ],
+            "Resource": "*",
+            "Sid": "DenyUnexpectedActions"
+          },
+          {
+            "Action": "logs:*",
+            "Effect": "Deny",
+            "NotResource": [
+              "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender",
+              "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:log-stream:*"
+            ],
+            "Sid": "DenyOutsideArchiveScope"
+          }
+        ]
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.archive[\"qa_reader\"]",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "s3:GetObjectVersion"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/*",
+            "Sid": "ReadPinnedArchiveVersion"
+          },
+          {
+            "Effect": "Deny",
+            "NotAction": [
+              "s3:GetObjectVersion",
+              "sts:GetCallerIdentity"
+            ],
+            "Resource": "*",
+            "Sid": "DenyUnexpectedActions"
+          },
+          {
+            "Action": "s3:*",
+            "Effect": "Deny",
+            "NotResource": [
+              "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/*"
+            ],
+            "Sid": "DenyOutsideArchiveScope"
+          }
+        ]
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.archive[\"writer\"]",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "s3:PutObject"
+            ],
+            "Condition": {
+              "Bool": {
+                "s3:ObjectCreationOperation": "true"
+              },
+              "StringEquals": {
+                "s3:if-none-match": "*"
+              }
+            },
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/*",
+            "Sid": "CreateArchiveOnly"
+          },
+          {
+            "Action": [
+              "s3:GetObject",
+              "s3:GetObjectVersion"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/*",
+            "Sid": "ReadArchiveBack"
+          },
+          {
+            "Effect": "Deny",
+            "NotAction": [
+              "s3:PutObject",
+              "s3:GetObject",
+              "s3:GetObjectVersion",
+              "sts:GetCallerIdentity"
+            ],
+            "Resource": "*",
+            "Sid": "DenyUnexpectedActions"
+          },
+          {
+            "Action": "s3:*",
+            "Effect": "Deny",
+            "NotResource": [
+              "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/*"
+            ],
+            "Sid": "DenyOutsideArchiveScope"
+          }
+        ]
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.qa_reader[0]",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "s3:GetObject",
+              "s3:GetObjectVersion"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/dr-precheck/storage-trial/s2b-20261113-01/*",
+            "Sid": "ReadEvidenceVersions"
+          }
+        ]
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.writer[0]",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Action": [
+              "s3:PutObject"
+            ],
+            "Condition": {
+              "Bool": {
+                "s3:ObjectCreationOperation": "true"
+              },
+              "StringEquals": {
+                "s3:if-none-match": "*"
+              }
+            },
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/dr-precheck/storage-trial/s2b-20261113-01/*",
+            "Sid": "CreateOnly"
+          },
+          {
+            "Action": [
+              "s3:GetObject"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::labbit-osaka-dr-evidence-299311846289-trial01/dr-precheck/storage-trial/s2b-20261113-01/*",
+            "Sid": "Readback"
+          }
+        ]
+      }
+    }
+  ],
+  "limitation": "Apply receipt and post-apply plan are separate historical evidence; this extract is not an actual IAM inline-policy readback or complete effective-permission proof."
+}

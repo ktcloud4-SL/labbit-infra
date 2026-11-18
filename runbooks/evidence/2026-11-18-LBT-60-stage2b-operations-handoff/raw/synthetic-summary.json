@@ -1,0 +1,22 @@
+{
+  "execution_gate": "HOLD",
+  "independent_qa_verified": false,
+  "key": "dr-precheck/storage-trial/s2b-20261113-01/synthetic-20261113-01/storage-fixture.json",
+  "outcomes": [
+    "CREATED_VERIFIED",
+    "EXISTING_IDENTICAL",
+    "CONFLICT"
+  ],
+  "preserve_until_utc": "2026-12-13T08:02:44.869184+00:00",
+  "recovery_authorized": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "scope": "ACTUAL_WRITER_SYNTHETIC_STORAGE_ONLY_NOT_INDEPENDENT_QA",
+  "sha256": "f6653ed09ac89fbfd2fb72c566e9343524699f40ce38fa5c6b32f376dc4c0d2c",
+  "version_id": "4x.NNaLbAyvV.pSbL93_1frJywTF4xtI",
+  "versions_observed": 1
+}

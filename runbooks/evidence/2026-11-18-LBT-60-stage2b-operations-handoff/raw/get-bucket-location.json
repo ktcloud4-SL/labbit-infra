@@ -1,0 +1,10 @@
+{
+  "operation": "get-bucket-location",
+  "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+  "expected_owner": "299311846289",
+  "region": "ap-northeast-3",
+  "started_at_utc": "2026-11-13T07:43:09.0998840Z",
+  "completed_at_utc": "2026-11-13T07:43:10.3615192Z",
+  "exit_code": 0,
+  "output": "{\n    \"LocationConstraint\": \"ap-northeast-3\"\n}"
+}

@@ -1,0 +1,10 @@
+{
+  "operation": "get-bucket-ownership-controls",
+  "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+  "expected_owner": "299311846289",
+  "region": "ap-northeast-3",
+  "started_at_utc": "2026-11-13T07:43:06.5111019Z",
+  "completed_at_utc": "2026-11-13T07:43:07.7714653Z",
+  "exit_code": 0,
+  "output": "{\n    \"OwnershipControls\": {\n        \"Rules\": [\n            {\n                \"ObjectOwnership\": \"BucketOwnerEnforced\"\n            }\n        ]\n    }\n}"
+}

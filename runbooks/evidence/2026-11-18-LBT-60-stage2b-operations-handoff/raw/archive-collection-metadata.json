@@ -1,0 +1,16 @@
+{
+  "archive_bytes": 26449,
+  "archive_sha256": "4c86b4c04fd5ff6fe718e181727dc5a26588eb86480aceefd01ee43888107f76",
+  "collector_journal": "C:\\Users\\user\\AppData\\Local\\LabbitDrEvidence\\cw-20261113-01-collector",
+  "event_count": 15,
+  "expected_request_ids_seen": [
+    "7a843b86-e2d7-488f-9e12-f8a468fc0694",
+    "93d910bf-f1f1-49b6-bec0-e353ef33ba24",
+    "9fa037f0-3c3b-4c43-a42c-bb3c3647a7d6",
+    "ec243981-e3be-43fa-9333-784539f4183d"
+  ],
+  "integrity_checked_utc": "2026-11-13T07:45:19.476576+00:00",
+  "pages": 10,
+  "pagination": "TERMINATED_FOR_OBSERVATION",
+  "streams": 3
+}
