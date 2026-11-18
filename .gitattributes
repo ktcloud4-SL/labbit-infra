@@ -119,3 +119,5 @@
 /runbooks/evidence/2026-11-13-LBT-60-archive-storage/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/evidence/2026-11-18-LBT-60-listbucket/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/operations/aws-dr-slack-retention.md text eol=lf

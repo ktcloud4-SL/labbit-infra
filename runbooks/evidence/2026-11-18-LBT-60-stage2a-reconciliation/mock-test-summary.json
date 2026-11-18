@@ -1,0 +1,928 @@
+[
+  {
+    "@level": "info",
+    "@message": "Terraform 1.15.8",
+    "@module": "terraform.ui",
+    "@timestamp": "2026-11-18T14:15:37.700808+09:00",
+    "terraform": "1.15.8",
+    "type": "version",
+    "ui": "1.3"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\offline.tftest.hcl... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:38.266504+09:00",
+    "test_file": {
+      "path": "tests\\offline.tftest.hcl",
+      "progress": "starting"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"default_creates_nothing\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "default_creates_nothing",
+    "@timestamp": "2026-11-18T14:15:39.004436+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "default_creates_nothing",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"default_creates_nothing\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "default_creates_nothing",
+    "@timestamp": "2026-11-18T14:15:39.033998+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "default_creates_nothing",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"provisioning_keeps_delivery_disabled_and_storage_retained\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "provisioning_keeps_delivery_disabled_and_storage_retained",
+    "@timestamp": "2026-11-18T14:15:39.254715+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "provisioning_keeps_delivery_disabled_and_storage_retained",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"provisioning_keeps_delivery_disabled_and_storage_retained\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "provisioning_keeps_delivery_disabled_and_storage_retained",
+    "@timestamp": "2026-11-18T14:15:39.308359+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "provisioning_keeps_delivery_disabled_and_storage_retained",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"explicit_enable_one_secret_routes_and_scoped_permissions\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "explicit_enable_one_secret_routes_and_scoped_permissions",
+    "@timestamp": "2026-11-18T14:15:39.488207+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "explicit_enable_one_secret_routes_and_scoped_permissions",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"explicit_enable_one_secret_routes_and_scoped_permissions\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "explicit_enable_one_secret_routes_and_scoped_permissions",
+    "@timestamp": "2026-11-18T14:15:39.547756+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "explicit_enable_one_secret_routes_and_scoped_permissions",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"enable_without_provision_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "enable_without_provision_is_rejected",
+    "@timestamp": "2026-11-18T14:15:39.742699+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "enable_without_provision_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"enable_without_provision_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "enable_without_provision_is_rejected",
+    "@timestamp": "2026-11-18T14:15:39.761907+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "enable_without_provision_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "enable_without_provision_is_rejected",
+    "@timestamp": "2026-11-18T14:15:39.956573+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Delivery requires explicit trial and sender provisioning first.\n\nThis was checked by the validation rule at main.tf:33,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 76,
+          "column": 33,
+          "byte": 5234
+        },
+        "end": {
+          "line": 76,
+          "column": 37,
+          "byte": 5238
+        }
+      },
+      "snippet": {
+        "context": "run \"enable_without_provision_is_rejected\"",
+        "code": "  variables { enable_delivery = true }",
+        "start_line": 76,
+        "highlight_start_offset": 32,
+        "highlight_end_offset": 36,
+        "values": [
+          {
+            "traversal": "var.enable_delivery",
+            "statement": "is true"
+          },
+          {
+            "traversal": "var.provision_sender",
+            "statement": "is false"
+          },
+          {
+            "traversal": "var.provision_trial",
+            "statement": "is false"
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"wildcard_prefix_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "wildcard_prefix_is_rejected",
+    "@timestamp": "2026-11-18T14:15:39.956573+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "wildcard_prefix_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"wildcard_prefix_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "wildcard_prefix_is_rejected",
+    "@timestamp": "2026-11-18T14:15:39.974629+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "wildcard_prefix_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "wildcard_prefix_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.161484+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Use a dedicated slack-trial/ID prefix without wildcards.\n\nThis was checked by the validation rule at main.tf:61,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 81,
+          "column": 33,
+          "byte": 5370
+        },
+        "end": {
+          "line": 81,
+          "column": 48,
+          "byte": 5385
+        }
+      },
+      "snippet": {
+        "context": "run \"wildcard_prefix_is_rejected\"",
+        "code": "  variables { evidence_prefix = \"slack-trial/*\" }",
+        "start_line": 81,
+        "highlight_start_offset": 32,
+        "highlight_end_offset": 47,
+        "values": [
+          {
+            "traversal": "var.evidence_prefix",
+            "statement": "is \"slack-trial/*\""
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"foreign_account_bucket_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "foreign_account_bucket_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.161484+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "foreign_account_bucket_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"foreign_account_bucket_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "foreign_account_bucket_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.179202+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "foreign_account_bucket_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "foreign_account_bucket_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.396550+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Use a new trial-only labbit-osaka-dr-slack-ACCOUNT-suffix bucket.\n\nThis was checked by the validation rule at main.tf:54,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 86,
+          "column": 38,
+          "byte": 5529
+        },
+        "end": {
+          "line": 86,
+          "column": 82,
+          "byte": 5573
+        }
+      },
+      "snippet": {
+        "context": "run \"foreign_account_bucket_is_rejected\"",
+        "code": "  variables { evidence_bucket_name = \"labbit-osaka-dr-slack-111111111111-trial01\" }",
+        "start_line": 86,
+        "highlight_start_offset": 37,
+        "highlight_end_offset": 81,
+        "values": [
+          {
+            "traversal": "var.account_id",
+            "statement": "is \"000000000000\""
+          },
+          {
+            "traversal": "var.evidence_bucket_name",
+            "statement": "is \"labbit-osaka-dr-slack-111111111111-trial01\""
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"seoul_existing_secret_name_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "seoul_existing_secret_name_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.396550+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "seoul_existing_secret_name_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"seoul_existing_secret_name_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "seoul_existing_secret_name_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.414092+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "seoul_existing_secret_name_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "seoul_existing_secret_name_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.598931+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Use a new Osaka DR Secret name compatible with the sender.\n\nThis was checked by the validation rule at main.tf:68,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 91,
+          "column": 29,
+          "byte": 5717
+        },
+        "end": {
+          "line": 91,
+          "column": 62,
+          "byte": 5750
+        }
+      },
+      "snippet": {
+        "context": "run \"seoul_existing_secret_name_is_rejected\"",
+        "code": "  variables { secret_name = \"labbit/seoul/alertmanager-slack\" }",
+        "start_line": 91,
+        "highlight_start_offset": 28,
+        "highlight_end_offset": 61,
+        "values": [
+          {
+            "traversal": "var.secret_name",
+            "statement": "is \"labbit/seoul/alertmanager-slack\""
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"code_only_zip_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "code_only_zip_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.598931+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "code_only_zip_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"code_only_zip_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "code_only_zip_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.610562+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "code_only_zip_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Resource precondition failed",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "code_only_zip_is_rejected",
+    "@timestamp": "2026-11-18T14:15:40.838134+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Resource precondition failed",
+      "detail": "Use the current verified SDK ZIP with Slack sender and its manifest.",
+      "range": {
+        "filename": "main.tf",
+        "start": {
+          "line": 198,
+          "column": 23,
+          "byte": 8120
+        },
+        "end": {
+          "line": 198,
+          "column": 196,
+          "byte": 8293
+        }
+      },
+      "snippet": {
+        "context": "resource \"aws_lambda_function\" \"sender\"",
+        "code": "      condition     = local.package.sdk_vendored == true && local.package.sha256 == filesha256(var.lambda_zip_path) && contains(keys(local.package.source_sha256), \"dr_precheck/slack_delivery.py\")",
+        "start_line": 198,
+        "highlight_start_offset": 22,
+        "highlight_end_offset": 195,
+        "values": [
+          {
+            "traversal": "local.package.sdk_vendored",
+            "statement": "is false"
+          },
+          {
+            "traversal": "local.package.sha256",
+            "statement": "is \"0668fd7c4f15b509b41e107a6384a1ae54d6fdf0425f5649372294774c379259\""
+          },
+          {
+            "traversal": "local.package.source_sha256",
+            "statement": "is object with 16 attributes"
+          },
+          {
+            "traversal": "var.lambda_zip_path",
+            "statement": "is \"../../../../../.local/deployment-code-only.zip\""
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_eight_without_zip_or_sender\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_eight_without_zip_or_sender",
+    "@timestamp": "2026-11-18T14:15:40.838134+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_eight_without_zip_or_sender",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_eight_without_zip_or_sender\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_eight_without_zip_or_sender",
+    "@timestamp": "2026-11-18T14:15:40.849879+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_eight_without_zip_or_sender",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_eight_ignores_obsolete_zip_path\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_eight_ignores_obsolete_zip_path",
+    "@timestamp": "2026-11-18T14:15:41.119607+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_eight_ignores_obsolete_zip_path",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_eight_ignores_obsolete_zip_path\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_eight_ignores_obsolete_zip_path",
+    "@timestamp": "2026-11-18T14:15:41.133854+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_eight_ignores_obsolete_zip_path",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_delivery_enable_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_delivery_enable_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.388341+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_delivery_enable_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_delivery_enable_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_delivery_enable_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.413830+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_delivery_enable_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_delivery_enable_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.682205+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Delivery requires explicit trial and sender provisioning first.\n\nThis was checked by the validation rule at main.tf:33,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 140,
+          "column": 26,
+          "byte": 8229
+        },
+        "end": {
+          "line": 140,
+          "column": 30,
+          "byte": 8233
+        }
+      },
+      "snippet": {
+        "context": "run \"retained_delivery_enable_is_rejected\"",
+        "code": "    enable_delivery    = true",
+        "start_line": 140,
+        "highlight_start_offset": 25,
+        "highlight_end_offset": 29,
+        "values": [
+          {
+            "traversal": "var.enable_delivery",
+            "statement": "is true"
+          },
+          {
+            "traversal": "var.provision_sender",
+            "statement": "is false"
+          },
+          {
+            "traversal": "var.provision_trial",
+            "statement": "is true"
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"sender_without_trial_is_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "sender_without_trial_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.682205+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "sender_without_trial_is_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"sender_without_trial_is_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "sender_without_trial_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.692154+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "sender_without_trial_is_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "sender_without_trial_is_rejected",
+    "@timestamp": "2026-11-18T14:15:41.954553+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Sender provisioning requires explicit trial provisioning.\n\nThis was checked by the validation rule at main.tf:25,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 147,
+          "column": 34,
+          "byte": 8401
+        },
+        "end": {
+          "line": 147,
+          "column": 38,
+          "byte": 8405
+        }
+      },
+      "snippet": {
+        "context": "run \"sender_without_trial_is_rejected\"",
+        "code": "  variables { provision_sender = true }",
+        "start_line": 147,
+        "highlight_start_offset": 33,
+        "highlight_end_offset": 37,
+        "values": [
+          {
+            "traversal": "var.provision_sender",
+            "statement": "is true"
+          },
+          {
+            "traversal": "var.provision_trial",
+            "statement": "is false"
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_old_seven_day_logs_are_rejected\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_old_seven_day_logs_are_rejected",
+    "@timestamp": "2026-11-18T14:15:41.954553+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_old_seven_day_logs_are_rejected",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"retained_old_seven_day_logs_are_rejected\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_old_seven_day_logs_are_rejected",
+    "@timestamp": "2026-11-18T14:15:41.983660+09:00",
+    "test_run": {
+      "path": "tests\\offline.tftest.hcl",
+      "run": "retained_old_seven_day_logs_are_rejected",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "error",
+    "@message": "Error: Invalid value for variable",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@testrun": "retained_old_seven_day_logs_are_rejected",
+    "@timestamp": "2026-11-18T14:15:42.199823+09:00",
+    "diagnostic": {
+      "severity": "error",
+      "summary": "Invalid value for variable",
+      "detail": "Retained Stage 2A evidence must keep the current 30-day log retention.\n\nThis was checked by the validation rule at main.tf:84,3-13.",
+      "range": {
+        "filename": "tests\\offline.tftest.hcl",
+        "start": {
+          "line": 154,
+          "column": 26,
+          "byte": 8588
+        },
+        "end": {
+          "line": 154,
+          "column": 27,
+          "byte": 8589
+        }
+      },
+      "snippet": {
+        "context": "run \"retained_old_seven_day_logs_are_rejected\"",
+        "code": "    log_retention_days = 7",
+        "start_line": 154,
+        "highlight_start_offset": 25,
+        "highlight_end_offset": 26,
+        "values": [
+          {
+            "traversal": "var.log_retention_days",
+            "statement": "is 7"
+          },
+          {
+            "traversal": "var.provision_sender",
+            "statement": "is false"
+          },
+          {
+            "traversal": "var.provision_trial",
+            "statement": "is true"
+          }
+        ]
+      }
+    },
+    "type": "diagnostic"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\offline.tftest.hcl... tearing down",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:42.199823+09:00",
+    "test_file": {
+      "path": "tests\\offline.tftest.hcl",
+      "progress": "teardown"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\offline.tftest.hcl... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\offline.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:42.231727+09:00",
+    "test_file": {
+      "path": "tests\\offline.tftest.hcl",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\retention.tftest.hcl... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:42.231727+09:00",
+    "test_file": {
+      "path": "tests\\retention.tftest.hcl",
+      "progress": "starting"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"seed_eight_in_synthetic_mock_state\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@testrun": "seed_eight_in_synthetic_mock_state",
+    "@timestamp": "2026-11-18T14:15:42.409257+09:00",
+    "test_run": {
+      "path": "tests\\retention.tftest.hcl",
+      "run": "seed_eight_in_synthetic_mock_state",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"seed_eight_in_synthetic_mock_state\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@testrun": "seed_eight_in_synthetic_mock_state",
+    "@timestamp": "2026-11-18T14:15:42.442041+09:00",
+    "test_run": {
+      "path": "tests\\retention.tftest.hcl",
+      "run": "seed_eight_in_synthetic_mock_state",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"same_retention_inputs_keep_mock_state_unchanged\"... in progress",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@testrun": "same_retention_inputs_keep_mock_state_unchanged",
+    "@timestamp": "2026-11-18T14:15:42.719059+09:00",
+    "test_run": {
+      "path": "tests\\retention.tftest.hcl",
+      "run": "same_retention_inputs_keep_mock_state_unchanged",
+      "progress": "starting",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"same_retention_inputs_keep_mock_state_unchanged\"... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@testrun": "same_retention_inputs_keep_mock_state_unchanged",
+    "@timestamp": "2026-11-18T14:15:42.731311+09:00",
+    "test_run": {
+      "path": "tests\\retention.tftest.hcl",
+      "run": "same_retention_inputs_keep_mock_state_unchanged",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\retention.tftest.hcl... tearing down",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:42.994478+09:00",
+    "test_file": {
+      "path": "tests\\retention.tftest.hcl",
+      "progress": "teardown"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "  \"seed_eight_in_synthetic_mock_state\"... tearing down",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@testrun": "seed_eight_in_synthetic_mock_state",
+    "@timestamp": "2026-11-18T14:15:42.994478+09:00",
+    "test_run": {
+      "path": "tests\\retention.tftest.hcl",
+      "run": "seed_eight_in_synthetic_mock_state",
+      "progress": "teardown",
+      "elapsed": 0
+    },
+    "type": "test_run"
+  },
+  {
+    "@level": "info",
+    "@message": "tests\\retention.tftest.hcl... pass",
+    "@module": "terraform.ui",
+    "@testfile": "tests\\retention.tftest.hcl",
+    "@timestamp": "2026-11-18T14:15:43.034219+09:00",
+    "test_file": {
+      "path": "tests\\retention.tftest.hcl",
+      "progress": "complete",
+      "status": "pass"
+    },
+    "type": "test_file"
+  },
+  {
+    "@level": "info",
+    "@message": "Success! 15 passed, 0 failed.",
+    "@module": "terraform.ui",
+    "@timestamp": "2026-11-18T14:15:43.034219+09:00",
+    "test_summary": {
+      "status": "pass",
+      "passed": 15,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0
+    },
+    "type": "test_summary"
+  }
+]

@@ -1,5 +1,11 @@
 # Slack 단독 시험 배포안
 
+**2026-11-18 코드 정합화 후 우선 절차:** [Stage 2A 보존·정리](aws-dr-slack-retention.md).
+보존 모드는 `provision_trial=true / provision_sender=false / enable_delivery=false / log_retention_days=30`으로 기존8개 주소를 유지하고 Sender4개는 생성하지 않는다.
+PM의 운영 기준 진행 동의는 Jira11231·Confluence62881813v10에 기록됐지만, 실제 State/전체 무변경 계획·Secret 관리자·비용 배부/최종 QA는 별도다.
+이번 코드/문서 수정에서는 AWS 조회·State 변경·실제 plan/apply·Slack 전송을 하지 않았다. 아래 기존 재생성 경고는 **정합화 전 코드와 당시 생성 절차에 대한 이력**이다.
+최신 코드도 실제0자원변경 계획 확인 전에는 apply하지 않는다. Secret30일 복구/삭제방지는 유지하고7일 변경은 미확정이다.
+
 **2026-11-18 최신 상태:** [2A 종료·보존 인수 자료](../evidence/2026-11-18-LBT-60-stage2a-closure/README.md)를 우선한다.
 Sender Lambda·Event Invoke Config·IAM Role·Inline Policy는 11/13 삭제 기록과 오늘의 명시적 부재 응답이 일치한다.
 전용 원격 State의 관리 자원은 보존 8개(S3 6개·로그 그룹·Secret)다. 지정 S3 원본 4개 버전의 SHA256 일치와 로그 retention30/시험 창 이벤트15개를 읽기 전용으로 확인했다.

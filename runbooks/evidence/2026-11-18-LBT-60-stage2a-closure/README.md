@@ -2,6 +2,20 @@
 
 ## 현재 판정
 
+### 코드 정합화·협의 상태 후속 갱신
+
+기존 `raw/`·`historical/`·verification/validation은 아래 실제 조회 당시 원본으로 유지한다.
+그 뒤 [Jira11230](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11230)에서 제출 자료 정합 PASS_SCOPED,
+[Jira11231](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11231)·[Confluence62881813v10](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/62881813)에서 **PM 운영안 진행 동의(사용자 전달)**가 기록됐다.
+따라서 아래의 과거12/13 제안·PM문의 대기 설명은 당시 이력이며 현재 운영 기준은 [최신 보존·정리 절차](../../operations/aws-dr-slack-retention.md)를 우선한다.
+S3 `2026-12-18T09:00:00Z`, 로그30일, Secret검토11/20T09Z·임시보존11/27T09Z, USD1 관리 목표를 구분해 기록했다.
+진희의 사용자 전달 검토 조건을 반영해 Sender를 별도 기본false 옵션으로 분리하고 기존8개 주소·Secret30일 복구/삭제방지를 유지한다.
+7일 Secret 삭제 예약은 미확정이며 실제 적용/폐기는 하지 않는다. 새 검증 범위는 [코드 정합화 audit](../2026-11-18-LBT-60-stage2a-reconciliation/audit.md)다.
+기존 자료검사168개는 **갱신 전 문서/제출 Evidence 검증 이력**으로, 새 코드 테스트 결과로 재사용하지 않는다.
+이번 수정은 실제 State/전체 계획을 재검증하지 않았으므로 적용 동결과 **2A-06 BLOCKED / 2B 독립 Reader 별도 / DR HOLD**를 유지한다.
+
+### 아래는 11/18 오전 실제 조회·제출 당시 기록
+
 **2A-03 PASS_SCOPED / 2A-06 BLOCKED / 전체 DR HOLD.** 실행자가 실제 AWS를 새로 읽어 확인한 자료다. 희철의 독립 QA 인수, PM 비용/보존 승인 또는 2B Reader 실측 결과를 대신하지 않는다.
 
 **공유 준비 후 수신한 희철 회신(사용자 전달):** 11/12 PM 답변으로 역할 분담·필요한 Evidence30일·CloudWatch30일 권고·Infra/DR/진희 협의 지시를 재확인했다. 자원별 보존 종료 UTC와 구체적 비용 기준은 별도 확정되지 않았다고 명시했고, 이번 Evidence/처리표를 받으면 독립 QA를 진행하겠다고 답했다. 따라서 기존 PM 답변을 다시 기다리는 상태가 아니라 **확인된 방향 아래 세부 보존/비용 결정 및 이번 증분 QA 인수 대기**다. 회신의 메신저 원본을 이번에 직접 조회한 것은 아니다.

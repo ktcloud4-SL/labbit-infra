@@ -1,0 +1,52 @@
+[
+  {
+    "command": [
+      "terraform",
+      "fmt",
+      "-check",
+      "-recursive"
+    ],
+    "started_at_utc": "2026-11-18T05:15:35.023717+00:00",
+    "completed_at_utc": "2026-11-18T05:15:35.088409+00:00",
+    "exit_code": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "terraform",
+      "init",
+      "-backend=false",
+      "-input=false",
+      "-lockfile=readonly",
+      "-no-color"
+    ],
+    "started_at_utc": "2026-11-18T05:15:35.089417+00:00",
+    "completed_at_utc": "2026-11-18T05:15:35.876014+00:00",
+    "exit_code": 0,
+    "sha256": "5a240e01d325960a18f8978296221a1c5eb031ba214287750dfa93b1c007b06c"
+  },
+  {
+    "command": [
+      "terraform",
+      "validate",
+      "-no-color"
+    ],
+    "started_at_utc": "2026-11-18T05:15:35.876520+00:00",
+    "completed_at_utc": "2026-11-18T05:15:37.649743+00:00",
+    "exit_code": 0,
+    "sha256": "f7997225125835fdd14060ac776d273f394b874f9a481b9e2122c83dc8adc5c1"
+  },
+  {
+    "command": [
+      "terraform",
+      "test",
+      "-json",
+      "-verbose",
+      "-no-color"
+    ],
+    "started_at_utc": "2026-11-18T05:15:37.650743+00:00",
+    "completed_at_utc": "2026-11-18T05:15:43.229992+00:00",
+    "exit_code": 0,
+    "sha256": "37e4bd79e960a09478cb4f65dca26e6fb83d7b124d2f840c26c052b8af7818cd"
+  }
+]
