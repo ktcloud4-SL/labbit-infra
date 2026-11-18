@@ -97,7 +97,10 @@ resource "aws_cloudwatch_metric_alarm" "waf_rate_limit_alarm" {
   period              = 300
   statistic           = "Sum"
   threshold           = 1
-  alarm_description   = "WAF Rate Limit 이상 감지: 5분 내 특정 IP에서 100회 이상 카운트 발생 시 경보"
+  treat_missing_data  = "notBreaching"
+  alarm_description   = "WAF Rate Limit 이상 감지: 5분 내 특정 IP에서 1000회 초과 차단 발생 시 경보"
+  alarm_actions       = [aws_sns_topic.alerts["warning"].arn]
+  ok_actions          = [aws_sns_topic.alerts["warning"].arn]
 
   dimensions = {
     Rule   = "LabbitRateBasedRuleMetric"
