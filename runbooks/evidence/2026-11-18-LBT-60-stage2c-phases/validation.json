@@ -2177,7 +2177,7 @@
     "regression": 77,
     "operational_mock": 10
   },
-  "new_ci": "NOT_RUN_DOC_ONLY_DELTA_NOT_IN_PATH_FILTER",
+  "new_ci": "POST_PUBLICATION_SEPARATE_CHECK_SEE_PR_EXACT_HEAD_STATUS",
   "execution_gate": "HOLD",
   "recovery_authorized": false,
   "cloud_verified": false
