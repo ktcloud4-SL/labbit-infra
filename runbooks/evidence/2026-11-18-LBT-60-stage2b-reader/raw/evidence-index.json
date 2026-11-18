@@ -1,0 +1,32 @@
+{
+  "schema": "labbit.dr.stage2b.qa-evidence-index.v1",
+  "scope": "pinned S3 Readback 2-of-2 only",
+  "recordedBy": "Windows AWS CLI QA report supplied by operator; metadata cross-check by assistant",
+  "dateKst": "2026-11-18",
+  "archiveOnlyNoLiveAwsCall": true,
+  "artifacts": [
+    {
+      "path": "LBT60_Stage2B_QA_Result.json",
+      "bytes": 3955,
+      "sha256": "0501bac6ca3d48b49ae2559056eb0c9e4fef51d0ed708fe911e9c780f335e40e"
+    }
+  ],
+  "readerVerdict": "PASS_SCOPED_READER_2_OF_2",
+  "archive": {
+    "observedSize": 26449,
+    "sha256": "4c86b4c04fd5ff6fe718e181727dc5a26588eb86480aceefd01ee43888107f76"
+  },
+  "synthetic": {
+    "observedSize": 299,
+    "sha256": "f6653ed09ac89fbfd2fb72c566e9343524699f40ce38fa5c6b32f376dc4c0d2c"
+  },
+  "notes": [
+    "No credentials, session tokens, S3 object plaintext or raw CloudWatch data included.",
+    "Original approval permalink and S3 RequestIds not included in supplied JSON.",
+    "The report is operator-produced metadata, not an AWS-signed attestation.",
+    "Do not interpret as complete Stage 2B, failover/failback or DR GO.",
+    "Four DR gates NOT_VERIFIED; execution_gate HOLD, recovery_authorized=false remain."
+  ],
+  "jira": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11237",
+  "github_pr": "https://github.com/ktcloud4-SL/labbit-infra/pull/56#issuecomment-6974465526"
+}

@@ -1,0 +1,21 @@
+{
+  "qa_comment": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11237",
+  "attachment_id": "10067",
+  "attachment_name": "LBT60_Stage2B_QA_Evidence_20261118.zip",
+  "attachment_bytes": 3756,
+  "attachment_sha256": "509b7a7806fb16897aca1c119d1a684a4fc430d0a87a694aa13db7697285b9db",
+  "retrieval": "Downloaded existing Jira attachment using browser UI; server bytes match previously reported ZIP SHA256. No AWS request.",
+  "raw_files": {
+    "README.md": "22b91a15d9e053d3ccb0eb8eb5a0697e756d313326839de36d1755759298f458",
+    "evidence-index.json": "d03cd1c03753b4d55024c8eb64058fbc16013cf221da921b6a31423d45775929",
+    "LBT60_Stage2B_QA_Result.json": "0501bac6ca3d48b49ae2559056eb0c9e4fef51d0ed708fe911e9c780f335e40e"
+  },
+  "historical_local_sources": {
+    "historical/archive-manifest.json": ".local/stage2b-qa-handoff-20261113-01/archive/manifest.json",
+    "historical/synthetic-receipt.json": ".local/stage2b-qa-handoff-20261113-01/synthetic/01-baseline.receipt.json",
+    "historical/archive-writer-result.json": ".local/stage2b-live-20261113-admin5/archive-operation-02/writer-result.json",
+    "jira-11237.json": ".local/reader-jira-11237.snapshot.json"
+  },
+  "reader_script_included": false,
+  "limits": "Submitted operator result, not a new independent AWS execution or verification of the unpublished PowerShell implementation."
+}

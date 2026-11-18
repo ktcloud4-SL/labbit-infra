@@ -126,3 +126,4 @@
 /runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
 /runbooks/operations/aws-dr-stage2c-followup-qa.md text eol=lf
+/runbooks/evidence/2026-11-18-LBT-60-stage2b-reader/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
