@@ -1,0 +1,47 @@
+{
+  "label": "original-manifest",
+  "command": [
+    "aws",
+    "s3api",
+    "get-object",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--key",
+    "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+    "--version-id",
+    "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+    "--expected-bucket-owner",
+    "299311846289",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-20261118\\objects\\manifest.json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:09.797560+00:00",
+  "completed_at_utc": "2026-11-18T01:10:10.683772+00:00",
+  "exit_code": 0,
+  "response": {
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-12T02:10:04+00:00",
+    "ContentLength": 918,
+    "ETag": "\"3a728f16d9ecdaf8513a002865ab638a\"",
+    "ChecksumCRC64NVME": "BhwiTH7Qi70=",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+  },
+  "body_summary": {
+    "key": "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+    "version_id": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+    "bytes": 918,
+    "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+    "expected_sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+    "body_published": false
+  }
+}

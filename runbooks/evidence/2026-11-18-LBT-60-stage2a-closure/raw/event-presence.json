@@ -1,0 +1,43 @@
+{
+  "label": "event-presence",
+  "command": [
+    "aws",
+    "logs",
+    "filter-log-events",
+    "--log-group-name",
+    "/aws/lambda/labbit-dr-slack-trial-sender",
+    "--start-time",
+    "1794448800000",
+    "--end-time",
+    "1794450600000",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:08.115637+00:00",
+  "completed_at_utc": "2026-11-18T01:10:09.479007+00:00",
+  "exit_code": 0,
+  "response": {
+    "event_count": 15,
+    "stream_names": [
+      "2026/11/12/[$LATEST]90d89eb04c7047b18d508115ef3e7c5b",
+      "2026/11/12/[$LATEST]a011329a2b074cb9af7b38e512d280d8",
+      "2026/11/12/[$LATEST]f7897f699dc34337aefdb4c714bb9ae7"
+    ],
+    "event_time_min_ms": 1794448954329,
+    "event_time_max_ms": 1794449568015,
+    "invocation_markers": {
+      "START RequestId:": 4,
+      "END RequestId:": 4,
+      "REPORT RequestId:": 4
+    },
+    "remaining_next_token": null,
+    "parsed_response_sha256": "af55aa7e185a534b74770c25a69dff6e2db0c5b14a8382758df437f62ce496c6",
+    "original_messages_published": false,
+    "completeness": "OBSERVED_WINDOW_ONLY_NOT_PROOF_OF_ABSOLUTE_COMPLETENESS"
+  }
+}

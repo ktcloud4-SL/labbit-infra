@@ -1,0 +1,37 @@
+{
+  "label": "cost-tags",
+  "command": [
+    "aws",
+    "ce",
+    "list-cost-allocation-tags",
+    "--tag-keys",
+    "Jira",
+    "Purpose",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "us-east-1",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:08.114636+00:00",
+  "completed_at_utc": "2026-11-18T01:10:09.620650+00:00",
+  "exit_code": 0,
+  "response": {
+    "CostAllocationTags": [
+      {
+        "TagKey": "Purpose",
+        "Type": "UserDefined",
+        "Status": "Inactive",
+        "LastUsedDate": "2026-11-01T00:00:00Z"
+      },
+      {
+        "TagKey": "Jira",
+        "Type": "UserDefined",
+        "Status": "Inactive",
+        "LastUsedDate": "2026-11-01T00:00:00Z"
+      }
+    ]
+  }
+}

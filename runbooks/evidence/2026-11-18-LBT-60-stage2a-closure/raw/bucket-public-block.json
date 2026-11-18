@@ -1,0 +1,28 @@
+{
+  "label": "bucket-public-block",
+  "started_at_utc": "2026-11-18T01:09:01.984446+00:00",
+  "completed_at_utc": "2026-11-18T01:09:02.917207+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "get-public-access-block",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "PublicAccessBlockConfiguration": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  }
+}

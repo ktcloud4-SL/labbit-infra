@@ -1,0 +1,75 @@
+{
+  "label": "state-summary",
+  "started_at_utc": "2026-11-18T01:09:04.426327+00:00",
+  "completed_at_utc": "2026-11-18T01:09:05.307507+00:00",
+  "command": [
+    "aws",
+    "s3",
+    "cp",
+    "s3://labbit-tfstate-ktcloud4-sl/osaka/dr-slack-trial/terraform.tfstate",
+    "-",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--no-cli-pager"
+  ],
+  "exit_code": 0,
+  "response": {
+    "serial": 6,
+    "lineage": "ea5d14ba-c37e-b2f4-a681-6c7304acb08d",
+    "terraform_version": "1.15.8",
+    "raw_state_sha256": "409dba06d17ec2686d5d4a96fec447da6ee0b958863c1e9eac959d6f4514971e",
+    "managed_resources": [
+      {
+        "type": "aws_cloudwatch_log_group",
+        "name": "trial",
+        "index_key": 0,
+        "id": "/aws/lambda/labbit-dr-slack-trial-sender"
+      },
+      {
+        "type": "aws_s3_bucket",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_s3_bucket_ownership_controls",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_s3_bucket_policy",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_s3_bucket_public_access_block",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_s3_bucket_server_side_encryption_configuration",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_s3_bucket_versioning",
+        "name": "trial",
+        "index_key": 0,
+        "id": "labbit-osaka-dr-slack-299311846289-trial01"
+      },
+      {
+        "type": "aws_secretsmanager_secret",
+        "name": "trial",
+        "index_key": 0,
+        "id": "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV"
+      }
+    ],
+    "raw_state_retained": false
+  }
+}

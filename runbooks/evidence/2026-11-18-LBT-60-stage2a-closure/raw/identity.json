@@ -1,0 +1,23 @@
+{
+  "label": "identity",
+  "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+  "completed_at_utc": "2026-11-18T01:09:00.513779+00:00",
+  "command": [
+    "aws",
+    "sts",
+    "get-caller-identity",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "UserId": "AIDAULMDAKOI7AY6MJNYD",
+    "Account": "299311846289",
+    "Arn": "arn:aws:iam::299311846289:user/admin3"
+  }
+}

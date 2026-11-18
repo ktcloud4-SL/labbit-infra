@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "time_utc": "2026-11-13T08:52:03.516763+00:00",
+  "args": [
+    "apply",
+    "-input=false",
+    "-lock=true",
+    "-lock-timeout=30s",
+    "-no-color",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3차 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\shutdown-20261113\\slack-delete4-v2.tfplan"
+  ]
+}

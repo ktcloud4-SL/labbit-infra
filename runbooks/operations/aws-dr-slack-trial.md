@@ -1,6 +1,13 @@
 # Slack 단독 시험 배포안
 
-**2026-11-12 상태:** 후속 사용자 승인으로 독립 sender를 배포해 SIMULATION 알림 1건과 동일 키 중복 호출을 시험했다.
+**2026-11-18 최신 상태:** [2A 종료·보존 인수 자료](../evidence/2026-11-18-LBT-60-stage2a-closure/README.md)를 우선한다.
+Sender Lambda·Event Invoke Config·IAM Role·Inline Policy는 11/13 삭제 기록과 오늘의 명시적 부재 응답이 일치한다.
+전용 원격 State의 관리 자원은 보존 8개(S3 6개·로그 그룹·Secret)다. 지정 S3 원본 4개 버전의 SHA256 일치와 로그 retention30/시험 창 이벤트15개를 읽기 전용으로 확인했다.
+Slack 독립 수신은 Jira11217의 PASS_SCOPED이며, 2A-06 담당·기한·비용의 최종 승인/인수는 여전히 BLOCKED다.
+이 문서 아래의 생성12개·로그7일·배포 절차는 **당시 사전 계획/역사**다. 기존 Terraform을 그대로 다시 apply하면 삭제한 Sender를 재생성할 수 있으므로 현재 상태의 실행안으로 재사용하지 않는다.
+오늘 Lambda Invoke·Slack 전송·Secret 값 조회·AWS 설정/권한 변경·업로드·삭제는 하지 않았다. 4개 NOT_VERIFIED/DR HOLD/recovery_authorized=false를 유지한다.
+
+**2026-11-12 이력:** 후속 사용자 승인으로 독립 sender를 배포해 SIMULATION 알림 1건과 동일 키 중복 호출을 시험했다.
 종료 후 전송 비활성화와 후속 DISABLED 응답을 확인했다. [실행 결과·원본 SHA·QA 요청](../evidence/2026-11-12-LBT-60-slack-live-trial/README.md)을 우선한다.
 독립 QA와 보존·비용 인수는 대기 중이며 2A 전체 완료를 선언하지 않는다. 4개 NOT_VERIFIED와 DR HOLD는 유지한다.
 

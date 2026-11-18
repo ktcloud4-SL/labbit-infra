@@ -1,0 +1,23 @@
+{
+  "label": "lambda",
+  "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+  "completed_at_utc": "2026-11-18T01:09:00.613588+00:00",
+  "command": [
+    "aws",
+    "lambda",
+    "get-function-configuration",
+    "--function-name",
+    "labbit-dr-slack-trial-sender",
+    "--query",
+    "{FunctionName:FunctionName,FunctionArn:FunctionArn,State:State,LastModified:LastModified,CodeSha256:CodeSha256}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 254,
+  "stderr": "aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the GetFunctionConfiguration operation: Function not found: arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-slack-trial-sender\r\n\r\nAdditional error details:\r\nType: User"
+}

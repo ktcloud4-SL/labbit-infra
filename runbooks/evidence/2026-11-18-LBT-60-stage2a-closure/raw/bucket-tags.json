@@ -1,0 +1,32 @@
+{
+  "label": "bucket-tags",
+  "started_at_utc": "2026-11-18T01:09:02.939664+00:00",
+  "completed_at_utc": "2026-11-18T01:09:03.855995+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "get-bucket-tagging",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "TagSet": [
+      {
+        "Key": "Jira",
+        "Value": "LBT-60"
+      },
+      {
+        "Key": "Purpose",
+        "Value": "standalone-slack-trial"
+      }
+    ]
+  }
+}

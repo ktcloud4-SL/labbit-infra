@@ -1,0 +1,47 @@
+{
+  "label": "original-result",
+  "command": [
+    "aws",
+    "s3api",
+    "get-object",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--key",
+    "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+    "--version-id",
+    "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+    "--expected-bucket-owner",
+    "299311846289",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-20261118\\objects\\result.json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:12.317934+00:00",
+  "completed_at_utc": "2026-11-18T01:10:13.115930+00:00",
+  "exit_code": 0,
+  "response": {
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-12T02:11:22+00:00",
+    "ContentLength": 154,
+    "ETag": "\"8ba4973b4cf4e6ce6510fc2639a5b882\"",
+    "ChecksumCRC32": "1nz8Vg==",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+  },
+  "body_summary": {
+    "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+    "version_id": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+    "bytes": 154,
+    "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+    "expected_sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+    "body_published": false
+  }
+}

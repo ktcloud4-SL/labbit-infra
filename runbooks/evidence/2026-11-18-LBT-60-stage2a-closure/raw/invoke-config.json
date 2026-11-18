@@ -1,0 +1,21 @@
+{
+  "label": "invoke-config",
+  "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+  "completed_at_utc": "2026-11-18T01:09:00.610500+00:00",
+  "command": [
+    "aws",
+    "lambda",
+    "get-function-event-invoke-config",
+    "--function-name",
+    "labbit-dr-slack-trial-sender",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 254,
+  "stderr": "aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the GetFunctionEventInvokeConfig operation: The function arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-slack-trial-sender:$LATEST doesn't have an EventInvokeConfig\r\n\r\nAdditional error details:\r\nType: User"
+}

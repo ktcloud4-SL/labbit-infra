@@ -1,0 +1,47 @@
+{
+  "label": "original-claim",
+  "command": [
+    "aws",
+    "s3api",
+    "get-object",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--key",
+    "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+    "--version-id",
+    "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+    "--expected-bucket-owner",
+    "299311846289",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-20261118\\objects\\claim.json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:10.684774+00:00",
+  "completed_at_utc": "2026-11-18T01:10:11.463091+00:00",
+  "exit_code": 0,
+  "response": {
+    "AcceptRanges": "bytes",
+    "LastModified": "2026-11-12T02:11:20+00:00",
+    "ContentLength": 50,
+    "ETag": "\"325dd4d3c729a7fa277760113ed285da\"",
+    "ChecksumCRC32": "8YcCAQ==",
+    "ChecksumType": "FULL_OBJECT",
+    "VersionId": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+    "ContentType": "application/json",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+  },
+  "body_summary": {
+    "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+    "version_id": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+    "bytes": 50,
+    "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+    "expected_sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+    "body_published": false
+  }
+}
