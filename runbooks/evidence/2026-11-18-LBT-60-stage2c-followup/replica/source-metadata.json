@@ -1,0 +1,48 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:22.584791+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-instances",
+    "--db-instance-identifier",
+    "labbit-seoul-rds",
+    "--query",
+    "DBInstances[0].{id:DBInstanceIdentifier,arn:DBInstanceArn,status:DBInstanceStatus,source:ReadReplicaSourceDBInstanceIdentifier,replicas:ReadReplicaDBInstanceIdentifiers,replication:StatusInfos,pending:PendingModifiedValues,parameterGroups:DBParameterGroups,engine:Engine,version:EngineVersion,created:InstanceCreateTime,storage:AllocatedStorage,storageType:StorageType,instanceClass:DBInstanceClass,backup:BackupRetentionPeriod,logs:EnabledCloudwatchLogsExports,piEnabled:PerformanceInsightsEnabled}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:23.632590+00:00",
+  "exit_code": 0,
+  "response": {
+    "id": "labbit-seoul-rds",
+    "arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "status": "available",
+    "source": null,
+    "replicas": [
+      "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica"
+    ],
+    "replication": null,
+    "pending": {},
+    "parameterGroups": [
+      {
+        "DBParameterGroupName": "labbit-seoul-rds-20261117011007091000000001",
+        "ParameterApplyStatus": "in-sync"
+      }
+    ],
+    "engine": "postgres",
+    "version": "16.15",
+    "created": "2026-11-17T01:14:01.383000+00:00",
+    "storage": 20,
+    "storageType": "gp3",
+    "instanceClass": "db.t3.micro",
+    "backup": 7,
+    "logs": null,
+    "piEnabled": false
+  }
+}

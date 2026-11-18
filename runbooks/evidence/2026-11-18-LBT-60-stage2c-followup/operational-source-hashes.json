@@ -1,0 +1,80 @@
+{
+  "tested_repository_head": "3b366fd0603500f4d435d51e32039555c3395a2e",
+  "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+  "sources": [
+    {
+      "local_helper": ".local/osaka_http_trial_20261118.py",
+      "bytes": 25274,
+      "sha256": "4f3f8441abf0f8543571af55ebae18306403ddeb9d996fa6077d6f0ad7fdfd5e",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/osaka_http_probe_20261118.py",
+      "bytes": 10487,
+      "sha256": "f96ea8537d468c042cac3d989de6a298136f977eda86dcff4192a14ea1cff833",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/register_osaka_http_credentials_20261118.py",
+      "bytes": 9959,
+      "sha256": "d1968aee113b047fb64b72cf141244c8a0528f376fb8f9ed511755f9116b2684",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/cleanup_osaka_http_credentials_20261118.py",
+      "bytes": 1677,
+      "sha256": "e3b3dd59eeebfb771fbad8da4c17761a4740965c9850dac801294164181b031a",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c_guard_helpers_20261118.py",
+      "bytes": 2028,
+      "sha256": "e24e814d5074a671a1f7d883d2f70a961c8bb666f6d4c4d35c917c583767cfe8",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/osaka_app_trial_20261118.py",
+      "bytes": 25273,
+      "sha256": "5c699da891ded743ef08fb16a7e891ac1d57b48d511a90e50a3888812d25b5c3",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/check_actual_osaka_dsn_20261111.py",
+      "bytes": 5101,
+      "sha256": "78d98930a13897ca5010f99a6e351bfa2e1b5ef5ca72f6916acc480a70de84c3",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c-20261118/read_source_replication.go",
+      "bytes": 4065,
+      "sha256": "a1b3464c8f268e40d669aa5d3d7626e0a96fa933384a6ea10d092c907712988c",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c-20261118/read_source_via_existing_tunnel.py",
+      "bytes": 5650,
+      "sha256": "8fa6472f73bb5f20baed72ad651b3ff2ffc8017fc25a9c051b7a2e1b10e2ad89",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c-20261118/diagnose_replica_current.py",
+      "bytes": 4963,
+      "sha256": "4c1b0937652551a577f7d4b48ac937063e44927d947f64f5265c48b7f2d7f763",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c-20261118/analyze_current_lag.py",
+      "bytes": 3943,
+      "sha256": "a19d80ceb5513ef0ad12d76b21eaa33659ef9632e1206bf07fef102243f6e7cc",
+      "published_source": false
+    },
+    {
+      "local_helper": ".local/stage2c-20261118/finalize_lag_diagnosis.py",
+      "bytes": 11097,
+      "sha256": "29be4999533bdd5ffb1821d22eb321d58d41d8c873b50d302c8f08f7134fefcb",
+      "published_source": false
+    }
+  ],
+  "source_bundle": false,
+  "note": "One-shot ignored local helpers; hashes identify execution sources. This evidence bundle supports offline review, not independent mutation replay. Kubeconfig and credentials are excluded."
+}

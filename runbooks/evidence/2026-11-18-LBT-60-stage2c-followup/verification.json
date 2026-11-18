@@ -1,0 +1,640 @@
+{
+  "scope": "OFFLINE_SUBMITTED_EVIDENCE_CONSISTENCY",
+  "checks": [
+    {
+      "name": "manifest_unique",
+      "pass": true
+    },
+    {
+      "name": "manifest_complete",
+      "pass": true
+    },
+    {
+      "name": "safe_path:audit.md",
+      "pass": true
+    },
+    {
+      "name": "sha_size:audit.md",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/baseline.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/baseline.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/cleanup.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/cleanup.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/credential-cleanup.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/credential-cleanup.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/credential-registration.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/credential-registration.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/credential-verification.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/credential-verification.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/dry-run.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/dry-run.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/http-preflight-failed-attempt.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/http-preflight-failed-attempt.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/http-recheck.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/http-recheck.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/latest-observation.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/latest-observation.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/plan.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/plan.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/pod-network-and-probes.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/pod-network-and-probes.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/post-cleanup-baseline.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/post-cleanup-baseline.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/start-dsn-target.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/start-dsn-target.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:http/started.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:http/started.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:negative-tests.log",
+      "pass": true
+    },
+    {
+      "name": "sha_size:negative-tests.log",
+      "pass": true
+    },
+    {
+      "name": "safe_path:network/baseline.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:network/baseline.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:network/capacity-and-jobs.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:network/capacity-and-jobs.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:network/network-acls.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:network/network-acls.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:network/nodes-network.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:network/nodes-network.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:network/security-groups.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:network/security-groups.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:operational-source-hashes.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:operational-source-hashes.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:publication-audit.md",
+      "pass": true
+    },
+    {
+      "name": "sha_size:publication-audit.md",
+      "pass": true
+    },
+    {
+      "name": "safe_path:publication-inventory.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:publication-inventory.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:README.md",
+      "pass": true
+    },
+    {
+      "name": "sha_size:README.md",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/analysis.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/analysis.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/diagnosis.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/diagnosis.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/diagnostic-manifest.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/diagnostic-manifest.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/identity.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/identity.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/index.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/index.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/lag-around-sql.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/lag-around-sql.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-available-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-available-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-events.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-events.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-lag-all-statistics.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-lag-all-statistics.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-log-files.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-log-files.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-metadata.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-metadata.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-metric-queries.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-metric-queries.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-parameters-0.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-parameters-0.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-safe-log-05.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-safe-log-05.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/replica-safe-log-06.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/replica-safe-log-06.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-available-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-available-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-events.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-events.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-log-files.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-log-files.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-metadata.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-metadata.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-metric-queries.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-metric-queries.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-metrics.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-parameters-0.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-parameters-0.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-safe-log-05.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-safe-log-05.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-safe-log-06.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-safe-log-06.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-sql-20261118T065037Z.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-sql-20261118T065037Z.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-sql-20261118T065124Z.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-sql-20261118T065124Z.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:replica/source-sql.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:replica/source-sql.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:safety.json",
+      "pass": true
+    },
+    {
+      "name": "sha_size:safety.json",
+      "pass": true
+    },
+    {
+      "name": "safe_path:test_validate.py",
+      "pass": true
+    },
+    {
+      "name": "sha_size:test_validate.py",
+      "pass": true
+    },
+    {
+      "name": "safe_path:validate.py",
+      "pass": true
+    },
+    {
+      "name": "sha_size:validate.py",
+      "pass": true
+    },
+    {
+      "name": "two_pods",
+      "pass": true
+    },
+    {
+      "name": "ready:backend",
+      "pass": true
+    },
+    {
+      "name": "digest:backend",
+      "pass": true
+    },
+    {
+      "name": "ready:web",
+      "pass": true
+    },
+    {
+      "name": "digest:web",
+      "pass": true
+    },
+    {
+      "name": "three_paths:portforward",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:portforward:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "time:portforward:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "health:portforward:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:portforward:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "time:portforward:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "health:portforward:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:portforward:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "time:portforward:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "health:portforward:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "three_paths:podproxy",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:podproxy:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "time:podproxy:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "timeout_preserved:podproxy:backend:/livez",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:podproxy:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "time:podproxy:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "timeout_preserved:podproxy:backend:/readyz",
+      "pass": true
+    },
+    {
+      "name": "pod_uid:podproxy:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "time:podproxy:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "timeout_preserved:podproxy:web:/healthz",
+      "pass": true
+    },
+    {
+      "name": "tunnel_cleanup",
+      "pass": true
+    },
+    {
+      "name": "target_binding",
+      "pass": true
+    },
+    {
+      "name": "limited_http_pass",
+      "pass": true
+    },
+    {
+      "name": "app_cleanup",
+      "pass": true
+    },
+    {
+      "name": "exact_owned_deletes",
+      "pass": true
+    },
+    {
+      "name": "exact_credential_deletes",
+      "pass": true
+    },
+    {
+      "name": "restored_baseline",
+      "pass": true
+    },
+    {
+      "name": "cleanup_after_http",
+      "pass": true
+    },
+    {
+      "name": "two_sql_snapshots",
+      "pass": true
+    },
+    {
+      "name": "sql_readonly:0",
+      "pass": true
+    },
+    {
+      "name": "lsn_gaps:0",
+      "pass": true
+    },
+    {
+      "name": "sql_readonly:1",
+      "pass": true
+    },
+    {
+      "name": "lsn_gaps:1",
+      "pass": true
+    },
+    {
+      "name": "null_not_zero",
+      "pass": true
+    },
+    {
+      "name": "sql_cleanup",
+      "pass": true
+    },
+    {
+      "name": "run_identity",
+      "pass": true
+    },
+    {
+      "name": "hold",
+      "pass": true
+    },
+    {
+      "name": "four_not_verified",
+      "pass": true
+    },
+    {
+      "name": "old_fail_preserved",
+      "pass": true
+    }
+  ],
+  "passed": 158,
+  "total": 158,
+  "state": "PASS"
+}

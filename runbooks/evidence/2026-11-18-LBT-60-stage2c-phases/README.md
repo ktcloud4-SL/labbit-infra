@@ -1,6 +1,6 @@
 # Stage 2C 실제 사전점검 · 기동 전/후/정리 후
 
-**제한된 실환경 연결 시험을 실행했다. 2C 최종 QA 미인수, 복제 정책 FAIL 및 DR HOLD 유지.** `SUCCEEDED`는 Step Functions 흐름 완료이며 서비스 복구 승인이나 전체 PASS가 아니다. [PR #56](https://github.com/ktcloud4-SL/labbit-infra/pull/56), [LBT-60](https://samsunglions.atlassian.net/browse/LBT-60).
+**제한된 실환경 연결 시험을 실행했다. 제출 Evidence 정합성과 FAIL/HOLD 보존은 [독립 QA 댓글 #11235](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11235)에서 PASS_SCOPED로 인수됐다. 복제 정책 FAIL 및 DR HOLD는 유지한다.** `SUCCEEDED`는 Step Functions 흐름 완료이며 서비스 복구 승인이나 전체 PASS가 아니다. [PR #56](https://github.com/ktcloud4-SL/labbit-infra/pull/56), [LBT-60](https://samsunglions.atlassian.net/browse/LBT-60).
 
 ## 실행 범위와 결과
 
@@ -41,6 +41,6 @@ Windows 긴 경로로 첫 다운로드가 실패했고, 후속 phase의 공통 A
 
 ## 남은 사항
 
-복제 지연은 주기적으로 증가하다 낮아지는 양상이지만 idle WAL/heartbeat 가설은 SQL·LSN·소스 활동을 확인하지 않아 **원인 미확정**이다. 이 메트릭만으로 복제 장애·손실·시간형 RPO를 확정하지 않는다. 기준 충족 실측 또는 담당자 원인 확인이 필요하며 서울 쓰기/heartbeat/DB 설정 변경은 별도 영향 검토 후 진행한다.
+별도 [후속 진단·HTTP 재검증](../2026-11-18-LBT-60-stage2c-followup/README.md)에서 현재 source SQL 두 시점의 LSN 차이 0바이트와 실제 `archive_timeout=5min`을 확인했다. 저쓰기 시간형 지표 특성이 유력하지만 과거 이 Phase의 원인·업무 RPO를 확정하지 않으며 15초 기준 FAIL을 보존한다. 새 RUN의 HTTP 3건은 loopback 터널에서 200이고 기존 Pod proxy는 여전히 timeout이다. 기존 Phase 원본이나 Finalize를 수정하지 않았다. 서울 쓰기/heartbeat/DB 설정 변경은 별도 영향 검토 후 진행한다.
 
-희철의 **2B 지정 VersionId 독립 Reader**와 이번 **2C 제출 Evidence QA**가 남는다. 자동 Phase 순서 강제·Trial 정책 자동 고정은 후속 범위다. 이번 수동 시간 순서를 검증하더라도 Finalize의 `cross_phase_order_verified`, `cleanup_ownership_verified`, `provider_provenance_verified`를 true로 바꾸지 않는다. `REQUIRED_SETTINGS / RUNTIME_PROVENANCE / SERVICE_FUNCTIONS / SINGLE_WRITER = NOT_VERIFIED`, `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false` 유지. 실제 failover/failback·Single Writer·RTO/RPO·완전/반자동 복구 실행의 인수 결과가 아니다.
+희철의 **2B 지정 VersionId 독립 Reader**와 **2C 후속 관측의 추가 QA**가 남는다. 기존 제출 Evidence의 scoped 인수와 전체 2C 성공은 구분한다. 자동 Phase 순서 강제·Trial 정책 자동 고정은 후속 범위다. 이번 수동 시간 순서를 검증하더라도 Finalize의 `cross_phase_order_verified`, `cleanup_ownership_verified`, `provider_provenance_verified`를 true로 바꾸지 않는다. `REQUIRED_SETTINGS / RUNTIME_PROVENANCE / SERVICE_FUNCTIONS / SINGLE_WRITER = NOT_VERIFIED`, `execution_gate=HOLD`, `recovery_authorized=false`, `cloud_verified=false` 유지. 실제 failover/failback·Single Writer·RTO/RPO·완전/반자동 복구 실행의 인수 결과가 아니다.

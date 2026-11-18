@@ -1,0 +1,87 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:27.103580+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-parameters",
+    "--db-parameter-group-name",
+    "labbit-seoul-rds-20261117011007091000000001",
+    "--query",
+    "Parameters[?contains(['archive_timeout','wal_sender_timeout','wal_receiver_timeout','max_wal_size','checkpoint_timeout','max_standby_streaming_delay','max_standby_archive_delay','log_statement','log_min_duration_statement'],ParameterName)].{name:ParameterName,value:ParameterValue,source:Source,applyType:ApplyType,applyMethod:ApplyMethod}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:28.164794+00:00",
+  "exit_code": 0,
+  "response": [
+    {
+      "name": "archive_timeout",
+      "value": "300",
+      "source": "system",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "checkpoint_timeout",
+      "value": null,
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "log_min_duration_statement",
+      "value": null,
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "log_statement",
+      "value": null,
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "max_standby_archive_delay",
+      "value": null,
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "max_standby_streaming_delay",
+      "value": null,
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "max_wal_size",
+      "value": "2048",
+      "source": "system",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "wal_receiver_timeout",
+      "value": "30000",
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    },
+    {
+      "name": "wal_sender_timeout",
+      "value": "30000",
+      "source": "engine-default",
+      "applyType": "dynamic",
+      "applyMethod": "pending-reboot"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "observed_at_utc": "2026-11-18T07:12:35.814701+00:00",
+  "apps": [
+    {
+      "name": "backend",
+      "uid": "a7d6e06f-e76f-4877-87f3-7d0363016908",
+      "sync": "Synced",
+      "revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_started_at": "2026-11-18T07:12:21Z",
+      "operation_finished_at": "2026-11-18T07:12:21Z",
+      "condition_types": [],
+      "resource_kinds": [
+        {
+          "kind": "Service",
+          "namespace": "labbit",
+          "name": "backend",
+          "status": "Synced"
+        },
+        {
+          "kind": "Service",
+          "namespace": "labbit",
+          "name": "backend-metrics",
+          "status": "Synced"
+        },
+        {
+          "kind": "ServiceAccount",
+          "namespace": "labbit",
+          "name": "backend",
+          "status": "Synced"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "labbit",
+          "name": "backend",
+          "status": "Synced"
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "uid": "6fbe3b94-81b0-4b02-9b05-3a080fb03170",
+      "sync": "Synced",
+      "revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_started_at": "2026-11-18T07:12:21Z",
+      "operation_finished_at": "2026-11-18T07:12:22Z",
+      "condition_types": [],
+      "resource_kinds": [
+        {
+          "kind": "Service",
+          "namespace": "labbit",
+          "name": "web",
+          "status": "Synced"
+        },
+        {
+          "kind": "ServiceAccount",
+          "namespace": "labbit",
+          "name": "web",
+          "status": "Synced"
+        },
+        {
+          "kind": "Deployment",
+          "namespace": "labbit",
+          "name": "web",
+          "status": "Synced"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "kind": "ServiceAccount",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "bf6b200b-904d-4059-ae14-5c81934ca8d0",
+      "resource_version": "91139",
+      "tracking_id": "backend:/ServiceAccount:labbit/backend",
+      "instance_label": "backend"
+    },
+    {
+      "kind": "Service",
+      "name": "backend-metrics",
+      "namespace": "labbit",
+      "uid": "48fe58c6-3dcd-48ad-83e1-b0627f88c8f7",
+      "resource_version": "91147",
+      "tracking_id": "backend:/Service:labbit/backend-metrics",
+      "instance_label": "backend"
+    },
+    {
+      "kind": "Service",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "4f815809-850d-4d9a-a32e-760dd525390a",
+      "resource_version": "91145",
+      "tracking_id": "backend:/Service:labbit/backend",
+      "instance_label": "backend"
+    },
+    {
+      "kind": "Deployment",
+      "name": "backend",
+      "namespace": "labbit",
+      "uid": "c8944cb5-4d30-498e-8d8f-0e54790fcc57",
+      "resource_version": "91304",
+      "tracking_id": "backend:apps/Deployment:labbit/backend",
+      "instance_label": "backend",
+      "generation": 1,
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "terminatingReplicas": 0
+      },
+      "replicas": 1,
+      "images": [
+        "ghcr.io/ktcloud4-sl/backend:sha-8778584"
+      ]
+    },
+    {
+      "kind": "ServiceAccount",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "dff69468-6eb1-4076-ba9e-6ea2739a4f0b",
+      "resource_version": "91173",
+      "tracking_id": "web:/ServiceAccount:labbit/web",
+      "instance_label": "web"
+    },
+    {
+      "kind": "Service",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "78065a5e-5a73-4a45-96f3-735364469136",
+      "resource_version": "91178",
+      "tracking_id": "web:/Service:labbit/web",
+      "instance_label": "web"
+    },
+    {
+      "kind": "Deployment",
+      "name": "web",
+      "namespace": "labbit",
+      "uid": "57314a9b-2bac-4c9e-a9e7-850979d3ef40",
+      "resource_version": "91295",
+      "tracking_id": "web:apps/Deployment:labbit/web",
+      "instance_label": "web",
+      "generation": 1,
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "terminatingReplicas": 0
+      },
+      "replicas": 1,
+      "images": [
+        "ghcr.io/ktcloud4-sl/web:sha-2d8f000"
+      ]
+    }
+  ],
+  "pods": [
+    {
+      "name": "backend-5bcfdc886b-dvmwh",
+      "uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "role": "backend",
+      "created_at_utc": "2026-11-18T07:12:21Z",
+      "phase": "Running",
+      "start_time": "2026-11-18T07:12:22Z",
+      "ready": true,
+      "condition_states": [
+        {
+          "type": "PodReadyToStartContainers",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:23Z"
+        },
+        {
+          "type": "Initialized",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:25Z"
+        },
+        {
+          "type": "Ready",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:31Z"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:31Z"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:21Z"
+        }
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "ready": true,
+          "restartCount": 0,
+          "image": "ghcr.io/ktcloud4-sl/backend:sha-8778584",
+          "imageID": "ghcr.io/ktcloud4-sl/backend@sha256:22499ba6514450c89aba5c041a8d5182f504780315e9ce78614b2d501b924651",
+          "state_reason": null
+        }
+      ]
+    },
+    {
+      "name": "web-9b785bbb6-46pmq",
+      "uid": "f789fc7b-42bd-4e44-a4f3-21a6757ee418",
+      "role": "web",
+      "created_at_utc": "2026-11-18T07:12:22Z",
+      "phase": "Running",
+      "start_time": "2026-11-18T07:12:22Z",
+      "ready": true,
+      "condition_states": [
+        {
+          "type": "PodReadyToStartContainers",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:23Z"
+        },
+        {
+          "type": "Initialized",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:25Z"
+        },
+        {
+          "type": "Ready",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:31Z"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:31Z"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "reason": null,
+          "lastTransitionTime": "2026-11-18T07:12:22Z"
+        }
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "ready": true,
+          "restartCount": 0,
+          "image": "ghcr.io/ktcloud4-sl/web:sha-2d8f000",
+          "imageID": "ghcr.io/ktcloud4-sl/web@sha256:57c5f7e8a23981a05989781af0b4e74ad248497b56bbeb1f0a5fc8d5e2620477",
+          "state_reason": null
+        }
+      ]
+    }
+  ],
+  "health": []
+}

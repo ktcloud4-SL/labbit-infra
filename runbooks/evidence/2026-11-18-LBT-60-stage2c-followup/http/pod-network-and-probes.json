@@ -1,0 +1,169 @@
+{
+  "observed_at_utc": "2026-11-18T07:13:02.434455+00:00",
+  "pods": [
+    {
+      "name": "backend-5bcfdc886b-dvmwh",
+      "uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "pod_ip": "10.20.28.45",
+      "pod_enis": [
+        {
+          "id": "eni-017a37a9c712e1a55",
+          "type": "interface",
+          "groups": [
+            {
+              "GroupId": "sg-0a6795e853481e04e",
+              "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009"
+            }
+          ],
+          "subnet": "subnet-072cca24961f2be05",
+          "vpc": "vpc-04f6d73143187dce8"
+        }
+      ],
+      "annotation_keys": [
+        "istio.io/rev",
+        "kubectl.kubernetes.io/default-container",
+        "kubectl.kubernetes.io/default-logs-container",
+        "prometheus.io/path",
+        "prometheus.io/port",
+        "prometheus.io/scrape",
+        "sidecar.istio.io/interceptionMode",
+        "sidecar.istio.io/status",
+        "traffic.sidecar.istio.io/excludeInboundPorts",
+        "traffic.sidecar.istio.io/includeInboundPorts",
+        "traffic.sidecar.istio.io/includeOutboundIPRanges"
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "ports": [
+            {
+              "name": "http",
+              "containerPort": 8080,
+              "protocol": "TCP"
+            },
+            {
+              "name": "metrics",
+              "containerPort": 9090,
+              "protocol": "TCP"
+            }
+          ],
+          "liveness": {
+            "httpGet": {
+              "path": "/app-health/common-app/livez",
+              "port": 15020,
+              "scheme": "HTTP"
+            },
+            "initialDelaySeconds": 10,
+            "timeoutSeconds": 1,
+            "periodSeconds": 10,
+            "successThreshold": 1,
+            "failureThreshold": 3
+          },
+          "readiness": {
+            "httpGet": {
+              "path": "/app-health/common-app/readyz",
+              "port": 15020,
+              "scheme": "HTTP"
+            },
+            "initialDelaySeconds": 5,
+            "timeoutSeconds": 1,
+            "periodSeconds": 5,
+            "successThreshold": 1,
+            "failureThreshold": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "web-9b785bbb6-46pmq",
+      "uid": "f789fc7b-42bd-4e44-a4f3-21a6757ee418",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "pod_ip": "10.20.17.68",
+      "pod_enis": [
+        {
+          "id": "eni-017a37a9c712e1a55",
+          "type": "interface",
+          "groups": [
+            {
+              "GroupId": "sg-0a6795e853481e04e",
+              "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009"
+            }
+          ],
+          "subnet": "subnet-072cca24961f2be05",
+          "vpc": "vpc-04f6d73143187dce8"
+        }
+      ],
+      "annotation_keys": [
+        "istio.io/rev",
+        "kubectl.kubernetes.io/default-container",
+        "kubectl.kubernetes.io/default-logs-container",
+        "prometheus.io/path",
+        "prometheus.io/port",
+        "prometheus.io/scrape",
+        "sidecar.istio.io/interceptionMode",
+        "sidecar.istio.io/status",
+        "traffic.sidecar.istio.io/excludeInboundPorts",
+        "traffic.sidecar.istio.io/includeInboundPorts",
+        "traffic.sidecar.istio.io/includeOutboundIPRanges"
+      ],
+      "containers": [
+        {
+          "name": "common-app",
+          "ports": [
+            {
+              "name": "http",
+              "containerPort": 8080,
+              "protocol": "TCP"
+            }
+          ],
+          "liveness": {
+            "httpGet": {
+              "path": "/app-health/common-app/livez",
+              "port": 15020,
+              "scheme": "HTTP"
+            },
+            "initialDelaySeconds": 5,
+            "timeoutSeconds": 1,
+            "periodSeconds": 10,
+            "successThreshold": 1,
+            "failureThreshold": 3
+          },
+          "readiness": {
+            "httpGet": {
+              "path": "/app-health/common-app/readyz",
+              "port": 15020,
+              "scheme": "HTTP"
+            },
+            "initialDelaySeconds": 3,
+            "timeoutSeconds": 1,
+            "periodSeconds": 5,
+            "successThreshold": 1,
+            "failureThreshold": 3
+          }
+        }
+      ]
+    }
+  ],
+  "cni": {
+    "name": "aws-node",
+    "env": [
+      {
+        "name": "AWS_VPC_K8S_CNI_EXTERNALSNAT",
+        "value": "false"
+      },
+      {
+        "name": "ENABLE_POD_ENI",
+        "value": "false"
+      },
+      {
+        "name": "NETWORK_POLICY_ENFORCING_MODE",
+        "value": "standard"
+      }
+    ],
+    "container_names": [
+      "aws-node",
+      "aws-eks-nodeagent"
+    ]
+  }
+}

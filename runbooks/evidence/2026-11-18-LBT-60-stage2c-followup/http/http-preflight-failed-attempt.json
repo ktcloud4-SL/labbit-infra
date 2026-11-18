@@ -1,0 +1,13 @@
+{
+  "status": "NOT_VERIFIED",
+  "reason_code": "RAW_ENDPOINT_SPELLING_COMPARISON_REJECTED_BEFORE_HTTP",
+  "observed_at_utc": null,
+  "http_requests_issued": 0,
+  "tunnels_started": 0,
+  "evidence_note": "Local assertion rejected raw endpoint spelling comparison before HTTP or tunnel setup. URL component comparison now preserves HTTPS/normalized host/port/path/CA/ARN guards. Exact failure timestamp was not independently persisted.",
+  "recorded_at_utc": "2026-11-18T07:13:55.063256+00:00",
+  "observed_time_window_utc": [
+    "2026-11-18T07:12:35Z",
+    "2026-11-18T07:13:02.434455Z"
+  ]
+}

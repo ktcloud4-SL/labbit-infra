@@ -1,0 +1,354 @@
+{
+  "observed_at_utc": "2026-11-18T06:54:48.838378+00:00",
+  "assessment": "LOW_WRITE_TIME_BASED_LAG_WAL_CYCLE_STRONGLY_SUPPORTED_NOT_HISTORICAL_CAUSAL_PROOF",
+  "summary_ko": "최근 관측의 15초 초과는 저쓰기 상황에서 마지막 재생 트랜잭션의 경과 시간이 커지는 지표 특성이 가장 유력하다. SQL 관측 두 시점의 가시적인 전송·재생 위치 차이는 모두 0바이트였다. 과거 시험 시각의 원인·업무 RPO·Single Writer는 입증하지 않았다.",
+  "head": "3b366fd0603500f4d435d51e32039555c3395a2e",
+  "git_changes": "",
+  "production_changes": 0,
+  "aws_configuration_changes": 0,
+  "business_data_writes": 0,
+  "slack_posts": 0,
+  "s3_uploads": 0,
+  "cw_window": {
+    "start_utc": "2026-11-18T04:44:21.512148+00:00",
+    "end_utc": "2026-11-18T06:44:21.512148+00:00",
+    "period_seconds": 60,
+    "statistic": "Maximum",
+    "samples": 120,
+    "range_seconds": [
+      11,
+      311
+    ],
+    "source_slot_lag_bytes": [
+      0,
+      0
+    ]
+  },
+  "sql_evidence": "source-sql-20261118T065124Z.json",
+  "sql_times_utc": [
+    "2026-11-18T06:51:29.887939+00:00",
+    "2026-11-18T06:51:50.146046+00:00"
+  ],
+  "runtime_archive_timeout": "5min",
+  "visible_replication_rows": 1,
+  "lsn_gaps_bytes": [
+    0,
+    0
+  ],
+  "recent_reported_replay_lag_seconds": [
+    0.022958,
+    null
+  ],
+  "cloudwatch_same_minute": {
+    "timestamp_utc": "2026-11-18T06:51:00Z",
+    "seconds": 296,
+    "not_exactly_simultaneous_with_sql": true
+  },
+  "findings_before_fix": [
+    {
+      "id": "F-SQL-SESSION-01",
+      "severity": "P2",
+      "file": "read_source_via_existing_tunnel.py:31-40 (pre-fix)",
+      "trigger": "SSM default version differs from reviewed version1",
+      "impact": "An unreviewed session document could execute",
+      "fix": "Validate actual $DEFAULT version, content, exact host/port/type and no parameters; TLS expected host also checked",
+      "status": "FIXED_BEFORE_SQL_COLLECTION"
+    },
+    {
+      "id": "F-SQL-SESSION-02",
+      "severity": "P2",
+      "file": "read_source_via_existing_tunnel.py:79 (pre-fix)",
+      "trigger": "Fallback session lookup fails or another admin3 trial overlaps",
+      "impact": "Cleanup receipt could be skipped or wrong session attributed",
+      "fix": "Guard lookup exception and use unique per-invocation reason; only own newly created exact matching session can be terminated",
+      "status": "FIXED_BEFORE_SUCCESSFUL_SQL_COLLECTION"
+    },
+    {
+      "id": "F-SQL-QUERY-01",
+      "severity": "P2",
+      "file": "read_source_replication.go:50 (pre-fix)",
+      "trigger": "Extra closing parenthesis in diagnostic aggregate SELECT",
+      "impact": "Read-only query fails; does not validate replication",
+      "fix": "Correct fixed SELECT; preserve failed receipt separately; two real read-only queries succeeded",
+      "status": "FIXED_AND_REVALIDATED"
+    }
+  ],
+  "failed_attempts": [
+    "source-sql.json",
+    "source-sql-20261118T065037Z.json"
+  ],
+  "limitations": [
+    "The 120-minute graph and SQL snapshots are separate observations. They do not retrospectively prove the exact cause at earlier DR trial times.",
+    "CloudWatch minute sample and SQL observations are not simultaneous; the last reported SQL replay_lag is not a measurement of a new application write.",
+    "One visible source pg_stat_replication row is observed; target row identity is not independently bound using a replica-side SQL observation.",
+    "NULL replay_lag is preserved, not replaced with zero. Row-statistics sets unchanged over 20s are not complete proof of no business writes.",
+    "Replica OldestReplicationSlotLag=-1 and absent replica TransactionLogsGeneration/BurstBalance are not zero or proof of health.",
+    "Log summaries cover only 05/06 UTC files at collection. Original SQL/error text was not retained; no absence-of-all-errors or archival-completeness claim.",
+    "SSM/SQL read-only diagnostics create ordinary connection/audit activity. No product data mutation, IAM grant, SG change, DB parameter edit or service restart was issued.",
+    "Diagnostic helper sources are ignored local files, not a reusable supported production deployment or published PR change."
+  ],
+  "policy": {
+    "replica_lag_limit_seconds": 15,
+    "metric_ttl_seconds": 180,
+    "common_ttl_seconds": 300,
+    "existing_fail_preserved": true,
+    "execution_gate": "HOLD",
+    "recovery_authorized": false,
+    "cloud_verified": false,
+    "four_required_checks": "NOT_VERIFIED"
+  },
+  "next_actions": [
+    {
+      "action": "Keep current failure records; attach the distinction between time-since-replay and actual byte backlog to QA discussion",
+      "requires_production_change": false
+    },
+    {
+      "action": "Before any approved marker/heartbeat write experiment or parameter/network change, disclose exact scope and impact; no such experiment was run",
+      "requires_separate_change_decision": true
+    },
+    {
+      "action": "Agree an additional LSN/freshness observation contract for low-write standby before changing any 15-second gate. Do not convert this diagnosis to an automatic PASS",
+      "requires_team_agreement": true
+    }
+  ],
+  "sources": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.Monitor.html",
+    "https://www.postgresql.org/docs/16/monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW",
+    "https://samsunglions.atlassian.net/wiki/spaces/SL/pages/60850179 (v10 read this turn)",
+    "Jira LBT-60 latest retrieved 2026-11-18: Stage2C submitted evidence scoped acceptance and lag FAIL preserved",
+    "runbooks/operations/aws-dr-trial-phases.md:106-110 at HEAD 3b366fd0603500f4d435d51e32039555c3395a2e"
+  ],
+  "audit": {
+    "scope": "New read-only diagnostic helpers and evidence; no tracked implementation diff or PR publication in this task",
+    "http_connector_runtime_db_migrations": "No product contract/schema/data changes; metadata SELECTs only",
+    "reviewer": "Independent reviewer /root/review_activation_impact, local source and evidence review only, no independent AWS call",
+    "review": "Independent receipt hashes/metrics and SQL outcomes checked; findings resolved; historical cause and DR approval expressly excluded",
+    "tests": {
+      "evidence_checks": [
+        {
+          "name": "original_receipt_sha:identity.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-metadata.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-events.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-log-files.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-available-metrics.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-metrics.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:source-parameters-0.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-metadata.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-events.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-log-files.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-available-metrics.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-metrics.json",
+          "pass": true
+        },
+        {
+          "name": "original_receipt_sha:replica-parameters-0.json",
+          "pass": true
+        },
+        {
+          "name": "source_available",
+          "pass": true
+        },
+        {
+          "name": "source_no_pending_change",
+          "pass": true
+        },
+        {
+          "name": "source_metric_pagination_done",
+          "pass": true
+        },
+        {
+          "name": "source:error/postgresql.log.2026-11-18-05:page_end",
+          "pass": true
+        },
+        {
+          "name": "source:error/postgresql.log.2026-11-18-06:page_end",
+          "pass": true
+        },
+        {
+          "name": "replica_available",
+          "pass": true
+        },
+        {
+          "name": "replica_no_pending_change",
+          "pass": true
+        },
+        {
+          "name": "replica_metric_pagination_done",
+          "pass": true
+        },
+        {
+          "name": "replica:error/postgresql.log.2026-11-18-05:page_end",
+          "pass": true
+        },
+        {
+          "name": "replica:error/postgresql.log.2026-11-18-06:page_end",
+          "pass": true
+        },
+        {
+          "name": "replication_normal",
+          "pass": true
+        },
+        {
+          "name": "source_slot_lag_120_points_zero",
+          "pass": true
+        },
+        {
+          "name": "actual_sql_source_sha",
+          "pass": true
+        },
+        {
+          "name": "sql_collected_twice",
+          "pass": true
+        },
+        {
+          "name": "sql_read_only:0",
+          "pass": true
+        },
+        {
+          "name": "runtime_archive_5min:0",
+          "pass": true
+        },
+        {
+          "name": "one_visible_replication:0",
+          "pass": true
+        },
+        {
+          "name": "visible_replication_streaming:0",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:0:source_flush_to_sent_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:0:sent_to_write_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:0:write_to_flush_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:0:flush_to_replay_bytes",
+          "pass": true
+        },
+        {
+          "name": "sql_read_only:1",
+          "pass": true
+        },
+        {
+          "name": "runtime_archive_5min:1",
+          "pass": true
+        },
+        {
+          "name": "one_visible_replication:1",
+          "pass": true
+        },
+        {
+          "name": "visible_replication_streaming:1",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:1:source_flush_to_sent_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:1:sent_to_write_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:1:write_to_flush_bytes",
+          "pass": true
+        },
+        {
+          "name": "lsn_gap_zero:1:flush_to_replay_bytes",
+          "pass": true
+        },
+        {
+          "name": "second_replay_lag_null_preserved",
+          "pass": true
+        },
+        {
+          "name": "session_terminated:source-sql-20261118T065037Z.json",
+          "pass": true
+        },
+        {
+          "name": "session_terminated:source-sql-20261118T065124Z.json",
+          "pass": true
+        },
+        {
+          "name": "session_terminated:source-sql.json",
+          "pass": true
+        },
+        {
+          "name": "cw_same_minute_296_not_simultaneous",
+          "pass": true
+        },
+        {
+          "name": "cw_statistics_identical",
+          "pass": true
+        },
+        {
+          "name": "final_active_session_query",
+          "pass": true
+        },
+        {
+          "name": "our_sessions_no_longer_active",
+          "pass": true
+        },
+        {
+          "name": "final_local_port_closed",
+          "pass": true
+        },
+        {
+          "name": "tracked_worktree_clean",
+          "pass": true
+        }
+      ],
+      "mock_aws_tests": 0,
+      "production_suite_run": "Not rerun: no tracked production-code change",
+      "live": "RDS/CW/SSM reads, sanitized log reads, two successful read-only SQL snapshots; failed attempts retained",
+      "offline": "Go build, Python syntax check, wrong-target diagnostic rejection",
+      "skipped_or_not_run": [
+        "Replica-side SQL",
+        "Heartbeat write experiment",
+        "DB parameter/network changes",
+        "Business RPO/Single Writer validation"
+      ]
+    }
+  }
+}

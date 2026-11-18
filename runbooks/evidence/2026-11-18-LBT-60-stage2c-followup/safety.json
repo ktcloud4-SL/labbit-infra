@@ -1,0 +1,30 @@
+{
+  "run_id": "osaka-http-trial-20261118-02",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "four_required_checks": {
+    "REQUIRED_SETTINGS": "NOT_VERIFIED",
+    "RUNTIME_PROVENANCE": "NOT_VERIFIED",
+    "SERVICE_FUNCTIONS": "NOT_VERIFIED",
+    "SINGLE_WRITER": "NOT_VERIFIED"
+  },
+  "original_phase_lag_seconds": [
+    101,
+    221,
+    41
+  ],
+  "original_phase_fail_preserved": true,
+  "original_phase_artifacts_modified": false,
+  "new_step_functions_execution": false,
+  "s3_uploads": 0,
+  "slack_posts": 0,
+  "dns_changes": 0,
+  "db_promotions": 0,
+  "iam_or_network_changes": 0,
+  "database_parameter_changes": 0,
+  "heartbeat_writes": 0,
+  "worker_job_start_requests": 0,
+  "mutation_scope": "Temporary Osaka Applications2/app resources7/credentials2, all UID-scoped cleaned; existing EKS/RDS/NAT and shared SPC retained.",
+  "http_scope": "Three health paths via exact-Pod loopback tunnel; original API server proxy still times out. No external ingress, authentication, Connector, Terminal, RPO or Single Writer acceptance."
+}

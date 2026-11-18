@@ -1,0 +1,38 @@
+[
+  {
+    "id": "i-0807b9dfbf89256de",
+    "vpc": "vpc-04f6d73143187dce8",
+    "sgs": [
+      {
+        "GroupId": "sg-0a6795e853481e04e",
+        "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009"
+      }
+    ],
+    "subnet": "subnet-072cca24961f2be05",
+    "state": "running"
+  },
+  {
+    "id": "i-09f471596243c4e65",
+    "vpc": "vpc-04f6d73143187dce8",
+    "sgs": [
+      {
+        "GroupId": "sg-0a6795e853481e04e",
+        "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009"
+      }
+    ],
+    "subnet": "subnet-072cca24961f2be05",
+    "state": "running"
+  },
+  {
+    "id": "i-0cd134fcf78234976",
+    "vpc": "vpc-04f6d73143187dce8",
+    "sgs": [
+      {
+        "GroupId": "sg-0a6795e853481e04e",
+        "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009"
+      }
+    ],
+    "subnet": "subnet-072cca24961f2be05",
+    "state": "running"
+  }
+]

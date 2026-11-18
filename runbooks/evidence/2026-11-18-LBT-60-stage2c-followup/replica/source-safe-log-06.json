@@ -1,0 +1,128 @@
+{
+  "log_file": "error/postgresql.log.2026-11-18-06",
+  "pages": [
+    {
+      "page": 0,
+      "requested_marker": "0",
+      "returned_marker": "7:3249",
+      "more": false,
+      "sha256": "92105e461985671868994102767caf6f909dcb25138e713b7e1d4f7ac3feaae2",
+      "bytes": 3249,
+      "lines": 18,
+      "events": [
+        {
+          "utc": "2026-11-18 06:04:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:04:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:09:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:09:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:14:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:14:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:19:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:19:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:24:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:24:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:29:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:29:46 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:34:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:34:45 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:39:46 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:39:46 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:44:46 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        },
+        {
+          "utc": "2026-11-18 06:44:46 UTC",
+          "codes": [
+            "CHECKPOINT"
+          ]
+        }
+      ],
+      "observed_at_utc": "2026-11-18T06:45:03.168033+00:00"
+    }
+  ],
+  "complete_at_observation": true,
+  "raw_log_retained": false,
+  "limit": "Open current log can receive later events; no raw SQL/error message persisted."
+}

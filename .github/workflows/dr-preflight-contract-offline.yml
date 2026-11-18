@@ -23,6 +23,8 @@ name: DR preflight contract offline CI
       - 'runbooks/inputs/dr-*.json'
       - 'runbooks/inputs/dr-trial-handoff/**'
       - 'runbooks/inputs/target-identity-request.example.json'
+      - 'runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/**'
+      - 'runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/**'
       - 'scripts/requirements-dr-lambda.txt'
       - 'aws/terraform/environments/osaka/dr-precheck/**'
       - 'aws/terraform/environments/osaka/dr-slack-trial/**'
@@ -32,6 +34,7 @@ name: DR preflight contract offline CI
       - 'scripts/requirements-capacity.txt'
       - 'runbooks/automation/dr-precheck.asl.json'
       - '.github/workflows/dr-preflight-contract-offline.yml'
+      - '.gitattributes'
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,6 +51,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check submitted Stage 2C follow-up evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-followup
+        run: python validate.py
+      - name: Reject altered Stage 2C follow-up evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-followup
+        run: python -m unittest -v test_validate.py
+      - name: Check original Stage 2C phase evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-phases
+        run: python validate.py
+      - name: Reject altered original Stage 2C phase evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-phases
+        run: python -m unittest -v test_validate.py
       - name: Install pinned SDK for fake credentials and Stubber only
         run: python -m pip install -r scripts/requirements-dr-precheck.txt
       - name: Test Collector crash recovery and native user DPAPI ACL with synthetic data
@@ -64,6 +79,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check submitted Stage 2C follow-up evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-followup
+        run: python validate.py
+      - name: Reject altered Stage 2C follow-up evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-followup
+        run: python -m unittest -v test_validate.py
+      - name: Check original Stage 2C phase evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-phases
+        run: python validate.py
+      - name: Reject altered original Stage 2C phase evidence without AWS
+        working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2c-phases
+        run: python -m unittest -v test_validate.py
       - name: Install offline test dependencies
         run: python -m pip install -r scripts/requirements-dr-precheck.txt -r scripts/requirements-capacity.txt
       - name: Install pinned pure-Python Lambda SDK fixture

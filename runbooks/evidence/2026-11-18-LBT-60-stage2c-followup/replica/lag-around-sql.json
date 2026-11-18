@@ -1,0 +1,70 @@
+{
+  "command": [
+    "aws",
+    "cloudwatch",
+    "get-metric-statistics",
+    "--namespace",
+    "AWS/RDS",
+    "--metric-name",
+    "ReplicaLag",
+    "--dimensions",
+    "Name=DBInstanceIdentifier,Value=labbit-osaka-replica",
+    "--start-time",
+    "2026-11-18T06:48:00Z",
+    "--end-time",
+    "2026-11-18T06:52:08.379324+00:00",
+    "--period",
+    "60",
+    "--statistics",
+    "Minimum",
+    "Average",
+    "Maximum",
+    "SampleCount",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "observed_at_utc": "2026-11-18T06:52:08.379324+00:00",
+  "exit_code": 0,
+  "response": {
+    "Label": "ReplicaLag",
+    "Datapoints": [
+      {
+        "Timestamp": "2026-11-18T15:48:00+09:00",
+        "SampleCount": 1.0,
+        "Average": 116.0,
+        "Minimum": 116.0,
+        "Maximum": 116.0,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-11-18T15:49:00+09:00",
+        "SampleCount": 1.0,
+        "Average": 176.0,
+        "Minimum": 176.0,
+        "Maximum": 176.0,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-11-18T15:50:00+09:00",
+        "SampleCount": 1.0,
+        "Average": 236.0,
+        "Minimum": 236.0,
+        "Maximum": 236.0,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-11-18T15:51:00+09:00",
+        "SampleCount": 1.0,
+        "Average": 296.0,
+        "Minimum": 296.0,
+        "Maximum": 296.0,
+        "Unit": "Seconds"
+      }
+    ]
+  }
+}

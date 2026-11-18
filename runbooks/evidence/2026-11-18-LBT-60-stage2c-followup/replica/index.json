@@ -1,0 +1,67 @@
+[
+  {
+    "file": "identity.json",
+    "sha256": "2664782d49ae81234d962b7bec927bb639192dba3483cfc81b3ff940cb8d173b",
+    "exit_code": 0
+  },
+  {
+    "file": "source-metadata.json",
+    "sha256": "e207accca72eaed63d8900d4a36ee0d3008d6821ca50a71f10aab20c02102134",
+    "exit_code": 0
+  },
+  {
+    "file": "source-events.json",
+    "sha256": "64ad5e3e98bcb7701d23c8ec175b39c28482f88e42973987140a9c3075af235e",
+    "exit_code": 0
+  },
+  {
+    "file": "source-log-files.json",
+    "sha256": "4b5317158c08e90424101f964da7e1208dfc218d71b63ed806b1e9ba2759c5c3",
+    "exit_code": 0
+  },
+  {
+    "file": "source-available-metrics.json",
+    "sha256": "b8cb526a4710e992ce1fcd7b6954486e87a8b4d33b17ddd2d5d38cd799fda03c",
+    "exit_code": 0
+  },
+  {
+    "file": "source-metrics.json",
+    "sha256": "1a39f224e8ab0c90601effc11daa2e32a51d88049b832c16cad53682eb197b3b",
+    "exit_code": 0
+  },
+  {
+    "file": "source-parameters-0.json",
+    "sha256": "485432aff3442dc3ec9fa04227619e2326fe674b8fc3753d6c00706ef135c956",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-metadata.json",
+    "sha256": "5045d1b6a55f3996a2d6bce521de9a519d35f3320bda24b022f5af50f049d385",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-events.json",
+    "sha256": "3adefc8d85697558043fa1a7f83a4565904d69b63ca1c3d133b1aefccf073b10",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-log-files.json",
+    "sha256": "860e421cd833322450617e250133eba64f517cff0c53c69e1a25bb7c44a462d9",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-available-metrics.json",
+    "sha256": "823fcf48a914da18d623bc37386794c9d54d91cfea90c1a6a648ad4ad1b85c0f",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-metrics.json",
+    "sha256": "6093f9f18c8ba7fe87e9a815bac39a54cb645a3ecc8015920f37b4dd2727fc53",
+    "exit_code": 0
+  },
+  {
+    "file": "replica-parameters-0.json",
+    "sha256": "00313ed4b49387506236ba0775e2e072269deccad6a4c4036d3ecf201459c2a5",
+    "exit_code": 0
+  }
+]

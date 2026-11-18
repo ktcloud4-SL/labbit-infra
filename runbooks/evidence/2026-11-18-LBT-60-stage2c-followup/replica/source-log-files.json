@@ -1,0 +1,179 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:24.404679+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-log-files",
+    "--db-instance-identifier",
+    "labbit-seoul-rds",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:25.487506+00:00",
+  "exit_code": 0,
+  "response": {
+    "DescribeDBLogFiles": [
+      {
+        "LogFileName": "error/postgres.log",
+        "LastWritten": 1794878054293,
+        "Size": 400
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-01",
+        "LastWritten": 1794880756368,
+        "Size": 5896
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-02",
+        "LastWritten": 1794884358320,
+        "Size": 4340
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-03",
+        "LastWritten": 1794887958543,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-04",
+        "LastWritten": 1794891560103,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-05",
+        "LastWritten": 1794895161047,
+        "Size": 4333
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-06",
+        "LastWritten": 1794898763303,
+        "Size": 4314
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-07",
+        "LastWritten": 1794902363891,
+        "Size": 4340
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-08",
+        "LastWritten": 1794905963611,
+        "Size": 4334
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-09",
+        "LastWritten": 1794909566183,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-10",
+        "LastWritten": 1794913166707,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-11",
+        "LastWritten": 1794916768247,
+        "Size": 4314
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-12",
+        "LastWritten": 1794920369722,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-13",
+        "LastWritten": 1794923971165,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-14",
+        "LastWritten": 1794927571981,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-15",
+        "LastWritten": 1794931171688,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-16",
+        "LastWritten": 1794934772147,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-17",
+        "LastWritten": 1794938373711,
+        "Size": 4317
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-18",
+        "LastWritten": 1794941974969,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-19",
+        "LastWritten": 1794945575288,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-20",
+        "LastWritten": 1794949176841,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-21",
+        "LastWritten": 1794952777786,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-22",
+        "LastWritten": 1794956378967,
+        "Size": 4314
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-17-23",
+        "LastWritten": 1794959979356,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-00",
+        "LastWritten": 1794963579930,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-01",
+        "LastWritten": 1794967179423,
+        "Size": 5043
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-02",
+        "LastWritten": 1794970781049,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-03",
+        "LastWritten": 1794974383543,
+        "Size": 4314
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-04",
+        "LastWritten": 1794977984346,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-05",
+        "LastWritten": 1794981584772,
+        "Size": 4332
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-06",
+        "LastWritten": 1794983986260,
+        "Size": 2888
+      }
+    ]
+  }
+}

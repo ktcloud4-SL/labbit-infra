@@ -1,0 +1,346 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:30.987974+00:00",
+  "command": [
+    "aws",
+    "cloudwatch",
+    "list-metrics",
+    "--namespace",
+    "AWS/RDS",
+    "--dimensions",
+    "Name=DBInstanceIdentifier,Value=labbit-osaka-replica",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:31.837322+00:00",
+  "exit_code": 0,
+  "response": {
+    "Metrics": [
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "TransactionLogsGeneration",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CheckpointLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUSurplusCreditBalance",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUCreditBalance",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "SwapUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUUtilization",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "FreeStorageSpace",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DatabaseConnections",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUCreditUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "InstanceEBSIOPSExceededCheck",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "FreeableMemory",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUSurplusCreditsCharged",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "EBSByteBalance%",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DataVolumeIOPSExceededCheck",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DataVolumeThroughputExceededCheck",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "EBSIOBalance%",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReplicaLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "TransactionLogsDiskUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReplicationSlotDiskUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "InstanceEBSThroughputExceededCheck",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReadLatency",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReadIOPS",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "OldestLogicalReplicationSlotLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "NetworkTransmitThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DiskQueueDepth",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "WriteIOPS",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReadThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "OldestReplicationSlotLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "WriteLatency",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "WriteThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "NetworkReceiveThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      {
+        "Namespace": "AWS/RDS",
+        "MetricName": "MaximumUsedTransactionIDs",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      }
+    ]
+  }
+}
