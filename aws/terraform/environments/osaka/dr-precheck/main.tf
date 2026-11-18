@@ -3,6 +3,7 @@ terraform {
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
+  backend "s3" {}
   # Separate state/backend must be chosen at init; do not reuse EKS/RDS state.
 }
 
@@ -86,6 +87,12 @@ locals {
     Effect   = "Allow", Action = ["s3:GetObject", "s3:PutObject"],
     Resource = "arn:aws:s3:::${var.evidence_bucket}/${var.evidence_prefix}/*"
   }
+  s3_list_statement = {
+    Effect    = "Allow", Action = ["s3:ListBucket"],
+    Resource  = "arn:aws:s3:::${var.evidence_bucket}",
+    Condition = { StringLike = { "s3:prefix" = ["${var.evidence_prefix}/*"] } }
+  }
+  s3_statements = [local.s3_statement, local.s3_list_statement]
   kms_statements = var.evidence_kms_key_arn == null ? [] : [{
     Effect    = "Allow", Action = ["kms:Decrypt", "kms:GenerateDataKey"], Resource = var.evidence_kms_key_arn,
     Condition = { StringEquals = { "kms:ViaService" = "s3.ap-northeast-3.amazonaws.com" } }
@@ -110,11 +117,12 @@ resource "aws_iam_role" "task" {
 resource "aws_iam_role_policy" "task" {
   for_each = local.tasks
   role     = aws_iam_role.task[each.key].id
-  policy = jsonencode({ Version = "2012-10-17", Statement = concat([
-    local.s3_statement,
-    { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"],
-    Resource = "${aws_cloudwatch_log_group.task[each.key].arn}:*" }
-  ], local.kms_statements) })
+  policy = jsonencode({ Version = "2012-10-17", Statement = concat(
+    local.s3_statements,
+    [{ Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"],
+    Resource = "${aws_cloudwatch_log_group.task[each.key].arn}:*" }],
+    local.kms_statements
+  ) })
 }
 resource "aws_iam_role_policy" "check_reads" {
   role = aws_iam_role.task["check"].id

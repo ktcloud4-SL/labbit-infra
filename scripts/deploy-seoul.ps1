@@ -38,6 +38,7 @@ if ($LASTEXITCODE -ne 0) {
 # EKS kubeconfig 갱신
 Write-Host "`n  EKS kubeconfig를 갱신합니다..." -ForegroundColor Cyan
 aws eks update-kubeconfig --region ap-northeast-2 --name labbit-seoul-cluster
+if ($LASTEXITCODE -ne 0) { throw "EKS kubeconfig 갱신 실패!" }
 
 # 3. 03-data 배포 (DR Source & SSM 관리 EC2 옵션 적용)
 Write-Host "`n[Step 3/3] 03-data (RDS Multi-AZ, Secrets Manager, 관측성 S3/Pod Identity, SSM 관리 EC2) 프로비저닝 시작..." -ForegroundColor Yellow
@@ -56,6 +57,23 @@ Set-Location $baseDir
 Write-Host "`n==========================================" -ForegroundColor Green
 Write-Host " [SUCCESS] 인프라 global/ecr -> 01 -> 02 -> 03 배포 완료! " -ForegroundColor Green
 Write-Host "==========================================" -ForegroundColor Green
+
+# 3.5 GitOps Root App 자동 배포 (ArgoCD App-of-Apps 시동)
+$gitopsDir = if ($env:GITOPS_DIR) { $env:GITOPS_DIR } else { Join-Path (Split-Path -Parent $baseDir) 'labbit-gitops' }
+$rootAppPath = Join-Path $gitopsDir 'bootstrap/root-app-aws-seoul.yaml'
+if (Test-Path -LiteralPath $rootAppPath) {
+    Write-Host "`n[Step 3.5] ArgoCD Root App ($rootAppPath) 부트스트랩 배포 중..." -ForegroundColor Cyan
+    kubectl apply -f $rootAppPath
+    if ($LASTEXITCODE -ne 0) {
+        throw "GitOps Root App 부트스트랩 배포 실패! (반환 코드: $LASTEXITCODE)"
+    }
+    Write-Host "`n==========================================" -ForegroundColor Green
+    Write-Host " [SUCCESS] GitOps Root App 부트스트랩 등록 완료! " -ForegroundColor Green
+    Write-Host "==========================================" -ForegroundColor Green
+} else {
+    Write-Host "`n  [경고] GitOps Root App 매니페스트를 찾을 수 없습니다: $rootAppPath" -ForegroundColor Yellow
+    Write-Host "  수동 배포 명령어: kubectl apply -f <labbit-gitops경로>/bootstrap/root-app-aws-seoul.yaml" -ForegroundColor Yellow
+}
 
 # 4. Ingress / DNS 바인딩 선택
 Write-Host "`n[안내] 02-cluster의 ALB Ingress 생성이 완료되었으므로," -ForegroundColor Cyan
