@@ -26,8 +26,11 @@ variable "compute_subnet_ids" {
   default     = null
 }
 variable "node_instance_types" {
+  # One type per group on purpose. A managed node group with several types gets the smallest type's
+  # maxPods on every node: platform ran t3.medium with ["t3.medium", "t3.small"] and was capped at 11 Pods
+  # instead of 17 (observed 2026-11-18, launch template user data maxPods: 11).
   type    = object({ platform = list(string), service = list(string), observability = list(string), gitops = list(string) })
-  default = { platform = ["t3.medium", "t3.small"], service = ["t3.small"], observability = ["t3.medium"], gitops = ["t3.medium"] }
+  default = { platform = ["t3.medium"], service = ["t3.small"], observability = ["t3.medium"], gitops = ["t3.medium"] }
 }
 variable "service_capacity_type" {
   type    = string

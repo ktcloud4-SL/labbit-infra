@@ -22,6 +22,24 @@ EBS CSI Controller의 후속 변경·검증·복구 경계는
 [별도 실행 절차](aws-seoul-ebs-controller-placement.md)를 따른다.
 다른 공유 controller의 역할별 고정은 별도 capacity 검토 후 진행한다.
 
+## 노드그룹 인스턴스 타입과 Pod 한도
+
+EKS 관리형 노드그룹은 사용자 지정 AMI가 없으면 `maxPods`를 노드 user data에 직접 넣는다.
+한 노드그룹에 인스턴스 타입이 여러 개면 **가장 작은 타입의 값이 모든 노드에 적용**된다
+([AWS 문서](https://docs.aws.amazon.com/eks/latest/userguide/create-managed-node-group.html)).
+
+2026-11-18 조회 기준 Seoul 노드그룹은 아래와 같았다.
+
+| 노드그룹 | 타입 목록 | 실제 노드 | launch template의 maxPods |
+| --- | --- | --- | --- |
+| platform | t3.medium, t3.small | t3.medium 2대 | 11 |
+| observability | t3.medium | t3.medium 1대 | 17 |
+| gitops | t3.medium | t3.medium 1대 | 17 |
+| service | t3.small | t3.small 2대 | 11 |
+
+그래서 `modules/eks`의 `node_instance_types` 기본값은 그룹마다 타입을 하나만 둔다.
+타입을 추가할 때는 그 그룹의 Pod 한도가 가장 작은 타입 기준으로 내려간다는 점을 먼저 계산한다.
+
 ## 배포 전 중단 조건과 순서
 
 1. Infra 담당자가 Terraform 변경 범위를 리뷰한다. 이 PR 작성 시점에는
