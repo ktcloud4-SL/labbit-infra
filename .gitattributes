@@ -117,3 +117,4 @@
 /runbooks/inputs/dr-cloudwatch-archive-qa-reader.request.example.json text eol=lf
 /runbooks/operations/aws-dr-cloudwatch-archive-storage.md text eol=lf
 /runbooks/evidence/2026-11-13-LBT-60-archive-storage/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/evidence/2026-11-18-LBT-60-listbucket/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof

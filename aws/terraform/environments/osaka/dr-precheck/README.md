@@ -1,4 +1,4 @@
-# DR 사전점검 배포 준비 — 아직 미배포
+# DR 사전점검 배포 구성
 
 Step Functions Standard와 Lambda 4개(begin/check/finalize/hold)를 위한 독립 Terraform root다.
 오사카 고정, Python 3.12, 메모리 256MB, 함수별 동시 실행 1개로 제한한다.
@@ -17,15 +17,21 @@ python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .loca
 python scripts/package_dr_precheck.py --output .local/deployment-code-only.zip
 python -m unittest discover -s scripts/tests -p 'test_*.py' -v
 cd aws/terraform/environments/osaka/dr-precheck
+export TF_DATA_DIR="$(pwd)/../../../../../.local/dr-precheck-offline-tfdata"
 terraform init -backend=false -input=false -lockfile=readonly
 terraform fmt -check -recursive
 terraform validate
 terraform test -no-color
 ```
 
+PowerShell에서는 root 디렉터리로 이동한 뒤 init 전에
+`$env:TF_DATA_DIR = [IO.Path]::GetFullPath((Join-Path (Get-Location) '../../../../../.local/dr-precheck-offline-tfdata'))`를 설정한다.
+기존 배포용 `.terraform` 대신 이 오프라인 전용 디렉터리만 사용한다.
+
 패키지는 생성 전용이다. 같은 파일명을 재사용하면 거부하므로 새 이름을 사용한다.
-Mock 테스트는 6가지(정상 구성, 선택적 종료 알림 감시, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부,
-선택적 Slack sender 권한·설정, 다른 계정/리전 Secret 거부)를 검사한다.
+Mock 테스트는 기존 6가지(정상 구성, 선택적 종료 알림 감시, SDK 없는 ZIP 거부, 서울 Evidence bucket 거부,
+선택적 Slack sender 권한·설정, 다른 계정/리전 Secret 거부)에 더해 Task 4개 역할의 중첩 Prefix 제한,
+선택 KMS 경계 보존, Prefix wildcard·traversal 거부를 검사한다(총 10개 run).
 `terraform test`는 mock provider만 사용하며 실제 AWS 리소스를 생성하거나 조회하지 않는다.
 provider lock은 Windows/Linux amd64 양쪽 해시를 유지한다. 버전 갱신 시
 `terraform providers lock -platform=windows_amd64 -platform=linux_amd64`로 서명된 플랫폼 패키지를 함께 검증한다.
@@ -42,14 +48,24 @@ ZIP sidecar는 ZIP 해시·각 member 해시·SDK 버전을 기록한다. 서명
 입력/읽기 IAM·Kubernetes Role/SDK ZIP/tfvars를 함께 준비하는 오프라인 도구는
 [첫 조회 준비](../../../../../runbooks/operations/aws-dr-first-read.md)를 따른다. 생성은 적용/승인이 아니다.
 
-현재 배포하지 않는다. 실제 배포 전 별도 state/backend와 운영 승인, 아래 입력을 확정해야 한다.
+아래 오프라인 검증 명령은 배포를 수행하지 않는다. 실제 배포·변경 전 기존 state/backend와 운영 승인, 아래 입력을 확인해야 한다.
 민감값이 포함될 수 있는 tfvars와 state는 커밋하지 않는다. AWS 자격 증명은 역할/기존 profile에서 공급한다.
+
+11/18 인계 기준 main의 [PR #60](https://github.com/ktcloud4-SL/labbit-infra/pull/60)에 S3 Backend 선언과
+`backend.hcl.example`이 반영됐다. 전달받은 원격 State 위치는
+`s3://labbit-tfstate-ktcloud4-sl/osaka/dr-precheck/terraform.tfstate`(backend region `ap-northeast-2`),
+`encrypt=true`, `use_lockfile=true`다. 리소스/Evidence 대상 리전은 계속 오사카다.
+이는 인계받은 위치와 Git 설정의 대조이며 실제 State 객체·lineage·serial·잠금·이관 완료 재조회는 아니다.
+기존 배포를 관리할 때 새 State를 만들지 말고 원래 State를 확인한다. 이 오프라인 검증에서는
+별도 로컬 `TF_DATA_DIR`와 `terraform init -backend=false`를 사용하고,
+원격 backend 연결·이관·apply·원격 State 잠금은 수행하지 않는다.
+State backend가 서울에 있는 것과 오사카 Evidence 원본의 독립 접근성은 구분한다.
 
 | 입력 | 의미 |
 | --- | --- |
 | account_id | 실제 12자리 계정, provider allowed_account_ids에도 적용 |
 | deployment_name | 별도 `labbit-dr-` 이름, 기존 서비스와 분리 |
-| evidence_bucket / evidence_prefix | 기존 오사카 bucket의 전용 prefix, GET/PUT만 허용 |
+| evidence_bucket / evidence_prefix | 기존 오사카 bucket의 전용 prefix, 객체 GET/PUT 및 Prefix 조건부 ListBucket Allow |
 | evidence_kms_key_arn | SSE-KMS일 때 선택, 키 정책과 실제 사용 권한도 확인 |
 | db_instance_id / eks_cluster_name | 정확한 오사카 대상, IAM 리소스 제한 |
 | lambda_zip_path | SDK를 포함한 ZIP과 같은 경로의 `.manifest.json` |
@@ -57,9 +73,23 @@ ZIP sidecar는 ZIP 해시·각 member 해시·SDK 버전을 기록한다. 서명
 
 읽기 권한은 RDS DescribeDBInstances·EKS DescribeCluster의 정확한 ARN,
 CloudWatch GetMetricStatistics(리소스 수준 제한 미지원, RequestedRegion=오사카)다.
-Evidence GET/PUT, 해당 함수 로그 쓰기는 별도 허용한다. STS GetCallerIdentity는 추가 Allow가 필요 없다.
+Evidence 객체 GET/PUT, Task 4개 역할의 Prefix 조건부 ListBucket, 해당 함수 로그 쓰기는 별도 허용한다. STS GetCallerIdentity는 추가 Allow가 필요 없다.
 S3 bucket 정책·KMS 정책·차단/보존/버전 관리와 서울 장애 중 접근성은 운영 검증이 필요하다.
 지역이 오사카라는 사실만으로 독립 접근성이나 불변 Evidence가 입증되지는 않는다.
+
+### 11/17 인계 ListBucket 변경의 코드 반영
+
+전달받은 미커밋 diff는 이후 main의 PR #60에 반영됐다. PR #56은 해당 main을 통합하고 회귀 테스트를 추가한다. begin/check/finalize/hold 역할에만
+지정 bucket ARN의 `s3:ListBucket` Allow를 추가하며, `StringLike s3:prefix`는
+`${evidence_prefix}/*` 하나로 제한한다. 버킷 전체 목록·형제 Prefix·삭제·버전 목록 권한을
+이 문장으로 부여하지 않는다. 선택적 Slack Sender·종료 알림 Monitor·2B Reader 권한은 확대하지 않는다.
+다른 정책까지 포함한 실제 허용/거부는 별도 AWS 검증 대상이다.
+
+`S3Store.get()`은 GetObject만 호출한다. 명시적 `NoSuchKey`/`404`만 부재로 처리하고,
+`AccessDenied`/`403`은 계속 실패로 처리한다. Prefix 조건부 ListBucket의 추가만으로
+없는 객체 GET이 404로 바뀌거나 실제 첫 RUN이 성공한다고 입증한 것은 아니다.
+실제 IAM 조건 평가·배포 코드/정책·첫 manifest 조회 결과는 별도 읽기 검증/승인된 시험에서 확인한다.
+이번 반영에서는 AWS 조회·apply·실행·Slack 전송을 하지 않는다.
 
 VPC/NAT, 상시 EC2, SSM은 만들지 않는다. 현재 함수는 공개 AWS API만 조회하고 DB에 접속하지 않는다.
 Argo/Kubernetes 조회 도구는 로컬 별도 도구이며 이 Lambda의 네트워크/RBAC 연결은 아직 없다.

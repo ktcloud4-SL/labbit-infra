@@ -65,7 +65,8 @@ Secret/Token/키/비밀번호/kubeconfig/endpoint를 Plan이나 Step Functions �
   label selector는 권한 경계가 아니므로 전용 주체·namespace 데이터 접근 범위를 운영자가 검토해야 한다.
   Secret GET, exec, apply, Argo Sync 권한은 생성하지 않는다. kubeconfig context ARN의 실제 cluster 결속도 실환경에서 확인한다.
 - 저장소는 오사카 bucket/전용 prefix, KMS를 쓰면 오사카 동일 계정 키를 이 준비 도구에서 요구한다.
-  기존 Terraform은 GET/PUT·선택 KMS 권한을 선언한다. 이 도구는 존재·정책·가용성·서명·불변성을 입증하지 않는다.
+  기존 Terraform은 전용 Prefix의 객체 GET/PUT·Task 4개 역할의 Prefix 조건부 ListBucket·선택 KMS 권한을 선언한다.
+  이 도구는 실제 IAM 조건 평가, 없는 객체 GET의 403/404 구분, 존재·정책·가용성·서명·불변성을 입증하지 않는다.
 - Windows에서 조회하면 Windows의 profile/세션이 필요하다. Mac 인증은 Windows 세션을 갱신하지 않는다.
   region은 Osaka `ap-northeast-3`이며 로그인 자체의 region/방법은 사용하는 인증 방식에 따른다.
 

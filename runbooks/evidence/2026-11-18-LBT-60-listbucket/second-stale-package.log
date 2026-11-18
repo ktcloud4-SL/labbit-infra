@@ -1,0 +1,29 @@
+tests\offline.tftest.hcl... in progress
+  run "read_only_deployment"... pass
+  run "task_list_is_bucket_and_nested_prefix_scoped"... pass
+  run "task_list_preserves_service_scoped_optional_kms"... pass
+  run "list_prefix_wildcard_injection_is_rejected"... pass
+  run "list_prefix_traversal_is_rejected"... pass
+  run "opt_in_slack_delivery_scoped_and_no_trigger"... fail
+  run "foreign_slack_secret_is_rejected"... skip
+  run "terminal_outbox_monitor_only"... skip
+  run "code_only_package_is_rejected"... skip
+  run "foreign_bucket_region_is_rejected"... skip
+tests\offline.tftest.hcl... tearing down
+
+Error: Resource precondition failed
+
+  on slack-delivery.tf line 85, in resource "aws_lambda_function" "slack_delivery":
+  85:       condition     = local.package.sdk_vendored == true && local.package.sha256 == filesha256(var.lambda_zip_path) && contains(keys(local.package.source_sha256), "dr_precheck/slack_delivery.py") && data.aws_s3_bucket.evidence.region == "ap-northeast-3"
+    ├────────────────
+    │ data.aws_s3_bucket.evidence.region is "ap-northeast-3"
+    │ local.package.sdk_vendored is true
+    │ local.package.sha256 is "ec90d05d4f2cad5394ec21acf2d47653a1d7972d832c8acc2469ffb997035ed0"
+    │ local.package.source_sha256 is object with 2222 attributes
+    │ var.lambda_zip_path is "../../../../../.local/deployment-sdk.zip"
+
+Current verified SDK ZIP with Slack module and Osaka Evidence bucket
+required.
+tests\offline.tftest.hcl... fail
+
+Failure! 5 passed, 1 failed, 4 skipped.

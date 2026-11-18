@@ -1,0 +1,1214 @@
+{
+  "schema": "labbit.dr.listbucket-offline-audit.v1",
+  "recorded_at_utc": "2026-11-18T00:53:53.6422613Z",
+  "pr": 56,
+  "parent": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb",
+  "latest_main": "ddc130df440562db3ea3bfd8173b2abdb77ff2b7",
+  "integrated_head": "21155b4afbb886258e16761ac9d58542ae119a61",
+  "publication_head": "commit containing this record; source SHA pins below",
+  "self_excluded": "runbooks/evidence/2026-11-18-LBT-60-listbucket/validation.json",
+  "changed_files_including_self": 179,
+  "previous_inventory_count": 164,
+  "previous_inventory_unchanged": 162,
+  "previous_inventory_changed": [
+    ".gitattributes",
+    "runbooks/operations/aws-dr-first-read.md"
+  ],
+  "main_tf_additional_diff_vs_main": [],
+  "tests": {
+    "python_runtime": {
+      "count": 506,
+      "passed": 506,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 89.701
+    },
+    "executor_subset": {
+      "count": 29,
+      "passed": 29,
+      "subset_of_runtime": true
+    },
+    "contract": {
+      "count": 138,
+      "passed": 138
+    },
+    "examples": 4,
+    "terraform_mock": {
+      "runs": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "initial_mock": {
+      "attempts": 2,
+      "passed_each": 5,
+      "failed_each": 1,
+      "skipped_each": 4,
+      "cause": "stale ignored SDK fixture missing Slack module; second CLI var superseded by tftest variables"
+    },
+    "terraform_fmt": true,
+    "terraform_validate": true
+  },
+  "execution": {
+    "aws_resource_reads": 0,
+    "aws_resource_changes": 0,
+    "remote_state_reads": 0,
+    "remote_backend_connections": 0,
+    "slack_sends": 0,
+    "terraform_backend_disabled": true,
+    "terraform_mock_only": true,
+    "python_fake_stubber_and_local_os_only": true
+  },
+  "safety": {
+    "execution_gate": "HOLD",
+    "recovery_authorized": false,
+    "not_verified": [
+      "REQUIRED_SETTINGS",
+      "RUNTIME_PROVENANCE",
+      "SERVICE_FUNCTIONS",
+      "SINGLE_WRITER"
+    ],
+    "independent_stage2b_reader_pending": true
+  },
+  "reviewer": {
+    "agent": "/root/review_listbucket",
+    "independent_executor_runs": 2,
+    "executor_passed_each": 29,
+    "full_506_independently_rerun": false,
+    "tf_10_independently_rerun": false,
+    "finding": "F-LB-03 TF_DATA_DIR command clarity corrected"
+  },
+  "ssot": {
+    "jira": "LBT-60 body/latest comments read 2026-11-18",
+    "confluence_contract": {
+      "id": "60850179",
+      "version": 10
+    },
+    "confluence_stage2a": {
+      "id": "62881813",
+      "version": 8
+    },
+    "state_migration": "user-reported, Git backend settings matched; AWS unverified"
+  },
+  "limitations": [
+    "Inherited unchanged cumulative PR deep audits; only increment deeply rereviewed",
+    "Mock policy shape does not prove effective IAM permissions or missing-key GET404",
+    "Remote state object/lineage/serial/lock migration remains unverified",
+    "Stage2B independent Reader actual validation belongs to Heecheol and remains pending",
+    "Initial and final evidence sources remain distinct; no DR/RTO/RPO success claim"
+  ],
+  "tested_sources": [
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/main.tf",
+      "sha256": "06c93a4536682becbc927dba7138abbb053640a41747ab39653b2ce654e2e372"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/backend.hcl.example",
+      "sha256": "e38fa390f05eb83c00b2ff84804bf3d3b5ee1051ba7b58d4d41cf79d83342b57"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "sha256": "57d26472d3ec8bab22dbe1824607bb19a3e2cd03a4aa181936080a73e31deb5e"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "sha256": "10bb82a3e332099fb8f8b9b28a436bb6df34d730bdf8152e5fd8e19daf9ee07a"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366"
+    },
+    {
+      "path": "scripts/package_dr_precheck.py",
+      "sha256": "45754f2d1d397c2902ecf971a0333013ea44103e94d5b25b7ef604117feaf547"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "sha256": "21a2bf6a5bff64342389e59b5b3f87983b7d834d89f7ead4643852edba4705e1"
+    }
+  ],
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8875,
+      "sha256": "c50c2d9b1e9445d9be9200960a724af28081292d1749be168dcc703b7c45361f",
+      "review": "increment fully reviewed"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "bytes": 6545,
+      "sha256": "21a2bf6a5bff64342389e59b5b3f87983b7d834d89f7ead4643852edba4705e1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+      "bytes": 1462,
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/archive-variables.tf",
+      "bytes": 3226,
+      "sha256": "716aeafef3476a618bc45b4b8a432018b3d3ad32ee7941e780e10cb7615a8461",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/archive.tf",
+      "bytes": 5343,
+      "sha256": "f1a797d2921f50abc51cfc3c8e89c4c39dc777d2fa977d940727ab8a029a6191",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+      "bytes": 5742,
+      "sha256": "4677d446472d680d393359c64299148266250df5f3b669e83f3199104638cca2",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+      "bytes": 762,
+      "sha256": "84b78aeb419fe2bd130658045c837d8f8c880e3dc5241abd223bff6ad51cf3d1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+      "bytes": 7142,
+      "sha256": "6431e2657b57338ead56df8dc61f98adad6033db2ec3463487824077deae6ef6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+      "bytes": 632,
+      "sha256": "a7944dd7b96053990a3c1d97415dec2a0bd4fa370d08789cf9b932fe3e5328ec",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/archive.tftest.hcl",
+      "bytes": 12521,
+      "sha256": "68e2d7e2ae242d9f1de8cc21db696cf51fd74796f8a568e0dd400ecf4ec04127",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+      "bytes": 12084,
+      "sha256": "290da5c839e7b9c0dfa563121da63bc8cbc06bff89e21aec104dc347578e716d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+      "bytes": 3194,
+      "sha256": "8d273e668c54ffdbd9855e4cf385d6b20f673a0c30a61ec9dae47708e06012f8",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "bytes": 8656,
+      "sha256": "ad4999d6ccb8c8feec4ba7992d2aada409ea4e0f09db33aa4df3ee100b381b84",
+      "review": "increment fully reviewed"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "bytes": 8891,
+      "sha256": "57d26472d3ec8bab22dbe1824607bb19a3e2cd03a4aa181936080a73e31deb5e",
+      "review": "increment fully reviewed"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/README.md",
+      "bytes": 3048,
+      "sha256": "71b1f9b21160821200cfeab4673c55ff8187c727e33b150a0808fe6ec9744c24",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+      "bytes": 9793,
+      "sha256": "8db06eab832e5243e34c200090c473bf579bd4d9e93b4078ab9cd9361e6ce663",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+      "bytes": 90689,
+      "sha256": "83870506feecf5f5d2b7517f4cc25925be7835df1fb24cb3887e91135f64a9a1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+      "bytes": 8226,
+      "sha256": "cae939ca249b016d04c8bd6f6d98ab6aa11811a9ac454e5a893a0aafa942e68f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+      "bytes": 14076,
+      "sha256": "7ef471a18fb7a5363de1d76d19451ba7ac781aa34f8dcbe341c7b68b2f237ce1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/audit.md",
+      "bytes": 8442,
+      "sha256": "3d9392d9cccbfe0a85f087db01bbef537a0921788f99f377dc7ee8539f16351b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+      "bytes": 4457,
+      "sha256": "85d8d08f56a4929ee7321106f060f4fe3069fa8febe595c32faa36436d5308e8",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+      "bytes": 12758,
+      "sha256": "095315ef13b982c93001f03f1b0f231798de758e48d550066057382978783d10",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+      "bytes": 31824,
+      "sha256": "de225335ae3445f06fec737d16b50006829a6cecb88c856ef54a487a9a72a53b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+      "bytes": 11133,
+      "sha256": "bb1ea5ae1556419fe30dbe59a474240e9f7d8937dd216224cb07d10fe3abebd2",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+      "bytes": 768,
+      "sha256": "4c860b2fb0c86dfaa6198e21dd45345aeb9ad48ac3e8a40207299a58cc59d9e6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/apply.disabled.log",
+      "bytes": 2483,
+      "sha256": "1fd7b78e7e9dd3bd472919e6d4a55a3e5bab828325afa75fe21f1806e37487f3",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+      "bytes": 649,
+      "sha256": "4646a78abfec850c15f9a0fe9d69216ef8fc59eaaae92863bb3a6e8cab5938ce",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+      "bytes": 1755,
+      "sha256": "b65c81692c2c92cf3b47a2fbf267a249e272cc1d3b1d721d7dace9d3c03eb36a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disable.apply.log",
+      "bytes": 593,
+      "sha256": "7d17d7bfb218ba2c36b8f2d27b4ffe963de7192d15b9dfc82639b49d3c048005",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "227e6076fc561c3edce79bbe799b02e5a80d814692047f4faea23d485a5eb0b3",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+      "bytes": 444,
+      "sha256": "1b64a19e99da3a23e204b6814104333c9a159a6d456865f18c98a5e8bba57192",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+      "bytes": 773,
+      "sha256": "aa83ee5cd18d1eca6a55f0488eca67d4762f7ac295d06e3895c620e42b716352",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+      "bytes": 442,
+      "sha256": "2c3945ec19ea4ebe36db12b3acdac3603952d51675964e53710649be37069449",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+      "bytes": 545,
+      "sha256": "1310a47b62fa47c5716f358f6cdf8f1df12e5aa44798c3589218a810edf74911",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+      "bytes": 141,
+      "sha256": "1dca4aa47c8be5c85834c065b4556aa622bf3ed81840e97499bd7036a5d1f156",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-disabled.plan.log",
+      "bytes": 1505,
+      "sha256": "12882f05136672de149013b05f3f341fd3b9f0790300c52288d4747c209b6d24",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+      "bytes": 274,
+      "sha256": "cab61101cb36b04f61c984adcd11551fed60a8994417a22d4fadb661e48ab491",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+      "bytes": 478,
+      "sha256": "7081b69dfd675e419f6a0c0691a299a449d0bc3766c1035c71f7e5ad791417a6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+      "bytes": 545,
+      "sha256": "b90946fc9ca56d16461441d453dde6cad4daaab694650bba91aae29383d52526",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+      "bytes": 141,
+      "sha256": "bbacd0d12bfd0cd043f0714442bb33ce1920b0faf8c9429305b329385ab04993",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+      "bytes": 134,
+      "sha256": "5725a60d4f1cc6b786bf94e4e83d246fcbb566d4e81cdf1c99ac0959d7844cc2",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+      "bytes": 950,
+      "sha256": "1c54072f5160b65c932fe44eba8b08505ba3621f3ab7f86ddc1a6f688ec72804",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+      "bytes": 234,
+      "sha256": "d3e88a86b18dff2635705a34cd6dd31432a49f088ebaa00cf6d6856c79f39907",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+      "bytes": 2230,
+      "sha256": "a7a1e21df04b905fb2b1855194130e7aad17315d2d96c740eb53d1ba94b619f3",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/state-resources.txt",
+      "bytes": 446,
+      "sha256": "6074cebf467f21b08615dcd88c601ac9cce2f84e309e93500dc05aac58e05a19",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "4a234813e121e2a0d3e5e349ea25a50711f85e0b2720efc91242d10f1bd63058",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+      "bytes": 302,
+      "sha256": "d1afe4613fc3d85241f6d36d36a804a96a1ccc8607e3adbe435b40948ea12e8f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+      "bytes": 8326,
+      "sha256": "c3fdde943f885d389a37aa9b3769b240b3270e8d3d48d658a3f09b315929741f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/slack-received-once.png",
+      "bytes": 101435,
+      "sha256": "706ec308799aa0f33b052ba032bb138eebd44938c3b3c93315aac75657334767",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+      "bytes": 1871,
+      "sha256": "4bd7f959426e97110ceaea27ea34882884f4b81b0e2399b523a801f3c6fa9805",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+      "bytes": 4881,
+      "sha256": "20def975719efe641caf7c65f33c1c88a9f6d16694926e7eca144bf56e2f2d85",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication-audit.md",
+      "bytes": 10335,
+      "sha256": "3239dc36c9b58be27a30b09f6beb3fb7d1e6125d704af410a3d8011c28df3ecd",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+      "bytes": 36809,
+      "sha256": "68b0ffb6216aafcb3849b2f4dd2a556f0bd67ad3ba8ac9e0a59df2a54d1d47b5",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design-audit.md",
+      "bytes": 9904,
+      "sha256": "6c58cac730fdefb7dd538708a2fd91e6b490e52feb8147b08f412b36b772ebe0",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+      "bytes": 38159,
+      "sha256": "3cedcf6f98d8afe2d5db893c6dc7b6ac5208f8331a39bb35c84a4fd78240978f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/audit.md",
+      "bytes": 9064,
+      "sha256": "5840fe8ffb174421280539bc154ee206a6ed4c9d65970910e6734b489713955b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/initial-tests.log",
+      "bytes": 3028,
+      "sha256": "3a917bc7aa7499df26341aa95fa0a334d87f97c1da9ad49d04db7c650d1d6c3c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/inspection.json",
+      "bytes": 2732,
+      "sha256": "abeda03aa8e09aed48948cbe581307115c895ac10d735481f0d6f674b9fd088f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/runtime-all.log",
+      "bytes": 69265,
+      "sha256": "884ecd8b3a5ea087ba3a4820cad92d6e1a771056ec095b97fa9466a84f147638",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/tests.log",
+      "bytes": 3028,
+      "sha256": "52580238964bc9a3f3cd3081e5f307de7a8743d5d8abc9fe161e5a77d313adb7",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/validation.json",
+      "bytes": 77442,
+      "sha256": "d4445f27e772025593c87e604bce18558d274dd5d02672f0bcfc272776d3e23f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/audit.md",
+      "bytes": 11218,
+      "sha256": "19c5e4bf9bfaf5e4e2d2705a9cd067266fde5efb4af95da1eaf7c6177b4e7e06",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/initial-mock-tests.log",
+      "bytes": 1537,
+      "sha256": "8c2c4b6f31e5430a02cca803d8783a9df41bc39de993a370b5d43c31ac0c646d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/mock-tests.log",
+      "bytes": 1352,
+      "sha256": "2909cd33e7b5a0fcc31f9e0ac8128a9b0f0cbd1774a7ddcea76e0a5196cfc64f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/runtime-regression-tests.log",
+      "bytes": 4325,
+      "sha256": "5f20c867cea28c9764240658c10e5dd4b69f8d4b6545bbff9d78e335f3060bec",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/validation.json",
+      "bytes": 46136,
+      "sha256": "95440992281747a1816de744466fc2ffbf757863c330a84b1be19b2b85279cf4",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/audit.md",
+      "bytes": 12018,
+      "sha256": "d42745fd5218c8cfd013bfd5c54cca3410a8608f6765a83518a2b8cadf9215c2",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/contract-all.log",
+      "bytes": 20284,
+      "sha256": "46ab8aea7a4ac3fecbfb31f99dfbdcacf93ae36c518d26a1cab61cb9e767c206",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/initial-tests.redacted.log",
+      "bytes": 7160,
+      "sha256": "6880f5fde3d123dd9208d080e1e6d48fd4f852602175192a7602d82588f06cc2",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/regression.log",
+      "bytes": 4584,
+      "sha256": "5ef21bf6a7b123b9a4558ecc9597abea3bda715bdd1d2619d8f699680f27fd84",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/artifact-index.json",
+      "bytes": 1068,
+      "sha256": "5b5b3b931ec0297fa635e4f078b7b365d4bd858aeef0dfc8434364dcf0e4b77c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/fixture.json",
+      "bytes": 292,
+      "sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/plan.json",
+      "bytes": 9531,
+      "sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/rehearsal.json",
+      "bytes": 28301,
+      "sha256": "ab0e53c20452b8e6b88202a83f94dfac8b6bf633dd88cb1917bc66406e6a6e7a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/request.json",
+      "bytes": 398,
+      "sha256": "993a58eab3d224720318dbc6e350b62ada42f9c86291ae939d4fdc0f7f7590b6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/runtime-all.log",
+      "bytes": 58717,
+      "sha256": "2addb60bea50c5995fc35239480f9d7c777991afe8365c8be2e1c22ef45db71f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/tests.log",
+      "bytes": 4358,
+      "sha256": "5c0e4feb8943d88e481594003306a8e4ad867a0b09d4ecd8437fa1b3d1c7c37e",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/validation.json",
+      "bytes": 60647,
+      "sha256": "fd3834b6426e8e6855f16049d1b59675d4a071de6deb9770a145dda08c6ffdcb",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/audit.md",
+      "bytes": 10513,
+      "sha256": "e21e948030267682247f8666805c415320a6f0ca19cf5078d0f364efe3c5e2f6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/initial-tests.redacted.log",
+      "bytes": 4462,
+      "sha256": "bc1ea1ccd47da737dedb89d652f9b3866df300afab2feb340f6667c6e676fd76",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/runtime-all.log",
+      "bytes": 66341,
+      "sha256": "62de9d759e61e59d9fb9a430000dfd20f273203f272c17d8b09d56603b6da6f3",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/tests.log",
+      "bytes": 3750,
+      "sha256": "8a21feb6e4c955616e49ed4413e07869f273666d6846cdac574ec5d5122066ce",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/validation.json",
+      "bytes": 73752,
+      "sha256": "4d1d2605cd479918db356cecb56e28c298116d7eead9cd9b8f84dcc9531d29fc",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/audit.md",
+      "bytes": 10669,
+      "sha256": "681a810bb927292a68751ecc5bdbdbe044c72af03d859b56064aa50eb5ea9e0a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/initial-tests.redacted.log",
+      "bytes": 5079,
+      "sha256": "4b45107b86511546f7afa637931c8ff72ebb341bfe42d9314e67f63e2fc03918",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/runtime-all.log",
+      "bytes": 62695,
+      "sha256": "bdcdb18cdc1be506ba1c8ddf96beb5565bff6da1f7e4e773b03607bcc547401a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/tests.log",
+      "bytes": 8336,
+      "sha256": "2067a69c6faf584f6c3020510136b1767d6ac11893ec8918aa40586db8d0abc1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/validation.json",
+      "bytes": 65782,
+      "sha256": "37ff4a3191e1febb49d8d3636ac9f8a863a1bd6a5314a1d13e794d130ce52002",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/verification.json",
+      "bytes": 618,
+      "sha256": "fd5a50af087961f93cd4f88ab5e7c15cfd4188c0e65c9c77b4758bf27563bb66",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/audit.md",
+      "bytes": 13179,
+      "sha256": "0ca348d42b8eb6d82d85db0cca33348f46baa8c8eed8208c08033cc2fdf1c55b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/boundary-initial-tests.redacted.log",
+      "bytes": 8718,
+      "sha256": "e21140765a5e5cf5a06498d2de9afe910304bf0104c2590bf1dc97391246dc2b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/initial-source-hashes.json",
+      "bytes": 489,
+      "sha256": "67536e94859d4249446a324eecf3ffbda15dd1d38d332f853b6d0d104147eeef",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/initial-tests.redacted.log",
+      "bytes": 8865,
+      "sha256": "08012d5f2bca7129c34da592a393aa3683234876609f3ec73bb102133fed92fe",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/runtime-all.log",
+      "bytes": 78772,
+      "sha256": "bdc929d11829fcd3a5566b1d73e0b612ecdde4d42cec2fb7fa3a0ab71abc4be8",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/tests.log",
+      "bytes": 6622,
+      "sha256": "b636d88172bc0b42aca1bce7100ce443b4b55e9d6d529f65241c93bc81a58621",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/validation.json",
+      "bytes": 117814,
+      "sha256": "dbc017edf3159513d502bbd66d2ac540c14ba9c319fb48fb24301f642fd95c32",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/audit.md",
+      "bytes": 10233,
+      "sha256": "65e7c294af0128beffc731b3d6e4cad19f4fd35ce5a423bab23e876f12609a09",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/initial-source.json",
+      "bytes": 63427,
+      "sha256": "cff6dcf03b988b891d6071a5fa1ca5402e41880c7ade92a09e95b6ef99b15e88",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/initial-tests.redacted.log",
+      "bytes": 4895,
+      "sha256": "fb7b3ef539284bd05ef2b7d51e40dede94b7ad7fc05d5f42f0a7a70605930b1a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/runtime-all.log",
+      "bytes": 84375,
+      "sha256": "e73edb801baaee5013cda35461029b2ded09dbe3d6ad15a2a50fbf7037c93141",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/second-source.json",
+      "bytes": 72854,
+      "sha256": "28f8dfa424bbae70c1bca590ed933eeeb225fb00e093c30ca33c3df1a6d6e0d8",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/second-tests.redacted.log",
+      "bytes": 6184,
+      "sha256": "f47c4a016d9a1303d148bb5c50c65054df0b3b4c8103a52d54d9ed8824dea103",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/tests.log",
+      "bytes": 5524,
+      "sha256": "00e13aa73ec65839da61ff6e8892b9ca3248c968a560130cd7f7563e7c6c4565",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/validation.json",
+      "bytes": 139609,
+      "sha256": "30724580f1a2dbc947737e6db6b8d5b1a8b3edf022526c536393d99876c7c9dc",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/audit.md",
+      "bytes": 10959,
+      "sha256": "28bb3264b14923350e7dd18b703dcae6f39faf404dac19a326b95f61e6845355",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/initial-fmt.log",
+      "bytes": 5537,
+      "sha256": "0bb767a16d54f656397f93248bf7308d055975d2eafec035e2f0f33b247f682c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/initial-test.log",
+      "bytes": 4066,
+      "sha256": "a64484f6fb5c603a58bc9a7dad84a566057e8e510a54847a1e8b32fedd4617be",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/mock-tests.log",
+      "bytes": 2990,
+      "sha256": "63fb8c560bd37b129179af47d1197b399cd2d04ac0b7ec5274f2526b6bac47d0",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/runtime-all.log",
+      "bytes": 72253,
+      "sha256": "3597a1295a39a21e449b3797e77d1f84fab5cff481ac6cf63d53f4987dfc6259",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/validation.json",
+      "bytes": 100618,
+      "sha256": "4c0babf80a1b3ba1d77f6f9b0c3959f30d556b41a72e4cb826a6b15426a16032",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/audit.md",
+      "bytes": 10632,
+      "sha256": "b2b5c17663e4742bc7613ed684892d71f08d363236d8d6f5553203be080aaf10",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/clean-env-initial.redacted.log",
+      "bytes": 997,
+      "sha256": "3b1c9493b65572ef38d396fd4739674ff7036a3b0355180ba804ad42d6ed803a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/initial-tests.redacted.log",
+      "bytes": 3942,
+      "sha256": "81947f664a125b9bca7da34759cac40fda493d9c46fc760ef35b88122f0030a9",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/runtime-all.log",
+      "bytes": 71945,
+      "sha256": "454c446bf5f5bf425fe4291669f1f50ad0f2bf898d7b3ff550192597bdbe2cfa",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/synthetic-archive.json",
+      "bytes": 7536,
+      "sha256": "e085babb7a5e2dc6cb10a72ef689184e2d5304c5e99244dd21f44a9d12a92ba5",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/tests.log",
+      "bytes": 3092,
+      "sha256": "2503154fe5da361c5f76ef56ff7fd935407ba0068ad6022f014eec43f7edc69f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/validation.json",
+      "bytes": 88437,
+      "sha256": "de0df554ce9a89ddfc30b0dfad28f887114f3dccb7c057a148577f423e3d4a8c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/verification.json",
+      "bytes": 500,
+      "sha256": "da46331fe9873f2df5f07638b57b9b3eeae15d1015c2c8a475db1f946f03098f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/audit.md",
+      "bytes": 6104,
+      "sha256": "e27b087fa380be261c82dd26547495cb640108e8d841da9649138e18b901227e",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/runtime-all.log",
+      "bytes": 78955,
+      "sha256": "ddabb33d66753cbe29e7a44a69025b2bb919ceb34f7ecbdd3f08dc0fcd0bedba",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/tests.log",
+      "bytes": 6806,
+      "sha256": "5dba65822b9e6efc51bfb8d1ed21607f1607458580c0df98d7c4f54bffbb6f48",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/validation.json",
+      "bytes": 112177,
+      "sha256": "ab7dd7485edfc3a920fc35c07053dc897784d07c19f22d09c01377e6e1963ab0",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/windows-ci-initial.redacted.log",
+      "bytes": 26754,
+      "sha256": "ae837df93dae5a5fba68f3d87f507f2081d500bd6acc33f1b88d9480b81098d1",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/audit.md",
+      "bytes": 8204,
+      "sha256": "49a4331269e002bfcfc496a75151a27ef3dd90668175325b71d4e9f05dd408ca",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "4e73b476a8d2a53f4d450bcd9f04e22d80d8046cf4ffe48450e51add91af9487",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/executor-tests.log",
+      "bytes": 4922,
+      "sha256": "7ce0f94c32eb9b477e5e4a18a4852320d251cf80dccb44224079236fecf1d34e",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/initial-stale-package.log",
+      "bytes": 1569,
+      "sha256": "79e196f86044b082a961be491c852fbc278659a84ae7ae7efabbe75a46578588",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/runtime-all.log",
+      "bytes": 84713,
+      "sha256": "1b9081a8e73400ae6727982f6fb5aceb4459e45128eb83af8e27b767de562167",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/second-stale-package.log",
+      "bytes": 1569,
+      "sha256": "75b808a1ce9bd9a9ef0988e24a12c5e17ef6c81b090bc7c6f3c911b9de512a36",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-init.log",
+      "bytes": 707,
+      "sha256": "7c7e43b390bf589a7d4dfbfc3086d2772e7d57d3e9aa7f78112b8fc19374eed9",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-test.log",
+      "bytes": 681,
+      "sha256": "8f5cb7dcb4fb919b890678873f7e73cb32be1bd495a355e36997ed084d8dbe3f",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-validate.log",
+      "bytes": 40,
+      "sha256": "9e51e3066ff534543e9bb5c1c505246b7e25f637b5f66874d705166eba3d5ce5",
+      "review": "new offline validation evidence; initial failures preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-execution.proposal.json",
+      "bytes": 4418,
+      "sha256": "db745e8747e32a36c54ab3529b1973b3df0c0c5dbbd6a3730b478421ef46e25c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-qa-reader.request.example.json",
+      "bytes": 848,
+      "sha256": "d7320206f5cfe9eba893f24e1c9bf9ec254c0beb8dbf38e4f38e56b6602f3d80",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-writer.request.example.json",
+      "bytes": 845,
+      "sha256": "0635fef7bcead4fffc04bf07b729ad12c6cb7f7ecb82f555440a888bec540a21",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive.plan.json",
+      "bytes": 1285,
+      "sha256": "ef6becc0bea8b95c5e3b355500a3072353c8e65e23bd200fb8df2459d0575751",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-collector.request.example.json",
+      "bytes": 594,
+      "sha256": "72458323005ab4fa4f3a94c9f9bc6d5aa595e5ac289d91a857e6a185b2c6e173",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2-preparation.plan.json",
+      "bytes": 4696,
+      "sha256": "e22677d389e7d19496bab34a651cb6e21e60ed2e53216eaaab6dbc0548bceca6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2b-storage.plan.json",
+      "bytes": 10393,
+      "sha256": "847a42d4c211913fc728bcfbd649751bca2eb049e9d3d8dce35627ceaaec3f2b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive-execution.md",
+      "bytes": 13193,
+      "sha256": "6c638c9eb90ec9fb097f9c377cbe3f5114592b59031ad923de563208c5c19610",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive-storage.md",
+      "bytes": 8329,
+      "sha256": "4e427cc1dac7915f703d23d8ef5cf026ff50c8710dd32c7b099caabb9ae2da7a",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive.md",
+      "bytes": 9133,
+      "sha256": "efd5d034da4b82eef4a6d29a8e9a6e8bda356a13cc21bd09fce0c745d9061846",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-collector.md",
+      "bytes": 12205,
+      "sha256": "156719e79d92b2e4cedd6b805d8687b88d6d5d91fd84800924f199c4ec216a5d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-deployment.md",
+      "bytes": 12608,
+      "sha256": "4db0d1719ec08852f2ad5f845f58b057f3efbf1c4d01413bbcb6dd734b0432a8",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-plan.md",
+      "bytes": 5822,
+      "sha256": "2312bbc8d0964a22a8987739c51dad068097cf1f09f034a617c179e814979655",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-tool.md",
+      "bytes": 9439,
+      "sha256": "2a8f37e171c7583c8e65d2accd1dafd5c5005c15d1e3abb10eb3d4ef35d2c9fe",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-transport.md",
+      "bytes": 6409,
+      "sha256": "8de9382992b499ef5cec1cbad1f7d9b76757fd20fc05562e9763eed03467a583",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-trial.md",
+      "bytes": 8365,
+      "sha256": "04d7b16b6117270200aeef094103034c57158dd73176307d6c4b6de2ba0ce86e",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "bytes": 14106,
+      "sha256": "1d6db26868259b7bbc510a6f858362c7b2cdccfbf0d47260e9b7023b09f34a17",
+      "review": "increment fully reviewed"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-trial.md",
+      "bytes": 17550,
+      "sha256": "ee9c7650291599ce5ba7f3999a053c016945125dcce47932d6f49f27d000f494",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_archive_journal.py",
+      "bytes": 14715,
+      "sha256": "ce71225448d49c684614fbd905e0a8ba9d9184f28ac0b19c9568b975dd9c215f",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_archive_storage.py",
+      "bytes": 27728,
+      "sha256": "51fcdf7a34697a814b02b59684211e814caeedaf3d242e6f171302b9ba522a40",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_cloudwatch_archive.py",
+      "bytes": 13003,
+      "sha256": "7666db1dc884a23d80ec6491c88ffc5f04f74a417106fe860ecbd1ac1f168284",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_cloudwatch_collector.py",
+      "bytes": 18787,
+      "sha256": "9579660f3dd9e918e58d4ffed1e961a0e7a16b58426aef7c11dbd8d739c1306d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_storage_plan.py",
+      "bytes": 10101,
+      "sha256": "3591ecbc5fa14ee3ec4b682e56ee3a0a9afddb4962c23a20ecc29ca9670d146d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_storage_probe.py",
+      "bytes": 11634,
+      "sha256": "e3bef8cc0aaf1b5795cecef16b375cdad0205b3c6f02932998689c5a44ba2d1c",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_storage_transport.py",
+      "bytes": 11584,
+      "sha256": "72ba40c3a037bf56353c9270133e5a2388a366a37f81154a420bfc54c7ee511d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_storage_trial.py",
+      "bytes": 9360,
+      "sha256": "b9bb50a5b9ac90f9392e5ee1053151d7c30b4c37f56a0140aaf0bb51c0b53f99",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/dr_storage_verify.py",
+      "bytes": 14115,
+      "sha256": "ad976fa889b6cab92fad2f269c00fc4ea939374331b9ae0ddf4ae8772c387a46",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_archive_storage.py",
+      "bytes": 28190,
+      "sha256": "de55641ea7721d925898f6fb8e2fd9f0f3eb03164d9d5684a0c7f1ff7cd779aa",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_cloudwatch_archive.py",
+      "bytes": 10548,
+      "sha256": "98231760d0f3b8012788f7a475411d4c29a614943b29e55a14e6c8d49042e9e6",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_cloudwatch_collector.py",
+      "bytes": 30460,
+      "sha256": "d388a5a602a42643a951db1e4c849516cc483bc5dafbf76a5ff081bf63d766a3",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "bytes": 22510,
+      "sha256": "10bb82a3e332099fb8f8b9b28a436bb6df34d730bdf8152e5fd8e19daf9ee07a",
+      "review": "increment fully reviewed"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_plan.py",
+      "bytes": 10590,
+      "sha256": "ad0425a4b09bae6f3f1bab5ce1c200adcaab523cf907d887f2bb74eb156208bb",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_transport.py",
+      "bytes": 15981,
+      "sha256": "28619af42c3df201c6b33514659f43eb856b113ab2250a25cc5545bb3e35c72b",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_trial.py",
+      "bytes": 15616,
+      "sha256": "3763b127b9c219802ca78f93c0290783b7815644de44e4e28e498ffb7796013d",
+      "review": "unchanged parent artifact; inherited deep audit"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_verify.py",
+      "bytes": 12559,
+      "sha256": "cbee1889214f11055ea6bb6d5d8b6e26398aa52bb7138376b9c33ff9d2b4e0f9",
+      "review": "unchanged parent artifact; inherited deep audit"
+    }
+  ],
+  "index_bytes_and_source_hashes_checked": true
+}
