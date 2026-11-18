@@ -3,6 +3,7 @@ terraform {
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 5.0" }
   }
+  backend "s3" {}
   # Separate state/backend must be chosen at init; do not reuse EKS/RDS state.
 }
 

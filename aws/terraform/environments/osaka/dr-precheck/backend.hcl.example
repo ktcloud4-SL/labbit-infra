@@ -1,0 +1,5 @@
+bucket       = "labbit-tfstate-ktcloud4-sl"
+key          = "osaka/dr-precheck/terraform.tfstate"
+region       = "ap-northeast-2"
+encrypt      = true
+use_lockfile = true
