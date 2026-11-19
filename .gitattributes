@@ -73,3 +73,8 @@
 # Preserve trailing whitespace in the original failed unittest transcript.
 /runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 /runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Keep the confirmed direction and audit inventory stable across checkouts.
+/runbooks/operations/aws-dr-backend-controls-proposal.md text eol=lf
+/runbooks/inputs/backend-control-proposal.examples.json text eol=lf
+/runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md text eol=lf
+/runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/** -text -ident -filter -working-tree-encoding

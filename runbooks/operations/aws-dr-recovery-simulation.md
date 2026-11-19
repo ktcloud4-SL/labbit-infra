@@ -55,8 +55,13 @@ CANCEL 후에도 `simulated_world_certainty=UNKNOWN_AFTER_INTENT`를 유지한�
 
 이 순서는 Worker 포함 B안을 모델링했다. 최신 [LBT-59 #11242](https://samsunglions.atlassian.net/browse/LBT-59?focusedCommentId=11242)에서
 **PM의 B안 개발 진행 승인은 확인됐지만 Worker 대기·신규 작업 접수 차단 기능은 아직 없다.**
-Backend·GitOps 구현 계약과 비용·작업창·실제 실행 GO는 별도로 정해야 한다.
+서빈 Owner의 결정권 위임 확인과 확정 구현 방향은 아래 계약 문서 §0에 기록했다.
+Backend·GitOps 세부 구현 계약과 비용·작업창·실제 실행 범위는 구체화가 필요하다.
 실제 Warm Standby가 구현됐다는 근거가 아니다. controlled probe와 epoch 차단의 실제 계약도 담당자 협의가 필요하다.
+
+접수 차단·Worker 제어의 [확정 구현 방향과 입출력·실패 처리 초안](aws-dr-backend-controls-proposal.md)을 별도로 정리했다.
+기술 방향의 추가 승인을 기다리는 상태가 아니다. 함수·필드·HTTP 세부 계약은 초안이며,
+합성 JSON을 실제 Adapter로 구현하거나 이 모형에 연결한 것은 아니다.
 
 ## 로컬 Finalize 인계 검토 — 실제 복구 연결 전
 

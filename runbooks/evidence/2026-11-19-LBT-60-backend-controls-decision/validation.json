@@ -1,0 +1,1295 @@
+{
+  "schema": "labbit.dr.backend-control-decision-document-audit.v1",
+  "base": "eab14c79b7b8fbc63f3c19831eafde4e78c61dc4",
+  "previous_head": "77c4a55218b6d487ab5ed034a7248c54056eb5fb",
+  "current_main": "2f34902b2c805bd39429ff0e49fd8f725a4f83f5",
+  "self_excluded": "runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/validation.json",
+  "scope": "DIRECTION_CONFIRMED_INTERFACE_DRAFT_DOCUMENTATION_ONLY",
+  "case_specifications_checked": 20,
+  "backend_functions_implemented": 0,
+  "backend_function_tests_run": 0,
+  "runtime_tests_run_this_increment": 0,
+  "cloud_calls": 0,
+  "slack_sends": 0,
+  "checks_passed": 344,
+  "checks": [
+    "prior_head_unchanged_before_publication",
+    "examples_still_nonoperational",
+    "request_still_nonoperational",
+    "direction_confirmed",
+    "user_attested_delegation",
+    "no_fabricated_pm_readback",
+    "no_fabricated_pm_permalink",
+    "no_live_execution",
+    "explicit_publication_scope",
+    "reported_quote_present",
+    "no_extra_direction_approval_wait",
+    "direction_not_implementation",
+    "metadata_D01",
+    "document_D01",
+    "metadata_D02",
+    "document_D02",
+    "metadata_D03",
+    "document_D03",
+    "metadata_D04",
+    "document_D04",
+    "metadata_D05",
+    "document_D05",
+    "metadata_D06",
+    "document_D06",
+    "synthetic_account",
+    "synthetic_plan_sha_shape",
+    "HOLD_preserved",
+    "recovery_false",
+    "cloud_false",
+    "four_named_NV",
+    "prior_FAIL_preserved",
+    "no_automatic_progress",
+    "no_automatic_retry",
+    "20_case_specs",
+    "20_unique_ids",
+    "three_mutation_types",
+    "function_C01",
+    "command_status_C01",
+    "verdict_C01",
+    "safe_reason_C01",
+    "attempt_count_C01",
+    "document_case_C01",
+    "function_C02",
+    "command_status_C02",
+    "verdict_C02",
+    "safe_reason_C02",
+    "attempt_count_C02",
+    "document_case_C02",
+    "function_C03",
+    "command_status_C03",
+    "verdict_C03",
+    "safe_reason_C03",
+    "attempt_count_C03",
+    "document_case_C03",
+    "function_C04",
+    "command_status_C04",
+    "verdict_C04",
+    "safe_reason_C04",
+    "attempt_count_C04",
+    "document_case_C04",
+    "function_C05",
+    "command_status_C05",
+    "verdict_C05",
+    "safe_reason_C05",
+    "attempt_count_C05",
+    "document_case_C05",
+    "function_C06",
+    "command_status_C06",
+    "verdict_C06",
+    "safe_reason_C06",
+    "attempt_count_C06",
+    "document_case_C06",
+    "no_rejected_mutation_C06",
+    "function_C07",
+    "command_status_C07",
+    "verdict_C07",
+    "safe_reason_C07",
+    "attempt_count_C07",
+    "document_case_C07",
+    "no_rejected_mutation_C07",
+    "function_C08",
+    "command_status_C08",
+    "verdict_C08",
+    "safe_reason_C08",
+    "attempt_count_C08",
+    "document_case_C08",
+    "no_rejected_mutation_C08",
+    "function_C09",
+    "command_status_C09",
+    "verdict_C09",
+    "safe_reason_C09",
+    "attempt_count_C09",
+    "document_case_C09",
+    "no_rejected_mutation_C09",
+    "function_C10",
+    "command_status_C10",
+    "verdict_C10",
+    "safe_reason_C10",
+    "attempt_count_C10",
+    "document_case_C10",
+    "unknown_NV_C10",
+    "unknown_manual_C10",
+    "function_C11",
+    "command_status_C11",
+    "verdict_C11",
+    "safe_reason_C11",
+    "attempt_count_C11",
+    "document_case_C11",
+    "function_C12",
+    "command_status_C12",
+    "verdict_C12",
+    "safe_reason_C12",
+    "attempt_count_C12",
+    "document_case_C12",
+    "function_C13",
+    "command_status_C13",
+    "verdict_C13",
+    "safe_reason_C13",
+    "attempt_count_C13",
+    "document_case_C13",
+    "function_C14",
+    "command_status_C14",
+    "verdict_C14",
+    "safe_reason_C14",
+    "attempt_count_C14",
+    "document_case_C14",
+    "function_C15",
+    "command_status_C15",
+    "verdict_C15",
+    "safe_reason_C15",
+    "attempt_count_C15",
+    "document_case_C15",
+    "no_rejected_mutation_C15",
+    "function_C16",
+    "command_status_C16",
+    "verdict_C16",
+    "safe_reason_C16",
+    "attempt_count_C16",
+    "document_case_C16",
+    "unknown_NV_C16",
+    "unknown_manual_C16",
+    "function_C17",
+    "command_status_C17",
+    "verdict_C17",
+    "safe_reason_C17",
+    "attempt_count_C17",
+    "document_case_C17",
+    "no_rejected_mutation_C17",
+    "function_C18",
+    "command_status_C18",
+    "verdict_C18",
+    "safe_reason_C18",
+    "attempt_count_C18",
+    "document_case_C18",
+    "no_rejected_mutation_C18",
+    "function_C19",
+    "command_status_C19",
+    "verdict_C19",
+    "safe_reason_C19",
+    "attempt_count_C19",
+    "document_case_C19",
+    "no_rejected_mutation_C19",
+    "function_C20",
+    "command_status_C20",
+    "verdict_C20",
+    "safe_reason_C20",
+    "attempt_count_C20",
+    "document_case_C20",
+    "no_rejected_mutation_C20",
+    "pause_not_provider_settlement",
+    "worker_before_admission",
+    "confirmed_replay_no_mutation",
+    "confirmed_replay_needs_fresh_observation",
+    "unknown_replay_no_mutation",
+    "replica_no_reconciliation_writes",
+    "replica_case_phase",
+    "stale_observation_preserves_FAIL",
+    "failback_DB_write_boundary",
+    "synthetic_TTL_not_policy",
+    "only_scoped_tracked_changes",
+    "authorized_increment_.gitattributes",
+    "authorized_increment_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+    "authorized_increment_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/validation.json",
+    "authorized_increment_runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+    "authorized_increment_runbooks/inputs/backend-control-proposal.examples.json",
+    "authorized_increment_runbooks/operations/aws-dr-backend-controls-proposal.md",
+    "authorized_increment_runbooks/operations/aws-dr-recovery-simulation.md",
+    "no_trailing_whitespace_.gitattributes",
+    "no_credential_pattern_.gitattributes",
+    "no_trailing_whitespace_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+    "no_credential_pattern_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+    "no_trailing_whitespace_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/validation.json",
+    "no_credential_pattern_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/validation.json",
+    "no_trailing_whitespace_runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+    "no_credential_pattern_runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+    "no_trailing_whitespace_runbooks/inputs/backend-control-proposal.examples.json",
+    "no_credential_pattern_runbooks/inputs/backend-control-proposal.examples.json",
+    "no_trailing_whitespace_runbooks/operations/aws-dr-backend-controls-proposal.md",
+    "no_credential_pattern_runbooks/operations/aws-dr-backend-controls-proposal.md",
+    "no_trailing_whitespace_runbooks/operations/aws-dr-recovery-simulation.md",
+    "no_credential_pattern_runbooks/operations/aws-dr-recovery-simulation.md",
+    "proposal_relative_link_exists",
+    "intentional_document_change_.gitattributes",
+    "prior_bytes_.github/workflows/dr-preflight-contract-offline.yml",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+    "prior_bytes_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+    "prior_bytes_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/audit.md",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/linux-original.decoded.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/windows-original.decoded.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/validation.json",
+    "prior_bytes_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+    "prior_bytes_runbooks/inputs/dr-recovery-full-simulation.plan.json",
+    "prior_bytes_runbooks/inputs/dr-recovery-readiness/README.md",
+    "prior_bytes_runbooks/inputs/dr-recovery-readiness/expected.json",
+    "prior_bytes_runbooks/inputs/dr-recovery-readiness/finalize.json",
+    "prior_bytes_runbooks/inputs/dr-recovery-readiness/manifest.json",
+    "prior_bytes_runbooks/inputs/dr-recovery-readiness/plan.json",
+    "prior_bytes_runbooks/inputs/dr-recovery-simulation.plan.json",
+    "intentional_document_change_runbooks/operations/aws-dr-recovery-simulation.md",
+    "prior_bytes_scripts/dr_recovery_model.py",
+    "prior_bytes_scripts/dr_recovery_readiness.py",
+    "prior_bytes_scripts/dr_recovery_rehearsal.py",
+    "prior_bytes_scripts/dr_recovery_simulator.py",
+    "prior_bytes_scripts/tests/test_dr_recovery_full_simulation.py",
+    "prior_bytes_scripts/tests/test_dr_recovery_readiness.py",
+    "prior_bytes_scripts/tests/test_dr_recovery_simulator.py",
+    "tested_source_unchanged_scripts/dr_recovery_simulator.py",
+    "tested_source_unchanged_scripts/dr_recovery_model.py",
+    "tested_source_unchanged_scripts/dr_recovery_rehearsal.py",
+    "tested_source_unchanged_scripts/dr_recovery_readiness.py",
+    "tested_source_unchanged_scripts/tests/test_dr_recovery_simulator.py",
+    "tested_source_unchanged_scripts/tests/test_dr_recovery_full_simulation.py",
+    "tested_source_unchanged_scripts/tests/test_dr_recovery_readiness.py",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-simulation.plan.json",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-full-simulation.plan.json",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-readiness/expected.json",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-readiness/finalize.json",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-readiness/manifest.json",
+    "tested_source_unchanged_runbooks/inputs/dr-recovery-readiness/plan.json",
+    "inventory_file_.gitattributes",
+    "inventory_file_.github/workflows/dr-preflight-contract-offline.yml",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+    "inventory_file_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+    "inventory_file_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/audit.md",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/linux-original.decoded.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/validation.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/windows-original.decoded.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/validation.json",
+    "inventory_file_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+    "inventory_file_runbooks/inputs/backend-control-proposal.examples.json",
+    "inventory_file_runbooks/inputs/dr-recovery-full-simulation.plan.json",
+    "inventory_file_runbooks/inputs/dr-recovery-readiness/expected.json",
+    "inventory_file_runbooks/inputs/dr-recovery-readiness/finalize.json",
+    "inventory_file_runbooks/inputs/dr-recovery-readiness/manifest.json",
+    "inventory_file_runbooks/inputs/dr-recovery-readiness/plan.json",
+    "inventory_file_runbooks/inputs/dr-recovery-readiness/README.md",
+    "inventory_file_runbooks/inputs/dr-recovery-simulation.plan.json",
+    "inventory_file_runbooks/operations/aws-dr-backend-controls-proposal.md",
+    "inventory_file_runbooks/operations/aws-dr-recovery-simulation.md",
+    "inventory_file_scripts/dr_recovery_model.py",
+    "inventory_file_scripts/dr_recovery_readiness.py",
+    "inventory_file_scripts/dr_recovery_rehearsal.py",
+    "inventory_file_scripts/dr_recovery_simulator.py",
+    "inventory_file_scripts/tests/test_dr_recovery_full_simulation.py",
+    "inventory_file_scripts/tests/test_dr_recovery_readiness.py",
+    "inventory_file_scripts/tests/test_dr_recovery_simulator.py",
+    "proposal_LF_attribute",
+    "examples_LF_attribute",
+    "audit_exact_bytes_attribute",
+    "unstaged_whitespace_check"
+  ],
+  "incremental_files": [
+    ".gitattributes",
+    "runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+    "runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/validation.json",
+    "runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+    "runbooks/inputs/backend-control-proposal.examples.json",
+    "runbooks/operations/aws-dr-backend-controls-proposal.md",
+    "runbooks/operations/aws-dr-recovery-simulation.md"
+  ],
+  "cumulative_file_count": 66,
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 5364,
+      "sha256": "c72e0ac22d1636c1957870fcfe74026bfa49249c10b780f8da4276c8bfd5e2dc",
+      "purpose": "Scope new document LF and audit exact-byte rules only"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "bytes": 4453,
+      "sha256": "a42ac509767fde1b272bee3c2c224446bf26e2188f4a0f4f53cd3dc8588e8cb5",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+      "bytes": 10434,
+      "sha256": "dc717b5e70a42f86fff536cbb97e95e84cada7702aeb4b5c161bd0253159fc84",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "c5ffc93275b9e66b58c44d8126c47a5faa817a59aa829967dc40137369447ee4",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+      "bytes": 50480,
+      "sha256": "af3864dfed4b8976303578a8ecfc32f17780231fdcd357fe2b47538726053d3c",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+      "bytes": 53975,
+      "sha256": "c90d69bf5d197bb770b37e16bfa999abec836244feabe1620990156327c6d0ab",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+      "bytes": 10024,
+      "sha256": "ed8428f972ee564ef244f6ebd4a527fdd9a13cf92f27e11d4e88efaf9cd3a218",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+      "bytes": 112059,
+      "sha256": "710ad47d2082fe281677314d3e81eba8c27f18bee5211b755db2c05338e70bee",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+      "bytes": 60528,
+      "sha256": "946572dcb13a4ebde7c582e19e4e453413594f53dbdd96746d2b629f31c7a084",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+      "bytes": 52986,
+      "sha256": "d87102475d21303a83f75441ce74599583ccaa443beaf71310f61a26b299881f",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+      "bytes": 6169,
+      "sha256": "c16786aea84211ba7b23696270abdae75c6f999128adbf571a15c396e06dad0a",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+      "bytes": 44401,
+      "sha256": "eb89f5addbc358ff0fd6f357648b58dc8aba699ed3030d078992daba713f3989",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+      "bytes": 12819,
+      "sha256": "d46961803795d18541e98ebc5a899c62f31910bea545c7a562fe82c973db5bf0",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "01d77eb4c9450b7cb2f745d0632ba7c52c737f7d77f2c22d8c5a6a4b3fc6a11a",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+      "bytes": 199762,
+      "sha256": "57ea25a43a7a58c59df5d1c7f6050b14a51955683ae1c7113256d913a25d8ba9",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+      "bytes": 62928,
+      "sha256": "5a6e878d6fc6bff18709bf06fb25d04d0d410838702f6a016cd101394eced29a",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+      "bytes": 500758,
+      "sha256": "4894b8ba6e35ca8753710c60f0d6a2e0258d4a9a5f84806c7f79eb2c211d86ad",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+      "bytes": 252,
+      "sha256": "c3274883bc698796ed6deed0f6ccc7a0226efcaad0fc6d09afd1b5e2b7d40573",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+      "bytes": 690,
+      "sha256": "2930a04316e29078f4eb32cdd57b73d96c0185e9faae4f86f6c0486af57cba67",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+      "bytes": 8999,
+      "sha256": "27f7188268df41867f29ce4cfa1977efee2d1e5ab7afda05dc3a188ee2d8cb91",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+      "bytes": 112059,
+      "sha256": "483188af97361b6b7d32037d83cfe3ad027c45568a23dac76187315133620b8e",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+      "bytes": 1946,
+      "sha256": "f5154c3859ce229bef92a264266bab0f37b5ab984c04b7e04a115deaccff1ddf",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+      "bytes": 54525,
+      "sha256": "58a75bb7a8e5d396e0fd40526becf9620b0eed81530eef5309eccf5af7ff13b3",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+      "bytes": 805,
+      "sha256": "74f0286343c932a402ed6c6b814d6a598a00898ac40e32427ad12171bd9de05f",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+      "bytes": 9809,
+      "sha256": "28ea7f0d33e8acb02c798a4b36636bfc35e834de3bc3736b5fdae8295a638615",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+      "bytes": 61294,
+      "sha256": "7d78ae180ee46e07e85efb4266b2ddecc3b71fd766c33fdd9b19de9d6298dcc8",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/audit.md",
+      "bytes": 10513,
+      "sha256": "661bafede9b9aa2ad2b7578d2b7f010ebbb0b6e665aeb7040f6733ae74e118c5",
+      "purpose": "Cumulative decision-publication audit and source/authority limits"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md",
+      "bytes": 7635,
+      "sha256": "02fe42e8b070edb0ad15894af83a347ddc175ac90d901cdac7b12929cbf93eb1",
+      "purpose": "Initial local-draft review, explicitly historical"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/audit.md",
+      "bytes": 3044,
+      "sha256": "e0c8dcca8b93be68172e4b9a850d7f968822f2dbb8673fbd9daa2e43ea6e3cbc",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/linux-original.decoded.log",
+      "bytes": 139513,
+      "sha256": "5b5398113da65b919802ba756a2573d522ebac965f3be1d3cc8107996bc67541",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/validation.json",
+      "bytes": 36520,
+      "sha256": "15c0f14c2a9c23b6cde1897651c49a88fca73eb657837013febda452c8763b79",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/windows-original.decoded.log",
+      "bytes": 27720,
+      "sha256": "92a9905900abe1a25f6cabce3648852f7ac27e8d2db4b19f2165ed70adc4c077",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+      "bytes": 11277,
+      "sha256": "df4445fe3b892a80b57685ae432695d002eb49e5f26131157e252211a17de522",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "d32f4c328a6ca8c5da619c2b0de3ef732e90f0510c95c98e6531d3ec87e81d5e",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+      "bytes": 3966,
+      "sha256": "9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+      "bytes": 983,
+      "sha256": "5f4e86862749edce85f189eb8f3bb99f5f9966e878515bd107a6e6625ab7de5e",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+      "bytes": 4912,
+      "sha256": "45ae9dc948c78931cb5e631a5f6b9a81fd08605b7b7843fa5357b8fe1dc032ac",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+      "bytes": 1820,
+      "sha256": "0b4d0bcbf27fa70e8820378b928d7e95428d0f1f6e7cd5a23c6682bc27a70bd2",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+      "bytes": 773,
+      "sha256": "06c518aa7c4a5a2306035d7441c7ef4cad2c6029b21310e0871c39fc935a194a",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+      "bytes": 2193,
+      "sha256": "44bfd701097b4ebcb5da4cbcba0417c7c608541233d29b4910357a28f8b331d0",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+      "bytes": 2543,
+      "sha256": "349103e550795b57b30c6c23fb2b139e90973715d4454302d75a12700c5b0022",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+      "bytes": 54506,
+      "sha256": "565a9038c363f648a4fdc14d9970cc76017a8327896cd0822ffb8156560ec221",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+      "bytes": 13704,
+      "sha256": "133054caa424ad0f757795de10761a23640dd2f46318888caa486eec30bbb45e",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+      "bytes": 11707,
+      "sha256": "bf48f372d665dd7c1ef45b1aaa33b3f655e88206e33b39e980d6d3af384004dc",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/validation.json",
+      "bytes": 65189,
+      "sha256": "7dcbd31e6f7922ea163e173ba4d0eb34139ed09a20e74578231ac3e93fbc296d",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+      "bytes": 1508,
+      "sha256": "d6c684cfc6ec45613dd5ffc1735fb7658a8e3e780a7080e6e4cf6faf9180eb39",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/backend-control-proposal.examples.json",
+      "bytes": 12158,
+      "sha256": "7b55d2cc44234c647ac3efa05c1c123219c35bb897f13911e4b098202dd8ce42",
+      "purpose": "Synthetic templates and20 partial expectations; explicit user-delegated direction metadata"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-full-simulation.plan.json",
+      "bytes": 2162,
+      "sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/expected.json",
+      "bytes": 4845,
+      "sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/finalize.json",
+      "bytes": 1481,
+      "sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/manifest.json",
+      "bytes": 1187,
+      "sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/plan.json",
+      "bytes": 730,
+      "sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/README.md",
+      "bytes": 675,
+      "sha256": "2b53b4f855be7660ecbaa3cb672994378a03af0ac48621eb36754d13827e3b1c",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-simulation.plan.json",
+      "bytes": 852,
+      "sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-backend-controls-proposal.md",
+      "bytes": 20244,
+      "sha256": "64c21802e8dc114602c229757e7cbe057798b04d2ae4f749a3b66d42f822ec91",
+      "purpose": "Confirmed owner direction D01-D06 with interface draft and 20 future regression specs"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-recovery-simulation.md",
+      "bytes": 17624,
+      "sha256": "24f6e497a3e95695fc5da671e81b35d30173ae515496ecd180037c44a6942a7a",
+      "purpose": "Link confirmed direction; retain missing controls and live boundary"
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "bytes": 7932,
+      "sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "bytes": 12209,
+      "sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "bytes": 6830,
+      "sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "bytes": 26388,
+      "sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "bytes": 16988,
+      "sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "bytes": 12106,
+      "sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "bytes": 20057,
+      "sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "purpose": "Inherited reviewed PR57 source, fixture or Evidence; byte continuity preserved"
+    }
+  ],
+  "prior_inventory_continuity": [
+    {
+      "path": ".gitattributes",
+      "prior_sha256": "87e85ea12b19717355038fa29c674293a1caf2ab7cd7925a6049d7d321a2bf13",
+      "current_sha256": "c72e0ac22d1636c1957870fcfe74026bfa49249c10b780f8da4276c8bfd5e2dc",
+      "unchanged": false,
+      "intentional_document_change": true
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "prior_sha256": "a42ac509767fde1b272bee3c2c224446bf26e2188f4a0f4f53cd3dc8588e8cb5",
+      "current_sha256": "a42ac509767fde1b272bee3c2c224446bf26e2188f4a0f4f53cd3dc8588e8cb5",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+      "prior_sha256": "dc717b5e70a42f86fff536cbb97e95e84cada7702aeb4b5c161bd0253159fc84",
+      "current_sha256": "dc717b5e70a42f86fff536cbb97e95e84cada7702aeb4b5c161bd0253159fc84",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+      "prior_sha256": "c5ffc93275b9e66b58c44d8126c47a5faa817a59aa829967dc40137369447ee4",
+      "current_sha256": "c5ffc93275b9e66b58c44d8126c47a5faa817a59aa829967dc40137369447ee4",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+      "prior_sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "current_sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+      "prior_sha256": "af3864dfed4b8976303578a8ecfc32f17780231fdcd357fe2b47538726053d3c",
+      "current_sha256": "af3864dfed4b8976303578a8ecfc32f17780231fdcd357fe2b47538726053d3c",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+      "prior_sha256": "c90d69bf5d197bb770b37e16bfa999abec836244feabe1620990156327c6d0ab",
+      "current_sha256": "c90d69bf5d197bb770b37e16bfa999abec836244feabe1620990156327c6d0ab",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+      "prior_sha256": "ed8428f972ee564ef244f6ebd4a527fdd9a13cf92f27e11d4e88efaf9cd3a218",
+      "current_sha256": "ed8428f972ee564ef244f6ebd4a527fdd9a13cf92f27e11d4e88efaf9cd3a218",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+      "prior_sha256": "710ad47d2082fe281677314d3e81eba8c27f18bee5211b755db2c05338e70bee",
+      "current_sha256": "710ad47d2082fe281677314d3e81eba8c27f18bee5211b755db2c05338e70bee",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+      "prior_sha256": "946572dcb13a4ebde7c582e19e4e453413594f53dbdd96746d2b629f31c7a084",
+      "current_sha256": "946572dcb13a4ebde7c582e19e4e453413594f53dbdd96746d2b629f31c7a084",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+      "prior_sha256": "d87102475d21303a83f75441ce74599583ccaa443beaf71310f61a26b299881f",
+      "current_sha256": "d87102475d21303a83f75441ce74599583ccaa443beaf71310f61a26b299881f",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+      "prior_sha256": "c16786aea84211ba7b23696270abdae75c6f999128adbf571a15c396e06dad0a",
+      "current_sha256": "c16786aea84211ba7b23696270abdae75c6f999128adbf571a15c396e06dad0a",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+      "prior_sha256": "eb89f5addbc358ff0fd6f357648b58dc8aba699ed3030d078992daba713f3989",
+      "current_sha256": "eb89f5addbc358ff0fd6f357648b58dc8aba699ed3030d078992daba713f3989",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+      "prior_sha256": "f5154c3859ce229bef92a264266bab0f37b5ab984c04b7e04a115deaccff1ddf",
+      "current_sha256": "f5154c3859ce229bef92a264266bab0f37b5ab984c04b7e04a115deaccff1ddf",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+      "prior_sha256": "d46961803795d18541e98ebc5a899c62f31910bea545c7a562fe82c973db5bf0",
+      "current_sha256": "d46961803795d18541e98ebc5a899c62f31910bea545c7a562fe82c973db5bf0",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+      "prior_sha256": "01d77eb4c9450b7cb2f745d0632ba7c52c737f7d77f2c22d8c5a6a4b3fc6a11a",
+      "current_sha256": "01d77eb4c9450b7cb2f745d0632ba7c52c737f7d77f2c22d8c5a6a4b3fc6a11a",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+      "prior_sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "current_sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+      "prior_sha256": "57ea25a43a7a58c59df5d1c7f6050b14a51955683ae1c7113256d913a25d8ba9",
+      "current_sha256": "57ea25a43a7a58c59df5d1c7f6050b14a51955683ae1c7113256d913a25d8ba9",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+      "prior_sha256": "5a6e878d6fc6bff18709bf06fb25d04d0d410838702f6a016cd101394eced29a",
+      "current_sha256": "5a6e878d6fc6bff18709bf06fb25d04d0d410838702f6a016cd101394eced29a",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+      "prior_sha256": "4894b8ba6e35ca8753710c60f0d6a2e0258d4a9a5f84806c7f79eb2c211d86ad",
+      "current_sha256": "4894b8ba6e35ca8753710c60f0d6a2e0258d4a9a5f84806c7f79eb2c211d86ad",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+      "prior_sha256": "c3274883bc698796ed6deed0f6ccc7a0226efcaad0fc6d09afd1b5e2b7d40573",
+      "current_sha256": "c3274883bc698796ed6deed0f6ccc7a0226efcaad0fc6d09afd1b5e2b7d40573",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+      "prior_sha256": "2930a04316e29078f4eb32cdd57b73d96c0185e9faae4f86f6c0486af57cba67",
+      "current_sha256": "2930a04316e29078f4eb32cdd57b73d96c0185e9faae4f86f6c0486af57cba67",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+      "prior_sha256": "27f7188268df41867f29ce4cfa1977efee2d1e5ab7afda05dc3a188ee2d8cb91",
+      "current_sha256": "27f7188268df41867f29ce4cfa1977efee2d1e5ab7afda05dc3a188ee2d8cb91",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+      "prior_sha256": "483188af97361b6b7d32037d83cfe3ad027c45568a23dac76187315133620b8e",
+      "current_sha256": "483188af97361b6b7d32037d83cfe3ad027c45568a23dac76187315133620b8e",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+      "prior_sha256": "58a75bb7a8e5d396e0fd40526becf9620b0eed81530eef5309eccf5af7ff13b3",
+      "current_sha256": "58a75bb7a8e5d396e0fd40526becf9620b0eed81530eef5309eccf5af7ff13b3",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+      "prior_sha256": "74f0286343c932a402ed6c6b814d6a598a00898ac40e32427ad12171bd9de05f",
+      "current_sha256": "74f0286343c932a402ed6c6b814d6a598a00898ac40e32427ad12171bd9de05f",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+      "prior_sha256": "28ea7f0d33e8acb02c798a4b36636bfc35e834de3bc3736b5fdae8295a638615",
+      "current_sha256": "28ea7f0d33e8acb02c798a4b36636bfc35e834de3bc3736b5fdae8295a638615",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+      "prior_sha256": "7d78ae180ee46e07e85efb4266b2ddecc3b71fd766c33fdd9b19de9d6298dcc8",
+      "current_sha256": "7d78ae180ee46e07e85efb4266b2ddecc3b71fd766c33fdd9b19de9d6298dcc8",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/audit.md",
+      "prior_sha256": "e0c8dcca8b93be68172e4b9a850d7f968822f2dbb8673fbd9daa2e43ea6e3cbc",
+      "current_sha256": "e0c8dcca8b93be68172e4b9a850d7f968822f2dbb8673fbd9daa2e43ea6e3cbc",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/linux-original.decoded.log",
+      "prior_sha256": "5b5398113da65b919802ba756a2573d522ebac965f3be1d3cc8107996bc67541",
+      "current_sha256": "5b5398113da65b919802ba756a2573d522ebac965f3be1d3cc8107996bc67541",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/windows-original.decoded.log",
+      "prior_sha256": "92a9905900abe1a25f6cabce3648852f7ac27e8d2db4b19f2165ed70adc4c077",
+      "current_sha256": "92a9905900abe1a25f6cabce3648852f7ac27e8d2db4b19f2165ed70adc4c077",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+      "prior_sha256": "349103e550795b57b30c6c23fb2b139e90973715d4454302d75a12700c5b0022",
+      "current_sha256": "349103e550795b57b30c6c23fb2b139e90973715d4454302d75a12700c5b0022",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+      "prior_sha256": "df4445fe3b892a80b57685ae432695d002eb49e5f26131157e252211a17de522",
+      "current_sha256": "df4445fe3b892a80b57685ae432695d002eb49e5f26131157e252211a17de522",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+      "prior_sha256": "d32f4c328a6ca8c5da619c2b0de3ef732e90f0510c95c98e6531d3ec87e81d5e",
+      "current_sha256": "d32f4c328a6ca8c5da619c2b0de3ef732e90f0510c95c98e6531d3ec87e81d5e",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+      "prior_sha256": "9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5",
+      "current_sha256": "9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+      "prior_sha256": "5f4e86862749edce85f189eb8f3bb99f5f9966e878515bd107a6e6625ab7de5e",
+      "current_sha256": "5f4e86862749edce85f189eb8f3bb99f5f9966e878515bd107a6e6625ab7de5e",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+      "prior_sha256": "45ae9dc948c78931cb5e631a5f6b9a81fd08605b7b7843fa5357b8fe1dc032ac",
+      "current_sha256": "45ae9dc948c78931cb5e631a5f6b9a81fd08605b7b7843fa5357b8fe1dc032ac",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+      "prior_sha256": "0b4d0bcbf27fa70e8820378b928d7e95428d0f1f6e7cd5a23c6682bc27a70bd2",
+      "current_sha256": "0b4d0bcbf27fa70e8820378b928d7e95428d0f1f6e7cd5a23c6682bc27a70bd2",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+      "prior_sha256": "06c518aa7c4a5a2306035d7441c7ef4cad2c6029b21310e0871c39fc935a194a",
+      "current_sha256": "06c518aa7c4a5a2306035d7441c7ef4cad2c6029b21310e0871c39fc935a194a",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+      "prior_sha256": "44bfd701097b4ebcb5da4cbcba0417c7c608541233d29b4910357a28f8b331d0",
+      "current_sha256": "44bfd701097b4ebcb5da4cbcba0417c7c608541233d29b4910357a28f8b331d0",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+      "prior_sha256": "565a9038c363f648a4fdc14d9970cc76017a8327896cd0822ffb8156560ec221",
+      "current_sha256": "565a9038c363f648a4fdc14d9970cc76017a8327896cd0822ffb8156560ec221",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+      "prior_sha256": "133054caa424ad0f757795de10761a23640dd2f46318888caa486eec30bbb45e",
+      "current_sha256": "133054caa424ad0f757795de10761a23640dd2f46318888caa486eec30bbb45e",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+      "prior_sha256": "bf48f372d665dd7c1ef45b1aaa33b3f655e88206e33b39e980d6d3af384004dc",
+      "current_sha256": "bf48f372d665dd7c1ef45b1aaa33b3f655e88206e33b39e980d6d3af384004dc",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/validation.json",
+      "prior_sha256": "7dcbd31e6f7922ea163e173ba4d0eb34139ed09a20e74578231ac3e93fbc296d",
+      "current_sha256": "7dcbd31e6f7922ea163e173ba4d0eb34139ed09a20e74578231ac3e93fbc296d",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+      "prior_sha256": "d6c684cfc6ec45613dd5ffc1735fb7658a8e3e780a7080e6e4cf6faf9180eb39",
+      "current_sha256": "d6c684cfc6ec45613dd5ffc1735fb7658a8e3e780a7080e6e4cf6faf9180eb39",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-full-simulation.plan.json",
+      "prior_sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "current_sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/README.md",
+      "prior_sha256": "2b53b4f855be7660ecbaa3cb672994378a03af0ac48621eb36754d13827e3b1c",
+      "current_sha256": "2b53b4f855be7660ecbaa3cb672994378a03af0ac48621eb36754d13827e3b1c",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/expected.json",
+      "prior_sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "current_sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/finalize.json",
+      "prior_sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "current_sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/manifest.json",
+      "prior_sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "current_sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/plan.json",
+      "prior_sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "current_sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-simulation.plan.json",
+      "prior_sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "current_sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "runbooks/operations/aws-dr-recovery-simulation.md",
+      "prior_sha256": "6d60236650caa3f01656b5f949281015415d3fe83f9a8ff7e6362f5acad90e63",
+      "current_sha256": "24f6e497a3e95695fc5da671e81b35d30173ae515496ecd180037c44a6942a7a",
+      "unchanged": false,
+      "intentional_document_change": true
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "prior_sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "current_sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "prior_sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "current_sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "prior_sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "current_sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "prior_sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "current_sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "prior_sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "current_sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "prior_sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "current_sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "unchanged": true,
+      "intentional_document_change": false
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "prior_sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "current_sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "unchanged": true,
+      "intentional_document_change": false
+    }
+  ],
+  "tested_sources_unchanged": [
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "bytes": 26388,
+      "sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "bytes": 7932,
+      "sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "bytes": 6830,
+      "sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "bytes": 12209,
+      "sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "bytes": 20057,
+      "sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "bytes": 16988,
+      "sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "bytes": 12106,
+      "sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-simulation.plan.json",
+      "bytes": 852,
+      "sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-full-simulation.plan.json",
+      "bytes": 2162,
+      "sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/expected.json",
+      "bytes": 4845,
+      "sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/finalize.json",
+      "bytes": 1481,
+      "sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/manifest.json",
+      "bytes": 1187,
+      "sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/plan.json",
+      "bytes": 730,
+      "sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "purpose": "Exact locally tested source/fixture bytes"
+    }
+  ],
+  "authority": {
+    "source": "USER_REPORTED_PM_DELEGATION_IN_TASK_CONVERSATION",
+    "direct_pm_message_verified": false,
+    "permalink": null,
+    "implementation_direction": "CONFIRMED_BY_INFRA_OWNER",
+    "publication": "USER_AUTHORIZED_EXISTING_DRAFT_PR_57",
+    "live_environment": "PROHIBITED_BY_CURRENT_REQUEST"
+  },
+  "prior_ci": {
+    "head": "77c4a55218b6d487ab5ed034a7248c54056eb5fb",
+    "run_id": 44441128779,
+    "jobs": "LINUX_AND_WINDOWS_SUCCESS",
+    "source": "DIRECT_GITHUB_READ_AND_JIRA11244",
+    "scope": "UNCHANGED_PREVIOUS_SOURCE_NOT_NEW_HEAD_RESULT"
+  },
+  "independent_review": {
+    "reviewer": "/root/review_controls_decision",
+    "scope": "CUMULATIVE_CONTINUITY_AND_NEW_DOCUMENTS",
+    "status": "ACCEPTED_SCOPED_NO_BLOCKING_FINDING"
+  },
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "existing_replica_lag_fail": "PRESERVE",
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ]
+}
