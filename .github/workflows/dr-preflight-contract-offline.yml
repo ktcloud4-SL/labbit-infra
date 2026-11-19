@@ -19,6 +19,9 @@ name: DR preflight contract offline CI
       - 'aws/terraform/environments/osaka/dr-slack-trial/**'
       - 'scripts/dr_precheck_executor.py'
       - 'scripts/dr_recovery_simulator.py'
+      - 'scripts/dr_recovery_model.py'
+      - 'scripts/dr_recovery_readiness.py'
+      - 'runbooks/inputs/dr-recovery-readiness/**'
       - 'scripts/dr_recovery_rehearsal.py'
       - 'scripts/requirements-dr-precheck.txt'
       - 'scripts/requirements-capacity.txt'
@@ -30,7 +33,7 @@ permissions:
 jobs:
   windows-recovery-simulation:
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +42,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test SQLite recovery simulation and real local subprocess exits without SDK
-        run: python -S -m unittest discover -s scripts/tests -p test_dr_recovery_simulator.py -v
+        run: python -S -m unittest discover -s scripts/tests -p 'test_dr_recovery*.py' -v
   offline-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -67,6 +70,7 @@ jobs:
         run: |
           mkdir -p .local
           python -S scripts/dr_recovery_rehearsal.py --output .local/recovery-rehearsal.json
+          python -S scripts/dr_recovery_rehearsal.py --scope full --output .local/recovery-full-rehearsal.json
       - name: Build deployment test packages
         run: |
           python scripts/package_dr_precheck.py --sdk-dir .local/lambda-sdk --output .local/deployment-sdk.zip

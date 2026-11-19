@@ -1,0 +1,16 @@
+test_cli_is_create_only_and_failure_does_not_expose_paths_or_source_content (test_dr_recovery_readiness.ReadinessBoundaries.test_cli_is_create_only_and_failure_does_not_expose_paths_or_source_content) ... ok
+test_committed_sample_matches_expected_blocked_report (test_dr_recovery_readiness.ReadinessBoundaries.test_committed_sample_matches_expected_blocked_report) ... ok
+test_duplicate_nonfinite_oversized_and_deep_json_are_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_duplicate_nonfinite_oversized_and_deep_json_are_rejected) ... ok
+test_hash_pins_reject_modified_source_before_accepting_context (test_dr_recovery_readiness.ReadinessBoundaries.test_hash_pins_reject_modified_source_before_accepting_context) ... ok
+test_missing_or_future_timestamp_is_unverified_not_fresh (test_dr_recovery_readiness.ReadinessBoundaries.test_missing_or_future_timestamp_is_unverified_not_fresh) ... ok
+test_packet_verifier_rejects_tested_source_path_escape_before_read (test_dr_recovery_readiness.ReadinessBoundaries.test_packet_verifier_rejects_tested_source_path_escape_before_read) ... ok
+test_policy_relaxation_unknown_check_or_duplicate_check_is_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_policy_relaxation_unknown_check_or_duplicate_check_is_rejected) ... ok
+test_replica_and_common_ttl_boundaries_are_separate_and_do_not_clear_fail (test_dr_recovery_readiness.ReadinessBoundaries.test_replica_and_common_ttl_boundaries_are_separate_and_do_not_clear_fail) ... ok
+test_run_target_plan_and_phase_bindings_reject_cross_run_evidence (test_dr_recovery_readiness.ReadinessBoundaries.test_run_target_plan_and_phase_bindings_reject_cross_run_evidence) ... ok
+test_source_gate_promotion_or_missing_safety_gates_is_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_source_gate_promotion_or_missing_safety_gates_is_rejected) ... ok
+test_valid_historical_review_preserves_fail_and_has_no_live_or_simulation_action (test_dr_recovery_readiness.ReadinessBoundaries.test_valid_historical_review_preserves_fail_and_has_no_live_or_simulation_action) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.061s
+
+OK

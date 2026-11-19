@@ -1,0 +1,1 @@
+{"before": {"simulation_state": "HOLD", "simulated_world_certainty": "UNKNOWN_AFTER_INTENT"}, "after": {"simulation_state": "CANCELLED", "simulated_world_certainty": "LAST_COMMITTED_SYNTHETIC_ONLY"}, "source": "REPLAY_OF_SHA_VERIFIED_INITIAL_SOURCE"}

@@ -16,6 +16,8 @@ import secrets
 import sqlite3
 import sys
 
+import dr_recovery_model as full
+
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = ('FENCING', 'DB_PROMOTION', 'APPLICATION_RECOVERY', 'FUNCTIONAL_VERIFICATION', 'TRAFFIC_SWITCH')
 UNVERIFIED = ['REQUIRED_SETTINGS', 'RUNTIME_PROVENANCE', 'SERVICE_FUNCTIONS', 'SINGLE_WRITER']
@@ -69,51 +71,87 @@ def now(): return stamp(datetime.now(timezone.utc))
 def identifier(v): return isinstance(v, str) and re.fullmatch(r'sim-[a-z0-9][a-z0-9_-]{0,58}', v) is not None
 
 
+def is_full(plan): return plan['schema'] == full.SCHEMA
+
+def steps(plan): return full.STEPS if is_full(plan) else STEPS
+
+def conditions(plan, step): return full.BY_STEP[step][2] if is_full(plan) else CONDITIONS[step]
+
+
 def validate_plan(raw, expected_sha):
     require(type(raw) is bytes and 0 < len(raw) <= 16384 and digest(raw) == expected_sha, 'PLAN_HASH_OR_SIZE')
     p = decode(raw)
-    require(isinstance(p, dict) and set(p) == {'schema', 'mode', 'simulation_id', 'trial_id', 'source_commit', 'target',
+    require(isinstance(p, dict), 'PLAN_SCHEMA')
+    extra = {'recheck_fixtures'} if p.get('schema') == full.SCHEMA else set()
+    require(set(p) == extra | {'schema', 'mode', 'simulation_id', 'trial_id', 'source_commit', 'target',
         'approval_ttl_seconds', 'run_ttl_seconds', 'fixtures', 'remaining_not_verified', 'execution_gate',
         'recovery_authorized', 'execute_aws', 'execute_slack'}, 'PLAN_SCHEMA')
-    require(p['schema'] == 'labbit.dr.recovery-simulation-plan.v1' and p['mode'] == 'SIMULATION_ONLY'
+    require(p['schema'] in ('labbit.dr.recovery-simulation-plan.v1', full.SCHEMA) and p['mode'] == 'SIMULATION_ONLY'
             and identifier(p['simulation_id']) and identifier(p['trial_id']), 'SIMULATION_ONLY_REQUIRED')
     require(p['target'] == TARGET and isinstance(p['source_commit'], str) and re.fullmatch(r'[a-f0-9]{40}', p['source_commit']), 'SYNTHETIC_TARGET_REQUIRED')
     require(p['remaining_not_verified'] == UNVERIFIED and p['execution_gate'] == 'HOLD'
             and all(p[k] is False for k in ('recovery_authorized', 'execute_aws', 'execute_slack')), 'REAL_GATE_MUST_REMAIN_HOLD')
     require(type(p['approval_ttl_seconds']) is int and 1 <= p['approval_ttl_seconds'] <= 300
             and type(p['run_ttl_seconds']) is int and p['approval_ttl_seconds'] <= p['run_ttl_seconds'] <= 3600, 'SIMULATION_TTL')
-    require(isinstance(p['fixtures'], dict) and set(p['fixtures']) == set(STEPS)
-            and all(v in ('VERIFIED', 'FAIL', 'NOT_VERIFIED', 'UNKNOWN', 'COMMAND_ONLY') for v in p['fixtures'].values()), 'FIXTURE_ALLOWLIST')
+    require(isinstance(p['fixtures'], dict) and set(p['fixtures']) == set(steps(p))
+            and all(isinstance(v, str) and v in (full.OUTCOMES if is_full(p) else ('VERIFIED', 'FAIL', 'NOT_VERIFIED', 'UNKNOWN', 'COMMAND_ONLY')) for v in p['fixtures'].values()), 'FIXTURE_ALLOWLIST')
+    if is_full(p):
+        require(isinstance(p['recheck_fixtures'], dict) and set(p['recheck_fixtures']) == set(full.STEPS)
+                and all(isinstance(v, str) and v in full.RECHECK_OUTCOMES for v in p['recheck_fixtures'].values()), 'RECHECK_FIXTURE_ALLOWLIST')
     return p
 
 
 def _challenge(s, at, nonce):
     require(isinstance(nonce, str) and re.fullmatch(r'[a-f0-9]{32}', nonce), 'CHALLENGE_NONCE')
     d = dict(simulation_id=s['plan']['simulation_id'], plan_sha256=s['plan_sha256'], target_sha256=s['target_sha256'],
-             generation=s['generation'], step=STEPS[s['step_index']], nonce=nonce, issued_at_utc=at,
+             generation=s['generation'], step=steps(s['plan'])[s['step_index']], nonce=nonce, issued_at_utc=at,
              expires_at_utc=stamp(min(utc(at)+timedelta(seconds=s['plan']['approval_ttl_seconds']), utc(s['expires_at_utc']))))
     return dict(d, sha256=digest(encode(d)))
 
 
 def _simulate(s, at):
     """Fixed synthetic observations. Never accepts an SDK/client/callable/command."""
-    step = STEPS[s['step_index']]; outcome = s['plan']['fixtures'][step]
-    if outcome == 'UNKNOWN': raise Blocked('SIMULATED_RESPONSE_LOSS')
+    outcome = s['plan']['fixtures'][steps(s['plan'])[s['step_index']]]
+    if outcome in ('UNKNOWN', 'TIMEOUT'): raise Blocked('SIMULATED_RESPONSE_LOSS_OR_TIMEOUT')
+    return _fixture_observation(s, at)
+
+
+def _fixture_observation(s, at):
+    """Pure expected bytes for replay validation; never calls the action hook."""
+    step = steps(s['plan'])[s['step_index']]; outcome = s['plan']['fixtures'][step]
     status = 'SIM_VERIFIED' if outcome == 'VERIFIED' else 'SIM_FAILED' if outcome == 'FAIL' else 'SIM_NOT_VERIFIED'
-    return dict(step=step, plan_sha256=s['plan_sha256'], target_sha256=s['target_sha256'], observed_at_utc=at,
+    observed = dict(step=step, plan_sha256=s['plan_sha256'], target_sha256=s['target_sha256'], observed_at_utc=at,
                 command_status='SIM_COMMAND_FAILED' if outcome == 'FAIL' else 'SIM_COMMAND_SUCCEEDED',
-                verification_status=status, conditions={k:status for k in CONDITIONS[step]})
+                verification_status=status, conditions={k:status for k in conditions(s['plan'], step)})
+    if is_full(s['plan']):
+        observed.update(generation=s['generation'], world_before_sha256=digest(encode(s['world'])))
+    return observed
 
 
 def _validate_observation(s, observed, at):
-    step = STEPS[s['step_index']]
-    require(isinstance(observed, dict) and set(observed) == {'step','plan_sha256','target_sha256','observed_at_utc','command_status','verification_status','conditions'}, 'SIM_OBSERVATION_SCHEMA')
+    step = steps(s['plan'])[s['step_index']]
+    extra = {'generation', 'world_before_sha256'} if is_full(s['plan']) else set()
+    require(isinstance(observed, dict) and set(observed) == extra | {'step','plan_sha256','target_sha256','observed_at_utc','command_status','verification_status','conditions'}, 'SIM_OBSERVATION_SCHEMA')
     require(observed['step'] == step and observed['plan_sha256'] == s['plan_sha256']
             and observed['target_sha256'] == s['target_sha256'] and observed['observed_at_utc'] == at, 'SIM_OBSERVATION_BINDING')
     require(observed['command_status'] in ('SIM_COMMAND_SUCCEEDED','SIM_COMMAND_FAILED')
             and observed['verification_status'] in ('SIM_VERIFIED','SIM_FAILED','SIM_NOT_VERIFIED')
-            and isinstance(observed['conditions'], dict) and set(observed['conditions']) == set(CONDITIONS[step])
+            and isinstance(observed['conditions'], dict) and set(observed['conditions']) == set(conditions(s['plan'], step))
             and all(v == observed['verification_status'] for v in observed['conditions'].values()), 'SIM_OBSERVATION_CONDITIONS')
+
+    if is_full(s['plan']):
+        require(s['plan']['fixtures'][step] not in ('UNKNOWN', 'TIMEOUT')
+                and observed == _fixture_observation(s, at), 'SIM_OBSERVATION_FIXTURE_OR_GENERATION')
+
+
+def _recheck(s, at):
+    step = steps(s['plan'])[s['step_index']]
+    outcome = s['plan']['recheck_fixtures'][step]
+    status = 'SIM_VERIFIED' if outcome == 'VERIFIED' else 'SIM_FAILED' if outcome == 'FAIL' else 'SIM_NOT_VERIFIED'
+    if not full.requirements_met(step, s['world']): status = 'SIM_FAILED'
+    return dict(step=step, generation=s['generation'], plan_sha256=s['plan_sha256'], target_sha256=s['target_sha256'],
+                world_sha256=digest(encode(s['world'])), observed_at_utc=at, verification_status=status,
+                fixture_outcome=outcome, reason_code='SIM_MODEL_RECHECK_PASSED' if status == 'SIM_VERIFIED' else 'SIM_MODEL_RECHECK_FAILED_OR_UNVERIFIED')
 
 
 def _apply(s, kind, value, at):
@@ -124,6 +162,7 @@ def _apply(s, kind, value, at):
         s = dict(plan=p, plan_sha256=value['plan_sha256'], target_sha256=digest(encode(p['target'])), step_index=0,
                  phase='AWAITING_APPROVAL', generation=1, started_at_utc=at, expires_at_utc=stamp(utc(at)+timedelta(seconds=p['run_ttl_seconds'])),
                  challenge=None, approval=None, observations=[], reason_code='SIM_APPROVAL_REQUIRED')
+        if is_full(p): s.update(world=deepcopy(full.INITIAL_WORLD), rechecks=[], unresolved_intent=None)
         s['challenge'] = _challenge(s, at, value['nonce'])
         return s
     require(s is not None, 'JOURNAL_MISSING_START'); s = deepcopy(s)
@@ -134,20 +173,34 @@ def _apply(s, kind, value, at):
                 and value['decision'] in ('APPROVE','REJECT'), 'APPROVAL_BINDING_OR_EXPIRY')
         s['phase'] = 'APPROVED' if value['decision'] == 'APPROVE' else 'REJECTED'
         s['approval'] = dict(value, observed_at_utc=at); s['reason_code'] = 'SIM_APPROVED' if s['phase']=='APPROVED' else 'SIM_REJECTED'
+    elif kind == 'RECHECK':
+        require(is_full(s['plan']) and s['phase'] == 'APPROVED' and value == _recheck(s, at)
+                and utc(at) < utc(s['challenge']['expires_at_utc']), 'RECHECK_STATE_OR_BINDING')
+        s['rechecks'].append(value)
+        if value['verification_status'] == 'SIM_VERIFIED':
+            s['phase'], s['reason_code'] = 'CHECKED', 'SIM_PRE_ACTION_RECHECK_PASSED'
+        else:
+            s['phase'], s['reason_code'] = 'HOLD', value['reason_code']
     elif kind == 'INTENT':
-        require(s['phase'] == 'APPROVED' and set(value) == {'step','challenge_sha256'} and value['step'] == STEPS[s['step_index']]
+        require(s['phase'] == ('CHECKED' if is_full(s['plan']) else 'APPROVED') and set(value) == {'step','challenge_sha256'} and value['step'] == steps(s['plan'])[s['step_index']]
                 and value['challenge_sha256'] == s['challenge']['sha256'] and utc(at) < utc(s['challenge']['expires_at_utc']), 'INTENT_REQUIRES_FRESH_APPROVAL')
         s['phase'], s['reason_code'] = 'INFLIGHT', 'SIM_UNKNOWN_OUTCOME_REQUIRES_REVIEW'
+        if is_full(s['plan']): s['unresolved_intent'] = value['step']
     elif kind == 'RESULT':
         require(s['phase'] == 'INFLIGHT' and set(value) == {'observation','next_nonce'}, 'RESULT_STATE')
         observed = value['observation']; _validate_observation(s, observed, at); s['observations'].append(observed)
+        if is_full(s['plan']): s['unresolved_intent'] = None
         verified = observed['command_status'] == 'SIM_COMMAND_SUCCEEDED' and observed['verification_status'] == 'SIM_VERIFIED'
         if not verified:
             require(value['next_nonce'] is None, 'RESULT_NONCE'); s['phase'], s['reason_code'] = 'HOLD', 'SIM_STEP_FAILED_OR_UNVERIFIED'
         else:
+            if is_full(s['plan']):
+                require(full.requirements_met(observed['step'], s['world']), 'SIM_MODEL_PRECONDITION')
+                s['world'] = full.after_verified(observed['step'], s['world'])
+                require(full.invariant(s['world']), 'SIM_MODEL_SINGLE_WRITER_INVARIANT')
             s['step_index'] += 1; s['approval'] = None
-            if s['step_index'] == len(STEPS):
-                require(value['next_nonce'] is None, 'RESULT_NONCE'); s['phase'], s['reason_code'], s['challenge'] = 'SIMULATION_COMPLETE', 'SIM_LIMITED_SEQUENCE_COMPLETE', None
+            if s['step_index'] == len(steps(s['plan'])):
+                require(value['next_nonce'] is None, 'RESULT_NONCE'); s['phase'], s['reason_code'], s['challenge'] = 'SIMULATION_COMPLETE', ('SIM_FULL_SEQUENCE_COMPLETE' if is_full(s['plan']) else 'SIM_LIMITED_SEQUENCE_COMPLETE'), None
             else:
                 s['generation'] += 1; s['phase'], s['reason_code'] = 'AWAITING_APPROVAL', 'SIM_NEXT_STEP_APPROVAL_REQUIRED'
                 s['challenge'] = _challenge(s, at, value['next_nonce'])
@@ -175,13 +228,21 @@ def _report(s, revision, head, at, replay=False):
     if phase == 'INFLIGHT': phase, reason = 'HOLD', 'SIM_UNKNOWN_OUTCOME_REQUIRES_REVIEW'
     elif phase in ('AWAITING_APPROVAL','APPROVED') and utc(at) >= utc(s['challenge']['expires_at_utc']): phase, reason = 'EXPIRED', 'SIM_APPROVAL_EXPIRED'
     if phase not in ('HOLD','CANCELLED','REJECTED','SIMULATION_COMPLETE') and utc(at) >= utc(s['expires_at_utc']): phase, reason = 'HOLD', 'SIM_RUN_EXPIRED'
-    return dict(schema='labbit.dr.recovery-simulation-report.v1', mode='SIMULATION_ONLY', simulation_id=s['plan']['simulation_id'],
+    report = dict(schema='labbit.dr.recovery-simulation-report.v2' if is_full(s['plan']) else 'labbit.dr.recovery-simulation-report.v1', mode='SIMULATION_ONLY', simulation_id=s['plan']['simulation_id'],
                 trial_id=s['plan']['trial_id'], plan_sha256=s['plan_sha256'], target_sha256=s['target_sha256'], revision=revision,
                 journal_head_sha256=head, simulation_state=phase, simulation_reason_code=reason, local_replay_only=replay,
-                current_step=STEPS[s['step_index']] if s['step_index'] < len(STEPS) else None, generation=s['generation'],
+                current_step=steps(s['plan'])[s['step_index']] if s['step_index'] < len(steps(s['plan'])) else None, generation=s['generation'],
                 challenge=deepcopy(s['challenge']), observations=deepcopy(s['observations']),
                 execution_gate='HOLD', recovery_authorized=False, cloud_verified=False, remaining_not_verified=list(UNVERIFIED),
                 real_operations=0, slack_sends=0, deferred=['CONNECTOR_PROVIDER_RECONCILIATION','MUTATION_REOPEN','FAILBACK_REPROTECTION','OFFICIAL_RTO_RPO'])
+    if is_full(s['plan']):
+        report.update(modeled_scope='WORKER_INCLUSIVE_FAILOVER_FAILBACK_PROPOSAL',
+                      simulated_world=deepcopy(s['world']), pre_action_rechecks=deepcopy(s['rechecks']),
+                      simulated_world_certainty='UNKNOWN_AFTER_INTENT' if s['unresolved_intent'] else 'LAST_COMMITTED_SYNTHETIC_ONLY',
+                      unresolved_intent=s['unresolved_intent'], manual_reconciliation_required=s['unresolved_intent'] is not None,
+                      modeled_steps=list(full.STEPS), deferred=['REAL_ADAPTERS_AND_APPROVAL_IDENTITY',
+                      'BACKEND_GITOPS_CONTROL_CONTRACTS', 'REAL_UNKNOWN_RECONCILIATION', 'LIVE_FAILOVER_FAILBACK', 'OFFICIAL_RTO_RPO'])
+    return report
 
 
 class Simulation:
@@ -266,23 +327,33 @@ class Simulation:
             if action in ('approve','advance') and s['phase'] in ('AWAITING_APPROVAL','APPROVED') and utc(at) >= utc(s['challenge']['expires_at_utc']):
                 kind,value = 'EXPIRE',{}
             elif action == 'approve': kind,value = 'APPROVAL',args
-            elif action == 'advance': kind,value = 'INTENT',dict(step=STEPS[s['step_index']] if s['step_index']<len(STEPS) else None,challenge_sha256=s['challenge']['sha256'] if s['challenge'] else None)
+            elif action == 'advance': kind,value = 'INTENT',dict(step=steps(s['plan'])[s['step_index']] if s['step_index']<len(steps(s['plan'])) else None,challenge_sha256=s['challenge']['sha256'] if s['challenge'] else None)
             elif action == 'resume': kind,value = 'RESUME',dict(nonce=secrets.token_hex(16))
             else: kind,value = action.upper(),{}
+            if kind == 'INTENT' and is_full(s['plan']):
+                # No action before the fresh check is durably linked to this approval.
+                require(s['phase'] == 'APPROVED', 'INTENT_REQUIRES_FRESH_APPROVAL')
+                check = _recheck(s, at)
+                if check['verification_status'] != 'SIM_VERIFIED':
+                    kind, value = 'RECHECK', check
+                else:
+                    require(loaded['revision'] + 3 <= MAX_EVENTS, 'JOURNAL_LIMIT')
+                    self._append('RECHECK', check, None, at, loaded)
+                    loaded = self._load(at)
             self._append(kind,value,cmd,at,loaded); self.db.commit(); self.fault('after_commit',kind)
         except BaseException: self.db.rollback(); raise
         if kind == 'INTENT':
             # New transaction: a concurrent stop/cancel cannot be silently overwritten.
             self.db.execute('BEGIN IMMEDIATE')
             try:
-                current = self._load(at); require(current['revision'] == expected_revision+1 and current['state']['phase']=='INFLIGHT', 'INTENT_OWNERSHIP_LOST')
+                current = self._load(at); require(current['revision'] == expected_revision+(2 if is_full(current['state']['plan']) else 1) and current['state']['phase']=='INFLIGHT', 'INTENT_OWNERSHIP_LOST')
                 self.fault('before_simulated_action',kind)
                 try: observed = _simulate(current['state'],at)
                 except Exception:
                     self.db.rollback(); return self.show(at=at)
                 self.fault('after_simulated_action',kind)
                 _validate_observation(current['state'],observed,at)
-                next_nonce = secrets.token_hex(16) if observed['verification_status']=='SIM_VERIFIED' and observed['command_status']=='SIM_COMMAND_SUCCEEDED' and current['state']['step_index']+1<len(STEPS) else None
+                next_nonce = secrets.token_hex(16) if observed['verification_status']=='SIM_VERIFIED' and observed['command_status']=='SIM_COMMAND_SUCCEEDED' and current['state']['step_index']+1<len(steps(current['state']['plan'])) else None
                 self._append('RESULT',dict(observation=observed,next_nonce=next_nonce),None,at,current)
                 self.db.commit(); self.fault('after_commit','RESULT')
             except BaseException: self.db.rollback(); raise
