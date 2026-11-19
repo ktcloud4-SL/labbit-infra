@@ -9,10 +9,47 @@ resource "aws_wafv2_web_acl" "alb_waf" {
     allow {}
   }
 
-  # AWS Managed Rule Set 적용 (Core Common Rule Set)
+  # 우선순위 1: 로그인 엔드포인트(/api/v1/auth/login) 대상 Rate Limit 차단
+  rule {
+    name     = "LoginEndpointRateLimitRule"
+    priority = 1 # 로그인 룰을 1번으로 지정
+
+    action {
+      block {} # 100회 초과 시 즉시 403 차단
+    }
+
+    statement {
+      rate_based_statement {
+        limit              = 100 # 5분간 100회 제한
+        aggregate_key_type = "IP"
+
+        scope_down_statement {
+          byte_match_statement {
+            field_to_match {
+              uri_path {}
+            }
+            positional_constraint = "EXACTLY"
+            search_string         = "/api/v1/auth/login"
+            text_transformation {
+              priority = 0
+              type     = "NONE"
+            }
+          }
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "LoginEndpointRateLimitMetric"
+      sampled_requests_enabled   = true
+    }
+  }
+
+  # 우선순위 2: AWS Managed Rule Set 적용 (Core Common Rule Set)
   rule {
     name     = "AWSManagedRulesCommonRuleSet"
-    priority = 1
+    priority = 2
 
     # 핵심: Block이 아닌 Count로 전체 룰 오버라이드
     override_action {
@@ -33,10 +70,10 @@ resource "aws_wafv2_web_acl" "alb_waf" {
     }
   }
 
-   # 우선순위 2: 동일 IP 기준 5분(300초) 내 /api/ 경로 1,000회 초과 시 모니터링 (초기 Count 모드)
+  # 우선순위 3: 동일 IP 기준 5분(300초) 내 /api/ 경로 1,000회 초과 시 모니터링 (초기 Count 모드)
   rule {
     name     = "LabbitRateBasedRule"
-    priority = 2
+    priority = 3
 
     action {
       block {}
