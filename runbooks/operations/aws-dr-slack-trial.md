@@ -1,5 +1,7 @@
 # Slack 단독 시험 배포안
 
+**2026-11-19 현재 인수:** [Stage 2 최종 인수표](../evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/README.md)를 우선한다. Jira11234에서 2A-06 제출 Evidence·보존·비용·정리 관리 기준을 PASS_SCOPED로 인수했다. 아래 11/18의 BLOCKED·최종 QA 대기 표기는 해당 시점의 이력이다. Secret 재사용·보존/비용 재검토와 실제 폐기·Webhook 해제는 별도 관리·승인 대상이며, 신규 apply·전송 승인이 아니다. DR HOLD와 네 가지 NOT_VERIFIED는 유지한다.
+
 **2026-11-18 코드 정합화 후 우선 절차:** [Stage 2A 보존·정리](aws-dr-slack-retention.md).
 보존 모드는 `provision_trial=true / provision_sender=false / enable_delivery=false / log_retention_days=30`으로 기존8개 주소를 유지하고 Sender4개는 생성하지 않는다.
 PM의 운영 기준 진행 동의는 Jira11231·Confluence62881813v10에 기록됐지만, 실제 State/전체 무변경 계획·Secret 관리자·비용 배부/최종 QA는 별도다.

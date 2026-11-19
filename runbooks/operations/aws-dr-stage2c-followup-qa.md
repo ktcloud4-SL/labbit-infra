@@ -4,14 +4,16 @@ Stage 2B 지정 VersionId 독립 Reader와 별개로, [2C 후속 Evidence](../ev
 
 ## 현재 인수와 남은 범위
 
+2026-11-19 [최종 인수표](../evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/README.md): 합의된 2A·2B·2C 제한 시험·Evidence QA는 범위 한정 인수됐다. 2B 전체 운영 기계판정 `completeStage2bAccepted=false`와 기존 FAIL·필수 네 NOT_VERIFIED·HOLD/false는 유지한다.
+
 | 항목 | 현재 근거 | 다음 처리 | 2B 완료 필요 |
 | --- | --- | --- | --- |
 | 2A 보존·비용·정리 관리 기준 | 희철 QA [#11234](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11234) PASS_SCOPED | 기존 보존·비용·Secret 재사용 일정 관리 유지 | 없음 |
 | 기존 2C 3개 Phase Evidence와 FAIL/HOLD 보존 | 희철 QA [#11235](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11235) PASS_SCOPED | 기존 인수 유지. 전체 복구 성공으로 확대하지 않음 | 없음 |
 | 이번 복제 지연 진단 | CloudWatch 120표본, source SQL 두 시점 LSN 차이0·archive_timeout5min | [#11236](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11236) PASS_SCOPED; 과거 원인·RPO 미입증 유지 | 없음 |
 | 이번 내부 HTTP 건강점검 | 새 RUN에서 고정 Pod·digest, GET3건200, 기존 proxy timeout3 보존 | [#11236](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11236) 내부 건강점검 한정 PASS_SCOPED. 외부 서비스 기능 판정과 구분 | 없음 |
-| 2B admin5 독립 Reader | [#11237](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11237) 지정 원본2건 PASS_SCOPED | [Reader 원본·누락 추적 정보](../evidence/2026-11-18-LBT-60-stage2b-reader/README.md) 보완; 전체2B 인수와 구분 | 별도 작업 자체 |
-| 2단계 전체 인수 | 위 scoped 인수와 남은 검증을 대조 | 2B Reader와 2C 후속의 scoped QA는 확인됨. 전체 운영 인수·미해결 범위를 함께 명시해 판단 | 필요 |
+| 2B admin5 독립 Reader·한정 운영 관리 | [#11237](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11237) Reader2건 PASS_SCOPED 및 [#11241](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11241) ACCEPTED_SCOPED | Owner 위임 확인·사후 한정 예외 수용 완료. 누락 추적 정보와 전체2B 미승격은 보존 | 한정 QA 인수 완료 |
+| 2단계 합의된 제한 시험·Evidence QA | 2A #11234 / 2B #11241 / 2C #11235·11236 | 범위 한정 최종 인수 반영. 실제 DR 기능·전체 운영 성공으로 확대하지 않음 | 해당 범위 인수 완료 |
 
 ## 복제 지연 보조 지표 제안
 
@@ -51,4 +53,4 @@ Stage 2B 지정 VersionId 독립 Reader와 별개로, [2C 후속 Evidence](../ev
 4. 무결성·실패: manifest 바이트/SHA·초기 SQL 실패2·HTTP 사전 실패1, 기존 Phase 원본 불변을 대조한다. 오프라인 validator와 부정 시험을 실행하고 skip과 실제 AWS 관측을 분리한다.
 5. 판정: 기존 FAIL·네 NOT_VERIFIED·HOLD/false 유지, 새 실측의 한정 인수 가능 여부와 보조 LSN 제안의 수정 의견을 기록한다. 2B 독립 Reader 수행/전체 2단계 완료를 이 QA에 합산하지 않는다.
 
-2B 지정 버전 Reader 2건은 #11237에서 인수됐고, 2C 후속 Evidence와 내부 HTTP3건은 #11236에서 범위 한정 인수됐다. Reader RequestId2건은 미보존으로 확인됐고 승인 원문/작업창은 미확보다. [2B 운영 인수용 기존 설정·보존·권한·비용 Evidence](../evidence/2026-11-18-LBT-60-stage2b-operations-handoff/README.md)를 대조한 최종 QA와 PM의 승인 추적성 공백 예외 판단은 대기다. 전체 운영 인수와 구분한다. 과거 Evidence의 당시 미검증 표기는 소급 수정하지 않는다. 이 문서 게시 자체는 담당자에게 QA 요청 메시지를 전송한 것이 아니다.
+2B 지정 버전 Reader 2건은 #11237, 2C 후속 Evidence와 내부 HTTP3건은 #11236에서 범위 한정 인수됐다. [#11241](https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11241)은 기존 설정·보존·권한·수집 계보·운영 관리 Evidence와 Owner의 위임 확인·사후 한정 예외 수용을 근거로 최종 ACCEPTED_SCOPED를 기록했다. Reader RequestId2건 미보존과 승인 원문/정확 UTC 작업창 미확보는 남기되, PM 원문 추가 제출·AWS 재검증을 인수 조건으로 다시 요구하지 않는다. [최종 관리 기준](../evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/README.md)의 미래 동일30일 USD5=2A USD1+2B USD4, 수동 보존·7일 재검토를 적용한다. 전체 운영 인수와 구분하여 completeStage2bAccepted=false를 유지한다. 과거 봉인 Evidence는 소급 수정하지 않았다. 이 문서 게시 자체는 담당자에게 메시지를 전송한 것이 아니다.

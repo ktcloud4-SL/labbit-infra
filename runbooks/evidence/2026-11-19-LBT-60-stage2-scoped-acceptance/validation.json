@@ -1,0 +1,47 @@
+{
+  "result": "PASS_OFFLINE_DOCUMENT_AND_BYTE_CONSISTENCY",
+  "checks": 1013,
+  "prior_pr_files_verified_unchanged": 461,
+  "aws_calls": 0,
+  "slack_sends": 0,
+  "new_runtime_or_cloud_validation": false,
+  "json_documents_parsed": 6,
+  "local_markdown_links_checked": 41,
+  "increment_files_scanned_for_credentials": 16,
+  "ci_new_verifier_steps": 2,
+  "ci_new_separate_regression_steps": 2,
+  "ci_failure_propagation_structure": "Both jobs use a separate single-native-command step for verification and regression; no later success can replace an earlier verifier exit code.",
+  "yaml_parser_local": "NOT_INSTALLED; workflow acceptance is verified by exact-HEAD GitHub Actions, not claimed locally",
+  "review": {
+    "reviewer": "/root/review_activation_impact",
+    "result": "PASS_SCOPED_OFFLINE_INCREMENT",
+    "resolved_findings": [
+      "F-S2-COUNT-01/P3",
+      "F-S2-MANIFEST-01/P3",
+      "F-S2-CI-EXIT-01/P2"
+    ],
+    "new_regressions_passed": 2,
+    "new_regressions_skipped": 0,
+    "cumulative_pr_files": 480,
+    "increment_files": 19,
+    "remaining_blocking_findings": 0,
+    "limit": "Prior source audits and actual QA inherited; no fresh full product/cloud review or merge approval."
+  },
+  "existing_reader_evidence": {
+    "checks": 60,
+    "passed": 60,
+    "regression_passed": 6,
+    "skipped": 1,
+    "skip_reason": "Host does not permit symlink creation"
+  },
+  "existing_stage2c_followup_evidence": {
+    "checks": 160,
+    "passed": 160,
+    "regression_passed": 13,
+    "skipped": 1,
+    "skip_reason": "Host does not permit symlink creation"
+  },
+  "new_cloud_or_runtime_tests": "NOT_RUN_DOCUMENTATION_ONLY",
+  "first_python_attempt": "Previously recorded runtime path no longer existed; no tests ran. Located current bundled v26-1117 runtime and reran successfully.",
+  "latest_head_ci": "CHECK_AFTER_PUBLICATION_NOT_INHERITED_FROM_PARENT"
+}

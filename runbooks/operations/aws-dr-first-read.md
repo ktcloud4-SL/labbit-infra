@@ -1,5 +1,7 @@
 # DR 사전점검 — AWS 첫 조회 전 준비와 인수
 
+**2026-11-19 현재 인수:** [Stage 2 최종 범위 한정 인수표](../evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/README.md)를 우선한다. 2A·2B·2C의 합의된 제한 시험·Evidence QA 인수를 반영했으며, 전체 운영·실제 DR 복구 인수가 아니다. completeStage2bAccepted=false, ReplicaLag 정책 FAIL, 필수 네 NOT_VERIFIED와 DR HOLD/false는 유지한다. 아래 첫 조회·준비·QA 대기 설명은 각 준비 시점의 기록이며 현재 인수 상태를 덮어쓰지 않는다.
+
 기준: [계약 협의 초안 v9](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/60850179),
 [D-24 v13](https://samsunglions.atlassian.net/wiki/spaces/SL/pages/6815749),
 [LBT-60](https://samsunglions.atlassian.net/browse/LBT-60). 실제 복구 작업은 수동이며 모든 결과도 HOLD다.

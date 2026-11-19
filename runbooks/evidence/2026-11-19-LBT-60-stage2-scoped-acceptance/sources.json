@@ -1,0 +1,41 @@
+{
+  "snapshot_kind": "connector_normalized_not_raw_http",
+  "owning_latest_source": {
+    "url": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11241",
+    "updated": "2026-11-19T09:38:41.492+0900"
+  },
+  "jira_sources": [
+    {
+      "id": "11234",
+      "path": "sources/jira-11234.json",
+      "created": "2026-11-18T14:50:36.364+0900",
+      "updated": "2026-11-18T14:50:36.364+0900"
+    },
+    {
+      "id": "11235",
+      "path": "sources/jira-11235.json",
+      "created": "2026-11-18T15:46:57.965+0900",
+      "updated": "2026-11-18T15:46:57.965+0900"
+    },
+    {
+      "id": "11236",
+      "path": "sources/jira-11236.json",
+      "created": "2026-11-18T17:07:57.376+0900",
+      "updated": "2026-11-18T17:07:57.376+0900"
+    },
+    {
+      "id": "11241",
+      "path": "sources/jira-11241.json",
+      "created": "2026-11-19T09:34:24.981+0900",
+      "updated": "2026-11-19T09:38:41.492+0900"
+    }
+  ],
+  "confluence": {
+    "url": "https://samsunglions.atlassian.net/wiki/spaces/SL/pages/63275012",
+    "observed_state": "읽은 HTML은 11/18 Reader 인수 이후 운영 QA 대기 스냅샷. 11241 최신 결정의 반영본으로 취급하지 않음.",
+    "external_write_performed": false
+  },
+  "prior_source_head": "23df69b4ddc4e2560cd1b49c908ff2fb62c1bd7b",
+  "previous_exact_head_ci": "https://github.com/ktcloud4-SL/labbit-infra/actions/runs/44308563534",
+  "historical_packet": "../2026-11-18-LBT-60-stage2b-operations-handoff/README.md"
+}

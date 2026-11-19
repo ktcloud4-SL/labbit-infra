@@ -24,6 +24,7 @@ name: DR preflight contract offline CI
       - 'runbooks/inputs/dr-trial-handoff/**'
       - 'runbooks/inputs/target-identity-request.example.json'
       - 'runbooks/evidence/2026-11-18-LBT-60-stage2b-reader/**'
+      - 'runbooks/evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/**'
       - 'runbooks/evidence/2026-11-18-LBT-60-stage2c-followup/**'
       - 'runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/**'
       - 'scripts/requirements-dr-lambda.txt'
@@ -52,6 +53,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify scoped acceptance and preserved prior bytes without AWS
+        # This verifier only reads committed decision records and byte inventories.
+        # It must never query AWS or promote a recovery gate.
+        working-directory: runbooks/evidence/2026-11-19-LBT-60-stage2-scoped-acceptance
+        run: python verify.py
+      - name: Reject unlisted nested acceptance metadata without AWS
+        working-directory: runbooks/evidence/2026-11-19-LBT-60-stage2-scoped-acceptance
+        run: python -m unittest -v test_verify.py
       - name: Compare submitted Stage 2B Reader evidence without AWS
         working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2b-reader
         run: python verify.py
@@ -86,6 +95,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify scoped acceptance and preserved prior bytes without AWS
+        working-directory: runbooks/evidence/2026-11-19-LBT-60-stage2-scoped-acceptance
+        run: python verify.py
+      - name: Reject unlisted nested acceptance metadata without AWS
+        working-directory: runbooks/evidence/2026-11-19-LBT-60-stage2-scoped-acceptance
+        run: python -m unittest -v test_verify.py
       - name: Compare submitted Stage 2B Reader evidence without AWS
         working-directory: runbooks/evidence/2026-11-18-LBT-60-stage2b-reader
         run: python verify.py

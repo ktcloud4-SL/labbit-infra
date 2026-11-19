@@ -1,5 +1,7 @@
 # Stage 2B · Evidence 보관 시험 준비
 
+**2026-11-19 현재 인수:** [최종 범위 한정 인수표](../evidence/2026-11-19-LBT-60-stage2-scoped-acceptance/README.md)와 Jira11241을 우선한다. 지정 원본 Reader2건과 기존 저장소·보존·권한·계보·운영 관리의 문서화된 한정 QA는 인수됐으며 completeStage2bAccepted=false는 유지한다. 아래 11/12의 미실행·QA 대기 설명은 당시 준비 도구와 계획의 이력이다. 이 문서 갱신은 신규 AWS 실행·전체 IAM 실효·로그 완전성 인수를 뜻하지 않는다.
+
 2026-11-12. 사용자 선택 기준을 반영한 저장소 입력·권한·실패 조건을 정리한다.
 **검토 자료이며 실제 저장소 생성·정책/키 변경·업로드·삭제·SFN 실행을 하지 않는다.**
 2A 인수를 대행하지 않고 4개 NOT_VERIFIED, HOLD, recovery_authorized=false를 유지한다.
