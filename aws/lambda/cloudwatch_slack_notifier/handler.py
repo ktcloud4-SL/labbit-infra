@@ -14,7 +14,7 @@ import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any
+from typing import Any, Iterable
 
 LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
@@ -46,8 +46,14 @@ def _validate_webhook_url(url: Any) -> str:
     return url
 
 
-def _fetch_webhooks(secret_id: str, region: str, sm_client: Any | None = None) -> dict[str, str]:
-    """Retrieve and parse webhook URLs from AWS Secrets Manager."""
+def _fetch_webhooks(
+    secret_id: str,
+    region: str,
+    *,
+    secret_keys: Iterable[str] = ("critical-url", "warning-url"),
+    sm_client: Any | None = None,
+) -> dict[str, str]:
+    """Retrieve and validate requested webhook URLs from AWS Secrets Manager."""
     if sm_client is None:
         import boto3
 
@@ -61,10 +67,7 @@ def _fetch_webhooks(secret_id: str, region: str, sm_client: Any | None = None) -
     data = json.loads(secret_string)
     if not isinstance(data, dict):
         raise ValueError("SecretString must be a JSON object")
-    return {
-        "critical-url": _validate_webhook_url(data.get("critical-url")),
-        "warning-url": _validate_webhook_url(data.get("warning-url")),
-    }
+    return {key: _validate_webhook_url(data.get(key)) for key in set(secret_keys)}
 
 
 def _build_console_url(region: str, alarm_name: str) -> str:
@@ -171,15 +174,25 @@ def process_event(
     if not isinstance(records, list) or not records:
         raise ValueError("Event must contain non-empty Records list")
 
-    webhooks = _fetch_webhooks(secret_id, region, sm_client=sm_client)
-    delivered = []
-
+    resolved_records: list[tuple[dict[str, Any], str, str]] = []
     for record in records:
-        sns = record.get("Sns")
+        sns = record.get("Sns") if isinstance(record, dict) else None
         if not isinstance(sns, dict):
             raise ValueError("Record missing Sns payload")
         topic_arn = str(sns.get("TopicArn", ""))
         severity, secret_key = _resolve_severity(topic_arn, critical_topic_arn, warning_topic_arn)
+        resolved_records.append((sns, severity, secret_key))
+
+    needed_keys = {secret_key for _, _, secret_key in resolved_records}
+    webhooks = _fetch_webhooks(
+        secret_id,
+        region,
+        secret_keys=needed_keys,
+        sm_client=sm_client,
+    )
+    delivered = []
+
+    for sns, severity, secret_key in resolved_records:
         payload = build_slack_payload(sns, severity, region)
         status = post_fn(webhooks[secret_key], payload)
         LOGGER.info("Delivered %s notification (http_status=%s)", severity, status)
