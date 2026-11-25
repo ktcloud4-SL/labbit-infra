@@ -1,0 +1,372 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-11-18 15:12:46.310000+09:00",
+      "type": "ExecutionStarted",
+      "id": 1,
+      "previousEventId": 0,
+      "executionStartedEventDetails": {
+        "input": "{\n  \"delivery_input\": {\n    \"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\n    \"sha256\": \"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"READ_ONLY\",\n  \"plan_ref\": \"s2c-phases-readonly-20261118\",\n  \"replica_policy\": {\n    \"max_lag_seconds\": 15,\n    \"max_observation_age_seconds\": 180\n  },\n  \"run_id\": \"s2c-phases-20261118T061225Z-pre\",\n  \"target\": {\n    \"account_id\": \"299311846289\",\n    \"db_instance_id\": \"labbit-osaka-replica\",\n    \"eks_cluster_name\": \"labbit-osaka-cluster\",\n    \"gitops_revision\": \"cad804831e048d6c30e4fd923997c40e306aa226\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\",\n    \"stage\": \"prepared\"\n  },\n  \"trial\": {\n    \"activation_replicas\": {\n      \"backend\": 1,\n      \"web\": 1\n    },\n    \"phase\": \"pre-activation\",\n    \"run_ids\": {\n      \"post-activation\": \"s2c-phases-20261118T061225Z-active\",\n      \"post-cleanup\": \"s2c-phases-20261118T061225Z-cleanup\",\n      \"pre-activation\": \"s2c-phases-20261118T061225Z-pre\"\n    },\n    \"trial_id\": \"s2c-phases-20261118T061225Z\"\n  }\n}\n",
+        "inputDetails": {
+          "truncated": false
+        },
+        "roleArn": "arn:aws:iam::299311846289:role/labbit-dr-precheck-trial01-machine"
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:46.329000+09:00",
+      "type": "TaskStateEntered",
+      "id": 2,
+      "previousEventId": 0,
+      "stateEnteredEventDetails": {
+        "name": "BeginRun",
+        "input": "{\n  \"delivery_input\": {\n    \"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\n    \"sha256\": \"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"\n  },\n  \"max_age_seconds\": 300,\n  \"mode\": \"READ_ONLY\",\n  \"plan_ref\": \"s2c-phases-readonly-20261118\",\n  \"replica_policy\": {\n    \"max_lag_seconds\": 15,\n    \"max_observation_age_seconds\": 180\n  },\n  \"run_id\": \"s2c-phases-20261118T061225Z-pre\",\n  \"target\": {\n    \"account_id\": \"299311846289\",\n    \"db_instance_id\": \"labbit-osaka-replica\",\n    \"eks_cluster_name\": \"labbit-osaka-cluster\",\n    \"gitops_revision\": \"cad804831e048d6c30e4fd923997c40e306aa226\",\n    \"region\": \"ap-northeast-3\",\n    \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\",\n    \"stage\": \"prepared\"\n  },\n  \"trial\": {\n    \"activation_replicas\": {\n      \"backend\": 1,\n      \"web\": 1\n    },\n    \"phase\": \"pre-activation\",\n    \"run_ids\": {\n      \"post-activation\": \"s2c-phases-20261118T061225Z-active\",\n      \"post-cleanup\": \"s2c-phases-20261118T061225Z-cleanup\",\n      \"pre-activation\": \"s2c-phases-20261118T061225Z-pre\"\n    },\n    \"trial_id\": \"s2c-phases-20261118T061225Z\"\n  }\n}\n",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:46.329000+09:00",
+      "type": "LambdaFunctionScheduled",
+      "id": 3,
+      "previousEventId": 2,
+      "lambdaFunctionScheduledEventDetails": {
+        "resource": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-begin",
+        "input": "{\"request\":{\"delivery_input\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"max_age_seconds\":300,\"mode\":\"READ_ONLY\",\"plan_ref\":\"s2c-phases-readonly-20261118\",\"replica_policy\":{\"max_lag_seconds\":15,\"max_observation_age_seconds\":180},\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"target\":{\"account_id\":\"299311846289\",\"db_instance_id\":\"labbit-osaka-replica\",\"eks_cluster_name\":\"labbit-osaka-cluster\",\"gitops_revision\":\"cad804831e048d6c30e4fd923997c40e306aa226\",\"region\":\"ap-northeast-3\",\"source_db_arn\":\"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\",\"stage\":\"prepared\"},\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"}},\"execution_id\":\"arn:aws:states:ap-northeast-3:299311846289:execution:labbit-dr-precheck-trial01:s2c-phases-20261118T061225Z-pre\"}",
+        "inputDetails": {
+          "truncated": false
+        },
+        "timeoutInSeconds": 60
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:46.391000+09:00",
+      "type": "LambdaFunctionStarted",
+      "id": 4,
+      "previousEventId": 3
+    },
+    {
+      "timestamp": "2026-11-18 15:12:52.758000+09:00",
+      "type": "LambdaFunctionSucceeded",
+      "id": 5,
+      "previousEventId": 4,
+      "lambdaFunctionSucceededEventDetails": {
+        "output": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:52.770000+09:00",
+      "type": "TaskStateExited",
+      "id": 6,
+      "previousEventId": 5,
+      "stateExitedEventDetails": {
+        "name": "BeginRun",
+        "output": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:52.770000+09:00",
+      "type": "TaskStateEntered",
+      "id": 7,
+      "previousEventId": 6,
+      "stateEnteredEventDetails": {
+        "name": "TargetIdentity",
+        "input": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:52.770000+09:00",
+      "type": "LambdaFunctionScheduled",
+      "id": 8,
+      "previousEventId": 7,
+      "lambdaFunctionScheduledEventDetails": {
+        "resource": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-check",
+        "input": "{\"check_id\":\"TARGET_IDENTITY\",\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}}",
+        "inputDetails": {
+          "truncated": false
+        },
+        "timeoutInSeconds": 180
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:12:52.815000+09:00",
+      "type": "LambdaFunctionStarted",
+      "id": 9,
+      "previousEventId": 8
+    },
+    {
+      "timestamp": "2026-11-18 15:13:01.640000+09:00",
+      "type": "LambdaFunctionSucceeded",
+      "id": 10,
+      "previousEventId": 9,
+      "lambdaFunctionSucceededEventDetails": {
+        "output": "{\"check_id\": \"TARGET_IDENTITY\", \"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"target\": {\"account_id\": \"299311846289\", \"db_instance_id\": \"labbit-osaka-replica\", \"eks_cluster_name\": \"labbit-osaka-cluster\", \"gitops_revision\": \"cad804831e048d6c30e4fd923997c40e306aa226\", \"region\": \"ap-northeast-3\", \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\", \"stage\": \"prepared\"}, \"source\": \"AWS_STS_RDS_EKS\", \"status\": \"PASS\", \"reason_code\": \"SNAPSHOT_FIELDS_CONSISTENT_ONLY\", \"observed_at_utc\": \"2026-11-18T06:12:59.597837Z\", \"evidence\": {\"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/evidence/TARGET_IDENTITY.json\", \"sha256\": \"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\"}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:01.651000+09:00",
+      "type": "TaskStateExited",
+      "id": 11,
+      "previousEventId": 10,
+      "stateExitedEventDetails": {
+        "name": "TargetIdentity",
+        "output": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:01.651000+09:00",
+      "type": "TaskStateEntered",
+      "id": 12,
+      "previousEventId": 11,
+      "stateEnteredEventDetails": {
+        "name": "OsakaReplicaMetadata",
+        "input": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:01.651000+09:00",
+      "type": "LambdaFunctionScheduled",
+      "id": 13,
+      "previousEventId": 12,
+      "lambdaFunctionScheduledEventDetails": {
+        "resource": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-check",
+        "input": "{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}}",
+        "inputDetails": {
+          "truncated": false
+        },
+        "timeoutInSeconds": 180
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:01.689000+09:00",
+      "type": "LambdaFunctionStarted",
+      "id": 14,
+      "previousEventId": 13
+    },
+    {
+      "timestamp": "2026-11-18 15:13:04.496000+09:00",
+      "type": "LambdaFunctionSucceeded",
+      "id": 15,
+      "previousEventId": 14,
+      "lambdaFunctionSucceededEventDetails": {
+        "output": "{\"check_id\": \"OSAKA_REPLICA_METADATA\", \"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"target\": {\"account_id\": \"299311846289\", \"db_instance_id\": \"labbit-osaka-replica\", \"eks_cluster_name\": \"labbit-osaka-cluster\", \"gitops_revision\": \"cad804831e048d6c30e4fd923997c40e306aa226\", \"region\": \"ap-northeast-3\", \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\", \"stage\": \"prepared\"}, \"source\": \"AWS_RDS\", \"status\": \"FAIL\", \"reason_code\": \"LAG_EXCEEDS_EXPLICIT_POLICY\", \"observed_at_utc\": \"2026-11-18T06:12:00Z\", \"evidence\": {\"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/evidence/OSAKA_REPLICA_METADATA.json\", \"sha256\": \"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\"}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:04.509000+09:00",
+      "type": "TaskStateExited",
+      "id": 16,
+      "previousEventId": 15,
+      "stateExitedEventDetails": {
+        "name": "OsakaReplicaMetadata",
+        "output": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:04.509000+09:00",
+      "type": "TaskStateEntered",
+      "id": 17,
+      "previousEventId": 16,
+      "stateEnteredEventDetails": {
+        "name": "DeliveryConfig",
+        "input": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:04.509000+09:00",
+      "type": "LambdaFunctionScheduled",
+      "id": 18,
+      "previousEventId": 17,
+      "lambdaFunctionScheduledEventDetails": {
+        "resource": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-check",
+        "input": "{\"check_id\":\"DELIVERY_CONFIG\",\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}}",
+        "inputDetails": {
+          "truncated": false
+        },
+        "timeoutInSeconds": 180
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:04.561000+09:00",
+      "type": "LambdaFunctionStarted",
+      "id": 19,
+      "previousEventId": 18
+    },
+    {
+      "timestamp": "2026-11-18 15:13:05.226000+09:00",
+      "type": "LambdaFunctionSucceeded",
+      "id": 20,
+      "previousEventId": 19,
+      "lambdaFunctionSucceededEventDetails": {
+        "output": "{\"check_id\": \"DELIVERY_CONFIG\", \"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"target\": {\"account_id\": \"299311846289\", \"db_instance_id\": \"labbit-osaka-replica\", \"eks_cluster_name\": \"labbit-osaka-cluster\", \"gitops_revision\": \"cad804831e048d6c30e4fd923997c40e306aa226\", \"region\": \"ap-northeast-3\", \"source_db_arn\": \"arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds\", \"stage\": \"prepared\"}, \"source\": \"GITOPS_OR_K8S\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\", \"observed_at_utc\": \"2026-11-18T06:12:26.636673Z\", \"evidence\": {\"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/evidence/DELIVERY_CONFIG.json\", \"sha256\": \"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\"}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:05.238000+09:00",
+      "type": "TaskStateExited",
+      "id": 21,
+      "previousEventId": 20,
+      "stateExitedEventDetails": {
+        "name": "DeliveryConfig",
+        "output": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:05.238000+09:00",
+      "type": "TaskStateEntered",
+      "id": 22,
+      "previousEventId": 21,
+      "stateEnteredEventDetails": {
+        "name": "FinalizeRun",
+        "input": "{\"run\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"owner\": \"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}, \"execution_gate\": \"HOLD\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\", \"notice_id\": \"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\", \"delivery_verified\": false}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:05.238000+09:00",
+      "type": "LambdaFunctionScheduled",
+      "id": 23,
+      "previousEventId": 22,
+      "lambdaFunctionScheduledEventDetails": {
+        "resource": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-finalize",
+        "input": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"}}",
+        "inputDetails": {
+          "truncated": false
+        },
+        "timeoutInSeconds": 90
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:05.288000+09:00",
+      "type": "LambdaFunctionStarted",
+      "id": 24,
+      "previousEventId": 23
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.980000+09:00",
+      "type": "LambdaFunctionSucceeded",
+      "id": 25,
+      "previousEventId": 24,
+      "lambdaFunctionSucceededEventDetails": {
+        "output": "{\"report\": {\"run_id\": \"s2c-phases-20261118T061225Z-pre\", \"review_status\": \"HOLD\", \"checks\": [{\"check_id\": \"TARGET_IDENTITY\", \"status\": \"PASS\", \"reason_code\": \"CONDITION_PASSED\", \"probe_reason_code\": \"SNAPSHOT_FIELDS_CONSISTENT_ONLY\", \"observed_at_utc\": \"2026-11-18T06:12:59.597837Z\", \"declared_evidence_sha256\": \"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\", \"contract_issues\": []}, {\"check_id\": \"OSAKA_REPLICA_METADATA\", \"status\": \"FAIL\", \"reason_code\": \"CONDITION_FAILED\", \"probe_reason_code\": \"LAG_EXCEEDS_EXPLICIT_POLICY\", \"observed_at_utc\": \"2026-11-18T06:12:00Z\", \"declared_evidence_sha256\": \"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\", \"contract_issues\": []}, {\"check_id\": \"DELIVERY_CONFIG\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"PROBE_UNVERIFIED\", \"probe_reason_code\": \"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\", \"observed_at_utc\": \"2026-11-18T06:12:26.636673Z\", \"declared_evidence_sha256\": \"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\", \"contract_issues\": []}], \"contract_issues\": [], \"execution_gate\": \"HOLD\", \"recovery_authorized\": false, \"cloud_verified\": false, \"evidence_review\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\", \"precheck_status\": \"HOLD\", \"evidence_checks\": [{\"check_id\": \"TARGET_IDENTITY\", \"status\": \"PASS\", \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}, {\"check_id\": \"OSAKA_REPLICA_METADATA\", \"status\": \"PASS\", \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}, {\"check_id\": \"DELIVERY_CONFIG\", \"status\": \"PASS\", \"reason_code\": \"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}], \"mode\": \"READ_ONLY\", \"reviewed_at_utc\": \"2026-11-18T06:13:11.195091Z\", \"extensions\": {\"plan_ref\": \"s2c-phases-readonly-20261118\", \"policy_version\": \"EXPLICIT_PREFLIGHT_ONLY\", \"schema_version\": \"labbit.dr.preflight.v0.1-proposal\"}, \"phase_evidence\": {\"trial\": {\"activation_replicas\": {\"backend\": 1, \"web\": 1}, \"phase\": \"pre-activation\", \"run_ids\": {\"post-activation\": \"s2c-phases-20261118T061225Z-active\", \"post-cleanup\": \"s2c-phases-20261118T061225Z-cleanup\", \"pre-activation\": \"s2c-phases-20261118T061225Z-pre\"}, \"trial_id\": \"s2c-phases-20261118T061225Z\"}, \"trial_evidence\": {\"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\", \"sha256\": \"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"}, \"input_evidence\": {\"ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\", \"sha256\": \"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"}, \"input_state\": \"OBSERVED\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\", \"observed_at_utc\": \"2026-11-18T06:12:26.636673Z\", \"collected_at_utc\": \"2026-11-18T06:12:35.415246Z\", \"required_unverified_checks\": [{\"check_id\": \"REQUIRED_SETTINGS\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"}, {\"check_id\": \"RUNTIME_PROVENANCE\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"}, {\"check_id\": \"SERVICE_FUNCTIONS\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"API_AUTH_DB_CONNECTOR_NOT_PROBED\"}, {\"check_id\": \"SINGLE_WRITER\", \"status\": \"NOT_VERIFIED\", \"reason_code\": \"WRITE_FENCING_NOT_PROBED\"}], \"provider_provenance_verified\": false, \"cleanup_ownership_verified\": false, \"cross_phase_order_verified\": false}}, \"report_ref\": \"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\", \"report_sha256\": \"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\", \"notification\": {\"status\": \"PENDING\", \"notice_key\": \"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\", \"notice_id\": \"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\", \"delivery_verified\": false}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.995000+09:00",
+      "type": "TaskStateExited",
+      "id": 26,
+      "previousEventId": 25,
+      "stateExitedEventDetails": {
+        "name": "FinalizeRun",
+        "output": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.995000+09:00",
+      "type": "ChoiceStateEntered",
+      "id": 27,
+      "previousEventId": 26,
+      "stateEnteredEventDetails": {
+        "name": "CheckRecordedOutcome",
+        "input": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.995000+09:00",
+      "type": "ChoiceStateExited",
+      "id": 28,
+      "previousEventId": 27,
+      "stateExitedEventDetails": {
+        "name": "CheckRecordedOutcome",
+        "output": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.995000+09:00",
+      "type": "SucceedStateEntered",
+      "id": 29,
+      "previousEventId": 28,
+      "stateEnteredEventDetails": {
+        "name": "Held",
+        "input": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "inputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:11.995000+09:00",
+      "type": "SucceedStateExited",
+      "id": 30,
+      "previousEventId": 29,
+      "stateExitedEventDetails": {
+        "name": "Held",
+        "output": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-18 15:13:12.017000+09:00",
+      "type": "ExecutionSucceeded",
+      "id": 31,
+      "previousEventId": 30,
+      "executionSucceededEventDetails": {
+        "output": "{\"run\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"owner\":\"38fd2b3d0ba2e16fa2a07ced14211930687ad723208cc74db965649207011a2f\"},\"execution_gate\":\"HOLD\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521/notice.json\",\"notice_id\":\"d495059d16ba63a458bb9613806f59bdfe894183a8d72f1bc35370dbff873521\",\"delivery_verified\":false},\"summary\":{\"report\":{\"run_id\":\"s2c-phases-20261118T061225Z-pre\",\"review_status\":\"HOLD\",\"checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"CONDITION_PASSED\",\"probe_reason_code\":\"SNAPSHOT_FIELDS_CONSISTENT_ONLY\",\"observed_at_utc\":\"2026-11-18T06:12:59.597837Z\",\"declared_evidence_sha256\":\"fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea\",\"contract_issues\":[]},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"FAIL\",\"reason_code\":\"CONDITION_FAILED\",\"probe_reason_code\":\"LAG_EXCEEDS_EXPLICIT_POLICY\",\"observed_at_utc\":\"2026-11-18T06:12:00Z\",\"declared_evidence_sha256\":\"fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f\",\"contract_issues\":[]},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PROBE_UNVERIFIED\",\"probe_reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"declared_evidence_sha256\":\"99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c\",\"contract_issues\":[]}],\"contract_issues\":[],\"execution_gate\":\"HOLD\",\"recovery_authorized\":false,\"cloud_verified\":false,\"evidence_review\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\",\"precheck_status\":\"HOLD\",\"evidence_checks\":[{\"check_id\":\"TARGET_IDENTITY\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"OSAKA_REPLICA_METADATA\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"},{\"check_id\":\"DELIVERY_CONFIG\",\"status\":\"PASS\",\"reason_code\":\"LOCAL_BYTES_MATCH_CLAIMS_ONLY\"}],\"mode\":\"READ_ONLY\",\"reviewed_at_utc\":\"2026-11-18T06:13:11.195091Z\",\"extensions\":{\"plan_ref\":\"s2c-phases-readonly-20261118\",\"policy_version\":\"EXPLICIT_PREFLIGHT_ONLY\",\"schema_version\":\"labbit.dr.preflight.v0.1-proposal\"},\"phase_evidence\":{\"trial\":{\"activation_replicas\":{\"backend\":1,\"web\":1},\"phase\":\"pre-activation\",\"run_ids\":{\"post-activation\":\"s2c-phases-20261118T061225Z-active\",\"post-cleanup\":\"s2c-phases-20261118T061225Z-cleanup\",\"pre-activation\":\"s2c-phases-20261118T061225Z-pre\"},\"trial_id\":\"s2c-phases-20261118T061225Z\"},\"trial_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json\",\"sha256\":\"de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938\"},\"input_evidence\":{\"ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json\",\"sha256\":\"06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1\"},\"input_state\":\"OBSERVED\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED\",\"observed_at_utc\":\"2026-11-18T06:12:26.636673Z\",\"collected_at_utc\":\"2026-11-18T06:12:35.415246Z\",\"required_unverified_checks\":[{\"check_id\":\"REQUIRED_SETTINGS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"SECRET_EXISTENCE_AND_MOUNT_NOT_READ\"},{\"check_id\":\"RUNTIME_PROVENANCE\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"POD_OWNERSHIP_DIGEST_NOT_ATTESTED\"},{\"check_id\":\"SERVICE_FUNCTIONS\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"API_AUTH_DB_CONNECTOR_NOT_PROBED\"},{\"check_id\":\"SINGLE_WRITER\",\"status\":\"NOT_VERIFIED\",\"reason_code\":\"WRITE_FENCING_NOT_PROBED\"}],\"provider_provenance_verified\":false,\"cleanup_ownership_verified\":false,\"cross_phase_order_verified\":false}},\"report_ref\":\"s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/reports/6ba404a3ba134239ab2651db28b5c331.json\",\"report_sha256\":\"9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5\",\"notification\":{\"status\":\"PENDING\",\"notice_key\":\"s2c-phases-20261118T061225Z-pre/notifications/dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d/notice.json\",\"notice_id\":\"dba45f1f36ecbaafbc5b47d713714b12e3654c7733bb3be2801fcf80a77de24d\",\"delivery_verified\":false}}}",
+        "outputDetails": {
+          "truncated": false
+        }
+      }
+    }
+  ],
+  "pagination_complete": true
+}

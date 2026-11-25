@@ -1,0 +1,44 @@
+{
+  "observed_at_utc": "2026-11-18T06:07:42.346061+00:00",
+  "spcs": [
+    {
+      "name": "labbit-db-secret-provider",
+      "uid": "e11854ed-4ca5-443b-8e99-9a9444ffdf13",
+      "owner": {
+        "app.kubernetes.io/managed-by": "Helm"
+      },
+      "spec": {
+        "parameters": {
+          "objects": "- objectName: \"arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/rds-dsn-a9idsV\"\n  objectType: secretsmanager\n  objectAlias: db-dsn\n  objectVersionLabel: AWSCURRENT\n",
+          "region": "ap-northeast-3",
+          "usePodIdentity": "true"
+        },
+        "provider": "aws"
+      }
+    }
+  ],
+  "service_accounts": [
+    {
+      "name": "default",
+      "uid": "ff697b77-7021-4f55-b069-e56d1f41eb44"
+    }
+  ],
+  "pod_identity": {
+    "associations": [
+      {
+        "clusterName": "labbit-osaka-cluster",
+        "namespace": "labbit",
+        "serviceAccount": "backend",
+        "associationArn": "arn:aws:eks:ap-northeast-3:299311846289:podidentityassociation/labbit-osaka-cluster/a-6ckqxpmr3uelsre4w",
+        "associationId": "a-6ckqxpmr3uelsre4w"
+      },
+      {
+        "clusterName": "labbit-osaka-cluster",
+        "namespace": "kube-system",
+        "serviceAccount": "aws-load-balancer-controller",
+        "associationArn": "arn:aws:eks:ap-northeast-3:299311846289:podidentityassociation/labbit-osaka-cluster/a-t3rzgrvhzprd5xqti",
+        "associationId": "a-t3rzgrvhzprd5xqti"
+      }
+    ]
+  }
+}

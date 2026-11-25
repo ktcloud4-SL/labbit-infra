@@ -34,7 +34,10 @@ run "default_creates_nothing" {
 }
 run "provisioning_keeps_delivery_disabled_and_storage_retained" {
   command = plan
-  variables { provision_trial = true }
+  variables {
+    provision_trial  = true
+    provision_sender = true
+  }
   assert {
     condition     = aws_lambda_function.sender[0].environment[0].variables.DR_SLACK_DELIVERY_ENABLED == "false" && aws_lambda_function.sender[0].handler == "dr_precheck.handlers.slack_notification_handler" && aws_lambda_function.sender[0].reserved_concurrent_executions == 1 && aws_lambda_function_event_invoke_config.sender[0].maximum_retry_attempts == 0
     error_message = "A provisioned sender remains disabled with explicit handler, bounded concurrency and no function-error retry."
@@ -51,8 +54,9 @@ run "provisioning_keeps_delivery_disabled_and_storage_retained" {
 run "explicit_enable_one_secret_routes_and_scoped_permissions" {
   command = plan
   variables {
-    provision_trial = true
-    enable_delivery = true
+    provision_trial  = true
+    provision_sender = true
+    enable_delivery  = true
   }
   assert {
     condition     = aws_lambda_function.sender[0].environment[0].variables.DR_SLACK_DELIVERY_ENABLED == "true" && length(toset(values(jsondecode(aws_lambda_function.sender[0].environment[0].variables.DR_SLACK_SETTINGS_JSON).routes))) == 1 && toset(keys(jsondecode(aws_lambda_function.sender[0].environment[0].variables.DR_SLACK_SETTINGS_JSON).routes)) == toset(["info", "warning", "critical"])
@@ -90,8 +94,64 @@ run "seoul_existing_secret_name_is_rejected" {
 run "code_only_zip_is_rejected" {
   command = plan
   variables {
-    provision_trial = true
-    lambda_zip_path = "../../../../../.local/deployment-code-only.zip"
+    provision_trial  = true
+    provision_sender = true
+    lambda_zip_path  = "../../../../../.local/deployment-code-only.zip"
   }
   expect_failures = [aws_lambda_function.sender[0]]
+}
+
+run "retained_eight_without_zip_or_sender" {
+  command = plan
+  variables {
+    provision_trial    = true
+    lambda_zip_path    = null
+    log_retention_days = 30
+  }
+  assert {
+    condition     = length(aws_s3_bucket.trial) + length(aws_s3_bucket_public_access_block.trial) + length(aws_s3_bucket_ownership_controls.trial) + length(aws_s3_bucket_versioning.trial) + length(aws_s3_bucket_server_side_encryption_configuration.trial) + length(aws_s3_bucket_policy.trial) + length(aws_secretsmanager_secret.trial) + length(aws_cloudwatch_log_group.trial) == 8
+    error_message = "Retain the same eight resource addresses; no state moves or imports."
+  }
+  assert {
+    condition     = length(aws_lambda_function.sender) == 0 && length(aws_lambda_function_event_invoke_config.sender) == 0 && length(aws_iam_role.sender) == 0 && length(aws_iam_role_policy.sender) == 0 && output.trial_resources.lambda_name == null && !output.trial_resources.sender_provisioned && !output.trial_resources.delivery_enabled
+    error_message = "Old provision_trial=true inputs must not recreate any sender or expose a stale Lambda name."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.trial[0].retention_in_days == 30 && aws_secretsmanager_secret.trial[0].recovery_window_in_days == 30 && !aws_s3_bucket.trial[0].force_destroy && aws_s3_bucket_versioning.trial[0].versioning_configuration[0].status == "Enabled" && one(aws_s3_bucket_server_side_encryption_configuration.trial[0].rule).apply_server_side_encryption_by_default[0].sse_algorithm == "AES256"
+    error_message = "Retain 30-day logs, existing Secret recovery and encrypted versioned evidence."
+  }
+}
+run "retained_eight_ignores_obsolete_zip_path" {
+  command = plan
+  variables {
+    provision_trial    = true
+    lambda_zip_path    = "not-present/obsolete.zip"
+    log_retention_days = 30
+  }
+  assert {
+    condition     = !output.trial_resources.sender_provisioned && output.trial_resources.lambda_name == null
+    error_message = "Retention must not read old deployment ZIPs or manifests."
+  }
+}
+run "retained_delivery_enable_is_rejected" {
+  command = plan
+  variables {
+    provision_trial    = true
+    enable_delivery    = true
+    log_retention_days = 30
+  }
+  expect_failures = [var.enable_delivery]
+}
+run "sender_without_trial_is_rejected" {
+  command = plan
+  variables { provision_sender = true }
+  expect_failures = [var.provision_sender]
+}
+run "retained_old_seven_day_logs_are_rejected" {
+  command = plan
+  variables {
+    provision_trial    = true
+    log_retention_days = 7
+  }
+  expect_failures = [var.log_retention_days]
 }

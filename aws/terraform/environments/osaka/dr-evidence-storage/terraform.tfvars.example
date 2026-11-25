@@ -1,0 +1,17 @@
+# Safe, non-auto-loaded example. No real principals, approvals or creation.
+provision_storage        = false
+account_id               = "299311846289"
+evidence_bucket_name     = null
+trial_id                 = null
+writer_principal_arns    = []
+qa_reader_principal_arns = []
+enable_qa_inventory      = false
+approval_references      = null
+
+# Archive is a separate review opt-in; no live Principal or approval defaults.
+enable_archive              = false
+archive_id                  = null
+archive_collection_id       = null
+archive_principals          = null
+archive_approval_references = null
+enable_archive_qa_inventory = false

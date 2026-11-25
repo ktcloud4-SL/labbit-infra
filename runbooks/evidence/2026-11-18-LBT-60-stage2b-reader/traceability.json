@@ -1,0 +1,58 @@
+{
+  "schema": "labbit.dr.stage2b.reader-publication.v1",
+  "readbackVerdict": "PASS_SCOPED_READER_2_OF_2",
+  "completeStage2bAccepted": false,
+  "reader_request_ids": {
+    "archive": null,
+    "synthetic": null
+  },
+  "request_id_status": "NOT_FOUND_IN_REVIEWED_RECORDS",
+  "approval_original_url": null,
+  "approved_window_utc": null,
+  "approval_status": "USER_REPORTED_NOT_AUTHENTICATED",
+  "qa_report_url": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11237",
+  "qa_report_is_original_approval": false,
+  "historical_request_ids_are_reader_requests": false,
+  "historical_requests": [
+    {
+      "role": "writer",
+      "api": "GetObject",
+      "request_id": "S6Q7Q35HYJH59RJA",
+      "utc": "2026-11-13T07:45:20.345319+00:00",
+      "source": "historical/archive-writer-result.json"
+    },
+    {
+      "role": "writer",
+      "api": "PutObject",
+      "request_id": "2HR1884GTQP39KCR",
+      "utc": "2026-11-13T08:02:43.078879Z",
+      "source": "historical/synthetic-receipt.json"
+    },
+    {
+      "role": "writer",
+      "api": "GetObject",
+      "request_id": "2HR5TDXDN7C1PF4A",
+      "utc": "2026-11-13T08:02:43.355823Z",
+      "source": "historical/synthetic-receipt.json"
+    }
+  ],
+  "searched": [
+    "Jira LBT-60 description, relevant comments including 11231/11234/11237, attachment 10067",
+    "Confluence 63275012 v11 and PR #56 comment 6974465526",
+    "Existing local Stage2B 20261113 handoff, authorization-scope and writer/receipt records",
+    "Connected public Slack keyword search 2B returned no matching records; not an exhaustive/private Discord search"
+  ],
+  "non_substitution": "11231 concerns 2A policy; 11234 concerns role allocation/2A QA. Neither proves the 11/18 Reader per-run PM approval. Writer STS request_id is not an S3 GetObject RequestId.",
+  "followup_owner": "Heecheol: original Reader CLI response metadata/transcript and approval original permalink/window, if retained. Seobin: link supplied evidence without rewriting raw JSON. Final scoped acceptance: Heecheol.",
+  "no_new_aws_calls": true,
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "replica_lag_policy": "EXISTING_FAIL_UNCHANGED",
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ]
+}

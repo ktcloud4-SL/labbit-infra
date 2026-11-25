@@ -1,0 +1,80 @@
+{
+  "purpose": "Offline byte inventory, not signed attestation",
+  "excluded": [
+    "manifest.json",
+    "verification.json",
+    "__pycache__/"
+  ],
+  "files": [
+    {
+      "path": "audit.md",
+      "bytes": 6077,
+      "sha256": "188ed559832f64e47fddcffde2bbb55ba51f7c210be7e93c654227ed0e92b275"
+    },
+    {
+      "path": "historical/archive-manifest.json",
+      "bytes": 1594,
+      "sha256": "ac97e778d1b18766c0059f6334f6aa14919bd179a1cde0ad695db5065b5c6233"
+    },
+    {
+      "path": "historical/archive-writer-result.json",
+      "bytes": 3221,
+      "sha256": "24076ef4d5c5c543e8f22e80b895e67a2cea616695744761eb71c63c4fe342b3"
+    },
+    {
+      "path": "historical/synthetic-receipt.json",
+      "bytes": 2089,
+      "sha256": "be424c4486f33de28e3c281753088c1489780de03e2b28b9c6c331cfa91a43e0"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 36980,
+      "sha256": "edd3db57205e533d1659041d298c736c53be2c31b8562d3ad0fa6341d7b0925b"
+    },
+    {
+      "path": "jira-11237.json",
+      "bytes": 5268,
+      "sha256": "3d9783eba74e329560a0534a29475cb449d5a7d476dc5325833653aedc3ae60c"
+    },
+    {
+      "path": "raw/evidence-index.json",
+      "bytes": 1370,
+      "sha256": "d03cd1c03753b4d55024c8eb64058fbc16013cf221da921b6a31423d45775929"
+    },
+    {
+      "path": "raw/LBT60_Stage2B_QA_Result.json",
+      "bytes": 3955,
+      "sha256": "0501bac6ca3d48b49ae2559056eb0c9e4fef51d0ed708fe911e9c780f335e40e"
+    },
+    {
+      "path": "raw/README.md",
+      "bytes": 1692,
+      "sha256": "22b91a15d9e053d3ccb0eb8eb5a0697e756d313326839de36d1755759298f458"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3815,
+      "sha256": "0101e12720d9209de50ebd76fe72e860772456f994fef4a04ab67066779edd62"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 1368,
+      "sha256": "44f5a9258815a35bcfc3fd1f212de26f3503d70261023c19345bbd8ea7dee346"
+    },
+    {
+      "path": "test_verify.py",
+      "bytes": 3162,
+      "sha256": "64d529fe732f533a7a88c340deaf4a105e0c0f4812565f577f51637c8cf70ae4"
+    },
+    {
+      "path": "traceability.json",
+      "bytes": 2338,
+      "sha256": "7f97f2561e801d3895861f0ccbfc5e51d0bcc8f7d408797387c35e164d4a382e"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 4671,
+      "sha256": "33f4e9b840ca238e3b2d1d1f565498099ac5275b032ecaa60490320e729e4df0"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "started_at_utc": "2026-11-13T07:41:45.9195713Z",
+  "completed_at_utc": "2026-11-13T07:41:53.7497115Z",
+  "plan_sha256": "221e43b640386fd93ee3bc663c71a45443c3d178a2f54c2b7faf0f05320342cc",
+  "exit_code": 0,
+  "scope": "SAVED_REVIEWED_16_NEW_RESOURCES_ONLY",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false
+}

@@ -1,0 +1,21 @@
+{
+  "label": "bucket-object-lock",
+  "started_at_utc": "2026-11-18T01:09:03.824712+00:00",
+  "completed_at_utc": "2026-11-18T01:09:04.773266+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "get-object-lock-configuration",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 254,
+  "stderr": "aws: [ERROR]: An error occurred (ObjectLockConfigurationNotFoundError) when calling the GetObjectLockConfiguration operation: Object Lock configuration does not exist for this bucket"
+}

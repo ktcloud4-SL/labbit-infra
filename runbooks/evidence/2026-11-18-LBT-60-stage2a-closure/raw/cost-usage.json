@@ -1,0 +1,115 @@
+{
+  "label": "cost-usage",
+  "command": [
+    "aws",
+    "ce",
+    "get-cost-and-usage",
+    "--time-period",
+    "Start=2026-11-12,End=2026-11-18",
+    "--granularity",
+    "DAILY",
+    "--metrics",
+    "UnblendedCost",
+    "--filter",
+    "{\"And\": [{\"Dimensions\": {\"Key\": \"REGION\", \"Values\": [\"ap-northeast-3\"]}}, {\"Tags\": {\"Key\": \"Purpose\", \"Values\": [\"standalone-slack-trial\"]}}]}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "us-east-1",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "started_at_utc": "2026-11-18T01:10:08.114636+00:00",
+  "completed_at_utc": "2026-11-18T01:10:09.795483+00:00",
+  "exit_code": 0,
+  "response": {
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-11-12",
+          "End": "2026-11-13"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-13",
+          "End": "2026-11-14"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-14",
+          "End": "2026-11-15"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-15",
+          "End": "2026-11-16"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-16",
+          "End": "2026-11-17"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-17",
+          "End": "2026-11-18"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": []
+  }
+}

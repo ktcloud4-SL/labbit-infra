@@ -1,0 +1,732 @@
+{
+  "all_cases_match": true,
+  "cases": [
+    {
+      "case_id": "new-object",
+      "expected": {
+        "outcome": "CREATED_VERIFIED",
+        "status": "PASS"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "7f1c3b74592d49a39926745aa662c34e",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.185489Z",
+            "request_id": "MOCK-PUT-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.185489Z"
+          },
+          {
+            "api": "GetObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "CREATED_VERIFIED",
+        "readback_bytes": 292,
+        "readback_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+        "reason_code": "BYTES_AND_VERSION_OBSERVED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.185489Z",
+        "status": "PASS",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "ACCEPTED_RESPONSE"
+      }
+    },
+    {
+      "case_id": "duplicate-identical",
+      "expected": {
+        "outcome": "EXISTING_IDENTICAL",
+        "status": "PASS"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "6b9a115f8da8483481ff1b2a95f4d73d",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-ERROR",
+            "safe_result": "PRECONDITION_FAILED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          },
+          {
+            "api": "GetObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "EXISTING_IDENTICAL",
+        "readback_bytes": 292,
+        "readback_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+        "reason_code": "BYTES_AND_VERSION_OBSERVED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "PASS",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "PRECONDITION_FAILED"
+      }
+    },
+    {
+      "case_id": "different-bytes-conflict",
+      "expected": {
+        "outcome": "CONFLICT",
+        "status": "FAIL"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "f7344ce2e44d4484b93246f99a510799",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "bc44fe0ee717f9cb65cbdf3e3e194ac573598caf35eae90b84847957165c90f6",
+          "fixture_variant": "conflict",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-ERROR",
+            "safe_result": "PRECONDITION_FAILED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          },
+          {
+            "api": "GetObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "CONFLICT",
+        "readback_bytes": 292,
+        "readback_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+        "reason_code": "EXISTING_CONTENT_CONFLICT",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "FAIL",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "PRECONDITION_FAILED"
+      }
+    },
+    {
+      "case_id": "qa-version-pinned",
+      "expected": {
+        "outcome": "VERSION_VERIFIED",
+        "status": "PASS"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "cf9eef5fd23646e796b76fcf14f5ee3d",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "GetObjectVersion",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "VERIFY_PINNED",
+        "outcome": "VERSION_VERIFIED",
+        "readback_bytes": 292,
+        "readback_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+        "reason_code": "PINNED_BYTES_MATCH",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "PASS",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "NOT_ATTEMPTED"
+      }
+    },
+    {
+      "case_id": "put-denied",
+      "expected": {
+        "outcome": "NOT_VERIFIED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "10fc3d96da234258bc23367f87b74224",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-ERROR",
+            "safe_result": "ACCESS_DENIED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "NOT_VERIFIED",
+        "readback_sha256": null,
+        "reason_code": "ACCESS_DENIED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": null,
+        "write_outcome": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "put-409",
+      "expected": {
+        "outcome": "NOT_VERIFIED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "71c27dccd80a4c4c805a544a5b8ada67",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-ERROR",
+            "safe_result": "CONCURRENT_CHANGE",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "NOT_VERIFIED",
+        "readback_sha256": null,
+        "reason_code": "CONCURRENT_CHANGE",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": null,
+        "write_outcome": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "put-timeout_before_commit",
+      "expected": {
+        "outcome": "NOT_VERIFIED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "6eda6e4028f941f4b6a44472a1caf81e",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": null,
+            "safe_result": "REQUEST_FAILED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "NOT_VERIFIED",
+        "readback_sha256": null,
+        "reason_code": "REQUEST_FAILED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": null,
+        "write_outcome": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "put-missing_version",
+      "expected": {
+        "outcome": "NOT_VERIFIED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "e7eab5275d13496ab2e09361b8e9f389",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-PUT-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "NOT_VERIFIED",
+        "readback_sha256": null,
+        "reason_code": "VERSION_REQUIRED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": null,
+        "write_outcome": "ACCEPTED_RESPONSE"
+      }
+    },
+    {
+      "case_id": "committed-response-lost",
+      "expected": {
+        "outcome": "NOT_VERIFIED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "2244f8fc62cb4eb889b3f7f8d723365c",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "PutObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": null,
+            "safe_result": "REQUEST_FAILED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "CREATE_AND_READBACK",
+        "outcome": "NOT_VERIFIED",
+        "readback_sha256": null,
+        "reason_code": "REQUEST_FAILED",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": null,
+        "write_outcome": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "observe-after-response-lost",
+      "expected": {
+        "outcome": "MATCH_OBSERVED_REVIEW_REQUIRED",
+        "status": "NOT_VERIFIED"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "3375c3b706f24d669630e0cb929c8bff",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "GetObject",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "OBSERVE_ONLY",
+        "outcome": "MATCH_OBSERVED_REVIEW_REQUIRED",
+        "readback_bytes": 292,
+        "readback_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+        "reason_code": "PREVIOUS_WRITE_OUTCOME_NOT_PROVEN",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "NOT_VERIFIED",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "NOT_ATTEMPTED"
+      }
+    },
+    {
+      "case_id": "read-corrupt",
+      "expected": {
+        "outcome": "MISMATCH",
+        "status": "FAIL"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "358483c53d31409aa661a44d5d3c1f6b",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "GetObjectVersion",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "observed_encryption": "AES256",
+        "operation": "VERIFY_PINNED",
+        "outcome": "MISMATCH",
+        "readback_bytes": 31,
+        "readback_sha256": "2c8ba1ffa6c3b2cfbcdacb4a88e98c3071c0bc97f744544ce1c08449863218c3",
+        "reason_code": "CONTENT_MISMATCH",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "FAIL",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "NOT_ATTEMPTED"
+      }
+    },
+    {
+      "case_id": "read-wrong_encryption",
+      "expected": {
+        "outcome": "MISMATCH",
+        "status": "FAIL"
+      },
+      "matches_expected": true,
+      "receipt": {
+        "attempt_id": "91a775fe70ae4a048cbe91264f88bd77",
+        "binding": {
+          "account_id": "299311846289",
+          "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+          "fixture_bytes": 292,
+          "fixture_sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+          "fixture_variant": "baseline",
+          "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+          "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+          "region": "ap-northeast-3",
+          "run_id": "simulation-run01",
+          "schema_version": "labbit.dr.storage-probe-request.v1",
+          "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+          "trial_id": "simulation-2b"
+        },
+        "calls": [
+          {
+            "api": "GetObjectVersion",
+            "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+            "request_id": "MOCK-GET-1",
+            "safe_result": "RESPONSE_RECEIVED",
+            "started_at_utc": "2026-11-12T03:12:37.186498Z"
+          }
+        ],
+        "cloud_verified": false,
+        "completed_at_utc": "2026-11-12T03:12:37.186498Z",
+        "execution_gate": "HOLD",
+        "independent_qa_verified": false,
+        "operation": "VERIFY_PINNED",
+        "outcome": "MISMATCH",
+        "readback_sha256": null,
+        "reason_code": "ENCRYPTION_MISMATCH",
+        "recovery_authorized": false,
+        "remaining_not_verified": [
+          "REQUIRED_SETTINGS",
+          "RUNTIME_PROVENANCE",
+          "SERVICE_FUNCTIONS",
+          "SINGLE_WRITER"
+        ],
+        "schema_version": "labbit.dr.storage-probe-receipt.v1",
+        "started_at_utc": "2026-11-12T03:12:37.186498Z",
+        "status": "FAIL",
+        "synthetic_data": true,
+        "verification_scope": "INJECTED_CLIENT_ONLY",
+        "version_id": "mock-version-1",
+        "write_outcome": "NOT_ATTEMPTED"
+      }
+    }
+  ],
+  "cloud_verified": false,
+  "execution_gate": "HOLD",
+  "independent_qa_verified": false,
+  "main_fake_store_versions": [
+    {
+      "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+      "bytes": 292,
+      "key": "dr-precheck/storage-trial/simulation-2b/simulation-run01/storage-fixture.json",
+      "sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+      "version_id": "mock-version-1"
+    }
+  ],
+  "mode": "SIMULATION_ONLY",
+  "recovery_authorized": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "schema_version": "labbit.dr.storage-rehearsal.v1",
+  "synthetic": true
+}

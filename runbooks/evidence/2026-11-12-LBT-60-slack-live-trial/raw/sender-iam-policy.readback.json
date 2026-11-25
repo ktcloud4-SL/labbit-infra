@@ -1,0 +1,53 @@
+{
+    "RoleName": "labbit-dr-slack-trial-sender",
+    "PolicyName": "terraform-20261112020051787500000002",
+    "PolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Action": [
+                    "s3:GetObject"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/manifest.json",
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/notifications/*/notice.json",
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/notifications/*/claim.json",
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/notifications/*/result.json"
+                ]
+            },
+            {
+                "Action": [
+                    "s3:PutObject"
+                ],
+                "Effect": "Allow",
+                "Resource": [
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/notifications/*/claim.json",
+                    "arn:aws:s3:::labbit-osaka-dr-slack-299311846289-trial01/slack-trial/trial01/*/notifications/*/result.json"
+                ]
+            },
+            {
+                "Action": [
+                    "secretsmanager:GetSecretValue"
+                ],
+                "Condition": {
+                    "StringEquals": {
+                        "aws:RequestedRegion": "ap-northeast-3"
+                    }
+                },
+                "Effect": "Allow",
+                "Resource": [
+                    "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV"
+                ]
+            },
+            {
+                "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                ],
+                "Effect": "Allow",
+                "Resource": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:*"
+            }
+        ]
+    }
+}

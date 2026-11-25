@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "contract_issues": [],
+      "declared_evidence_sha256": "aaf2880b0e08beab1405f84ecbbc4ad4ec816efc762ae3db947b006a4513a465",
+      "observed_at_utc": "2026-11-18T06:17:48.898791Z",
+      "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+      "reason_code": "CONDITION_PASSED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "contract_issues": [],
+      "declared_evidence_sha256": "553cc086823933289f7d3db276f8eec7ff2290cbfac4b731baa0cddd359b1af4",
+      "observed_at_utc": "2026-11-18T06:16:00Z",
+      "probe_reason_code": "LAG_EXCEEDS_EXPLICIT_POLICY",
+      "reason_code": "CONDITION_FAILED",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "contract_issues": [],
+      "declared_evidence_sha256": "8d45ba62c82f0ad4e28991ab0928509e85d9f2683c378b75373107a922f5d053",
+      "observed_at_utc": "2026-11-18T06:17:19.178346Z",
+      "probe_reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+      "reason_code": "PROBE_UNVERIFIED",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "cloud_verified": false,
+  "contract_issues": [],
+  "evidence_checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    }
+  ],
+  "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+  "execution_gate": "HOLD",
+  "extensions": {
+    "plan_ref": "s2c-phases-readonly-20261118",
+    "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+    "schema_version": "labbit.dr.preflight.v0.1-proposal"
+  },
+  "mode": "READ_ONLY",
+  "phase_evidence": {
+    "cleanup_ownership_verified": false,
+    "collected_at_utc": "2026-11-18T06:17:28.064656Z",
+    "cross_phase_order_verified": false,
+    "input_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-cleanup/inputs/delivery.json",
+      "sha256": "5699aba48c29498a42c1e0216d250472c4757fb8da46d63dc60ba1092f5c82ce"
+    },
+    "input_state": "OBSERVED",
+    "observed_at_utc": "2026-11-18T06:17:19.178346Z",
+    "provider_provenance_verified": false,
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "required_unverified_checks": [
+      {
+        "check_id": "REQUIRED_SETTINGS",
+        "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "RUNTIME_PROVENANCE",
+        "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SERVICE_FUNCTIONS",
+        "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SINGLE_WRITER",
+        "reason_code": "WRITE_FENCING_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      }
+    ],
+    "status": "NOT_VERIFIED",
+    "trial": {
+      "activation_replicas": {
+        "backend": 1,
+        "web": 1
+      },
+      "phase": "post-cleanup",
+      "run_ids": {
+        "post-activation": "s2c-phases-20261118T061225Z-active",
+        "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+        "pre-activation": "s2c-phases-20261118T061225Z-pre"
+      },
+      "trial_id": "s2c-phases-20261118T061225Z"
+    },
+    "trial_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938"
+    }
+  },
+  "precheck_status": "HOLD",
+  "recovery_authorized": false,
+  "review_status": "HOLD",
+  "reviewed_at_utc": "2026-11-18T06:17:54.196005Z",
+  "run_id": "s2c-phases-20261118T061225Z-cleanup"
+}

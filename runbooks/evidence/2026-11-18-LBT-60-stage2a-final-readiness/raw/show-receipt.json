@@ -1,0 +1,12 @@
+{
+  "command": [
+    "terraform",
+    "show",
+    "-json",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3차 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2a-final-readiness-20261118\\20261118T053023Z\\retention.plan"
+  ],
+  "started_at_utc": "2026-11-18T05:30:36.340007+00:00",
+  "completed_at_utc": "2026-11-18T05:30:38.011026+00:00",
+  "exit_code": 0,
+  "sha256": "aae8574610040b669f32694313dd9a66ed4c017133dfc4cfdefd8902d167e5ac"
+}

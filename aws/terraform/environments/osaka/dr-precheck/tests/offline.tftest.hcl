@@ -41,6 +41,58 @@ run "read_only_deployment" {
   }
 }
 
+run "task_list_is_bucket_and_nested_prefix_scoped" {
+  command = plan
+  variables { evidence_prefix = "precheck/trial01" }
+  assert {
+    condition = alltrue([for role in aws_iam_role_policy.task :
+      length(jsondecode(role.policy).Statement) == 3 &&
+      jsondecode(role.policy).Statement[0].Action == ["s3:GetObject", "s3:PutObject"] &&
+      jsondecode(role.policy).Statement[0].Resource == "arn:aws:s3:::synthetic-dr-evidence/precheck/trial01/*" &&
+      jsondecode(role.policy).Statement[1] == {
+        Effect    = "Allow", Action = ["s3:ListBucket"],
+        Resource  = "arn:aws:s3:::synthetic-dr-evidence",
+        Condition = { StringLike = { "s3:prefix" = ["precheck/trial01/*"] } }
+      }
+    ])
+    error_message = "All four task policies must keep object access scoped and ListBucket conditional on the exact nested prefix."
+  }
+  assert {
+    condition     = toset(keys(aws_iam_role_policy.task)) == toset(["begin", "check", "finalize", "hold"]) && alltrue([for role in aws_iam_role_policy.task : jsondecode(role.policy).Statement[2].Action == ["logs:CreateLogStream", "logs:PutLogEvents"]])
+    error_message = "Only the four existing tasks receive this policy; logging remains unchanged."
+  }
+}
+
+run "task_list_preserves_service_scoped_optional_kms" {
+  command = plan
+  variables {
+    evidence_prefix      = "precheck/trial02"
+    evidence_kms_key_arn = "arn:aws:kms:ap-northeast-3:000000000000:key/synthetic-key"
+  }
+  assert {
+    condition = alltrue([for role in aws_iam_role_policy.task :
+      length(jsondecode(role.policy).Statement) == 4 &&
+      jsondecode(role.policy).Statement[1].Condition.StringLike["s3:prefix"] == ["precheck/trial02/*"] &&
+      jsondecode(role.policy).Statement[3].Action == ["kms:Decrypt", "kms:GenerateDataKey"] &&
+      jsondecode(role.policy).Statement[3].Resource == var.evidence_kms_key_arn &&
+      jsondecode(role.policy).Statement[3].Condition.StringEquals["kms:ViaService"] == "s3.ap-northeast-3.amazonaws.com"
+    ])
+    error_message = "Optional KMS must remain exact-key/service scoped when the ListBucket statement is added."
+  }
+}
+
+run "list_prefix_wildcard_injection_is_rejected" {
+  command = plan
+  variables { evidence_prefix = "precheck/*" }
+  expect_failures = [var.evidence_prefix]
+}
+
+run "list_prefix_traversal_is_rejected" {
+  command = plan
+  variables { evidence_prefix = "precheck/../archive" }
+  expect_failures = [var.evidence_prefix]
+}
+
 run "opt_in_slack_delivery_scoped_and_no_trigger" {
   command = plan
   variables {

@@ -1,0 +1,61 @@
+terraform init -backend=false -input=false -lockfile=readonly -no-color
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+
+Terraform has been successfully initialized!
+terraform validate -no-color
+Success! The configuration is valid.
+
+terraform test -no-color
+tests\archive.tftest.hcl... in progress
+  run "default_has_no_archive_roles_or_output"... pass
+  run "storage_only_keeps_previous_ten_and_three_bucket_statements"... pass
+  run "archive_opt_in_adds_six_iam_objects_only"... pass
+  run "archive_bucket_requires_create_condition_on_exact_separate_prefix"... pass
+  run "collector_reads_only_fixed_log_group_and_no_retention_or_s3"... pass
+  run "writer_condition_readback_and_explicit_denies"... pass
+  run "qa_reads_pinned_versions_only_and_cannot_write_or_read_current"... pass
+  run "qa_inventory_opt_in_requires_exact_prefix_even_under_extra_allow"... pass
+  run "trust_is_exact_and_qa_is_separate_but_executor_can_use_two_roles"... pass
+  run "archive_without_storage_is_rejected"... pass
+  run "missing_source_is_rejected"... pass
+  run "missing_collection_is_rejected"... pass
+  run "path_or_wildcard_source_is_rejected"... pass
+  run "missing_principals_is_rejected"... pass
+  run "missing_archive_references_is_rejected"... pass
+  run "blank_archive_reference_is_rejected"... pass
+  run "overlapping_qa_executor_is_rejected"... pass
+  run "wildcard_trust_is_rejected"... pass
+  run "foreign_trust_is_rejected"... pass
+  run "slack_sender_trust_is_rejected"... pass
+tests\archive.tftest.hcl... tearing down
+tests\archive.tftest.hcl... pass
+tests\offline.tftest.hcl... in progress
+  run "default_creates_nothing_without_identity_or_approvals"... pass
+  run "explicit_opt_in_has_exact_ten_resources_and_protected_storage"... pass
+  run "storage_denies_plain_http_and_both_unconditional_or_wrong_condition"... pass
+  run "roles_separate_exact_trust_and_have_only_required_trial_actions"... pass
+  run "inventory_opt_in_lists_only_exact_trial_prefix"... pass
+  run "creation_without_bucket_is_rejected"... pass
+  run "creation_without_trial_is_rejected"... pass
+  run "creation_without_writer_is_rejected"... pass
+  run "creation_without_qa_reader_is_rejected"... pass
+  run "creation_without_approval_references_is_rejected"... pass
+  run "foreign_account_is_rejected"... pass
+  run "slack_bucket_reuse_is_rejected"... pass
+  run "foreign_bucket_is_rejected"... pass
+  run "wildcard_trial_is_rejected"... pass
+  run "path_trial_is_rejected"... pass
+  run "overlong_trial_is_rejected"... pass
+  run "wildcard_trust_is_rejected"... pass
+  run "account_root_trust_is_rejected"... pass
+  run "foreign_principal_is_rejected"... pass
+  run "session_principal_is_rejected"... pass
+  run "overlapping_trust_is_rejected"... pass
+  run "blank_approval_is_rejected"... pass
+tests\offline.tftest.hcl... tearing down
+tests\offline.tftest.hcl... pass
+
+Success! 42 passed, 0 failed.

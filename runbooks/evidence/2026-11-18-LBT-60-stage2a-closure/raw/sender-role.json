@@ -1,0 +1,23 @@
+{
+  "label": "sender-role",
+  "started_at_utc": "2026-11-18T01:08:59.481160+00:00",
+  "completed_at_utc": "2026-11-18T01:09:01.074666+00:00",
+  "command": [
+    "aws",
+    "iam",
+    "get-role",
+    "--role-name",
+    "labbit-dr-slack-trial-sender",
+    "--query",
+    "Role.{RoleName:RoleName,Arn:Arn,RoleId:RoleId,CreateDate:CreateDate}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 254,
+  "stderr": "aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name labbit-dr-slack-trial-sender cannot be found."
+}

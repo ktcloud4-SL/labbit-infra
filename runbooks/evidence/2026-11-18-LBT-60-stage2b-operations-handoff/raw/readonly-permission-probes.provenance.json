@@ -1,0 +1,47 @@
+{
+  "kind": "POSTHOC_LINK_TO_EXISTING_EXECUTED_TOOL_COMMAND_NOT_NEW_AWS_CALL",
+  "recorded_at_utc": "2026-11-13T07:50:43.9094781Z",
+  "original_receipt": "readonly-permission-probes.json",
+  "original_receipt_sha256": "4cc8d2aa84a624d850597f3ecd16b3d44b6bca511c85ab5427c873c66bb8480f",
+  "region": "ap-northeast-3",
+  "source_user": "arn:aws:iam::299311846289:user/admin3",
+  "request_id": null,
+  "limitation": "Original receipt omitted SDK RequestIds and post-AssumeRole STS identity attestations. Requested role/session and exact operation parameters below are linked from original executed command, not independent cloud audit records or reconstructed provider responses.",
+  "tests": [
+    {
+      "sdk_service": "s3",
+      "sdk_operation": "list_objects_v2",
+      "parameters": {
+        "ExpectedBucketOwner": "299311846289",
+        "Bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+        "MaxKeys": 1
+      },
+      "test": "COLLECTOR_S3_LIST_DENIED",
+      "requested_role": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-collector",
+      "role_session_name": "stage2-negative-read-collector"
+    },
+    {
+      "sdk_service": "s3",
+      "sdk_operation": "get_object",
+      "parameters": {
+        "Key": "dr-precheck/storage-trial/s2b-20261113-01/negative-read-probe-absent.json",
+        "ExpectedBucketOwner": "299311846289",
+        "Bucket": "labbit-osaka-dr-evidence-299311846289-trial01"
+      },
+      "test": "ARCHIVE_WRITER_OTHER_PREFIX_GET_DENIED",
+      "requested_role": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-writer",
+      "role_session_name": "stage2-negative-read-writer"
+    },
+    {
+      "source_user": "arn:aws:iam::299311846289:user/admin3",
+      "test": "ADMIN3_CANNOT_ASSUME_ADMIN5_QA_ROLE",
+      "sdk_service": "sts",
+      "sdk_operation": "assume_role",
+      "parameters": {
+        "RoleSessionName": "stage2-negative-qa-trust",
+        "RoleArn": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-qa_reader",
+        "DurationSeconds": 900
+      }
+    }
+  ]
+}

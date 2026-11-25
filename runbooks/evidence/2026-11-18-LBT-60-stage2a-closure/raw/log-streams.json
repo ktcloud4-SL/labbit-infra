@@ -1,0 +1,54 @@
+{
+  "label": "log-streams",
+  "started_at_utc": "2026-11-18T01:09:00.613588+00:00",
+  "completed_at_utc": "2026-11-18T01:09:01.502689+00:00",
+  "command": [
+    "aws",
+    "logs",
+    "describe-log-streams",
+    "--log-group-name",
+    "/aws/lambda/labbit-dr-slack-trial-sender",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "logStreams": [
+      {
+        "logStreamName": "2026/11/12/[$LATEST]90d89eb04c7047b18d508115ef3e7c5b",
+        "creationTime": 1794449478908,
+        "firstEventTimestamp": 1794449473913,
+        "lastEventTimestamp": 1794449517136,
+        "lastIngestionTime": 1794449525759,
+        "uploadSequenceToken": "49039859692940990129295447737678579934918450076196485231",
+        "arn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:log-stream:2026/11/12/[$LATEST]90d89eb04c7047b18d508115ef3e7c5b",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "2026/11/12/[$LATEST]a011329a2b074cb9af7b38e512d280d8",
+        "creationTime": 1794449567744,
+        "firstEventTimestamp": 1794449567676,
+        "lastEventTimestamp": 1794449568015,
+        "lastIngestionTime": 1794449576791,
+        "uploadSequenceToken": "49039859692941057962458528633505406908260675208810543277",
+        "arn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:log-stream:2026/11/12/[$LATEST]a011329a2b074cb9af7b38e512d280d8",
+        "storedBytes": 0
+      },
+      {
+        "logStreamName": "2026/11/12/[$LATEST]f7897f699dc34337aefdb4c714bb9ae7",
+        "creationTime": 1794448959148,
+        "firstEventTimestamp": 1794448954329,
+        "lastEventTimestamp": 1794448954656,
+        "lastIngestionTime": 1794448959155,
+        "uploadSequenceToken": "49039859692940236983396124021205330507606991150410840286",
+        "arn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:log-stream:2026/11/12/[$LATEST]f7897f699dc34337aefdb4c714bb9ae7",
+        "storedBytes": 0
+      }
+    ]
+  }
+}

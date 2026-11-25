@@ -1,0 +1,25 @@
+{
+  "claim": {
+    "check_id": "DELIVERY_CONFIG",
+    "evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-cleanup/evidence/DELIVERY_CONFIG.json",
+      "sha256": "8d45ba62c82f0ad4e28991ab0928509e85d9f2683c378b75373107a922f5d053"
+    },
+    "observed_at_utc": "2026-11-18T06:17:19.178346Z",
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "run_id": "s2c-phases-20261118T061225Z-cleanup",
+    "source": "GITOPS_OR_K8S",
+    "status": "NOT_VERIFIED",
+    "target": {
+      "account_id": "299311846289",
+      "db_instance_id": "labbit-osaka-replica",
+      "eks_cluster_name": "labbit-osaka-cluster",
+      "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+      "region": "ap-northeast-3",
+      "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+      "stage": "prepared"
+    }
+  },
+  "collected_at_utc": "2026-11-18T06:17:54.000685Z",
+  "executor_issues": []
+}

@@ -1,0 +1,40 @@
+{
+  "started_at_utc": "2026-11-18T06:05:42.887142+00:00",
+  "completed_at_utc": "2026-11-18T06:05:43.884749+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-instances",
+    "--db-instance-identifier",
+    "labbit-osaka-replica",
+    "--query",
+    "DBInstances[0].{id:DBInstanceIdentifier,arn:DBInstanceArn,status:DBInstanceStatus,source:ReadReplicaSourceDBInstanceIdentifier,replication:StatusInfos,pending:PendingModifiedValues,endpoint:Endpoint}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "exit_code": 0,
+  "response": {
+    "id": "labbit-osaka-replica",
+    "arn": "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica",
+    "status": "available",
+    "source": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "replication": [
+      {
+        "StatusType": "read replication",
+        "Normal": true,
+        "Status": "replicating"
+      }
+    ],
+    "pending": {},
+    "endpoint": {
+      "Address": "labbit-osaka-replica.cta6gmayw2eh.ap-northeast-3.rds.amazonaws.com",
+      "Port": 5432,
+      "HostedZoneId": "Z27UOU6J3YT0DM"
+    }
+  }
+}

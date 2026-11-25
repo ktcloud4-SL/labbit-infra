@@ -1,10 +1,11 @@
 # SYNTHETIC EXAMPLE ONLY. Real reviewed inputs remain ignored/local.
 provision_trial      = false
+provision_sender     = false
 enable_delivery      = false
 account_id           = "000000000000"
 deployment_name      = "labbit-dr-slack-trial"
 evidence_bucket_name = "labbit-osaka-dr-slack-000000000000-trial01"
 evidence_prefix      = "slack-trial/trial01"
 secret_name          = "labbit/osaka/dr-precheck/slack-trial"
-lambda_zip_path      = "../../../../../.local/deployment-sdk.zip"
-log_retention_days   = 7
+lambda_zip_path      = null # A verified SDK ZIP is required only for separately approved sender provisioning.
+log_retention_days   = 30

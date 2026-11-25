@@ -1,0 +1,108 @@
+{
+  "archive": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "bucket": "string",
+        "collection_executed": "bool",
+        "collection_id": "string",
+        "execution_gate": "string",
+        "log_group_arn": "string",
+        "prefix": "string",
+        "recovery_authorized": "bool",
+        "region": "string",
+        "roles": [
+          "object",
+          {
+            "collector": "string",
+            "qa_reader": "string",
+            "writer": "string"
+          }
+        ],
+        "source_id": "string",
+        "upload_executed": "bool"
+      }
+    ],
+    "value": {
+      "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+      "collection_executed": false,
+      "collection_id": "cw-20261113-01",
+      "execution_gate": "HOLD",
+      "log_group_arn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender",
+      "prefix": "cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01",
+      "recovery_authorized": false,
+      "region": "ap-northeast-3",
+      "roles": {
+        "collector": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-collector",
+        "qa_reader": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-qa_reader",
+        "writer": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-writer"
+      },
+      "source_id": "slack-2a-20261112-f37f853a",
+      "upload_executed": false
+    }
+  },
+  "safety": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "automatic_expiration": "bool",
+        "execution_gate": "string",
+        "hard_billing_cap": "bool",
+        "monthly_management_usd": "number",
+        "original_minimum_days": "number",
+        "pending_review_days": "number",
+        "qa_pending_blocks_cleanup": "bool",
+        "recovery_authorized": "bool",
+        "remaining_not_verified": [
+          "tuple",
+          [
+            "string",
+            "string",
+            "string",
+            "string"
+          ]
+        ]
+      }
+    ],
+    "value": {
+      "automatic_expiration": false,
+      "execution_gate": "HOLD",
+      "hard_billing_cap": false,
+      "monthly_management_usd": 5,
+      "original_minimum_days": 30,
+      "pending_review_days": 7,
+      "qa_pending_blocks_cleanup": true,
+      "recovery_authorized": false,
+      "remaining_not_verified": [
+        "REQUIRED_SETTINGS",
+        "RUNTIME_PROVENANCE",
+        "SERVICE_FUNCTIONS",
+        "SINGLE_WRITER"
+      ]
+    }
+  },
+  "storage": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "bucket": "string",
+        "prefix": "string",
+        "qa_reader_arn": "string",
+        "region": "string",
+        "trial_id": "string",
+        "writer_arn": "string"
+      }
+    ],
+    "value": {
+      "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+      "prefix": "dr-precheck/storage-trial/s2b-20261113-01",
+      "qa_reader_arn": "arn:aws:iam::299311846289:role/labbit-dr-evidence-s2b-20261113-01-qa-reader",
+      "region": "ap-northeast-3",
+      "trial_id": "s2b-20261113-01",
+      "writer_arn": "arn:aws:iam::299311846289:role/labbit-dr-evidence-s2b-20261113-01-writer"
+    }
+  }
+}

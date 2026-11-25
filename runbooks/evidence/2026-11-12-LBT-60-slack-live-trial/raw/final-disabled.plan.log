@@ -1,0 +1,17 @@
+aws_cloudwatch_log_group.trial[0]: Refreshing state... [id=/aws/lambda/labbit-dr-slack-trial-sender]
+aws_secretsmanager_secret.trial[0]: Refreshing state... [id=arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV]
+aws_iam_role.sender[0]: Refreshing state... [id=labbit-dr-slack-trial-sender]
+aws_s3_bucket.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_public_access_block.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_policy.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_versioning.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_server_side_encryption_configuration.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_ownership_controls.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_iam_role_policy.sender[0]: Refreshing state... [id=labbit-dr-slack-trial-sender:terraform-20261112020051787500000002]
+aws_lambda_function.sender[0]: Refreshing state... [id=labbit-dr-slack-trial-sender]
+aws_lambda_function_event_invoke_config.sender[0]: Refreshing state... [id=labbit-dr-slack-trial-sender]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

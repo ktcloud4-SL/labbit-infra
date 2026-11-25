@@ -1,0 +1,176 @@
+{
+  "scope": "EXISTING_SSM_PORT_SESSION_AND_FIXED_READ_ONLY_SQL",
+  "source_sha256": "a1b3464c8f268e40d669aa5d3d7626e0a96fa933384a6ea10d092c907712988c",
+  "snapshots": [
+    {
+      "archive_timeout": "5min",
+      "databases": [
+        {
+          "backends": 0,
+          "commits": 14156,
+          "deleted": 16,
+          "inserted": 10,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 4
+        },
+        {
+          "backends": 0,
+          "commits": 15151,
+          "deleted": 50,
+          "inserted": 18528,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 779
+        },
+        {
+          "backends": 0,
+          "commits": 14348,
+          "deleted": 16,
+          "inserted": 10,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 4
+        },
+        {
+          "backends": 7,
+          "commits": 856043,
+          "deleted": 28,
+          "inserted": 2435,
+          "is_current": true,
+          "rollbacks": 1336899,
+          "updated": 233
+        },
+        {
+          "backends": 2,
+          "commits": 107676,
+          "deleted": 28,
+          "inserted": 98,
+          "is_current": false,
+          "rollbacks": 1768,
+          "updated": 738
+        }
+      ],
+      "in_recovery": false,
+      "observed_at": "2026-11-18T06:51:29.887939+00:00",
+      "read_only": "on",
+      "replicas": [
+        {
+          "flush_lag_seconds": 0.022949,
+          "flush_to_replay_bytes": 0,
+          "replay_lag_seconds": 0.022958,
+          "replay_present": true,
+          "sent_present": true,
+          "sent_to_write_bytes": 0,
+          "source_flush_to_sent_bytes": 0,
+          "state": "streaming",
+          "sync_state": "async",
+          "write_lag_seconds": 0.022,
+          "write_to_flush_bytes": 0
+        }
+      ],
+      "slots": [
+        {
+          "active": true,
+          "restart_gap_bytes": 0,
+          "type": "physical",
+          "wal_status": "reserved"
+        }
+      ]
+    },
+    {
+      "archive_timeout": "5min",
+      "databases": [
+        {
+          "backends": 0,
+          "commits": 14160,
+          "deleted": 16,
+          "inserted": 10,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 4
+        },
+        {
+          "backends": 0,
+          "commits": 15153,
+          "deleted": 50,
+          "inserted": 18528,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 779
+        },
+        {
+          "backends": 0,
+          "commits": 14352,
+          "deleted": 16,
+          "inserted": 10,
+          "is_current": false,
+          "rollbacks": 0,
+          "updated": 4
+        },
+        {
+          "backends": 7,
+          "commits": 856220,
+          "deleted": 28,
+          "inserted": 2435,
+          "is_current": true,
+          "rollbacks": 1337228,
+          "updated": 233
+        },
+        {
+          "backends": 2,
+          "commits": 107715,
+          "deleted": 28,
+          "inserted": 98,
+          "is_current": false,
+          "rollbacks": 1768,
+          "updated": 738
+        }
+      ],
+      "in_recovery": false,
+      "observed_at": "2026-11-18T06:51:50.146046+00:00",
+      "read_only": "on",
+      "replicas": [
+        {
+          "flush_lag_seconds": null,
+          "flush_to_replay_bytes": 0,
+          "replay_lag_seconds": null,
+          "replay_present": true,
+          "sent_present": true,
+          "sent_to_write_bytes": 0,
+          "source_flush_to_sent_bytes": 0,
+          "state": "streaming",
+          "sync_state": "async",
+          "write_lag_seconds": null,
+          "write_to_flush_bytes": 0
+        }
+      ],
+      "slots": [
+        {
+          "active": true,
+          "restart_gap_bytes": 0,
+          "type": "physical",
+          "wal_status": "reserved"
+        }
+      ]
+    }
+  ],
+  "database_writes": 0,
+  "configuration_changes": 0,
+  "document_version": "1",
+  "target": {
+    "host": "labbit-seoul-rds.c1664mmc0jot.ap-northeast-2.rds.amazonaws.com",
+    "status": "available",
+    "arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds"
+  },
+  "credential_reference": {
+    "name": "labbit/seoul/rds-dsn",
+    "version_id": "terraform-20261117012648667200000010",
+    "value_retained": false
+  },
+  "status": "READ_ONLY_SQL_COLLECTED",
+  "session_id": "admin3-oyzigfli28uxf7s9ulk5noveoa",
+  "session_terminated": true,
+  "port_closed": true,
+  "finished_at_utc": "2026-11-18T06:51:52.040191+00:00"
+}

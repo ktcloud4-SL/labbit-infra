@@ -1,0 +1,119 @@
+
+Error: Unexpected comma after argument
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 30, in run "default_has_no_archive_roles_or_output":
+  30:     archive_id = null, archive_collection_id = null, archive_principals = null, archive_approval_references = null
+
+Argument definitions must be separated by newlines, not commas. An argument
+definition must end with a newline.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 51, in run "archive_opt_in_adds_six_iam_objects_only":
+  51:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 65, in run "archive_bucket_requires_create_condition_on_exact_separate_prefix":
+  65:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 83, in run "collector_reads_only_fixed_log_group_and_no_retention_or_s3":
+  83:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 99, in run "writer_condition_readback_and_explicit_denies":
+  99:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 118, in run "qa_reads_pinned_versions_only_and_cannot_write_or_read_current":
+ 118:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 133, in run "qa_inventory_opt_in_requires_exact_prefix_even_under_extra_allow":
+ 133:   variables { provision_storage = true, enable_archive = true, enable_archive_qa_inventory = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 148, in run "trust_is_exact_and_qa_is_separate_but_executor_can_use_two_roles":
+ 148:   variables { provision_storage = true, enable_archive = true }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 165, in run "missing_source_is_rejected":
+ 165:   variables { provision_storage = true, enable_archive = true, archive_id = null }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 170, in run "missing_collection_is_rejected":
+ 170:   variables { provision_storage = true, enable_archive = true, archive_collection_id = null }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 180, in run "missing_principals_is_rejected":
+ 180:   variables { provision_storage = true, enable_archive = true, archive_principals = null }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+
+
+Error: Invalid single-argument block definition
+
+  on aws\terraform\environments\osaka\dr-evidence-storage\tests\archive.tftest.hcl line 185, in run "missing_archive_references_is_rejected":
+ 185:   variables { provision_storage = true, enable_archive = true, archive_approval_references = null }
+
+Single-line block syntax can include only one argument definition. To define
+multiple arguments, use the multi-line block syntax with one argument
+definition per line.
+

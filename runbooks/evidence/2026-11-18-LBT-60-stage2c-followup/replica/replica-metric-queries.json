@@ -1,0 +1,363 @@
+[
+  {
+    "Id": "m0",
+    "Label": "ReplicaLag",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReplicaLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Maximum"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m1",
+    "Label": "CPUUtilization",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUUtilization",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m2",
+    "Label": "DatabaseConnections",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DatabaseConnections",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m3",
+    "Label": "ReadIOPS",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReadIOPS",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m4",
+    "Label": "WriteIOPS",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "WriteIOPS",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m5",
+    "Label": "ReadLatency",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReadLatency",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m6",
+    "Label": "WriteLatency",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "WriteLatency",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m7",
+    "Label": "DiskQueueDepth",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "DiskQueueDepth",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m8",
+    "Label": "FreeableMemory",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "FreeableMemory",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m9",
+    "Label": "FreeStorageSpace",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "FreeStorageSpace",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m10",
+    "Label": "NetworkReceiveThroughput",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "NetworkReceiveThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m11",
+    "Label": "NetworkTransmitThroughput",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "NetworkTransmitThroughput",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m12",
+    "Label": "TransactionLogsGeneration",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "TransactionLogsGeneration",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m13",
+    "Label": "TransactionLogsDiskUsage",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "TransactionLogsDiskUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m14",
+    "Label": "ReplicationSlotDiskUsage",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "ReplicationSlotDiskUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m15",
+    "Label": "OldestReplicationSlotLag",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "OldestReplicationSlotLag",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m16",
+    "Label": "CPUCreditBalance",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUCreditBalance",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m17",
+    "Label": "CPUCreditUsage",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "CPUCreditUsage",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  },
+  {
+    "Id": "m18",
+    "Label": "BurstBalance",
+    "MetricStat": {
+      "Metric": {
+        "Namespace": "AWS/RDS",
+        "MetricName": "BurstBalance",
+        "Dimensions": [
+          {
+            "Name": "DBInstanceIdentifier",
+            "Value": "labbit-osaka-replica"
+          }
+        ]
+      },
+      "Period": 60,
+      "Stat": "Average"
+    },
+    "ReturnData": true
+  }
+]

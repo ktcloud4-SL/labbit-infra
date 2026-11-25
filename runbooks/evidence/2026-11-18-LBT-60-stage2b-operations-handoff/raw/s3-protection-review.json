@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-11-13T07:47:13.7069818Z",
+  "versioning": "Enabled",
+  "default_encryption": "AES256",
+  "public_block_all_four": true,
+  "ownership": "BucketOwnerEnforced",
+  "region": "ap-northeast-3",
+  "policy_statement_ids": [
+    "DenyInsecureTransport",
+    "DenyMissingCreateCondition",
+    "DenyNonCreateOnlyCondition",
+    "DenyArchiveMissingCreateCondition",
+    "DenyArchiveWrongCreateCondition"
+  ],
+  "expected_owner_readbacks_passed": true,
+  "execution_gate": "HOLD",
+  "independent_qa_verified": false
+}

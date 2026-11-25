@@ -1,0 +1,29 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:23.634592+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-events",
+    "--source-identifier",
+    "labbit-seoul-rds",
+    "--source-type",
+    "db-instance",
+    "--start-time",
+    "2026-11-18T04:44:21.512148+00:00",
+    "--end-time",
+    "2026-11-18T06:44:21.512148+00:00",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:24.402665+00:00",
+  "exit_code": 0,
+  "response": {
+    "Events": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "observed_at_utc": "2026-11-18T07:12:21.190769+00:00",
+  "target_comparison": {
+    "all_targets_match_osaka": true,
+    "all_targets_use_tls": true,
+    "any_target_matches_seoul": false,
+    "parsed": true,
+    "primary_matches_osaka": true,
+    "primary_matches_seoul": false
+  },
+  "secret_version_id": "56dd907c-7ec6-42fb-87a2-1bb869250676",
+  "secret_raw_saved_or_printed": false,
+  "sql_connections": false
+}

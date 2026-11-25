@@ -1,0 +1,14 @@
+{
+  "started_at_utc": "2026-11-12T02:02:32.6777855Z",
+  "completed_at_utc": "2026-11-12T02:02:34.7599659Z",
+  "request_id": "ec243981-e3be-43fa-9333-784539f4183d",
+  "http_status": 200,
+  "function_error": null,
+  "response": {
+    "status": "DISABLED",
+    "delivery_verified": false
+  },
+  "secret_registration": "NOT_RUN_POLICY_BLOCKED",
+  "slack_post": "NOT_RUN",
+  "source_head": "da2dfb994d675b25f61b3f5d11ed39a0749298b9"
+}

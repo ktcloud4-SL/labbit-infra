@@ -315,6 +315,29 @@ class LambdaAndStorageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.put_once("run/oversize.json", b"x" * (c.MAX_BYTES + 1))
 
+    def test_only_explicit_missing_object_responses_are_absence(self):
+        for code in ("NoSuchKey", "404"):
+            with self.subTest(code=code):
+                self.client.error = code
+                self.assertIsNone(self.store.get("run/manifest.json"))
+                self.assertEqual(self.client.calls[-1], ("get", {
+                    "Bucket": "synthetic-dr-evidence",
+                    "Key": "dr-precheck/run/manifest.json",
+                }))
+        for code in ("AccessDenied", "403"):
+            with self.subTest(code=code):
+                self.client.error = code
+                with self.assertRaisesRegex(RuntimeError, "^ARTIFACT_READ_FAILED$"):
+                    self.store.get("run/manifest.json")
+
+    def test_begin_does_not_write_when_manifest_read_is_denied(self):
+        self.client.error = "AccessDenied"
+        with patch.object(h, "configured_store", return_value=self.store):
+            with self.assertRaisesRegex(RuntimeError, "^DR_PRECHECK_TASK_FAILED$"):
+                h.begin_handler({"request": self.request, "execution_id": "denied"}, None)
+        self.assertTrue(self.client.calls)
+        self.assertTrue(all(operation == "get" for operation, _ in self.client.calls))
+
     def test_missing_storage_or_provider_error_has_no_local_fallback_or_error_leak(self):
         with patch.dict("os.environ", {}, clear=True):
             with self.assertRaisesRegex(RuntimeError, "^DR_PRECHECK_TASK_FAILED$"):

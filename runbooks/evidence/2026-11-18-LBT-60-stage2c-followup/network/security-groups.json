@@ -1,0 +1,313 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-08a7cc976530cab22",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "Description": "Allows EFA traffic, which is not matched by CIDR rules.",
+              "UserId": "299311846289",
+              "GroupId": "sg-08a7cc976530cab22"
+            }
+          ],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "kubernetes.io/cluster/labbit-osaka-cluster",
+          "Value": "owned"
+        },
+        {
+          "Key": "Name",
+          "Value": "eks-cluster-sg-labbit-osaka-cluster-1067007853"
+        },
+        {
+          "Key": "aws:eks:cluster-name",
+          "Value": "labbit-osaka-cluster"
+        },
+        {
+          "Key": "Environment",
+          "Value": "osaka"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "VpcId": "vpc-04f6d73143187dce8",
+      "SecurityGroupArn": "arn:aws:ec2:ap-northeast-3:299311846289:security-group/sg-08a7cc976530cab22",
+      "OwnerId": "299311846289",
+      "GroupName": "eks-cluster-sg-labbit-osaka-cluster-1067007853",
+      "Description": "EKS created security group applied to ENI that is attached to EKS Control Plane master nodes, as well as any managed workloads.",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "Description": "Allows EFA traffic, which is not matched by CIDR rules.",
+              "UserId": "299311846289",
+              "GroupId": "sg-08a7cc976530cab22"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-013dabf038b230d95",
+      "IpPermissionsEgress": [],
+      "Tags": [
+        {
+          "Key": "Jira",
+          "Value": "LBT-57"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Name",
+          "Value": "labbit-osaka-cluster-cluster"
+        },
+        {
+          "Key": "Environment",
+          "Value": "osaka"
+        }
+      ],
+      "VpcId": "vpc-04f6d73143187dce8",
+      "SecurityGroupArn": "arn:aws:ec2:ap-northeast-3:299311846289:security-group/sg-013dabf038b230d95",
+      "OwnerId": "299311846289",
+      "GroupName": "labbit-osaka-cluster-cluster-2026111801454333840000000a",
+      "Description": "EKS cluster security group",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Node groups to cluster API",
+              "UserId": "299311846289",
+              "GroupId": "sg-0a6795e853481e04e"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0a6795e853481e04e",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "Allow all egress",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "kubernetes.io/cluster/labbit-osaka-cluster",
+          "Value": "owned"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Jira",
+          "Value": "LBT-57"
+        },
+        {
+          "Key": "Environment",
+          "Value": "osaka"
+        },
+        {
+          "Key": "Name",
+          "Value": "labbit-osaka-cluster-node"
+        }
+      ],
+      "VpcId": "vpc-04f6d73143187dce8",
+      "SecurityGroupArn": "arn:aws:ec2:ap-northeast-3:299311846289:security-group/sg-0a6795e853481e04e",
+      "OwnerId": "299311846289",
+      "GroupName": "labbit-osaka-cluster-node-20261118014543322700000009",
+      "Description": "EKS node shared security group",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 15017,
+          "ToPort": 15017,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to Istiod webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            },
+            {
+              "Description": "Cluster Primary API to Istiod webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-08a7cc976530cab22"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 6443,
+          "ToPort": 6443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node 6443/tcp webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 9443,
+          "ToPort": 9443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node 9443/tcp webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 1025,
+          "ToPort": 65535,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Node to node ingress on ephemeral ports",
+              "UserId": "299311846289",
+              "GroupId": "sg-0a6795e853481e04e"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8443,
+          "ToPort": 8443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node 8443/tcp webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 10250,
+          "ToPort": 10250,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node kubelets",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "udp",
+          "FromPort": 53,
+          "ToPort": 53,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Node to node CoreDNS UDP",
+              "UserId": "299311846289",
+              "GroupId": "sg-0a6795e853481e04e"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 53,
+          "ToPort": 53,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Node to node CoreDNS",
+              "UserId": "299311846289",
+              "GroupId": "sg-0a6795e853481e04e"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 4443,
+          "ToPort": 4443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node 4443/tcp webhook",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Cluster API to node groups",
+              "UserId": "299311846289",
+              "GroupId": "sg-013dabf038b230d95"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ]
+}

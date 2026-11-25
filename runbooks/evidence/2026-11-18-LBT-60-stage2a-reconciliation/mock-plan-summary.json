@@ -1,0 +1,745 @@
+[
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "default_creates_nothing",
+      "@timestamp": "2026-11-18T14:15:39.114140+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {
+      "trial_resources": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "provisioning_keeps_delivery_disabled_and_storage_retained",
+      "@timestamp": "2026-11-18T14:15:39.376791+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role_policy.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_lambda_function.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_lambda_function_event_invoke_config.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {
+      "trial_resources": [
+        "create"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "explicit_enable_one_secret_routes_and_scoped_permissions",
+      "@timestamp": "2026-11-18T14:15:39.611133+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role_policy.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_lambda_function.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_lambda_function_event_invoke_config.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {
+      "trial_resources": [
+        "create"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "enable_without_provision_is_rejected",
+      "@timestamp": "2026-11-18T14:15:39.836519+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "wildcard_prefix_is_rejected",
+      "@timestamp": "2026-11-18T14:15:40.043035+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "foreign_account_bucket_is_rejected",
+      "@timestamp": "2026-11-18T14:15:40.240845+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "seoul_existing_secret_name_is_rejected",
+      "@timestamp": "2026-11-18T14:15:40.476761+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "code_only_zip_is_rejected",
+      "@timestamp": "2026-11-18T14:15:40.687903+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_iam_role_policy.sender[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "retained_eight_without_zip_or_sender",
+      "@timestamp": "2026-11-18T14:15:40.966825+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {
+      "trial_resources": [
+        "create"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "retained_eight_ignores_obsolete_zip_path",
+      "@timestamp": "2026-11-18T14:15:41.234313+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {
+      "trial_resources": [
+        "create"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "retained_delivery_enable_is_rejected",
+      "@timestamp": "2026-11-18T14:15:41.505792+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "sender_without_trial_is_rejected",
+      "@timestamp": "2026-11-18T14:15:41.789615+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\offline.tftest.hcl",
+      "@testrun": "retained_old_seven_day_logs_are_rejected",
+      "@timestamp": "2026-11-18T14:15:42.087483+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "resource_changes",
+      "relevant_attributes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "create"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "create"
+        ]
+      }
+    ],
+    "output_actions": {}
+  },
+  {
+    "metadata": {
+      "@level": "info",
+      "@message": "-verbose flag enabled, printing plan",
+      "@module": "terraform.ui",
+      "@testfile": "tests\\retention.tftest.hcl",
+      "@testrun": "same_retention_inputs_keep_mock_state_unchanged",
+      "@timestamp": "2026-11-18T14:15:42.828615+09:00",
+      "type": "test_plan"
+    },
+    "plan_keys": [
+      "plan_format_version",
+      "output_changes",
+      "resource_changes",
+      "provider_format_version",
+      "provider_schemas"
+    ],
+    "resources": [
+      {
+        "address": "aws_cloudwatch_log_group.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_ownership_controls.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_policy.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_public_access_block.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_server_side_encryption_configuration.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_s3_bucket_versioning.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      },
+      {
+        "address": "aws_secretsmanager_secret.trial[0]",
+        "actions": [
+          "no-op"
+        ]
+      }
+    ],
+    "output_actions": {
+      "trial_resources": [
+        "no-op"
+      ]
+    }
+  }
+]

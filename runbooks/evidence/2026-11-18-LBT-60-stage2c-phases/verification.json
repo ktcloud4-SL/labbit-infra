@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE_SUBMITTED_ARTIFACT_CONSISTENCY_ONLY",
+  "checks_passed": 263,
+  "aws_calls": 0,
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false
+}

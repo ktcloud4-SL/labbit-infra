@@ -1,0 +1,32 @@
+{
+  "jira_comment": "11231",
+  "pm_evidence_type": "USER_RELAYED_RECORDED_IN_JIRA",
+  "confluence_page": "62881813",
+  "confluence_version": 10,
+  "owner": "백서빈",
+  "qa": "박희철",
+  "infra_deputy": "이진희",
+  "s3_retention_review_boundary_utc": "2026-12-18T09:00:00Z",
+  "cloudwatch_event_retention_days": 30,
+  "secret_current_policy": "RETAIN_WITHOUT_SEND_REUSE_REVIEW_THEN_SEPARATE_DISPOSAL_APPROVAL",
+  "secret_reuse_review_utc": "2026-11-20T09:00:00Z",
+  "secret_temporary_retention_review_boundary_utc": "2026-11-27T09:00:00Z",
+  "secret_recovery_window_days_in_code": 30,
+  "secret_prevent_destroy": true,
+  "slack_app_management_reference": "slack-app-observation.json",
+  "cost_reference": "cost-summary.json",
+  "cleanup": "No automatic deletion/extension. Check QA, other use, owner, explicit disposal approval; review extension in 7-day intervals with exact UTC.",
+  "stage2a06": "BLOCKED_PENDING_FINAL_QA",
+  "stage2b": "INDEPENDENT_READER_SEPARATE",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "aws_apply": false,
+  "aws_mutation": false,
+  "slack_send": false
+}

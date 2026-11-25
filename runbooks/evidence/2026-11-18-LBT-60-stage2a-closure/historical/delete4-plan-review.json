@@ -1,0 +1,36 @@
+{
+  "root": "dr-slack-trial",
+  "label": "slack-delete4-v2",
+  "plan_sha256": "01f54242f21438fe2304b5b98ae2b643a359f91ec3daf9a24ba10cda9668785c",
+  "changes": [
+    {
+      "address": "aws_iam_role.sender[0]",
+      "actions": [
+        "delete"
+      ],
+      "before_id": "labbit-dr-slack-trial-sender"
+    },
+    {
+      "address": "aws_iam_role_policy.sender[0]",
+      "actions": [
+        "delete"
+      ],
+      "before_id": "labbit-dr-slack-trial-sender:terraform-20261112020051787500000002"
+    },
+    {
+      "address": "aws_lambda_function.sender[0]",
+      "actions": [
+        "delete"
+      ],
+      "before_id": "labbit-dr-slack-trial-sender"
+    },
+    {
+      "address": "aws_lambda_function_event_invoke_config.sender[0]",
+      "actions": [
+        "delete"
+      ],
+      "before_id": "labbit-dr-slack-trial-sender"
+    }
+  ],
+  "review": "EXACT_DELETE_SET_ONLY"
+}

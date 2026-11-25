@@ -1,0 +1,18 @@
+{
+  "method": "AUTHENTICATED_BROWSER_VISIBLE_COLLABORATORS_READ_ONLY",
+  "observed_date_kst": "2026-11-18",
+  "workspace_id": "T0BQZ1USPJ7",
+  "app_id": "A0CGY10UD7G",
+  "app_name": "Labbit DR Trial",
+  "url": "https://app.slack.com/app-settings/T0BQZ1USPJ7/A0CGY10UD7G/collaborators",
+  "visible_collaborator": "백서빈(나) 백서빈",
+  "collaborator_slack_user_id": "U0BQPTGG44X",
+  "visible_role_description": "Collaborators can edit, submit, and delete this app. Collaborators who are full members will be able to manage other Collaborators.",
+  "finding": "APP_COLLABORATOR_MANAGEMENT_RIGHTS_OBSERVED",
+  "webhook_url_observed": false,
+  "individual_webhook_revoke_verified": false,
+  "additional_webhook_page_observation": "BLOCKED_BY_EXTENSION_UI",
+  "app_or_webhook_changes_performed": false,
+  "slack_transmissions": 0,
+  "limitation": "App-level management capability only; no per-webhook revocation execution or Secret URL matching. Not a disposal approval."
+}

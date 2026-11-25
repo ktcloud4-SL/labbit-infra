@@ -1,0 +1,15 @@
+tests\offline.tftest.hcl... in progress
+  run "read_only_deployment"... pass
+  run "task_list_is_bucket_and_nested_prefix_scoped"... pass
+  run "task_list_preserves_service_scoped_optional_kms"... pass
+  run "list_prefix_wildcard_injection_is_rejected"... pass
+  run "list_prefix_traversal_is_rejected"... pass
+  run "opt_in_slack_delivery_scoped_and_no_trigger"... pass
+  run "foreign_slack_secret_is_rejected"... pass
+  run "terminal_outbox_monitor_only"... pass
+  run "code_only_package_is_rejected"... pass
+  run "foreign_bucket_region_is_rejected"... pass
+tests\offline.tftest.hcl... tearing down
+tests\offline.tftest.hcl... pass
+
+Success! 10 passed, 0 failed.

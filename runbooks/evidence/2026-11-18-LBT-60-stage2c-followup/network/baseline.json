@@ -1,0 +1,102 @@
+{
+  "observed_at_utc": "2026-11-18T07:07:47.611342+00:00",
+  "baseline": {
+    "observed_at_utc": "2026-11-18T07:07:49.993897+00:00",
+    "applications_absent": true,
+    "app_resources_absent": true,
+    "external_routes_absent": true,
+    "image_pull_secret_metadata_present": false,
+    "argo_repository_credential_secret_names": [],
+    "namespace_uid": "64f93a6c-c612-4660-9ba6-8a939d8c511b",
+    "namespace_labels": {
+      "app.kubernetes.io/managed-by": "Helm",
+      "istio-injection": "enabled",
+      "kubernetes.io/metadata.name": "labbit",
+      "name": "labbit",
+      "pod-security.kubernetes.io/audit": "restricted",
+      "pod-security.kubernetes.io/audit-version": "v1.36",
+      "pod-security.kubernetes.io/enforce": "restricted",
+      "pod-security.kubernetes.io/enforce-version": "v1.36",
+      "pod-security.kubernetes.io/warn": "restricted",
+      "pod-security.kubernetes.io/warn-version": "v1.36"
+    }
+  },
+  "nodes": [
+    {
+      "name": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "uid": "eea1aff9-02d6-42c3-a4f6-08c36cfca47e",
+      "provider_id": "aws:///ap-northeast-3a/i-0cd134fcf78234976",
+      "role": "service",
+      "ready": "True"
+    },
+    {
+      "name": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "uid": "ffa433c2-db42-4c4e-80a4-9122ab6cbf5f",
+      "provider_id": "aws:///ap-northeast-3a/i-0807b9dfbf89256de",
+      "role": "platform",
+      "ready": "True"
+    },
+    {
+      "name": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "uid": "bfb71a77-61f9-4d8a-abc5-2a0b312ff3ef",
+      "provider_id": "aws:///ap-northeast-3a/i-09f471596243c4e65",
+      "role": "gitops",
+      "ready": "True"
+    }
+  ],
+  "networkpolicies": [],
+  "spc": [
+    {
+      "name": "labbit-db-secret-provider",
+      "uid": "e11854ed-4ca5-443b-8e99-9a9444ffdf13",
+      "provider": "aws"
+    }
+  ],
+  "cluster": {
+    "arn": "arn:aws:eks:ap-northeast-3:299311846289:cluster/labbit-osaka-cluster",
+    "status": "ACTIVE",
+    "vpc": {
+      "subnetIds": [
+        "subnet-0d7f5dbbdbb50ca95",
+        "subnet-072cca24961f2be05"
+      ],
+      "securityGroupIds": [
+        "sg-013dabf038b230d95"
+      ],
+      "clusterSecurityGroupId": "sg-08a7cc976530cab22",
+      "vpcId": "vpc-04f6d73143187dce8",
+      "endpointPublicAccess": true,
+      "endpointPrivateAccess": true,
+      "publicAccessCidrs": [
+        "125.247.187.247/32",
+        "182.211.45.52/32",
+        "121.138.184.76/32",
+        "59.17.19.52/32",
+        "175.195.113.145/32",
+        "222.235.231.219/32",
+        "1.1.1.1/32",
+        "121.185.85.150/32"
+      ],
+      "controlPlaneEgressMode": "AWS_MANAGED"
+    },
+    "logging": {
+      "clusterLogging": [
+        {
+          "types": [
+            "api",
+            "audit",
+            "authenticator"
+          ],
+          "enabled": true
+        },
+        {
+          "types": [
+            "controllerManager",
+            "scheduler"
+          ],
+          "enabled": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "operation": "get-bucket-versioning",
+  "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+  "expected_owner": "299311846289",
+  "region": "ap-northeast-3",
+  "started_at_utc": "2026-11-13T07:43:02.4664640Z",
+  "completed_at_utc": "2026-11-13T07:43:03.9438549Z",
+  "exit_code": 0,
+  "output": "{\n    \"Status\": \"Enabled\"\n}"
+}

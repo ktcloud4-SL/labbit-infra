@@ -1,0 +1,10 @@
+{
+  "account_id": "299311846289",
+  "bucket": "labbit-osaka-dr-evidence-299311846289-simulation",
+  "plan_sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+  "region": "ap-northeast-3",
+  "run_id": "simulation-run01",
+  "schema_version": "labbit.dr.storage-probe-request.v1",
+  "source_commit": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44",
+  "trial_id": "simulation-2b"
+}

@@ -1,0 +1,17 @@
+{
+  "checks": [],
+  "cloud_verified": false,
+  "created_at_utc": "2026-11-12T02:09:38.354643Z",
+  "execution_gate": "HOLD",
+  "kind": "STARTED",
+  "mode": "SIMULATION",
+  "notice_id": "bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5",
+  "owner": "900fd9ebc5c2952db4b2d148632c8da7542dfa9982ed0389748a681c20ef57ef",
+  "recovery_authorized": false,
+  "report_ref": null,
+  "report_sha256": null,
+  "route": "info",
+  "run_id": "s2-live-20261112-f37f853a",
+  "schema_version": "labbit.dr.notice.v1-proposal",
+  "terminal_status": null
+}

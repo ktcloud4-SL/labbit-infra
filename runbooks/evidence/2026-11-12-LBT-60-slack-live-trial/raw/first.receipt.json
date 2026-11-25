@@ -1,0 +1,15 @@
+{
+  "started_at_utc": "2026-11-12T02:11:12.2739721Z",
+  "completed_at_utc": "2026-11-12T02:11:21.4864304Z",
+  "request_id": "93d910bf-f1f1-49b6-bec0-e353ef33ba24",
+  "http_status": 200,
+  "function_error": null,
+  "response": {
+    "status": "SLACK_ACCEPTED",
+    "delivery_verified": false,
+    "transport": "SLACK_WEBHOOK",
+    "retry_after_seconds": null,
+    "automatic_retry": false
+  },
+  "notice_key": "s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json"
+}

@@ -1,0 +1,14 @@
+aws_lambda_function.sender[0]: Modifying... [id=labbit-dr-slack-trial-sender]
+aws_lambda_function.sender[0]: Modifications complete after 6s [id=labbit-dr-slack-trial-sender]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+trial_resources = {
+  "delivery_enabled" = false
+  "evidence_bucket" = "labbit-osaka-dr-slack-299311846289-trial01"
+  "evidence_prefix" = "slack-trial/trial01"
+  "lambda_name" = "labbit-dr-slack-trial-sender"
+  "secret_arn" = "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV"
+}

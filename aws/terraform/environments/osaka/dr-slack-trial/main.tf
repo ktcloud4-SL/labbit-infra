@@ -1,4 +1,4 @@
-# Standalone proposal. Nothing is provisioned unless provision_trial is explicit.
+# Standalone trial: retained evidence does not implicitly recreate a sender.
 # Secret versions, object upload and Lambda invocation are outside this root.
 terraform {
   required_version = "~> 1.15.0"
@@ -18,12 +18,21 @@ variable "provision_trial" {
   type    = bool
   default = false
 }
+variable "provision_sender" {
+  description = "Explicit, separately reviewed opt-in to the four sender resources. Keep false for retained Stage 2A evidence."
+  type        = bool
+  default     = false
+  validation {
+    condition     = !var.provision_sender || var.provision_trial
+    error_message = "Sender provisioning requires explicit trial provisioning."
+  }
+}
 variable "enable_delivery" {
   type    = bool
   default = false
   validation {
-    condition     = !var.enable_delivery || var.provision_trial
-    error_message = "Delivery requires explicit trial provisioning first."
+    condition     = !var.enable_delivery || (var.provision_trial && var.provision_sender)
+    error_message = "Delivery requires explicit trial and sender provisioning first."
   }
 }
 variable "account_id" {
@@ -61,18 +70,27 @@ variable "secret_name" {
     error_message = "Use a new Osaka DR Secret name compatible with the sender."
   }
 }
-variable "lambda_zip_path" { type = string }
+variable "lambda_zip_path" {
+  type    = string
+  default = null
+}
 variable "log_retention_days" {
-  type = number
+  type    = number
+  default = 30
   validation {
     condition     = contains([1, 3, 5, 7, 14, 30], var.log_retention_days)
     error_message = "Explicit trial log retention of 1,3,5,7,14 or30 days is required."
   }
+  validation {
+    condition     = !var.provision_trial || var.provision_sender || var.log_retention_days == 30
+    error_message = "Retained Stage 2A evidence must keep the current 30-day log retention."
+  }
 }
 
 locals {
-  package = jsondecode(file("${var.lambda_zip_path}.manifest.json"))
-  name    = "${var.deployment_name}-sender"
+  sender_enabled = var.provision_trial && var.provision_sender
+  package        = local.sender_enabled ? jsondecode(file("${var.lambda_zip_path}.manifest.json")) : null
+  name           = "${var.deployment_name}-sender"
 }
 
 resource "aws_s3_bucket" "trial" {
@@ -128,14 +146,14 @@ resource "aws_cloudwatch_log_group" "trial" {
   retention_in_days = var.log_retention_days
 }
 resource "aws_iam_role" "sender" {
-  count = var.provision_trial ? 1 : 0
+  count = local.sender_enabled ? 1 : 0
   name  = local.name
   assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{
     Effect = "Allow", Principal = { Service = "lambda.amazonaws.com" }, Action = "sts:AssumeRole"
   }] })
 }
 resource "aws_iam_role_policy" "sender" {
-  count = var.provision_trial ? 1 : 0
+  count = local.sender_enabled ? 1 : 0
   role  = aws_iam_role.sender[0].id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
     { Effect = "Allow", Action = ["s3:GetObject"], Resource = [
@@ -154,7 +172,7 @@ resource "aws_iam_role_policy" "sender" {
   ] })
 }
 resource "aws_lambda_function" "sender" {
-  count                          = var.provision_trial ? 1 : 0
+  count                          = local.sender_enabled ? 1 : 0
   function_name                  = local.name
   role                           = aws_iam_role.sender[0].arn
   runtime                        = "python3.12"
@@ -183,7 +201,7 @@ resource "aws_lambda_function" "sender" {
   }
 }
 resource "aws_lambda_function_event_invoke_config" "sender" {
-  count                        = var.provision_trial ? 1 : 0
+  count                        = local.sender_enabled ? 1 : 0
   function_name                = aws_lambda_function.sender[0].function_name
   maximum_event_age_in_seconds = 60
   maximum_retry_attempts       = 0
@@ -191,10 +209,11 @@ resource "aws_lambda_function_event_invoke_config" "sender" {
 
 output "trial_resources" {
   value = var.provision_trial ? {
-    lambda_name      = aws_lambda_function.sender[0].function_name
-    secret_arn       = aws_secretsmanager_secret.trial[0].arn
-    evidence_bucket  = aws_s3_bucket.trial[0].id
-    evidence_prefix  = var.evidence_prefix
-    delivery_enabled = var.enable_delivery
+    lambda_name        = local.sender_enabled ? aws_lambda_function.sender[0].function_name : null
+    sender_provisioned = local.sender_enabled
+    secret_arn         = aws_secretsmanager_secret.trial[0].arn
+    evidence_bucket    = aws_s3_bucket.trial[0].id
+    evidence_prefix    = var.evidence_prefix
+    delivery_enabled   = var.enable_delivery
   } : null
 }

@@ -1,0 +1,2184 @@
+{
+  "target_base": "2f34902b2c805bd39429ff0e49fd8f725a4f83f5",
+  "merge_base": "ddc130df440562db3ea3bfd8173b2abdb77ff2b7",
+  "tested_source": "208a11436afdc7b1f826a582537c39e3e3e8c7a9",
+  "prior_inventory_preserved": 255,
+  "prior_allowed_changes": [
+    ".gitattributes",
+    "runbooks/operations/aws-dr-slack-retention.md"
+  ],
+  "self_excluded": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/validation.json",
+  "inventory_count_including_self": 361,
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 9624,
+      "sha256": "8310382a740825fb14b6b51c94868660771a13e7d967a5d4190322c143dbbb79",
+      "review_scope": "CURRENT_STATUS_AND_BYTE_PRESERVATION_DELTA"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "bytes": 6545,
+      "sha256": "21a2bf6a5bff64342389e59b5b3f87983b7d834d89f7ead4643852edba4705e1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/.terraform.lock.hcl",
+      "bytes": 1462,
+      "sha256": "0fbed57d9a1229224d22c4e78add14a6b1cd9975891292f81c6bd7855f4d5550",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/README.md",
+      "bytes": 7142,
+      "sha256": "6431e2657b57338ead56df8dc61f98adad6033db2ec3463487824077deae6ef6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/archive-variables.tf",
+      "bytes": 3226,
+      "sha256": "716aeafef3476a618bc45b4b8a432018b3d3ad32ee7941e780e10cb7615a8461",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/archive.tf",
+      "bytes": 5343,
+      "sha256": "f1a797d2921f50abc51cfc3c8e89c4c39dc777d2fa977d940727ab8a029a6191",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/main.tf",
+      "bytes": 5742,
+      "sha256": "4677d446472d680d393359c64299148266250df5f3b669e83f3199104638cca2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/outputs.tf",
+      "bytes": 762,
+      "sha256": "84b78aeb419fe2bd130658045c837d8f8c880e3dc5241abd223bff6ad51cf3d1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/terraform.tfvars.example",
+      "bytes": 632,
+      "sha256": "a7944dd7b96053990a3c1d97415dec2a0bd4fa370d08789cf9b932fe3e5328ec",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/archive.tftest.hcl",
+      "bytes": 12521,
+      "sha256": "68e2d7e2ae242d9f1de8cc21db696cf51fd74796f8a568e0dd400ecf4ec04127",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/tests/offline.tftest.hcl",
+      "bytes": 12084,
+      "sha256": "290da5c839e7b9c0dfa563121da63bc8cbc06bff89e21aec104dc347578e716d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-evidence-storage/variables.tf",
+      "bytes": 3194,
+      "sha256": "8d273e668c54ffdbd9855e4cf385d6b20f673a0c30a61ec9dae47708e06012f8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/README.md",
+      "bytes": 8656,
+      "sha256": "ad4999d6ccb8c8feec4ba7992d2aada409ea4e0f09db33aa4df3ee100b381b84",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-precheck/tests/offline.tftest.hcl",
+      "bytes": 8891,
+      "sha256": "57d26472d3ec8bab22dbe1824607bb19a3e2cd03a4aa181936080a73e31deb5e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/README.md",
+      "bytes": 5647,
+      "sha256": "21c0c06cc5e3e90235e14541d73fbee2b0dc28a336322b1aea90c3092ae07200",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/main.tf",
+      "bytes": 9098,
+      "sha256": "2ab43b0cde0679344246afa81fc635a98758829c54a75ad6e1384edd6b6b6d96",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/terraform.tfvars.example",
+      "bytes": 553,
+      "sha256": "dd3035e6e28cd1facafaa9314ed977719f962085858908e5105ff8c173e8f1f5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/tests/offline.tftest.hcl",
+      "bytes": 8641,
+      "sha256": "8703b4c9014aed10eedf7aa2f4daedfb35baec0239eb6a03680fa938171d1867",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "aws/terraform/environments/osaka/dr-slack-trial/tests/retention.tftest.hcl",
+      "bytes": 1331,
+      "sha256": "22ab860eec09d6ec52d19939f0301e7d18b918a247757614ad029b2e5803310a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation-audit.md",
+      "bytes": 9793,
+      "sha256": "8db06eab832e5243e34c200090c473bf579bd4d9e93b4078ab9cd9361e6ce663",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-preparation.validation.json",
+      "bytes": 90689,
+      "sha256": "83870506feecf5f5d2b7517f4cc25925be7835df1fb24cb3887e91135f64a9a1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication-audit.md",
+      "bytes": 8226,
+      "sha256": "cae939ca249b016d04c8bd6f6d98ab6aa11811a9ac454e5a893a0aafa942e68f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-11-LBT-60-stage2-publication.validation.json",
+      "bytes": 14076,
+      "sha256": "7ef471a18fb7a5363de1d76d19451ba7ac781aa34f8dcbe341c7b68b2f237ce1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/README.md",
+      "bytes": 4457,
+      "sha256": "85d8d08f56a4929ee7321106f060f4fe3069fa8febe595c32faa36436d5308e8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/audit.md",
+      "bytes": 8442,
+      "sha256": "3d9392d9cccbfe0a85f087db01bbef537a0921788f99f377dc7ee8539f16351b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/snapshot.json",
+      "bytes": 12758,
+      "sha256": "095315ef13b982c93001f03f1b0f231798de758e48d550066057382978783d10",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-closure-readonly/validation.json",
+      "bytes": 31824,
+      "sha256": "de225335ae3445f06fec737d16b50006829a6cecb88c856ef54a487a9a72a53b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+      "bytes": 8326,
+      "sha256": "c3fdde943f885d389a37aa9b3769b240b3270e8d3d48d658a3f09b315929741f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/artifact-index.json",
+      "bytes": 11133,
+      "sha256": "bb1ea5ae1556419fe30dbe59a474240e9f7d8937dd216224cb07d10fe3abebd2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/channel-receipt.json",
+      "bytes": 768,
+      "sha256": "4c860b2fb0c86dfaa6198e21dd45345aeb9ad48ac3e8a40207299a58cc59d9e6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/apply.disabled.log",
+      "bytes": 2483,
+      "sha256": "1fd7b78e7e9dd3bd472919e6d4a55a3e5bab828325afa75fe21f1806e37487f3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/before-duplicate.artifacts.json",
+      "bytes": 649,
+      "sha256": "4646a78abfec850c15f9a0fe9d69216ef8fc59eaaae92863bb3a6e8cab5938ce",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.after-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/claim.before-duplicate.json",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/deployment.receipt.json",
+      "bytes": 1755,
+      "sha256": "b65c81692c2c92cf3b47a2fbf267a249e272cc1d3b1d721d7dace9d3c03eb36a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disable.apply.log",
+      "bytes": 593,
+      "sha256": "7d17d7bfb218ba2c36b8f2d27b4ffe963de7192d15b9dfc82639b49d3c048005",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "227e6076fc561c3edce79bbe799b02e5a80d814692047f4faea23d485a5eb0b3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.receipt.json",
+      "bytes": 444,
+      "sha256": "1b64a19e99da3a23e204b6814104333c9a159a6d456865f18c98a5e8bba57192",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/disabled-probe.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate-artifact-comparison.json",
+      "bytes": 773,
+      "sha256": "aa83ee5cd18d1eca6a55f0488eca67d4762f7ac295d06e3895c620e42b716352",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.invoke-metadata.json",
+      "bytes": 442,
+      "sha256": "2c3945ec19ea4ebe36db12b3acdac3603952d51675964e53710649be37069449",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.receipt.json",
+      "bytes": 545,
+      "sha256": "1310a47b62fa47c5716f358f6cdf8f1df12e5aa44798c3589218a810edf74911",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/duplicate.response.json",
+      "bytes": 141,
+      "sha256": "1dca4aa47c8be5c85834c065b4556aa622bf3ed81840e97499bd7036a5d1f156",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-disabled.plan.log",
+      "bytes": 1505,
+      "sha256": "12882f05136672de149013b05f3f341fd3b9f0790300c52288d4747c209b6d24",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/final-lambda.readback.json",
+      "bytes": 274,
+      "sha256": "cab61101cb36b04f61c984adcd11551fed60a8994417a22d4fadb661e48ab491",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.invoke-metadata.json",
+      "bytes": 478,
+      "sha256": "7081b69dfd675e419f6a0c0691a299a449d0bc3766c1035c71f7e5ad791417a6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.receipt.json",
+      "bytes": 545,
+      "sha256": "b90946fc9ca56d16461441d453dde6cad4daaab694650bba91aae29383d52526",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/first.response.json",
+      "bytes": 141,
+      "sha256": "bbacd0d12bfd0cd043f0714442bb33ce1920b0faf8c9429305b329385ab04993",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/invoke.event.json",
+      "bytes": 134,
+      "sha256": "5725a60d4f1cc6b786bf94e4e83d246fcbb566d4e81cdf1c99ac0959d7844cc2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/manifest.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/notice.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.after-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/result.before-duplicate.json",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/s3-upload.receipts.json",
+      "bytes": 950,
+      "sha256": "1c54072f5160b65c932fe44eba8b08505ba3621f3ab7f86ddc1a6f688ec72804",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/secret-registration.receipt.json",
+      "bytes": 234,
+      "sha256": "d3e88a86b18dff2635705a34cd6dd31432a49f088ebaa00cf6d6856c79f39907",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/sender-iam-policy.readback.json",
+      "bytes": 2230,
+      "sha256": "a7a1e21df04b905fb2b1855194130e7aad17315d2d96c740eb53d1ba94b619f3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-1.readback.json",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/source-2.readback.json",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/state-resources.txt",
+      "bytes": 446,
+      "sha256": "6074cebf467f21b08615dcd88c601ac9cce2f84e309e93500dc05aac58e05a19",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.invoke-metadata.json",
+      "bytes": 474,
+      "sha256": "4a234813e121e2a0d3e5e349ea25a50711f85e0b2720efc91242d10f1bd63058",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.receipt.json",
+      "bytes": 302,
+      "sha256": "d1afe4613fc3d85241f6d36d36a804a96a1ccc8607e3adbe435b40948ea12e8f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/raw/stopped.response.json",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/slack-received-once.png",
+      "bytes": 101435,
+      "sha256": "706ec308799aa0f33b052ba032bb138eebd44938c3b3c93315aac75657334767",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/tested-source.json",
+      "bytes": 1871,
+      "sha256": "4bd7f959426e97110ceaea27ea34882884f4b81b0e2399b523a801f3c6fa9805",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/trial-receipt.json",
+      "bytes": 4881,
+      "sha256": "20def975719efe641caf7c65f33c1c88a9f6d16694926e7eca144bf56e2f2d85",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication-audit.md",
+      "bytes": 10335,
+      "sha256": "3239dc36c9b58be27a30b09f6beb3fb7d1e6125d704af410a3d8011c28df3ecd",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-slack-publication.validation.json",
+      "bytes": 36809,
+      "sha256": "68b0ffb6216aafcb3849b2f4dd2a556f0bd67ad3ba8ac9e0a59df2a54d1d47b5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design-audit.md",
+      "bytes": 9904,
+      "sha256": "6c58cac730fdefb7dd538708a2fd91e6b490e52feb8147b08f412b36b772ebe0",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-design.validation.json",
+      "bytes": 38159,
+      "sha256": "3cedcf6f98d8afe2d5db893c6dc7b6ac5208f8331a39bb35c84a4fd78240978f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/audit.md",
+      "bytes": 9064,
+      "sha256": "5840fe8ffb174421280539bc154ee206a6ed4c9d65970910e6734b489713955b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/initial-tests.log",
+      "bytes": 3028,
+      "sha256": "3a917bc7aa7499df26341aa95fa0a334d87f97c1da9ad49d04db7c650d1d6c3c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/inspection.json",
+      "bytes": 2732,
+      "sha256": "abeda03aa8e09aed48948cbe581307115c895ac10d735481f0d6f674b9fd088f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/runtime-all.log",
+      "bytes": 69265,
+      "sha256": "884ecd8b3a5ea087ba3a4820cad92d6e1a771056ec095b97fa9466a84f147638",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/tests.log",
+      "bytes": 3028,
+      "sha256": "52580238964bc9a3f3cd3081e5f307de7a8743d5d8abc9fe161e5a77d313adb7",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-plan/validation.json",
+      "bytes": 77442,
+      "sha256": "d4445f27e772025593c87e604bce18558d274dd5d02672f0bcfc272776d3e23f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/audit.md",
+      "bytes": 11218,
+      "sha256": "19c5e4bf9bfaf5e4e2d2705a9cd067266fde5efb4af95da1eaf7c6177b4e7e06",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/initial-mock-tests.log",
+      "bytes": 1537,
+      "sha256": "8c2c4b6f31e5430a02cca803d8783a9df41bc39de993a370b5d43c31ac0c646d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/mock-tests.log",
+      "bytes": 1352,
+      "sha256": "2909cd33e7b5a0fcc31f9e0ac8128a9b0f0cbd1774a7ddcea76e0a5196cfc64f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/runtime-regression-tests.log",
+      "bytes": 4325,
+      "sha256": "5f20c867cea28c9764240658c10e5dd4b69f8d4b6545bbff9d78e335f3060bec",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-terraform/validation.json",
+      "bytes": 46136,
+      "sha256": "95440992281747a1816de744466fc2ffbf757863c330a84b1be19b2b85279cf4",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/audit.md",
+      "bytes": 12018,
+      "sha256": "d42745fd5218c8cfd013bfd5c54cca3410a8608f6765a83518a2b8cadf9215c2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/contract-all.log",
+      "bytes": 20284,
+      "sha256": "46ab8aea7a4ac3fecbfb31f99dfbdcacf93ae36c518d26a1cab61cb9e767c206",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/initial-tests.redacted.log",
+      "bytes": 7160,
+      "sha256": "6880f5fde3d123dd9208d080e1e6d48fd4f852602175192a7602d82588f06cc2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/regression.log",
+      "bytes": 4584,
+      "sha256": "5ef21bf6a7b123b9a4558ecc9597abea3bda715bdd1d2619d8f699680f27fd84",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/artifact-index.json",
+      "bytes": 1068,
+      "sha256": "5b5b3b931ec0297fa635e4f078b7b365d4bd858aeef0dfc8434364dcf0e4b77c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/fixture.json",
+      "bytes": 292,
+      "sha256": "6ef0762d59f8ecb034a671e721f7c0674635b24c6484c248a03c500867afbffb",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/plan.json",
+      "bytes": 9531,
+      "sha256": "a03549c29c54e273cbf7a2e62dc48e2fbe1589fcf9ba97923deb197f22f30d6f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/rehearsal.json",
+      "bytes": 28301,
+      "sha256": "ab0e53c20452b8e6b88202a83f94dfac8b6bf633dd88cb1917bc66406e6a6e7a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/rehearsal/request.json",
+      "bytes": 398,
+      "sha256": "993a58eab3d224720318dbc6e350b62ada42f9c86291ae939d4fdc0f7f7590b6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/runtime-all.log",
+      "bytes": 58717,
+      "sha256": "2addb60bea50c5995fc35239480f9d7c777991afe8365c8be2e1c22ef45db71f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/tests.log",
+      "bytes": 4358,
+      "sha256": "5c0e4feb8943d88e481594003306a8e4ad867a0b09d4ecd8437fa1b3d1c7c37e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-tool/validation.json",
+      "bytes": 60647,
+      "sha256": "fd3834b6426e8e6855f16049d1b59675d4a071de6deb9770a145dda08c6ffdcb",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/audit.md",
+      "bytes": 10513,
+      "sha256": "e21e948030267682247f8666805c415320a6f0ca19cf5078d0f364efe3c5e2f6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/initial-tests.redacted.log",
+      "bytes": 4462,
+      "sha256": "bc1ea1ccd47da737dedb89d652f9b3866df300afab2feb340f6667c6e676fd76",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/runtime-all.log",
+      "bytes": 66341,
+      "sha256": "62de9d759e61e59d9fb9a430000dfd20f273203f272c17d8b09d56603b6da6f3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/tests.log",
+      "bytes": 3750,
+      "sha256": "8a21feb6e4c955616e49ed4413e07869f273666d6846cdac574ec5d5122066ce",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-transport/validation.json",
+      "bytes": 73752,
+      "sha256": "4d1d2605cd479918db356cecb56e28c298116d7eead9cd9b8f84dcc9531d29fc",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/audit.md",
+      "bytes": 10669,
+      "sha256": "681a810bb927292a68751ecc5bdbdbe044c72af03d859b56064aa50eb5ea9e0a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/initial-tests.redacted.log",
+      "bytes": 5079,
+      "sha256": "4b45107b86511546f7afa637931c8ff72ebb341bfe42d9314e67f63e2fc03918",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/runtime-all.log",
+      "bytes": 62695,
+      "sha256": "bdcdb18cdc1be506ba1c8ddf96beb5565bff6da1f7e4e773b03607bcc547401a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/tests.log",
+      "bytes": 8336,
+      "sha256": "2067a69c6faf584f6c3020510136b1767d6ac11893ec8918aa40586db8d0abc1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/validation.json",
+      "bytes": 65782,
+      "sha256": "37ff4a3191e1febb49d8d3636ac9f8a863a1bd6a5314a1d13e794d130ce52002",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-12-LBT-60-stage2b-storage-verification/verification.json",
+      "bytes": 618,
+      "sha256": "fd5a50af087961f93cd4f88ab5e7c15cfd4188c0e65c9c77b4758bf27563bb66",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/audit.md",
+      "bytes": 13179,
+      "sha256": "0ca348d42b8eb6d82d85db0cca33348f46baa8c8eed8208c08033cc2fdf1c55b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/boundary-initial-tests.redacted.log",
+      "bytes": 8718,
+      "sha256": "e21140765a5e5cf5a06498d2de9afe910304bf0104c2590bf1dc97391246dc2b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/initial-source-hashes.json",
+      "bytes": 489,
+      "sha256": "67536e94859d4249446a324eecf3ffbda15dd1d38d332f853b6d0d104147eeef",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/initial-tests.redacted.log",
+      "bytes": 8865,
+      "sha256": "08012d5f2bca7129c34da592a393aa3683234876609f3ec73bb102133fed92fe",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/runtime-all.log",
+      "bytes": 78772,
+      "sha256": "bdc929d11829fcd3a5566b1d73e0b612ecdde4d42cec2fb7fa3a0ab71abc4be8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/tests.log",
+      "bytes": 6622,
+      "sha256": "b636d88172bc0b42aca1bce7100ce443b4b55e9d6d529f65241c93bc81a58621",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-collector/validation.json",
+      "bytes": 117814,
+      "sha256": "dbc017edf3159513d502bbd66d2ac540c14ba9c319fb48fb24301f642fd95c32",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/audit.md",
+      "bytes": 10233,
+      "sha256": "65e7c294af0128beffc731b3d6e4cad19f4fd35ce5a423bab23e876f12609a09",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/initial-source.json",
+      "bytes": 63427,
+      "sha256": "cff6dcf03b988b891d6071a5fa1ca5402e41880c7ade92a09e95b6ef99b15e88",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/initial-tests.redacted.log",
+      "bytes": 4895,
+      "sha256": "fb7b3ef539284bd05ef2b7d51e40dede94b7ad7fc05d5f42f0a7a70605930b1a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/runtime-all.log",
+      "bytes": 84375,
+      "sha256": "e73edb801baaee5013cda35461029b2ded09dbe3d6ad15a2a50fbf7037c93141",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/second-source.json",
+      "bytes": 72854,
+      "sha256": "28f8dfa424bbae70c1bca590ed933eeeb225fb00e093c30ca33c3df1a6d6e0d8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/second-tests.redacted.log",
+      "bytes": 6184,
+      "sha256": "f47c4a016d9a1303d148bb5c50c65054df0b3b4c8103a52d54d9ed8824dea103",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/tests.log",
+      "bytes": 5524,
+      "sha256": "00e13aa73ec65839da61ff6e8892b9ca3248c968a560130cd7f7563e7c6c4565",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-storage/validation.json",
+      "bytes": 139609,
+      "sha256": "30724580f1a2dbc947737e6db6b8d5b1a8b3edf022526c536393d99876c7c9dc",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/audit.md",
+      "bytes": 10959,
+      "sha256": "28bb3264b14923350e7dd18b703dcae6f39faf404dac19a326b95f61e6845355",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/initial-fmt.log",
+      "bytes": 5537,
+      "sha256": "0bb767a16d54f656397f93248bf7308d055975d2eafec035e2f0f33b247f682c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/initial-test.log",
+      "bytes": 4066,
+      "sha256": "a64484f6fb5c603a58bc9a7dad84a566057e8e510a54847a1e8b32fedd4617be",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/mock-tests.log",
+      "bytes": 2990,
+      "sha256": "63fb8c560bd37b129179af47d1197b399cd2d04ac0b7ec5274f2526b6bac47d0",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/runtime-all.log",
+      "bytes": 72253,
+      "sha256": "3597a1295a39a21e449b3797e77d1f84fab5cff481ac6cf63d53f4987dfc6259",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-archive-terraform/validation.json",
+      "bytes": 100618,
+      "sha256": "4c0babf80a1b3ba1d77f6f9b0c3959f30d556b41a72e4cb826a6b15426a16032",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/audit.md",
+      "bytes": 10632,
+      "sha256": "b2b5c17663e4742bc7613ed684892d71f08d363236d8d6f5553203be080aaf10",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/clean-env-initial.redacted.log",
+      "bytes": 997,
+      "sha256": "3b1c9493b65572ef38d396fd4739674ff7036a3b0355180ba804ad42d6ed803a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/initial-tests.redacted.log",
+      "bytes": 3942,
+      "sha256": "81947f664a125b9bca7da34759cac40fda493d9c46fc760ef35b88122f0030a9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/runtime-all.log",
+      "bytes": 71945,
+      "sha256": "454c446bf5f5bf425fe4291669f1f50ad0f2bf898d7b3ff550192597bdbe2cfa",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/synthetic-archive.json",
+      "bytes": 7536,
+      "sha256": "e085babb7a5e2dc6cb10a72ef689184e2d5304c5e99244dd21f44a9d12a92ba5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/tests.log",
+      "bytes": 3092,
+      "sha256": "2503154fe5da361c5f76ef56ff7fd935407ba0068ad6022f014eec43f7edc69f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/validation.json",
+      "bytes": 88437,
+      "sha256": "de0df554ce9a89ddfc30b0dfad28f887114f3dccb7c057a148577f423e3d4a8c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-cloudwatch-archive/verification.json",
+      "bytes": 500,
+      "sha256": "da46331fe9873f2df5f07638b57b9b3eeae15d1015c2c8a475db1f946f03098f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/audit.md",
+      "bytes": 6104,
+      "sha256": "e27b087fa380be261c82dd26547495cb640108e8d841da9649138e18b901227e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/runtime-all.log",
+      "bytes": 78955,
+      "sha256": "ddabb33d66753cbe29e7a44a69025b2bb919ceb34f7ecbdd3f08dc0fcd0bedba",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/tests.log",
+      "bytes": 6806,
+      "sha256": "5dba65822b9e6efc51bfb8d1ed21607f1607458580c0df98d7c4f54bffbb6f48",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/validation.json",
+      "bytes": 112177,
+      "sha256": "ab7dd7485edfc3a920fc35c07053dc897784d07c19f22d09c01377e6e1963ab0",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-collector-windows-acl/windows-ci-initial.redacted.log",
+      "bytes": 26754,
+      "sha256": "ae837df93dae5a5fba68f3d87f507f2081d500bd6acc33f1b88d9480b81098d1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/audit.md",
+      "bytes": 8204,
+      "sha256": "49a4331269e002bfcfc496a75151a27ef3dd90668175325b71d4e9f05dd408ca",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "4e73b476a8d2a53f4d450bcd9f04e22d80d8046cf4ffe48450e51add91af9487",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/executor-tests.log",
+      "bytes": 4922,
+      "sha256": "7ce0f94c32eb9b477e5e4a18a4852320d251cf80dccb44224079236fecf1d34e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/initial-stale-package.log",
+      "bytes": 1569,
+      "sha256": "79e196f86044b082a961be491c852fbc278659a84ae7ae7efabbe75a46578588",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/runtime-all.log",
+      "bytes": 84713,
+      "sha256": "1b9081a8e73400ae6727982f6fb5aceb4459e45128eb83af8e27b767de562167",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/second-stale-package.log",
+      "bytes": 1569,
+      "sha256": "75b808a1ce9bd9a9ef0988e24a12c5e17ef6c81b090bc7c6f3c911b9de512a36",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-init.log",
+      "bytes": 707,
+      "sha256": "7c7e43b390bf589a7d4dfbfc3086d2772e7d57d3e9aa7f78112b8fc19374eed9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-test.log",
+      "bytes": 681,
+      "sha256": "8f5cb7dcb4fb919b890678873f7e73cb32be1bd495a355e36997ed084d8dbe3f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/terraform-validate.log",
+      "bytes": 40,
+      "sha256": "9e51e3066ff534543e9bb5c1c505246b7e25f637b5f66874d705166eba3d5ce5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-listbucket/validation.json",
+      "bytes": 53918,
+      "sha256": "b6db08ca2defd64fe8f48e52a461f6a8f9ac1de60d51dc129a9f135e9e3b01f3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-accepted/README.md",
+      "bytes": 2160,
+      "sha256": "7033a62687659161c966aa94a17043ca9333a07d0f02504dfb8d1a54ca88c033",
+      "review_scope": "QA_ACCEPTANCE_RECORD_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-accepted/acceptance.json",
+      "bytes": 931,
+      "sha256": "8d1e07c8a9325713bf44e678614606bf8d496f3fa8045ac5f397ae33e20d961c",
+      "review_scope": "QA_ACCEPTANCE_RECORD_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md",
+      "bytes": 14123,
+      "sha256": "3ac7f1756416ab1b5d90c52e3e3ece5f0c0a979d05c95e0c53ed917732196ab3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/audit.md",
+      "bytes": 11567,
+      "sha256": "1fee94b60669d0693076fb44043a2d51b47add862f9d186f2f37bfe0e3f0626e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/historical/delete4-apply.log",
+      "bytes": 1569,
+      "sha256": "7bfb7d851bf9f5c06bcf0e503188e7e1faf0f116115c9566e43b0e3f5afa6b7a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/historical/delete4-apply.receipt.json",
+      "bytes": 328,
+      "sha256": "8806f063960cb04b7cc84390cdd1aa0654a23a1c49519f8f500d386419283047",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/historical/delete4-plan-review.json",
+      "bytes": 919,
+      "sha256": "83de8770c1aa9ba64fbab27be970e7cb89cc352284bb633169a72a5c17d6493e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/historical/provenance.json",
+      "bytes": 1013,
+      "sha256": "da7926a430666dddfa4485fe3055573ec094ea8fd4733f5c44f00be9ea2dc390",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-encryption.json",
+      "bytes": 801,
+      "sha256": "1ef76d014b0446d123755e3963e73e97873d1aa55af7f341a9ce387e0f005128",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-lifecycle.json",
+      "bytes": 626,
+      "sha256": "0225ca10b7a2c70f24d0387cc6b69f85eb4b0cd3d18424bf09091008b376a79f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-location.json",
+      "bytes": 491,
+      "sha256": "8aac9dbdfb45aa7fba1307516d81f3d1f187fb02c3c0daf943ad12e93766042e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-object-lock.json",
+      "bytes": 640,
+      "sha256": "f200e4b932a06599a008552861110b1d91115b831fb83235c8046132d2caa4d3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-ownership.json",
+      "bytes": 588,
+      "sha256": "b40fa6c5a6d2e71f432dbe493aeed33ec2a10fc9a3c0ea21efd7686c27a32b60",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-policy-status.json",
+      "bytes": 510,
+      "sha256": "1dcceae543fdf528d93717c9882f0b7074811d47d2da20c542575360bea53ee9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-policy.json",
+      "bytes": 788,
+      "sha256": "d0ddaa49a9b4d40ac5f2ce59506365c806f9b3b3983ca21ea1d63b0696a4b601",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-public-block.json",
+      "bytes": 634,
+      "sha256": "98164e621cc72ac4d5336d424e1480d183afdfe96ec1baa298f7664fc9ed8545",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-tags.json",
+      "bytes": 615,
+      "sha256": "621a9c612fe3ec2e60aa2c063b4c35f47c419cddc06bd23ba5af9cac672af2b4",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-versioning.json",
+      "bytes": 476,
+      "sha256": "fd119358202aafcb1c50cd63510dc2a990dbd1e801c7483e5aeffe254e50dce1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/bucket-versions.json",
+      "bytes": 2975,
+      "sha256": "9d3314aff68fe6445b95ecb5efdd5de4592eb73890f00d01cb049c2d5c99d939",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/cost-tags.json",
+      "bytes": 794,
+      "sha256": "2d3f6ac3e6399116543d2489f42601d9e98241b28727a455d75b010c57697504",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/cost-usage.json",
+      "bytes": 2589,
+      "sha256": "a3964447cc5d67f3627f9cafcf006784f768311a42b4df99f8853398b0d89fa0",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/event-presence.json",
+      "bytes": 1262,
+      "sha256": "3003c7ffb632f955529f38942875c698260c9892702cc38e197c455fd7b15765",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/identity.json",
+      "bytes": 494,
+      "sha256": "7d6ad1157dd40f4ef96ccfdfc4de192c80f379a4e582319e3af453a78f2a5e2e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/index.json",
+      "bytes": 10058,
+      "sha256": "f8fc909408f28ac30f40df929f4d38dc566b92086774e24c3b9536bf8f2a8da1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/invoke-config.json",
+      "bytes": 749,
+      "sha256": "05ddd1df4e2b96d28319d52f9438829e07287dd549492d706e6d876eafbd8c9b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/lambda.json",
+      "bytes": 831,
+      "sha256": "9ab455961a8b18ba7fed90458d318d28595f1e449063518ce11b2aaddd1ebfea",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/log-streams.json",
+      "bytes": 2161,
+      "sha256": "d921cc6deb4dec30f2c43b7e0631164106b82e43dbedde89f3066626b5fed299",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/logs.json",
+      "bytes": 1050,
+      "sha256": "c7a0b66d3534955b83f97bc17a03bb49a73e10492475bb41f26b83477672bad8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/original-claim.json",
+      "bytes": 1712,
+      "sha256": "c91bf1a8e71b0d44113f0180a1886b5e5372eefdc9e663070f6ecc57b00311c5",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/original-manifest.json",
+      "bytes": 1576,
+      "sha256": "d896430a2d91a76bdfda8f60d27476ffa46455838246e487cb3e47e79f330184",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/original-notice.json",
+      "bytes": 1726,
+      "sha256": "6442677855917336b67dc5da8342e7c83ac9f3a301f95ef0d2b318141bfa0342",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/original-result.json",
+      "bytes": 1718,
+      "sha256": "3593b6b0499f1f4282973a0406d4e543148264939033b7f4de28d799f6c9aebb",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/secret-metadata.json",
+      "bytes": 1170,
+      "sha256": "a502e906fa58792f96ceb4efbe6aa8389a5d83db1ac6fd6f95e46bdbcec4ce8f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/sender-policy.json",
+      "bytes": 644,
+      "sha256": "20b834ca0826b9da14741d6aff8005c588ef140b16dd020723bcb5937b95a22d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/sender-role.json",
+      "bytes": 655,
+      "sha256": "b907b5ba741a388637d8ea8732157a4a80801850dddb9253bd2af7f916b312d6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/state-head.json",
+      "bytes": 785,
+      "sha256": "ff964285629b7769719cd44bec3edea9e6d2c373ff59e6292deaa9bd20f0f900",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/raw/state-summary.json",
+      "bytes": 2121,
+      "sha256": "460452940d116d26538435d33d9590649995f5b634a895eddd7969a42fbccf5a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/validation.json",
+      "bytes": 77928,
+      "sha256": "429e309fcf6d93cf753bb7f15edb24528abcb88a03d60e45e3b51deacc6098a8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/verification.json",
+      "bytes": 7697,
+      "sha256": "0710cf8cefb5eb7ff21f71e3154601a91db73bd6f5630e281dac4dc3b96b438a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/README.md",
+      "bytes": 5515,
+      "sha256": "7b7d79114d7b00f126e79346d55de88cb4bf77e93f1d5718d39db163519a21b7",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/audit.md",
+      "bytes": 9100,
+      "sha256": "eb48c9b0d3e41fb1e309314785a425b6a39d4aa05acf88bfa923224fc424b88a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/cost-summary.json",
+      "bytes": 1494,
+      "sha256": "96b041378f0bfb8ffbe1eb07be5f24e7275fea0ec5797918e627b69bf1776e79",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/manifest.json",
+      "bytes": 4071,
+      "sha256": "389a587a8b81576059604da6f0df0ea061b62fc9c6e7d236b34420cf0aa11ac8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/cost-services.json",
+      "bytes": 1968,
+      "sha256": "e1b7cc8c3d0e7673d25d3a5c1c253a1db2937dec4b91fc407ebf0153aef73e60",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/cost-tags.json",
+      "bytes": 669,
+      "sha256": "385b07c278ccee8e24b494f519a90b3e1778d5b5bc919356189fdb99080f86d2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/cost-usage.json",
+      "bytes": 19228,
+      "sha256": "6a45c5febab57bffe6b23dd00f8a7fa6e5a869352593c23df4194e9186d4ce33",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/identity.json",
+      "bytes": 493,
+      "sha256": "15d43b94575315da772b57b5012bd2922110b87aa7c52e8f79a9f1667f5fdd71",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/init-receipt.json",
+      "bytes": 520,
+      "sha256": "4ca6c48484ce6b31df2cfbdca41ff893360371e3dd14bf5da6b179ebf36785ee",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/lock-after.json",
+      "bytes": 544,
+      "sha256": "2bf212e65087f08152dbe3cb42d55221b71b45e9c112b09a2102635864be37bf",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/lock-before.json",
+      "bytes": 544,
+      "sha256": "4e892929ed793b4dc545ec59dd8819de0bf6ed96602bf3a27166312126feebf2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/log-metadata.json",
+      "bytes": 946,
+      "sha256": "366e3ca9127ae69a1431f1aa53f2a97fb85500c8c98788dc93386890fcc28374",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/plan-receipt.json",
+      "bytes": 746,
+      "sha256": "8e41032d5e149c62ae86ad09cf102b5a726cb9037c634b9bd5153ed0456b81f6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/plan-summary.json",
+      "bytes": 5416,
+      "sha256": "fd4a347f03aa728a373afffb973a8bd6582866120d3c6540d8b13440b9b5cc1a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/plan.log",
+      "bytes": 1229,
+      "sha256": "ddf5f23fc9cdbc3dd71cfedb3b40a73a663ca44dc125b3617f1a1c621566d13b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/secret-metadata.json",
+      "bytes": 1115,
+      "sha256": "8649e590d111bb69d3e7b6275260abedadf10059bbb07f339e7d4ee5c082a40c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/show-receipt.json",
+      "bytes": 455,
+      "sha256": "43ed8f46d98746f8656a4886efe2de0da6abbdcc79c38097124a13ba567193e4",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/source.json",
+      "bytes": 825,
+      "sha256": "dc48cd422ffc0bbc96acb1a7d9587bc54d604db93989c075e57f40b8aa8b73e7",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/state-head-after.json",
+      "bytes": 844,
+      "sha256": "e11dcd9481a1b64f7441cfab152b22fad74fdb24a28727bb45cd33e629fb14cd",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/state-head-before.json",
+      "bytes": 844,
+      "sha256": "cc01fb0f5c0835186628b1b6884fac493b9edb497ba427c69cb7fb5a6bc3a29c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/state-head-final.json",
+      "bytes": 708,
+      "sha256": "58a6cf1087fe6a3506883eab3dd076073d68430cf9039d47056fd5ed2ea7e5b7",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/state-pinned-summary.json",
+      "bytes": 980,
+      "sha256": "50be64f2dc0cf103d9662b10a591962640e21c0f6e2d4a8736f492e8d040ec53",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/raw/state-stability.json",
+      "bytes": 369,
+      "sha256": "3e0bfb180b076e2976d17473dff078ddeaf1b76d5f31bb56c31742cdcececd6e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/retention-decision.json",
+      "bytes": 1262,
+      "sha256": "92b685de2bd69c44dd80426f80ca54874569de2f5c07ab6e94f54f0d9a6cfc87",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/slack-app-observation.json",
+      "bytes": 994,
+      "sha256": "9edc26b24953a967d9e5b58ea25267782b9a123ccc23db4675843626b0402fde",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/validate.py",
+      "bytes": 5264,
+      "sha256": "fb33072cbc90ea4f9a41070af182a6a2d4f6938e1bc9570fd0c8d68f9ad982ef",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/validation.json",
+      "bytes": 79831,
+      "sha256": "520544afcab3e00eee0b1719b9ec5f755dbd7553e65296106451515111ee366e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-final-readiness/verification.json",
+      "bytes": 2822,
+      "sha256": "5798be235bcef21cd06074295e0865c19e6690e2e51e2f004d840dcbc4a28734",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/audit.md",
+      "bytes": 11406,
+      "sha256": "d03c983bb48a003d71d5ee8badd26a7e755e64d625fe0e8adb69e68e9af0a7e1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/command-receipts.json",
+      "bytes": 1394,
+      "sha256": "a07ddd77c4f94dc682eb0a4adff3f132d332c3e16526fc3b262b21586e5e4794",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/init.log",
+      "bytes": 206,
+      "sha256": "5a240e01d325960a18f8978296221a1c5eb031ba214287750dfa93b1c007b06c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/mock-plan-summary.json",
+      "bytes": 17826,
+      "sha256": "f0bee3ab353647f510b4c0ad4e72ffb062a6f0c8d8200072b12a9cc772558213",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/mock-test-summary.json",
+      "bytes": 30006,
+      "sha256": "7fef2226a3ce2cf10814a736c8b2fdf534ab7363e3988064191a08a76cc424c2",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/validate.log",
+      "bytes": 38,
+      "sha256": "f7997225125835fdd14060ac776d273f394b874f9a481b9e2122c83dc8adc5c1",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/validation.json",
+      "bytes": 88449,
+      "sha256": "5d7929185b75efc9ca15d427f4eed42148da7c5e57d64153d57b08befe4e005a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/verification.json",
+      "bytes": 5881,
+      "sha256": "058beb7341bf044e866e7fc04918bd5ff09a9a25550cf726d8e4e331b85c06b7",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/README.md",
+      "bytes": 7683,
+      "sha256": "5749fc9cd2687102fbb0bf8ff6da10496a0a3bd4ea6eff44fcb0d119b6d35519",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/baseline.json",
+      "bytes": 841,
+      "sha256": "ecff39f55f501b0b4971a7aa3a0359f8e00e8e66e688b160a5f2ff73421e1de6",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/cleanup.json",
+      "bytes": 2237,
+      "sha256": "e86ba20e3ddbb7aeaea0be276a7b6a4c5fcec62c98f9f91b55435544b6ff5f81",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/credential-cleanup.json",
+      "bytes": 1054,
+      "sha256": "db3b671c93388f6a308fae8d60990828dffd0427af3b02051a3eb997777c7057",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/credential-registration.json",
+      "bytes": 1699,
+      "sha256": "0342304f1289b25c9193d64de73a66c8e84e0777735c42e6584048afc9e4559f",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/credential-verification.json",
+      "bytes": 1336,
+      "sha256": "fd3a792e29809a797d8e57fa9acbae316a5e688d3407881940449e85fb476b93",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/dry-run.json",
+      "bytes": 1065,
+      "sha256": "8e23ae329a441bb6b920780c3f5fb048690af820c34be44b35579cd96c1c86e6",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/latest-observation.json",
+      "bytes": 8219,
+      "sha256": "590f821808fa1eb4cf2c486fbe421c817751928ba948fd1c9c3e56cef7776a22",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/plan.json",
+      "bytes": 16465,
+      "sha256": "bc7834671e20f8236250cb8ee186faa1b91573b6a5aee4828b5d6b50a407d399",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/post-cleanup-baseline.json",
+      "bytes": 878,
+      "sha256": "7a0ec83e28ddf203499274291138db0dcff0f27ad02737cbe1896e537163aa4d",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/runtime-prerequisites.json",
+      "bytes": 1497,
+      "sha256": "e9b0bcadef70957bee9fe58ae46d2cc4d1b815b2a67478593e8c26f76523e325",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/start-dsn-target.json",
+      "bytes": 434,
+      "sha256": "497ba988b0dfd918d6111162175f586eebcfc11b050ca7b9f03a389782dd08c2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/activation/started.json",
+      "bytes": 818,
+      "sha256": "5f5308111985cfc699b0eb86e234430c079465d07da89fb2b770d876eb694e6d",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/audit.md",
+      "bytes": 13078,
+      "sha256": "71aacfc0e0eb9c335183cb5278195debbd9bbc6f1d8cad610ae359374d876d48",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/bucket-notifications.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/identity.json",
+      "bytes": 493,
+      "sha256": "c35ae6c314dfab2c1fc802617ce41ee21174cda11d94197e2286b68eb1762943",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/lag.json",
+      "bytes": 2635,
+      "sha256": "5c49a78c6a0b24d3658d059eb964b065879f2655245cf8e9f2049d78abcb47a5",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/lambda-configurations.json",
+      "bytes": 2485,
+      "sha256": "529d16d7e748200a14ba838894ad62468d5e901faa3e8aa09d484dd2c8e147e4",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/replica.json",
+      "bytes": 1221,
+      "sha256": "430ebdd2f9b40c3251892711c35f29bcc5bdd2cf5692c2812b978cdaa30763c0",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/runtime-source-match.json",
+      "bytes": 3304,
+      "sha256": "57008c8379a85984ec46892862c9c802f5047a1414e3151a06cee6125f0b61e9",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/seoul.json",
+      "bytes": 768,
+      "sha256": "406ec90c53993c2136bb44163cc940b4b380236636bfe68a5266262f5c208e6a",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/state-machine.json",
+      "bytes": 4537,
+      "sha256": "c19bff3517c4cafd90d2ed2b14676ac36dd77553649be8e16a0cc003607a9f0a",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/deployment/state-pinned-summary.json",
+      "bytes": 1319,
+      "sha256": "cfeaafe7ed23d55d4490820b693af143e8b4ce9b576b77296a8f6300539f53d3",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/evidence-negative-tests.log",
+      "bytes": 560,
+      "sha256": "6ea00df04cd4a986380074f598834b5254b70c02c1dd481ef9b8c00f985eefad",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/operational-mock-tests.json",
+      "bytes": 507,
+      "sha256": "c7bcf4a2a0b474f3bc596fcf365efec905513796f06e6b6d8c8c27723b1cf167",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/operational-source-hashes.json",
+      "bytes": 2775,
+      "sha256": "b3262a5a967d95c078ee9503a76f19fc44e80cf2cdf57fa11a250498e6dced17",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/artifact-index.json",
+      "bytes": 4458,
+      "sha256": "d176d46c8ee2dd68662fa6969ef17a9a231c8658b0d039c8d1853374f9fe52a6",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/collection-request.json",
+      "bytes": 824,
+      "sha256": "a70695499c23c9d05cdecbf2624187f5aa70f8854d4f0a18a29afd4f8f5a12b9",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/delivery.json",
+      "bytes": 6445,
+      "sha256": "6e7f6c1348b5c3fadb2ecea9c5655adf948f9fa1ee02697223e8c2bb98d12179",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/execution.json",
+      "bytes": 6561,
+      "sha256": "30c939be59ebeda3f4c125572554a019f86e7fbfe2d0c77cd65e5fbf2a330494",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/history.json",
+      "bytes": 52693,
+      "sha256": "da44bd3d5841ded57c3951150383e6b41de7f69d8f38d301d4f56a0c341348e2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/input-put.receipt.json",
+      "bytes": 1112,
+      "sha256": "8d8650df619595984284c8932eb5ee0f098798b58fc4cfe798dd36759f975d0b",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/input-readback.receipt.json",
+      "bytes": 1207,
+      "sha256": "2ce7ca55450f21e3b13ba914b168aa8eac1d82cbddb6690ed26f4cbb316d23d9",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/025951e1dbf81873499d7a8a.json",
+      "bytes": 970,
+      "sha256": "d12852cac77abe11a7590331fd2e87adb5801296af40a42878289d822ca8e7b9",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/04431f3a26d90ec9cfa02e5f.json",
+      "bytes": 6445,
+      "sha256": "6e7f6c1348b5c3fadb2ecea9c5655adf948f9fa1ee02697223e8c2bb98d12179",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/0a6f3cd95479e1fad42ca70e.json",
+      "bytes": 770,
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/451a9f921e7816738c04c62b.json",
+      "bytes": 558,
+      "sha256": "fe767838f95b4adb760d6ee25d2c55de22c67b3837c77cbf0d09fc35a4da6431",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/4548a582766f77feb2a48cb3.json",
+      "bytes": 3973,
+      "sha256": "4312e4240768ecda49348d45879349c2f293dc6ebbc3cf95bf81f703b903b774",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/7c63ec0731614d025485e185.json",
+      "bytes": 1825,
+      "sha256": "6c71c3b80b8cdfc13dc65372fae7b3d1124ba1f38238252e8d719e2f47298691",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/c5bc0b8e513285bb78d9ddf5.json",
+      "bytes": 975,
+      "sha256": "ad91083625bc05c977a4281b88a5cef4e0314c43fc4cc4a36de6749c6d0d560a",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/d25e8bb6854944b842b61acd.json",
+      "bytes": 1003,
+      "sha256": "70d7bef6fcffc287083864bd8586a404b6a222bd33611e95d2cd38de65910a57",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/d5fb4197a5cd5817ee64a2a4.json",
+      "bytes": 3338,
+      "sha256": "b05cd403896e44d4d108896e5864d9db58841eb71bbef50499615f0fd3445ae2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/dbf706a9642fd2bb12e2475d.json",
+      "bytes": 987,
+      "sha256": "2a1f5675fde71322702cdd3ec399fa32fac6e627722332849a3c629f9d1ded9d",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/dc59ffd52f55db9929b57365.json",
+      "bytes": 6307,
+      "sha256": "1ebbff5fd7dd558251c660867741d3a66d162046156d415a878c67a3c4872901",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/objects/e433dca2a32599c4fbbeaabc.json",
+      "bytes": 2693,
+      "sha256": "690c5b410d1478e33870b2c8a1887ed6413584379b2b6676852a57760c3d54ee",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/provider-readback-receipts.json",
+      "bytes": 40999,
+      "sha256": "72b731b629925e3f9559da4732e788a446f2ea25038cc2b9c4618f69e0a391ba",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/request.json",
+      "bytes": 1212,
+      "sha256": "77bd8320930469c9fb2fe71963e5a806ae16c875da6a83e6380dc1dcf39305fd",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-activation/start-execution.receipt.json",
+      "bytes": 982,
+      "sha256": "4127ca31b85f2ddf3c688b1a89ad0e65ec8abb263d985a65216649e0b2119571",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/artifact-index.json",
+      "bytes": 4433,
+      "sha256": "70e6d9f60c7754c03a6419114e83d73fadcc18f0d23e1ae3fd18a8f8777e0509",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/collection-request.json",
+      "bytes": 824,
+      "sha256": "69cf6423ebd4f2886d541fbbab6edc2874fea81ff87a6b63cdaf4b6d4f03bddb",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/delivery.json",
+      "bytes": 6455,
+      "sha256": "5699aba48c29498a42c1e0216d250472c4757fb8da46d63dc60ba1092f5c82ce",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/execution.json",
+      "bytes": 6567,
+      "sha256": "53f3d78ffa270273c2723a4d223b95f295bb38e627720e7dd1857085f253d78c",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/history.json",
+      "bytes": 52750,
+      "sha256": "17f03861eeefe7dbb6bfcf4a6e3800dc19f97b3f4fcf1f416a4bfb66a65f7913",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/input-put.receipt.json",
+      "bytes": 1110,
+      "sha256": "4b2f5b6907a186fbd4ef62fff9d69ae09901f52f15f82312c1330dc2d13305ca",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/input-readback.receipt.json",
+      "bytes": 1205,
+      "sha256": "04791383fdc62a4c7a5341f40af3fd055f81af34b94a14ca11277b93ceeda2c7",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/0470ad6e3f0e427eeffc4725.json",
+      "bytes": 1005,
+      "sha256": "0c78dc3d0ce8aacb0319d0541c906a2d08234800fd6c86b3182316d79e6956c2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/0a6f3cd95479e1fad42ca70e.json",
+      "bytes": 770,
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/113a7b3620470ce5361eff68.json",
+      "bytes": 2696,
+      "sha256": "aaf2880b0e08beab1405f84ecbbc4ad4ec816efc762ae3db947b006a4513a465",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/1d4eefc50ed8af0700d9809e.json",
+      "bytes": 3340,
+      "sha256": "553cc086823933289f7d3db276f8eec7ff2290cbfac4b731baa0cddd359b1af4",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/64794e8e3068305dd7b44ab1.json",
+      "bytes": 6455,
+      "sha256": "5699aba48c29498a42c1e0216d250472c4757fb8da46d63dc60ba1092f5c82ce",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/90a5c40bcf18a61f5b4278db.json",
+      "bytes": 1826,
+      "sha256": "ad3792e9fa5b798565361c550a8c92ba4039d368db208c066193082b35919c83",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/93206514f57fb03dde4c6833.json",
+      "bytes": 991,
+      "sha256": "c9db15da9a2bab95c5f93f1a7c974b4815c16812773ba56224319ebfe90eb671",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/ab5a2e97b71dc5cc9e90d8d1.json",
+      "bytes": 559,
+      "sha256": "297235bdd262ccf88d3161ec37ea7cf321176166f140e2b45f7d7e6b2ff8d332",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/ae4b850a3b645530950ca125.json",
+      "bytes": 979,
+      "sha256": "a31b0c659c662c65ee54562bab4727e87f068f398c59ca995470b16aaa2fce2c",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/b9f493afd12f3815f1238c39.json",
+      "bytes": 974,
+      "sha256": "d8863043b87f7f96a1c6f89bdef1c3ef18771f05bcd4360c3c31ef94f50c91e5",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/d7caf01ed2c26c8f3b12be15.json",
+      "bytes": 3972,
+      "sha256": "8d58e4c9c28aecfc3e845b936f3beaa9a9b8225631a5e8a0f5e1d0c90897d807",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/objects/fb618cda1e9016cf517a890f.json",
+      "bytes": 6366,
+      "sha256": "8d45ba62c82f0ad4e28991ab0928509e85d9f2683c378b75373107a922f5d053",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/provider-readback-receipts.json",
+      "bytes": 40996,
+      "sha256": "2f4471a8f543239bd90366cdab477fbfc027a7601a0edbe00fdd3e1452a6a212",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/request.json",
+      "bytes": 1213,
+      "sha256": "4120f8ce942bdba30eff6b69d5fa2b1c7ccc6d48e39f56a239606193b2c3ab42",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/post-cleanup/start-execution.receipt.json",
+      "bytes": 981,
+      "sha256": "2e77721120a0b8f31019332168fd0f266ae6b7482264659f26eeb87cdffbbd32",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/artifact-index.json",
+      "bytes": 4412,
+      "sha256": "4bd4301af2cb95060e67499fa184b283f777676e386ced3a8c3d6d1395426491",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/collection-request.json",
+      "bytes": 822,
+      "sha256": "a859321f69a334b9495dd2bee18cfb97fe82e49fd557ffe39d28f0cbe194f18d",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/delivery.json",
+      "bytes": 6466,
+      "sha256": "06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/execution.json",
+      "bytes": 6531,
+      "sha256": "9505c44ccfea26361e4bf9cc62832f9fcb068c81c644fe44ef90bb5abc2f4d37",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/history.json",
+      "bytes": 52470,
+      "sha256": "ef85e64557fdbbd5a1da06ab174121c5c9f6edcff7103e865d6289bd7278b7ce",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/input-put.receipt.json",
+      "bytes": 1108,
+      "sha256": "79c7eecf3881122c07fcc63a8603c720f43de34205f0719cfbdf8095d9645d4c",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/input-readback.receipt.json",
+      "bytes": 1203,
+      "sha256": "1d4f101ee4777229b086076718fb9528a847af5700838c5ccc10c78adb9021ff",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/0a6f3cd95479e1fad42ca70e.json",
+      "bytes": 770,
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/19f3e687bb6d4805f4ecac00.json",
+      "bytes": 2692,
+      "sha256": "fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/2127eb1605b91c9785bdd5d4.json",
+      "bytes": 555,
+      "sha256": "b02eed11a396d9be961c6d27bd44aac3b25312cf661d3a7af3548d53a51bd472",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/2e08508e9cdb5228546721d3.json",
+      "bytes": 6360,
+      "sha256": "99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/3dd232cca988212b17c3be5e.json",
+      "bytes": 966,
+      "sha256": "138b4189afa5f2a5ae1fb5dcab8f3c1ba8275c49a497ddf113ed87b4342f2092",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/6db0ceed17a1d398fe14b859.json",
+      "bytes": 6466,
+      "sha256": "06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/72f9c38b57ca6ea21cb4c97d.json",
+      "bytes": 3966,
+      "sha256": "9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/944bd40b648a5854b017fa49.json",
+      "bytes": 1820,
+      "sha256": "0b4d0bcbf27fa70e8820378b928d7e95428d0f1f6e7cd5a23c6682bc27a70bd2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/b3ac2d23f66653da0695f53e.json",
+      "bytes": 971,
+      "sha256": "5c5af9948d6effaf8b58be995969d15948e6ac3f10752d56bd13212d76d256e2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/c28e28869793402f3ba44432.json",
+      "bytes": 3337,
+      "sha256": "fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/d263e8a0a6547e39983f4c6c.json",
+      "bytes": 983,
+      "sha256": "d664d92bf1e6deb80e3ea3a206be302104f075bd414fb8683f7989c59bad0c77",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/objects/dd4265a4bdb59af7704e0d2a.json",
+      "bytes": 997,
+      "sha256": "c4ce37ed41b85be43b110c13f48f0e601a4b94b46ccdbaf8913ea3a7ac79acf6",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/provider-readback-receipts.json",
+      "bytes": 40970,
+      "sha256": "86ac337d12d4f4ca620f04ec84ca6770734149fa383354f3855b66298d7c5beb",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/request.json",
+      "bytes": 1207,
+      "sha256": "927e82d0016bfc513b3bc7e55e0c25b14940fe1ab840f371106ba6f4e4f70f45",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/pre-activation/start-execution.receipt.json",
+      "bytes": 975,
+      "sha256": "f4f838cc176638e253ac747d3ddad20f11b93668b9718446c3831198f9481b09",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/regression-tests.json",
+      "bytes": 675,
+      "sha256": "fb3251af089507ab27a73dd549a6d0f5dce4516383c392182818f846c9935658",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/test_dr_delivery_phases.py.log",
+      "bytes": 4831,
+      "sha256": "6632276e0f540769e10c5281725ee921585d719d1fc50d53e54c9b87413a69f0",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/test_dr_precheck_executor.py.log",
+      "bytes": 4922,
+      "sha256": "6b19dddca5d0c97a076d8c7846fe9d375fbf5bcb9369a472f96edb621590ec0f",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/test_trial_phase_delivery.py.log",
+      "bytes": 3905,
+      "sha256": "4f8f85146375a65f66cd34f8b0fac5106d353e67458f0580f0a8fc406bcc8de6",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/test_validate.py",
+      "bytes": 1766,
+      "sha256": "536909b0c200e447a5aeed87e341ce134e8400cd43812f5ae3ade56134f1afe2",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/trial-summary.json",
+      "bytes": 1973,
+      "sha256": "f7ecc6e7b4710716d9e65263f67a84a96c40c06e02bfeb7ab9ffe2bfc8933e65",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/validate.py",
+      "bytes": 10196,
+      "sha256": "d120c0f52b30ca6ee7de80f5680f895b2a319276341ab58d6f5c53d12397f7ef",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-stage2c-phases/verification.json",
+      "bytes": 219,
+      "sha256": "3f783d59257b720defe3c84f410d5780ed61c0c4e7838569fc3f4491d44182aa",
+      "review_scope": "ACTUAL_TRIAL_RAW_OR_OFFLINE_VALIDATION_DELTA"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-execution.proposal.json",
+      "bytes": 4418,
+      "sha256": "db745e8747e32a36c54ab3529b1973b3df0c0c5dbbd6a3730b478421ef46e25c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-qa-reader.request.example.json",
+      "bytes": 848,
+      "sha256": "d7320206f5cfe9eba893f24e1c9bf9ec254c0beb8dbf38e4f38e56b6602f3d80",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive-writer.request.example.json",
+      "bytes": 845,
+      "sha256": "0635fef7bcead4fffc04bf07b729ad12c6cb7f7ecb82f555440a888bec540a21",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-archive.plan.json",
+      "bytes": 1285,
+      "sha256": "ef6becc0bea8b95c5e3b355500a3072353c8e65e23bd200fb8df2459d0575751",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-cloudwatch-collector.request.example.json",
+      "bytes": 594,
+      "sha256": "72458323005ab4fa4f3a94c9f9bc6d5aa595e5ac289d91a857e6a185b2c6e173",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2-preparation.plan.json",
+      "bytes": 4696,
+      "sha256": "e22677d389e7d19496bab34a651cb6e21e60ed2e53216eaaab6dbc0548bceca6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/inputs/dr-stage2b-storage.plan.json",
+      "bytes": 10393,
+      "sha256": "847a42d4c211913fc728bcfbd649751bca2eb049e9d3d8dce35627ceaaec3f2b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive-execution.md",
+      "bytes": 13193,
+      "sha256": "6c638c9eb90ec9fb097f9c377cbe3f5114592b59031ad923de563208c5c19610",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive-storage.md",
+      "bytes": 8329,
+      "sha256": "4e427cc1dac7915f703d23d8ef5cf026ff50c8710dd32c7b099caabb9ae2da7a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-archive.md",
+      "bytes": 9133,
+      "sha256": "efd5d034da4b82eef4a6d29a8e9a6e8bda356a13cc21bd09fce0c745d9061846",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-cloudwatch-collector.md",
+      "bytes": 12205,
+      "sha256": "156719e79d92b2e4cedd6b805d8687b88d6d5d91fd84800924f199c4ec216a5d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-deployment.md",
+      "bytes": 12608,
+      "sha256": "4db0d1719ec08852f2ad5f845f58b057f3efbf1c4d01413bbcb6dd734b0432a8",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-plan.md",
+      "bytes": 5822,
+      "sha256": "2312bbc8d0964a22a8987739c51dad068097cf1f09f034a617c179e814979655",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-tool.md",
+      "bytes": 9439,
+      "sha256": "2a8f37e171c7583c8e65d2accd1dafd5c5005c15d1e3abb10eb3d4ef35d2c9fe",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-transport.md",
+      "bytes": 6409,
+      "sha256": "8de9382992b499ef5cec1cbad1f7d9b76757fd20fc05562e9763eed03467a583",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-evidence-storage-trial.md",
+      "bytes": 8365,
+      "sha256": "04d7b16b6117270200aeef094103034c57158dd73176307d6c4b6de2ba0ce86e",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-first-read.md",
+      "bytes": 14106,
+      "sha256": "1d6db26868259b7bbc510a6f858362c7b2cdccfbf0d47260e9b7023b09f34a17",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-retention.md",
+      "bytes": 13143,
+      "sha256": "c29d4363f56c7c639d81bc6687118fef57294775ad270af1205c00454de28fda",
+      "review_scope": "CURRENT_STATUS_AND_BYTE_PRESERVATION_DELTA"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-slack-trial.md",
+      "bytes": 19492,
+      "sha256": "9f34cb238cbf3ff18e56af88870b6af359fd12bd13e2b1ab3649c4b89d6cf7eb",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_archive_journal.py",
+      "bytes": 14715,
+      "sha256": "ce71225448d49c684614fbd905e0a8ba9d9184f28ac0b19c9568b975dd9c215f",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_archive_storage.py",
+      "bytes": 27728,
+      "sha256": "51fcdf7a34697a814b02b59684211e814caeedaf3d242e6f171302b9ba522a40",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_cloudwatch_archive.py",
+      "bytes": 13003,
+      "sha256": "7666db1dc884a23d80ec6491c88ffc5f04f74a417106fe860ecbd1ac1f168284",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_cloudwatch_collector.py",
+      "bytes": 18787,
+      "sha256": "9579660f3dd9e918e58d4ffed1e961a0e7a16b58426aef7c11dbd8d739c1306d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_storage_plan.py",
+      "bytes": 10101,
+      "sha256": "3591ecbc5fa14ee3ec4b682e56ee3a0a9afddb4962c23a20ecc29ca9670d146d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_storage_probe.py",
+      "bytes": 11634,
+      "sha256": "e3bef8cc0aaf1b5795cecef16b375cdad0205b3c6f02932998689c5a44ba2d1c",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_storage_transport.py",
+      "bytes": 11584,
+      "sha256": "72ba40c3a037bf56353c9270133e5a2388a366a37f81154a420bfc54c7ee511d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_storage_trial.py",
+      "bytes": 9360,
+      "sha256": "b9bb50a5b9ac90f9392e5ee1053151d7c30b4c37f56a0140aaf0bb51c0b53f99",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/dr_storage_verify.py",
+      "bytes": 14115,
+      "sha256": "ad976fa889b6cab92fad2f269c00fc4ea939374331b9ae0ddf4ae8772c387a46",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_archive_storage.py",
+      "bytes": 28190,
+      "sha256": "de55641ea7721d925898f6fb8e2fd9f0f3eb03164d9d5684a0c7f1ff7cd779aa",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_cloudwatch_archive.py",
+      "bytes": 10548,
+      "sha256": "98231760d0f3b8012788f7a475411d4c29a614943b29e55a14e6c8d49042e9e6",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_cloudwatch_collector.py",
+      "bytes": 30460,
+      "sha256": "d388a5a602a42643a951db1e4c849516cc483bc5dafbf76a5ff081bf63d766a3",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_precheck_executor.py",
+      "bytes": 22510,
+      "sha256": "10bb82a3e332099fb8f8b9b28a436bb6df34d730bdf8152e5fd8e19daf9ee07a",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_plan.py",
+      "bytes": 10590,
+      "sha256": "ad0425a4b09bae6f3f1bab5ce1c200adcaab523cf907d887f2bb74eb156208bb",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_transport.py",
+      "bytes": 15981,
+      "sha256": "28619af42c3df201c6b33514659f43eb856b113ab2250a25cc5545bb3e35c72b",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_trial.py",
+      "bytes": 15616,
+      "sha256": "3763b127b9c219802ca78f93c0290783b7815644de44e4e28e498ffb7796013d",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    },
+    {
+      "path": "scripts/tests/test_dr_storage_verify.py",
+      "bytes": 12559,
+      "sha256": "cbee1889214f11055ea6bb6d5d8b6e26398aa52bb7138376b9c33ff9d2b4e0f9",
+      "review_scope": "PRIOR_AUDITED_UNCHANGED"
+    }
+  ],
+  "test_results": {
+    "artifact_consistency": 263,
+    "negative_evidence_regressions": 3,
+    "regression": 77,
+    "operational_mock": 10
+  },
+  "new_ci": "POST_PUBLICATION_SEPARATE_CHECK_SEE_PR_EXACT_HEAD_STATUS",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false
+}

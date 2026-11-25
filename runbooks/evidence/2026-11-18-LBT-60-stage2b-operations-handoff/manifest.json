@@ -1,0 +1,149 @@
+{
+  "purpose": "Byte inventory, not signature or AWS attestation",
+  "excluded": [
+    "manifest.json",
+    "validation.json"
+  ],
+  "files": [
+    {
+      "path": "acceptance-status.json",
+      "bytes": 1946,
+      "sha256": "327c2c7659153377e5d5f0b44b8f8928bbf6cde25e15ec25434ea39c99639f74"
+    },
+    {
+      "path": "audit.md",
+      "bytes": 5788,
+      "sha256": "c2671d0428efda2160c5a479de44fa0be06c3537a889d8e161b08ab899da505b"
+    },
+    {
+      "path": "historical/AUDIT-AND-HANDOFF-20261113.md",
+      "bytes": 9903,
+      "sha256": "26af848df3c96ec799cab6791e3415d4f8696fa17b8ba81d5a9a73281395203a"
+    },
+    {
+      "path": "historical/SHUTDOWN-HANDOFF-20261113.md",
+      "bytes": 3054,
+      "sha256": "fa37b10e0228487ff8e31dec235a9337b8a49e79f1040efb11b8379acb1fa9b2"
+    },
+    {
+      "path": "iam-saved-plan-extract.json",
+      "bytes": 6052,
+      "sha256": "cad0b89b79f8214c72ae64f16df7f65fb6c9c7be1aad8201ca10a53c3b98ba96"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 39760,
+      "sha256": "38a03c558b05cec0379e07b060421f32f480975f96f7c30ce7891ff84d264315"
+    },
+    {
+      "path": "jira-11237-final.json",
+      "bytes": 11416,
+      "sha256": "23a935b3fc3b1919e71386972e476cb1a95541f147fec52c3a15035f35795d2e"
+    },
+    {
+      "path": "raw/after-plan.receipt.json",
+      "bytes": 191,
+      "sha256": "44d2f4c48d138872ac08f7befc914b855e44bbde18b30da7619e95258c2bf338"
+    },
+    {
+      "path": "raw/apply.receipt.json",
+      "bytes": 332,
+      "sha256": "bb3291df4845a45028ea14c74ae95345cd1dab253a0b8da68206c844ffcadcbb"
+    },
+    {
+      "path": "raw/archive-collection-metadata.json",
+      "bytes": 593,
+      "sha256": "8591ab9d51c9142a74ceaf66ddedd3cd9f63f48960f56d0da85ff775de76fb4d"
+    },
+    {
+      "path": "raw/archive-collector-receipt.json",
+      "bytes": 741,
+      "sha256": "23cc9a6e11ff960385508e88832eb3a0b0d59254b86a80fb4ee801a22d701abe"
+    },
+    {
+      "path": "raw/archive-roles.json",
+      "bytes": 1239,
+      "sha256": "94143d22b11ae71debe413f8a5fbb428e9723682267d88c0e6f94e6c2cb80f95"
+    },
+    {
+      "path": "raw/get-bucket-encryption.json",
+      "bytes": 782,
+      "sha256": "c533e133bf027661e9100b8f0c2ae5637333ab911f9af96598561383629ec628"
+    },
+    {
+      "path": "raw/get-bucket-location.json",
+      "bytes": 370,
+      "sha256": "739ca753e6820a7d43b49468ab79cec6ff0871f727243884f215dd49b77bf96a"
+    },
+    {
+      "path": "raw/get-bucket-ownership-controls.json",
+      "bytes": 494,
+      "sha256": "f7c1385275cb60866059b2d9d952068d02689a97507f5cc7de79af7b5bffef2e"
+    },
+    {
+      "path": "raw/get-bucket-policy.json",
+      "bytes": 2552,
+      "sha256": "387b6022e516ed3c71b88e2b58c1751274b4a4bfe542d83edba8241eb3a5bcae"
+    },
+    {
+      "path": "raw/get-bucket-versioning.json",
+      "bytes": 353,
+      "sha256": "a97d581ee9fca69515f7422d1d14909ca99d632ef8af0103fead81f9b82db366"
+    },
+    {
+      "path": "raw/get-public-access-block.json",
+      "bytes": 528,
+      "sha256": "e00407c4166188ba22286139c9bc25f29e8f02800b79bd58eb6f94894409f2c0"
+    },
+    {
+      "path": "raw/independent-review.json",
+      "bytes": 1906,
+      "sha256": "0699fedd585379356de76d1cb7b40173dc78ac962d4fd53264ebd935766262ee"
+    },
+    {
+      "path": "raw/outputs.json",
+      "bytes": 3316,
+      "sha256": "e79015d88749160dff3ccf47cd1d4bdf6c0ca141ce0991522613d295d9a31e1b"
+    },
+    {
+      "path": "raw/plan-review.json",
+      "bytes": 3565,
+      "sha256": "fa6db9bf08e256fbf6dbc542bbf6df864c6068f56458f45b7a7b2c9a0bdb7da0"
+    },
+    {
+      "path": "raw/readonly-permission-probes.json",
+      "bytes": 1161,
+      "sha256": "4cc8d2aa84a624d850597f3ecd16b3d44b6bca511c85ab5427c873c66bb8480f"
+    },
+    {
+      "path": "raw/readonly-permission-probes.provenance.json",
+      "bytes": 2124,
+      "sha256": "e801ff11aafc482b8f26cab8ed6645c2203e1636338a3914e383d8d3604bb932"
+    },
+    {
+      "path": "raw/s3-protection-review.json",
+      "bytes": 552,
+      "sha256": "63cee131d17e7c0a77dd741985aa13a97e89a21abf2097667a7e0eda23413940"
+    },
+    {
+      "path": "raw/state-addresses.txt",
+      "bytes": 597,
+      "sha256": "07b99ffa0bfef4dbf54ee0615a9efab408088b5cf7195be5da0251b365e23f09"
+    },
+    {
+      "path": "raw/synthetic-summary.json",
+      "bytes": 701,
+      "sha256": "d9b5e65555f1ac1f8d60ae3c3c9d1542386ee23d33a04d80c0d14e83aa9f3f6e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7040,
+      "sha256": "102cb0a35d72fd98aa0b9b47e97239586218b266121d236c2771b77d000f73e2"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 6978,
+      "sha256": "1788c532bd382f94c9ab49f917774ee9fdfc1fd0000d6d5261b2e6226b2d21d5"
+    }
+  ]
+}

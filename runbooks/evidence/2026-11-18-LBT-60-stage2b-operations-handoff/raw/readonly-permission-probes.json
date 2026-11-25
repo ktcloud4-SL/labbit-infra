@@ -1,0 +1,37 @@
+{
+  "scope": "Actual read-only negative checks, no PUT/delete/Slack, not admin5 independent readback",
+  "tests": [
+    {
+      "test": "COLLECTOR_S3_LIST_DENIED",
+      "expected_error": [
+        "AccessDenied"
+      ],
+      "started_at_utc": "2026-11-13T07:46:45.757800+00:00",
+      "status": "EXPECTED_DENY",
+      "observed_code": "AccessDenied",
+      "completed_at_utc": "2026-11-13T07:46:45.935946+00:00"
+    },
+    {
+      "test": "ARCHIVE_WRITER_OTHER_PREFIX_GET_DENIED",
+      "expected_error": [
+        "AccessDenied"
+      ],
+      "started_at_utc": "2026-11-13T07:46:46.072270+00:00",
+      "status": "EXPECTED_DENY",
+      "observed_code": "AccessDenied",
+      "completed_at_utc": "2026-11-13T07:46:46.254561+00:00"
+    },
+    {
+      "test": "ADMIN3_CANNOT_ASSUME_ADMIN5_QA_ROLE",
+      "expected_error": [
+        "AccessDenied"
+      ],
+      "started_at_utc": "2026-11-13T07:46:46.254561+00:00",
+      "status": "EXPECTED_DENY",
+      "observed_code": "AccessDenied",
+      "completed_at_utc": "2026-11-13T07:46:46.300901+00:00"
+    }
+  ],
+  "execution_gate": "HOLD",
+  "recovery_authorized": false
+}

@@ -1,0 +1,140 @@
+{
+  "self_excluded": true,
+  "files": [
+    {
+      "file": "analysis.json",
+      "bytes": 28149,
+      "sha256": "7c22fdac969b3f63ed5d5bf33c4b4a8cf6487180358f69d124d0fe05c9a82ffe"
+    },
+    {
+      "file": "diagnosis.json",
+      "bytes": 12584,
+      "sha256": "f3609e921299123ae02f3e4fa55ed01a3d69d59fe44225374b2364a4ba262180"
+    },
+    {
+      "file": "identity.json",
+      "bytes": 495,
+      "sha256": "2664782d49ae81234d962b7bec927bb639192dba3483cfc81b3ff940cb8d173b"
+    },
+    {
+      "file": "index.json",
+      "bytes": 1989,
+      "sha256": "259424e85ed8a78ad94baa4f74b27a4a4fb72c3ed91d7dc78f787566059fb061"
+    },
+    {
+      "file": "lag-around-sql.json",
+      "bytes": 1589,
+      "sha256": "6344dd446c93cf6bc3f10d860ceebf2fc32b716b6f0f8264f925adfd93a013fe"
+    },
+    {
+      "file": "replica-available-metrics.json",
+      "bytes": 8189,
+      "sha256": "823fcf48a914da18d623bc37386794c9d54d91cfea90c1a6a648ad4ad1b85c0f"
+    },
+    {
+      "file": "replica-events.json",
+      "bytes": 600,
+      "sha256": "3adefc8d85697558043fa1a7f83a4565904d69b63ca1c3d133b1aefccf073b10"
+    },
+    {
+      "file": "replica-lag-all-statistics.json",
+      "bytes": 7081,
+      "sha256": "d8488fc801f0233eee2bfdbd1c900752b39399d7716b3c666b875ced5327b87a"
+    },
+    {
+      "file": "replica-log-files.json",
+      "bytes": 1412,
+      "sha256": "860e421cd833322450617e250133eba64f517cff0c53c69e1a25bb7c44a462d9"
+    },
+    {
+      "file": "replica-metadata.json",
+      "bytes": 1739,
+      "sha256": "5045d1b6a55f3996a2d6bce521de9a519d35f3320bda24b022f5af50f049d385"
+    },
+    {
+      "file": "replica-metric-queries.json",
+      "bytes": 7976,
+      "sha256": "8e8204f5246be0fe879da09ab20f114d0db5b4aff191475d52b6227d50339f24"
+    },
+    {
+      "file": "replica-metrics.json",
+      "bytes": 120921,
+      "sha256": "6093f9f18c8ba7fe87e9a815bac39a54cb645a3ecc8015920f37b4dd2727fc53"
+    },
+    {
+      "file": "replica-parameters-0.json",
+      "bytes": 2350,
+      "sha256": "00313ed4b49387506236ba0775e2e072269deccad6a4c4036d3ecf201459c2a5"
+    },
+    {
+      "file": "replica-safe-log-05.json",
+      "bytes": 3720,
+      "sha256": "0802a65bef02c8610f5f89ae21ab389d4727f91a473747612e0e2b880de490e8"
+    },
+    {
+      "file": "replica-safe-log-06.json",
+      "bytes": 2934,
+      "sha256": "123102fd41e8c76a683d6a7ac52b416ac711c6ff3bc5dc3c8d6a83e97fef033e"
+    },
+    {
+      "file": "source-available-metrics.json",
+      "bytes": 7830,
+      "sha256": "b8cb526a4710e992ce1fcd7b6954486e87a8b4d33b17ddd2d5d38cd799fda03c"
+    },
+    {
+      "file": "source-events.json",
+      "bytes": 596,
+      "sha256": "64ad5e3e98bcb7701d23c8ec175b39c28482f88e42973987140a9c3075af235e"
+    },
+    {
+      "file": "source-log-files.json",
+      "bytes": 4695,
+      "sha256": "4b5317158c08e90424101f964da7e1208dfc218d71b63ed806b1e9ba2759c5c3"
+    },
+    {
+      "file": "source-metadata.json",
+      "bytes": 1655,
+      "sha256": "e207accca72eaed63d8900d4a36ee0d3008d6821ca50a71f10aab20c02102134"
+    },
+    {
+      "file": "source-metric-queries.json",
+      "bytes": 7497,
+      "sha256": "072bff0256896110b4ef1c64d28c22a2d0d1affd15ef4f7f37dde9e580e5ed80"
+    },
+    {
+      "file": "source-metrics.json",
+      "bytes": 121745,
+      "sha256": "1a39f224e8ab0c90601effc11daa2e32a51d88049b832c16cad53682eb197b3b"
+    },
+    {
+      "file": "source-parameters-0.json",
+      "bytes": 2375,
+      "sha256": "485432aff3442dc3ec9fa04227619e2326fe674b8fc3753d6c00706ef135c956"
+    },
+    {
+      "file": "source-safe-log-05.json",
+      "bytes": 3672,
+      "sha256": "10fce40114c8025b85a17a30b5025399eabcaa3630663f8eeb04e434ce552ca5"
+    },
+    {
+      "file": "source-safe-log-06.json",
+      "bytes": 2898,
+      "sha256": "e5a798306e5218e0169acda1eeae410e7d99f4f49e1dea21dab574cd2b5dcd5d"
+    },
+    {
+      "file": "source-sql-20261118T065037Z.json",
+      "bytes": 995,
+      "sha256": "d1d6610c479fe62829100337f1c4380c09ef6724b5c93587ed34bd36e370acdc"
+    },
+    {
+      "file": "source-sql-20261118T065124Z.json",
+      "bytes": 4687,
+      "sha256": "0349064ee96abb4505222b8c6acaa3eeec8ad4aafc9cc72e03aca0b60d18b118"
+    },
+    {
+      "file": "source-sql.json",
+      "bytes": 867,
+      "sha256": "13d701005b7315b84af6e7d53bac30ca948e95c33def3cb412303ae952c00964"
+    }
+  ]
+}

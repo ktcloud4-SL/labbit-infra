@@ -1,0 +1,199 @@
+{
+  "scope": "OFFLINE_TERRAFORM_MOCK_AND_DOCUMENT_INTEGRITY_ONLY",
+  "status": "PASS",
+  "assertions": 44,
+  "checks": [
+    {
+      "id": "COMMAND_EXIT_ZERO:fmt",
+      "status": "PASS"
+    },
+    {
+      "id": "COMMAND_EXIT_ZERO:init",
+      "status": "PASS"
+    },
+    {
+      "id": "COMMAND_EXIT_ZERO:validate",
+      "status": "PASS"
+    },
+    {
+      "id": "COMMAND_EXIT_ZERO:test",
+      "status": "PASS"
+    },
+    {
+      "id": "MOCK_15_PASS_NO_SKIP",
+      "status": "PASS"
+    },
+    {
+      "id": "MOCK_REPLAN_MATCHES_OLD_EIGHT_ADDRESSES",
+      "status": "PASS"
+    },
+    {
+      "id": "MOCK_REPLAN_ALL_EIGHT_NO_OP",
+      "status": "PASS"
+    },
+    {
+      "id": "MOCK_REPLAN_OUTPUT_NO_OP",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_COLD_PLAN_EIGHT_ONLY:retained_eight_without_zip_or_sender",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_COLD_PLAN_EIGHT_ONLY:retained_eight_ignores_obsolete_zip_path",
+      "status": "PASS"
+    },
+    {
+      "id": "PRIOR_215_ONLY_FOUR_INTENTIONAL_DOCUMENT_ATTRIBUTE_CHANGES",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket_public_access_block",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket_ownership_controls",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket_versioning",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket_server_side_encryption_configuration",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_s3_bucket_policy",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_secretsmanager_secret",
+      "status": "PASS"
+    },
+    {
+      "id": "RETAINED_RESOURCE_BLOCK_UNCHANGED:aws_cloudwatch_log_group",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/operations/aws-dr-slack-retention.md:../evidence/2026-11-18-LBT-60-stage2a-closure/README.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:aws/terraform/environments/osaka/dr-slack-trial/README.md:../../../../../runbooks/operations/aws-dr-slack-retention.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:aws/terraform/environments/osaka/dr-slack-trial/README.md:../../../../../runbooks/evidence/2026-11-12-LBT-60-slack-live-trial/README.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:aws/terraform/environments/osaka/dr-slack-trial/README.md:../../../../../runbooks/operations/aws-dr-slack-trial.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:../../operations/aws-dr-slack-retention.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:../2026-11-18-LBT-60-stage2a-reconciliation/audit.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:../2026-11-12-LBT-60-slack-closure-readonly/README.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:historical/delete4-apply.log",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:raw/index.json",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:audit.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-closure/README.md:validation.json",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/audit.md:../2026-11-18-LBT-60-stage2a-closure/audit.md",
+      "status": "PASS"
+    },
+    {
+      "id": "LOCAL_LINK:runbooks/evidence/2026-11-18-LBT-60-stage2a-reconciliation/audit.md:../2026-11-18-LBT-60-listbucket/audit.md",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:2026-12-18T09:00:00Z",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:2026-11-20T09:00:00Z",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:2026-11-27T09:00:00Z",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:2A-06 BLOCKED",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:NOT_VERIFIED",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:execution_gate=HOLD",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:recovery_authorized=false",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:State를 먼저 지우지 않는다",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:관리 목표",
+      "status": "PASS"
+    },
+    {
+      "id": "RUNBOOK_BOUNDARY:30일 복구 기간 + prevent_destroy=true",
+      "status": "PASS"
+    },
+    {
+      "id": "DIFF_WHITESPACE",
+      "status": "PASS"
+    },
+    {
+      "id": "INDEPENDENT_LOG_SHA",
+      "status": "PASS"
+    }
+  ],
+  "mock_runs_passed": 15,
+  "mock_runs_skipped": 0,
+  "aws_calls": 0,
+  "remote_state_operations": 0,
+  "real_plan_apply": 0,
+  "slack_transmissions": 0,
+  "stage2a06": "BLOCKED",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "independent_review": {
+    "agent": "/root/review_stage2a_reconciliation",
+    "mock_passed": 15,
+    "mock_skipped": 0,
+    "log_sha256": "9cf41c95576564aa6dff0b71396b4c7d086414cb54a76f25c25d84587efd9cba",
+    "eight_no_op": true
+  }
+}

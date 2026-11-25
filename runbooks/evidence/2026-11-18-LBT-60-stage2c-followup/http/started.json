@@ -1,0 +1,25 @@
+{
+  "run_id": "osaka-http-trial-20261118-02",
+  "started_at_utc": "2026-11-18T07:12:21.191756+00:00",
+  "applications": [
+    {
+      "name": "backend",
+      "request_at_utc": "2026-11-18T07:12:21.191756+00:00",
+      "state": "SYNC_ACCEPTED",
+      "uid": "a7d6e06f-e76f-4877-87f3-7d0363016908",
+      "created_at_utc": "2026-11-18T07:12:20Z",
+      "sync_request_at_utc": "2026-11-18T07:12:21.475694+00:00",
+      "sync_attempt": 1
+    },
+    {
+      "name": "web",
+      "request_at_utc": "2026-11-18T07:12:21.616320+00:00",
+      "state": "SYNC_ACCEPTED",
+      "uid": "6fbe3b94-81b0-4b02-9b05-3a080fb03170",
+      "created_at_utc": "2026-11-18T07:12:21Z",
+      "sync_request_at_utc": "2026-11-18T07:12:21.885644+00:00",
+      "sync_attempt": 1
+    }
+  ],
+  "state": "OBSERVE_REQUIRED"
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "aws",
+    "s3api",
+    "put-object",
+    "--bucket",
+    "labbit-osaka-dr-evidence-299311846289-trial01",
+    "--key",
+    "precheck/trial01/s2c-phases-20261118T061225Z-cleanup/inputs/delivery.json",
+    "--body",
+    "C:\\Users\\user\\Documents\\ChatGPT\\3\ucc28 2\\tmp\\labbit-infra-dr-executor-20261110\\.local\\stage2-osaka-reactivation-20261118\\continuation-trial\\post-cleanup\\delivery.json",
+    "--if-none-match",
+    "*",
+    "--server-side-encryption",
+    "AES256",
+    "--content-type",
+    "application/json",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "started_at_utc": "2026-11-18T06:17:45.081539+00:00",
+  "state": "COMPLETED",
+  "completed_at_utc": "2026-11-18T06:17:46.200461+00:00",
+  "exit_code": 0,
+  "response": {
+    "ETag": "\"20642eb6bdacda00f6c6ecdcb2ee2175\"",
+    "ChecksumCRC64NVME": "eUcjdOFDPio=",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "aBP__mWRh7EPpWtYgAubV9FPA71EwM.L"
+  }
+}

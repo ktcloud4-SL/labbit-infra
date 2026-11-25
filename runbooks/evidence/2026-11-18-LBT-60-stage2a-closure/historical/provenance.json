@@ -1,0 +1,23 @@
+[
+  {
+    "original_local_path": ".local/shutdown-20261113/slack-delete4-v2-apply.log",
+    "published_path": "historical/delete4-apply.log",
+    "sha256": "7bfb7d851bf9f5c06bcf0e503188e7e1faf0f116115c9566e43b0e3f5afa6b7a",
+    "reproduced_now": false,
+    "source": "EXISTING_20261113_LOCAL_RECORD_NOT_NEW_DELETION"
+  },
+  {
+    "original_local_path": ".local/shutdown-20261113/slack-delete4-v2-apply.receipt.json",
+    "published_path": "historical/delete4-apply.receipt.json",
+    "sha256": "8806f063960cb04b7cc84390cdd1aa0654a23a1c49519f8f500d386419283047",
+    "reproduced_now": false,
+    "source": "EXISTING_20261113_LOCAL_RECORD_NOT_NEW_DELETION"
+  },
+  {
+    "original_local_path": ".local/shutdown-20261113/slack-delete4-v2.review.json",
+    "published_path": "historical/delete4-plan-review.json",
+    "sha256": "83de8770c1aa9ba64fbab27be970e7cb89cc352284bb633169a72a5c17d6493e",
+    "reproduced_now": false,
+    "source": "EXISTING_20261113_LOCAL_RECORD_NOT_NEW_DELETION"
+  }
+]

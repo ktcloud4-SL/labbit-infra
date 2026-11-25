@@ -1,0 +1,27 @@
+tests\offline.tftest.hcl... in progress
+  run "default_creates_nothing_without_identity_or_approvals"... pass
+  run "explicit_opt_in_has_exact_ten_resources_and_protected_storage"... pass
+  run "storage_denies_plain_http_and_both_unconditional_or_wrong_condition"... pass
+  run "roles_separate_exact_trust_and_have_only_required_trial_actions"... pass
+  run "inventory_opt_in_lists_only_exact_trial_prefix"... pass
+  run "creation_without_bucket_is_rejected"... pass
+  run "creation_without_trial_is_rejected"... pass
+  run "creation_without_writer_is_rejected"... pass
+  run "creation_without_qa_reader_is_rejected"... pass
+  run "creation_without_approval_references_is_rejected"... pass
+  run "foreign_account_is_rejected"... pass
+  run "slack_bucket_reuse_is_rejected"... pass
+  run "foreign_bucket_is_rejected"... pass
+  run "wildcard_trial_is_rejected"... pass
+  run "path_trial_is_rejected"... pass
+  run "overlong_trial_is_rejected"... pass
+  run "wildcard_trust_is_rejected"... pass
+  run "account_root_trust_is_rejected"... pass
+  run "foreign_principal_is_rejected"... pass
+  run "session_principal_is_rejected"... pass
+  run "overlapping_trust_is_rejected"... pass
+  run "blank_approval_is_rejected"... pass
+tests\offline.tftest.hcl... tearing down
+tests\offline.tftest.hcl... pass
+
+Success! 22 passed, 0 failed.

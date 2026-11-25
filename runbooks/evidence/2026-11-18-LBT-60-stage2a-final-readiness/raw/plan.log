@@ -1,0 +1,18 @@
+aws_cloudwatch_log_group.trial[0]: Refreshing state... [id=/aws/lambda/labbit-dr-slack-trial-sender]
+aws_secretsmanager_secret.trial[0]: Refreshing state... [id=arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV]
+aws_s3_bucket.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_policy.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_public_access_block.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_versioning.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_ownership_controls.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+aws_s3_bucket_server_side_encryption_configuration.trial[0]: Refreshing state... [id=labbit-osaka-dr-slack-299311846289-trial01]
+
+Changes to Outputs:
+  ~ trial_resources = {
+      ~ lambda_name        = "labbit-dr-slack-trial-sender" -> null
+      + sender_provisioned = false
+        # (4 unchanged attributes hidden)
+    }
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.

@@ -1,0 +1,20 @@
+{
+  "workspace_id": "T0BQZ1USPJ7",
+  "channel_id": "C0CHUAWL6F2",
+  "app_id": "A0CGY10UD7G",
+  "run_id": "s2-live-20261112-f37f853a",
+  "message_timestamp": "1794449480.179019",
+  "slack_message_time_utc": "2026-11-12T02:11:20.179019Z",
+  "observed_at_utc": "2026-11-12T02:12:16.608Z",
+  "verified_by": "ASSISTANT_AUTHENTICATED_BROWSER_OBSERVATION",
+  "human_or_independent_qa_acceptance": false,
+  "matching_message_count_before_send": 0,
+  "matching_message_count_after_first_send": 1,
+  "matching_message_count_after_duplicate": 1,
+  "additional_messages_after_duplicate": 0,
+  "mode": "SIMULATION",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "runtime_delivery_verified": false,
+  "restricted_message_reference": "SLACK-2A-20261112-CHANNEL-01"
+}

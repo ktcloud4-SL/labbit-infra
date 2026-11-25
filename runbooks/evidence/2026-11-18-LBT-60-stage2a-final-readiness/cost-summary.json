@@ -1,0 +1,31 @@
+{
+  "scope": "OSAKA_SELECTED_SERVICES_ACCOUNT_WIDE_NOT_STAGE2A_ATTRIBUTED",
+  "time_period": {
+    "Start": "2026-11-12",
+    "End": "2026-11-18"
+  },
+  "end_exclusive": true,
+  "region": "ap-northeast-3",
+  "metric": "UnblendedCost",
+  "currency": "USD",
+  "estimated": true,
+  "services_usd": {
+    "AWS Secrets Manager": "0.1456424895",
+    "Amazon Simple Storage Service": "0.0003799530",
+    "AmazonCloudWatch": "1.7436582113"
+  },
+  "selected_services_total_usd": "1.8896806538",
+  "stage2a_actual_cost_status": "NOT_VERIFIED",
+  "management_target_usd": "1",
+  "management_target_scope": "FORWARD_30_DAY_RETAINED_EIGHT_ONLY_NOT_HARD_CAP",
+  "allocation_method": "Region/service/UsageType receipt + exact resource inventory. Do not attribute mixed service totals to Stage2A. Existing tags Inactive; no billing configuration changed.",
+  "owner": "백서빈",
+  "next_review_utc": "2026-11-20T09:00:00Z",
+  "followup_review_utc": "2026-11-27T09:00:00Z",
+  "tax_exchange_credits": "Not a final invoice; tax, currency conversion, credits and resource-level attribution not established.",
+  "pricing_reference": "https://aws.amazon.com/secrets-manager/pricing/",
+  "pricing_reference_checked_date": "2026-11-18",
+  "secret_unit_month_reference_usd": "0.40",
+  "forecast_status": "REFERENCE_ONLY_NOT_A_COMPLETE_COST_FORECAST",
+  "extra_costs": "S3/log/API/request/data transfer and this read-only validation may incur small usage charges; no free-cost claim."
+}

@@ -1,0 +1,7 @@
+{
+  "started_at_utc": "2026-11-13T07:43:38.5178793Z",
+  "completed_at_utc": "2026-11-13T07:43:43.7639304Z",
+  "exit_code": 0,
+  "expected": 0,
+  "meaning": "NO_CHANGES_IF_EXIT_ZERO"
+}

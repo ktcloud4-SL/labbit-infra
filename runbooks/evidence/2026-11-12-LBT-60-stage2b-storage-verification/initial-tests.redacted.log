@@ -1,0 +1,43 @@
+test_bool_artifact_bytes_are_not_integer_counts (test_dr_storage_verify.StorageVerificationTests.test_bool_artifact_bytes_are_not_integer_counts) ... ok
+test_corrupt_read_requires_actual_mismatch_hash_not_missing_evidence (test_dr_storage_verify.StorageVerificationTests.test_corrupt_read_requires_actual_mismatch_hash_not_missing_evidence) ... FAIL
+test_duplicate_attempt_id_and_bad_time_are_rejected (test_dr_storage_verify.StorageVerificationTests.test_duplicate_attempt_id_and_bad_time_are_rejected) ... ok
+test_enabled_plan_fails_even_with_reanchored_hashes (test_dr_storage_verify.StorageVerificationTests.test_enabled_plan_fails_even_with_reanchored_hashes) ... ok
+test_expected_source_and_request_plan_bindings_must_match (test_dr_storage_verify.StorageVerificationTests.test_expected_source_and_request_plan_bindings_must_match) ... ok
+test_external_index_sha_cannot_be_replaced_by_self_consistent_new_index (test_dr_storage_verify.StorageVerificationTests.test_external_index_sha_cannot_be_replaced_by_self_consistent_new_index) ... ok
+test_extra_bundle_file_rejected (test_dr_storage_verify.StorageVerificationTests.test_extra_bundle_file_rejected) ... ok
+test_file_and_parent_reparse_attributes_are_rejected (test_dr_storage_verify.StorageVerificationTests.test_file_and_parent_reparse_attributes_are_rejected) ... ok
+test_float_fake_inventory_count_does_not_pass_as_integer (test_dr_storage_verify.StorageVerificationTests.test_float_fake_inventory_count_does_not_pass_as_integer) ... FAIL
+test_hold_and_unverified_are_required_at_receipt_and_root (test_dr_storage_verify.StorageVerificationTests.test_hold_and_unverified_are_required_at_receipt_and_root) ... ok
+test_index_duplicate_paths_and_path_escape_are_rejected (test_dr_storage_verify.StorageVerificationTests.test_index_duplicate_paths_and_path_escape_are_rejected) ... ok
+test_json_duplicate_key_and_nonfinite_value_are_rejected (test_dr_storage_verify.StorageVerificationTests.test_json_duplicate_key_and_nonfinite_value_are_rejected) ... ok
+test_missing_duplicate_or_reordered_case_cannot_trust_all_matches_flag (test_dr_storage_verify.StorageVerificationTests.test_missing_duplicate_or_reordered_case_cannot_trust_all_matches_flag) ... ok
+test_missing_or_changed_bytes_fail_without_reindex (test_dr_storage_verify.StorageVerificationTests.test_missing_or_changed_bytes_fail_without_reindex) ... ok
+test_oversize_and_malformed_input_do_not_escape_or_expose_contents (test_dr_storage_verify.StorageVerificationTests.test_oversize_and_malformed_input_do_not_escape_or_expose_contents) ... ok
+test_published_bundle_verifies_without_network_or_writes_or_replaying_producer (test_dr_storage_verify.StorageVerificationTests.test_published_bundle_verifies_without_network_or_writes_or_replaying_producer) ... ok
+test_qa_original_version_and_sha_cannot_be_swapped (test_dr_storage_verify.StorageVerificationTests.test_qa_original_version_and_sha_cannot_be_swapped) ... ok
+test_regenerated_bundle_and_cli_site_packages_disabled (test_dr_storage_verify.StorageVerificationTests.test_regenerated_bundle_and_cli_site_packages_disabled) ... ok
+test_target_or_run_mismatch_rejected_after_hashes_are_reanchored (test_dr_storage_verify.StorageVerificationTests.test_target_or_run_mismatch_rejected_after_hashes_are_reanchored) ... ok
+test_tool_source_sha_mismatch_rejects (test_dr_storage_verify.StorageVerificationTests.test_tool_source_sha_mismatch_rejects) ... ok
+test_unc_path_rejected_before_any_filesystem_operation (test_dr_storage_verify.StorageVerificationTests.test_unc_path_rejected_before_any_filesystem_operation) ... ok
+test_unknown_write_cannot_be_relabelled_success_or_retried (test_dr_storage_verify.StorageVerificationTests.test_unknown_write_cannot_be_relabelled_success_or_retried) ... ok
+
+======================================================================
+FAIL: test_corrupt_read_requires_actual_mismatch_hash_not_missing_evidence (test_dr_storage_verify.StorageVerificationTests.test_corrupt_read_requires_actual_mismatch_hash_not_missing_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/tests/test_dr_storage_verify.py", line 199, in test_corrupt_read_requires_actual_mismatch_hash_not_missing_evidence
+    self.assertNotEqual(self.verify()["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_float_fake_inventory_count_does_not_pass_as_integer (test_dr_storage_verify.StorageVerificationTests.test_float_fake_inventory_count_does_not_pass_as_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/tests/test_dr_storage_verify.py", line 123, in test_float_fake_inventory_count_does_not_pass_as_integer
+    self.assertNotEqual(self.verify()["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.144s
+
+FAILED (failures=2)

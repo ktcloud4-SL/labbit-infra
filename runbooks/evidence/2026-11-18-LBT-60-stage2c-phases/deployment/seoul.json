@@ -1,0 +1,29 @@
+{
+  "started_at_utc": "2026-11-18T06:05:43.896828+00:00",
+  "completed_at_utc": "2026-11-18T06:05:44.814942+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-instances",
+    "--db-instance-identifier",
+    "labbit-seoul-rds",
+    "--query",
+    "DBInstances[0].{id:DBInstanceIdentifier,status:DBInstanceStatus,replicas:ReadReplicaDBInstanceIdentifiers,pending:PendingModifiedValues}",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-2",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "exit_code": 0,
+  "response": {
+    "id": "labbit-seoul-rds",
+    "status": "available",
+    "replicas": [
+      "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica"
+    ],
+    "pending": {}
+  }
+}

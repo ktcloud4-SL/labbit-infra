@@ -1,0 +1,268 @@
+{
+  "scope": "STAGE2A_EXECUTOR_READ_ONLY_NOT_INDEPENDENT_QA",
+  "cli_invocations": 28,
+  "successful_cli_invocations": 22,
+  "explicit_absence_or_unconfigured_responses": 6,
+  "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+  "completed_at_utc": "2026-11-18T01:10:13.115930+00:00",
+  "aws_mutations": 0,
+  "lambda_invocations": 0,
+  "slack_transmissions": 0,
+  "secret_value_reads": 0,
+  "s3_uploads": 0,
+  "deletions": 0,
+  "entries": [
+    {
+      "path": "raw/bucket-encryption.json",
+      "label": "bucket-encryption",
+      "started_at_utc": "2026-11-18T01:09:02.918208+00:00",
+      "completed_at_utc": "2026-11-18T01:09:03.823726+00:00",
+      "exit_code": 0,
+      "bytes": 801,
+      "sha256": "1ef76d014b0446d123755e3963e73e97873d1aa55af7f341a9ce387e0f005128"
+    },
+    {
+      "path": "raw/bucket-lifecycle.json",
+      "label": "bucket-lifecycle",
+      "started_at_utc": "2026-11-18T01:09:03.484550+00:00",
+      "completed_at_utc": "2026-11-18T01:09:04.425327+00:00",
+      "exit_code": 254,
+      "bytes": 626,
+      "sha256": "0225ca10b7a2c70f24d0387cc6b69f85eb4b0cd3d18424bf09091008b376a79f"
+    },
+    {
+      "path": "raw/bucket-location.json",
+      "label": "bucket-location",
+      "started_at_utc": "2026-11-18T01:09:01.502689+00:00",
+      "completed_at_utc": "2026-11-18T01:09:02.514004+00:00",
+      "exit_code": 0,
+      "bytes": 491,
+      "sha256": "8aac9dbdfb45aa7fba1307516d81f3d1f187fb02c3c0daf943ad12e93766042e"
+    },
+    {
+      "path": "raw/bucket-object-lock.json",
+      "label": "bucket-object-lock",
+      "started_at_utc": "2026-11-18T01:09:03.824712+00:00",
+      "completed_at_utc": "2026-11-18T01:09:04.773266+00:00",
+      "exit_code": 254,
+      "bytes": 640,
+      "sha256": "f200e4b932a06599a008552861110b1d91115b831fb83235c8046132d2caa4d3"
+    },
+    {
+      "path": "raw/bucket-ownership.json",
+      "label": "bucket-ownership",
+      "started_at_utc": "2026-11-18T01:09:01.547939+00:00",
+      "completed_at_utc": "2026-11-18T01:09:02.557217+00:00",
+      "exit_code": 0,
+      "bytes": 588,
+      "sha256": "b40fa6c5a6d2e71f432dbe493aeed33ec2a10fc9a3c0ea21efd7686c27a32b60"
+    },
+    {
+      "path": "raw/bucket-policy-status.json",
+      "label": "bucket-policy-status",
+      "started_at_utc": "2026-11-18T01:09:02.515004+00:00",
+      "completed_at_utc": "2026-11-18T01:09:03.466693+00:00",
+      "exit_code": 0,
+      "bytes": 510,
+      "sha256": "1dcceae543fdf528d93717c9882f0b7074811d47d2da20c542575360bea53ee9"
+    },
+    {
+      "path": "raw/bucket-policy.json",
+      "label": "bucket-policy",
+      "started_at_utc": "2026-11-18T01:09:02.008365+00:00",
+      "completed_at_utc": "2026-11-18T01:09:02.939664+00:00",
+      "exit_code": 0,
+      "bytes": 788,
+      "sha256": "d0ddaa49a9b4d40ac5f2ce59506365c806f9b3b3983ca21ea1d63b0696a4b601"
+    },
+    {
+      "path": "raw/bucket-public-block.json",
+      "label": "bucket-public-block",
+      "started_at_utc": "2026-11-18T01:09:01.984446+00:00",
+      "completed_at_utc": "2026-11-18T01:09:02.917207+00:00",
+      "exit_code": 0,
+      "bytes": 634,
+      "sha256": "98164e621cc72ac4d5336d424e1480d183afdfe96ec1baa298f7664fc9ed8545"
+    },
+    {
+      "path": "raw/bucket-tags.json",
+      "label": "bucket-tags",
+      "started_at_utc": "2026-11-18T01:09:02.939664+00:00",
+      "completed_at_utc": "2026-11-18T01:09:03.855995+00:00",
+      "exit_code": 0,
+      "bytes": 615,
+      "sha256": "621a9c612fe3ec2e60aa2c063b4c35f47c419cddc06bd23ba5af9cac672af2b4"
+    },
+    {
+      "path": "raw/bucket-versioning.json",
+      "label": "bucket-versioning",
+      "started_at_utc": "2026-11-18T01:09:02.557720+00:00",
+      "completed_at_utc": "2026-11-18T01:09:03.483547+00:00",
+      "exit_code": 0,
+      "bytes": 476,
+      "sha256": "fd119358202aafcb1c50cd63510dc2a990dbd1e801c7483e5aeffe254e50dce1"
+    },
+    {
+      "path": "raw/bucket-versions.json",
+      "label": "bucket-versions",
+      "started_at_utc": "2026-11-18T01:09:03.467670+00:00",
+      "completed_at_utc": "2026-11-18T01:09:04.442128+00:00",
+      "exit_code": 0,
+      "bytes": 2975,
+      "sha256": "9d3314aff68fe6445b95ecb5efdd5de4592eb73890f00d01cb049c2d5c99d939"
+    },
+    {
+      "path": "raw/cost-tags.json",
+      "label": "cost-tags",
+      "started_at_utc": "2026-11-18T01:10:08.114636+00:00",
+      "completed_at_utc": "2026-11-18T01:10:09.620650+00:00",
+      "exit_code": 0,
+      "bytes": 794,
+      "sha256": "2d3f6ac3e6399116543d2489f42601d9e98241b28727a455d75b010c57697504"
+    },
+    {
+      "path": "raw/cost-usage.json",
+      "label": "cost-usage",
+      "started_at_utc": "2026-11-18T01:10:08.114636+00:00",
+      "completed_at_utc": "2026-11-18T01:10:09.795483+00:00",
+      "exit_code": 0,
+      "bytes": 2589,
+      "sha256": "a3964447cc5d67f3627f9cafcf006784f768311a42b4df99f8853398b0d89fa0"
+    },
+    {
+      "path": "raw/event-presence.json",
+      "label": "event-presence",
+      "started_at_utc": "2026-11-18T01:10:08.115637+00:00",
+      "completed_at_utc": "2026-11-18T01:10:09.479007+00:00",
+      "exit_code": 0,
+      "bytes": 1262,
+      "sha256": "3003c7ffb632f955529f38942875c698260c9892702cc38e197c455fd7b15765"
+    },
+    {
+      "path": "raw/identity.json",
+      "label": "identity",
+      "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+      "completed_at_utc": "2026-11-18T01:09:00.513779+00:00",
+      "exit_code": 0,
+      "bytes": 494,
+      "sha256": "7d6ad1157dd40f4ef96ccfdfc4de192c80f379a4e582319e3af453a78f2a5e2e"
+    },
+    {
+      "path": "raw/invoke-config.json",
+      "label": "invoke-config",
+      "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+      "completed_at_utc": "2026-11-18T01:09:00.610500+00:00",
+      "exit_code": 254,
+      "bytes": 749,
+      "sha256": "05ddd1df4e2b96d28319d52f9438829e07287dd549492d706e6d876eafbd8c9b"
+    },
+    {
+      "path": "raw/lambda.json",
+      "label": "lambda",
+      "started_at_utc": "2026-11-18T01:08:59.480156+00:00",
+      "completed_at_utc": "2026-11-18T01:09:00.613588+00:00",
+      "exit_code": 254,
+      "bytes": 831,
+      "sha256": "9ab455961a8b18ba7fed90458d318d28595f1e449063518ce11b2aaddd1ebfea"
+    },
+    {
+      "path": "raw/log-streams.json",
+      "label": "log-streams",
+      "started_at_utc": "2026-11-18T01:09:00.613588+00:00",
+      "completed_at_utc": "2026-11-18T01:09:01.502689+00:00",
+      "exit_code": 0,
+      "bytes": 2161,
+      "sha256": "d921cc6deb4dec30f2c43b7e0631164106b82e43dbedde89f3066626b5fed299"
+    },
+    {
+      "path": "raw/logs.json",
+      "label": "logs",
+      "started_at_utc": "2026-11-18T01:09:00.611500+00:00",
+      "completed_at_utc": "2026-11-18T01:09:01.546667+00:00",
+      "exit_code": 0,
+      "bytes": 1050,
+      "sha256": "c7a0b66d3534955b83f97bc17a03bb49a73e10492475bb41f26b83477672bad8"
+    },
+    {
+      "path": "raw/original-claim.json",
+      "label": "original-claim",
+      "started_at_utc": "2026-11-18T01:10:10.684774+00:00",
+      "completed_at_utc": "2026-11-18T01:10:11.463091+00:00",
+      "exit_code": 0,
+      "bytes": 1712,
+      "sha256": "c91bf1a8e71b0d44113f0180a1886b5e5372eefdc9e663070f6ecc57b00311c5"
+    },
+    {
+      "path": "raw/original-manifest.json",
+      "label": "original-manifest",
+      "started_at_utc": "2026-11-18T01:10:09.797560+00:00",
+      "completed_at_utc": "2026-11-18T01:10:10.683772+00:00",
+      "exit_code": 0,
+      "bytes": 1576,
+      "sha256": "d896430a2d91a76bdfda8f60d27476ffa46455838246e487cb3e47e79f330184"
+    },
+    {
+      "path": "raw/original-notice.json",
+      "label": "original-notice",
+      "started_at_utc": "2026-11-18T01:10:11.464080+00:00",
+      "completed_at_utc": "2026-11-18T01:10:12.309301+00:00",
+      "exit_code": 0,
+      "bytes": 1726,
+      "sha256": "6442677855917336b67dc5da8342e7c83ac9f3a301f95ef0d2b318141bfa0342"
+    },
+    {
+      "path": "raw/original-result.json",
+      "label": "original-result",
+      "started_at_utc": "2026-11-18T01:10:12.317934+00:00",
+      "completed_at_utc": "2026-11-18T01:10:13.115930+00:00",
+      "exit_code": 0,
+      "bytes": 1718,
+      "sha256": "3593b6b0499f1f4282973a0406d4e543148264939033b7f4de28d799f6c9aebb"
+    },
+    {
+      "path": "raw/secret-metadata.json",
+      "label": "secret-metadata",
+      "started_at_utc": "2026-11-18T01:09:01.075701+00:00",
+      "completed_at_utc": "2026-11-18T01:09:02.007354+00:00",
+      "exit_code": 0,
+      "bytes": 1170,
+      "sha256": "a502e906fa58792f96ceb4efbe6aa8389a5d83db1ac6fd6f95e46bdbcec4ce8f"
+    },
+    {
+      "path": "raw/sender-policy.json",
+      "label": "sender-policy",
+      "started_at_utc": "2026-11-18T01:09:00.514778+00:00",
+      "completed_at_utc": "2026-11-18T01:09:01.983895+00:00",
+      "exit_code": 254,
+      "bytes": 644,
+      "sha256": "20b834ca0826b9da14741d6aff8005c588ef140b16dd020723bcb5937b95a22d"
+    },
+    {
+      "path": "raw/sender-role.json",
+      "label": "sender-role",
+      "started_at_utc": "2026-11-18T01:08:59.481160+00:00",
+      "completed_at_utc": "2026-11-18T01:09:01.074666+00:00",
+      "exit_code": 254,
+      "bytes": 655,
+      "sha256": "b907b5ba741a388637d8ea8732157a4a80801850dddb9253bd2af7f916b312d6"
+    },
+    {
+      "path": "raw/state-head.json",
+      "label": "state-head",
+      "started_at_utc": "2026-11-18T01:09:03.856995+00:00",
+      "completed_at_utc": "2026-11-18T01:09:04.734968+00:00",
+      "exit_code": 0,
+      "bytes": 785,
+      "sha256": "ff964285629b7769719cd44bec3edea9e6d2c373ff59e6292deaa9bd20f0f900"
+    },
+    {
+      "path": "raw/state-summary.json",
+      "label": "state-summary",
+      "started_at_utc": "2026-11-18T01:09:04.426327+00:00",
+      "completed_at_utc": "2026-11-18T01:09:05.307507+00:00",
+      "exit_code": 0,
+      "bytes": 2121,
+      "sha256": "460452940d116d26538435d33d9590649995f5b634a895eddd7969a42fbccf5a"
+    }
+  ]
+}

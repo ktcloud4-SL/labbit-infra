@@ -1,0 +1,50 @@
+{
+  "collector": {
+    "arn": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-collector",
+    "role_id": "AROAULMDAKOIVYMW27YLS",
+    "trust": {
+      "Statement": [
+        {
+          "Action": "sts:AssumeRole",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::299311846289:user/admin3"
+          }
+        }
+      ],
+      "Version": "2012-10-17"
+    }
+  },
+  "qa_reader": {
+    "arn": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-qa_reader",
+    "role_id": "AROAULMDAKOI66SH7QBFD",
+    "trust": {
+      "Statement": [
+        {
+          "Action": "sts:AssumeRole",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::299311846289:user/admin5"
+          }
+        }
+      ],
+      "Version": "2012-10-17"
+    }
+  },
+  "writer": {
+    "arn": "arn:aws:iam::299311846289:role/labbit-dr-archive-cw-20261113-01-writer",
+    "role_id": "AROAULMDAKOI5MWLTI7C4",
+    "trust": {
+      "Statement": [
+        {
+          "Action": "sts:AssumeRole",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::299311846289:user/admin3"
+          }
+        }
+      ],
+      "Version": "2012-10-17"
+    }
+  }
+}

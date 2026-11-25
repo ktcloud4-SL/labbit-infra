@@ -1,0 +1,90 @@
+{
+  "label": "bucket-versions",
+  "started_at_utc": "2026-11-18T01:09:03.467670+00:00",
+  "completed_at_utc": "2026-11-18T01:09:04.442128+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "list-object-versions",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "Versions": [
+      {
+        "ETag": "\"3a728f16d9ecdaf8513a002865ab638a\"",
+        "ChecksumAlgorithm": [
+          "CRC64NVME"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 918,
+        "StorageClass": "STANDARD",
+        "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+        "VersionId": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+        "IsLatest": true,
+        "LastModified": "2026-11-12T02:10:04+00:00",
+        "Owner": {
+          "ID": "5d089e85b3933b99c54545229760e5f99a938d10bdce4a446f138cb25b42cb19"
+        }
+      },
+      {
+        "ETag": "\"325dd4d3c729a7fa277760113ed285da\"",
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 50,
+        "StorageClass": "STANDARD",
+        "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+        "VersionId": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+        "IsLatest": true,
+        "LastModified": "2026-11-12T02:11:20+00:00",
+        "Owner": {
+          "ID": "5d089e85b3933b99c54545229760e5f99a938d10bdce4a446f138cb25b42cb19"
+        }
+      },
+      {
+        "ETag": "\"717f34d62ce14f67246453dc1a37cdd3\"",
+        "ChecksumAlgorithm": [
+          "CRC64NVME"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 550,
+        "StorageClass": "STANDARD",
+        "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json",
+        "VersionId": "JjqayFgoawVSQEERRYvGFGbAoE4jB4Wm",
+        "IsLatest": true,
+        "LastModified": "2026-11-12T02:10:05+00:00",
+        "Owner": {
+          "ID": "5d089e85b3933b99c54545229760e5f99a938d10bdce4a446f138cb25b42cb19"
+        }
+      },
+      {
+        "ETag": "\"8ba4973b4cf4e6ce6510fc2639a5b882\"",
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 154,
+        "StorageClass": "STANDARD",
+        "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+        "VersionId": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+        "IsLatest": true,
+        "LastModified": "2026-11-12T02:11:22+00:00",
+        "Owner": {
+          "ID": "5d089e85b3933b99c54545229760e5f99a938d10bdce4a446f138cb25b42cb19"
+        }
+      }
+    ],
+    "RequestCharged": null,
+    "Prefix": ""
+  }
+}

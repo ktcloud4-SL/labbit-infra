@@ -1,0 +1,19 @@
+test_existing_input_escape_never_reads_external_text_or_bytes (test_validate.EvidenceRejectionTests.test_existing_input_escape_never_reads_external_text_or_bytes) ... ok
+test_external_paths_are_rejected_without_read (test_validate.EvidenceRejectionTests.test_external_paths_are_rejected_without_read) ... ok
+test_foreign_credential_deleted (test_validate.EvidenceRejectionTests.test_foreign_credential_deleted) ... ok
+test_foreign_resource_deleted (test_validate.EvidenceRejectionTests.test_foreign_resource_deleted) ... ok
+test_hash_tamper (test_validate.EvidenceRejectionTests.test_hash_tamper) ... ok
+test_hold_removed (test_validate.EvidenceRejectionTests.test_hold_removed) ... ok
+test_http_failure (test_validate.EvidenceRejectionTests.test_http_failure) ... ok
+test_listener_left_open (test_validate.EvidenceRejectionTests.test_listener_left_open) ... ok
+test_missing_health_path (test_validate.EvidenceRejectionTests.test_missing_health_path) ... ok
+test_null_replaced_with_zero (test_validate.EvidenceRejectionTests.test_null_replaced_with_zero) ... ok
+test_original_bundle (test_validate.EvidenceRejectionTests.test_original_bundle) ... ok
+test_real_symlink_escape_is_rejected_without_read (test_validate.EvidenceRejectionTests.test_real_symlink_escape_is_rejected_without_read) ... skipped 'OS does not permit this user to create a symlink: 22'
+test_replacement_pod (test_validate.EvidenceRejectionTests.test_replacement_pod) ... ok
+test_resolved_escape_is_rejected_without_read (test_validate.EvidenceRejectionTests.test_resolved_escape_is_rejected_without_read) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.597s
+
+OK (skipped=1)

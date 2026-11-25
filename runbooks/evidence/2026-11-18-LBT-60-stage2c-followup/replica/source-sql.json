@@ -1,0 +1,24 @@
+{
+  "scope": "EXISTING_SSM_PORT_SESSION_AND_FIXED_READ_ONLY_SQL",
+  "source_sha256": "f431003a6503b2fb088072199f85459b6dd056d4e0f1a4ab0b8db06e93ba6518",
+  "snapshots": [],
+  "database_writes": 0,
+  "configuration_changes": 0,
+  "document_version": "1",
+  "target": {
+    "host": "labbit-seoul-rds.c1664mmc0jot.ap-northeast-2.rds.amazonaws.com",
+    "status": "available",
+    "arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds"
+  },
+  "credential_reference": {
+    "name": "labbit/seoul/rds-dsn",
+    "version_id": "terraform-20261117012648667200000010",
+    "value_retained": false
+  },
+  "status": "NOT_VERIFIED",
+  "reason_code": "READ_ONLY_SQL_UNAVAILABLE",
+  "session_id": "admin3-u2esibop5rxafzrph4iic8dpi4",
+  "session_terminated": true,
+  "port_closed": true,
+  "finished_at_utc": "2026-11-18T06:49:20.193794+00:00"
+}

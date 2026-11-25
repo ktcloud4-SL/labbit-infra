@@ -1,0 +1,20 @@
+{
+  "scope": "REMOTE_OFFLINE_CI_FAILURE_NOT_AWS_OR_DR_RESULT",
+  "head": "eb437f1f8acd56d5c455f08aeb6103adc7bf6781",
+  "run_id": 44260769903,
+  "job_id": 134653280825,
+  "source": "https://github.com/ktcloud4-SL/labbit-infra/actions/runs/44260769903/job/134653280825",
+  "observed_failure_utc": "2026-11-18T07:41:14.2203364Z",
+  "followup_validator": "158/158 PASS",
+  "followup_unittest": "14/14 PASS, including actual Windows symlink test",
+  "phase_validator": "263 PASS",
+  "phase_unittest": "3 FAIL before expected cleanup identity guard",
+  "exact_error": "ValueError: local path stays inside bundle",
+  "exact_assertions": [
+    "AssertionError: \"app cleanup UID inventory\" does not match \"local path stays inside bundle\"",
+    "AssertionError: \"cleanup resource receipt UID inventory\" does not match \"local path stays inside bundle\""
+  ],
+  "finding": "F-CI-TEMP-01/P2: test fixture replaces resolved ROOT with an unresolved global TEMP path; hosted Windows path alias can fail containment before intended UID check.",
+  "fix": "Create a unique temporary folder beside the original evidence and resolve the temporary parent before setting fixture ROOT. No production guard or original artifact changes.",
+  "limitation": "Failure diagnosis is based on CI stack plus fixture source; original hosted TEMP alias target was not separately logged. The correction removes that unresolved path dependency. This receipt records selected CI lines, not the full raw job log."
+}

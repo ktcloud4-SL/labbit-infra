@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-11-18T06:17:47.576197Z",
+  "delivery_input": {
+    "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-cleanup/inputs/delivery.json",
+    "sha256": "5699aba48c29498a42c1e0216d250472c4757fb8da46d63dc60ba1092f5c82ce"
+  },
+  "delivery_plan": null,
+  "execution_gate": "HOLD",
+  "extensions": {
+    "plan_ref": "s2c-phases-readonly-20261118",
+    "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+    "schema_version": "labbit.dr.preflight.v0.1-proposal"
+  },
+  "max_age_seconds": 300,
+  "mode": "READ_ONLY",
+  "owner": "757631776b8ef5694e87e1ebadcce9e907f22484ebbfe897e7f173e8b23c0b4d",
+  "recovery_authorized": false,
+  "replica_policy": {
+    "max_lag_seconds": 15,
+    "max_observation_age_seconds": 180
+  },
+  "run_id": "s2c-phases-20261118T061225Z-cleanup",
+  "scenario": "not-verified",
+  "target": {
+    "account_id": "299311846289",
+    "db_instance_id": "labbit-osaka-replica",
+    "eks_cluster_name": "labbit-osaka-cluster",
+    "gitops_revision": "cad804831e048d6c30e4fd923997c40e306aa226",
+    "region": "ap-northeast-3",
+    "source_db_arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+    "stage": "prepared"
+  },
+  "trial": {
+    "activation_replicas": {
+      "backend": 1,
+      "web": 1
+    },
+    "phase": "post-cleanup",
+    "run_ids": {
+      "post-activation": "s2c-phases-20261118T061225Z-active",
+      "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+      "pre-activation": "s2c-phases-20261118T061225Z-pre"
+    },
+    "trial_id": "s2c-phases-20261118T061225Z"
+  },
+  "trial_evidence": {
+    "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+    "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938"
+  }
+}

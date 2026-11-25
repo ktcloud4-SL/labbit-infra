@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-11-12T02:12:46.0073180Z",
+  "completed_at_utc": "2026-11-12T02:12:48.1036536Z",
+  "request_id": "7a843b86-e2d7-488f-9e12-f8a468fc0694",
+  "http_status": 200,
+  "function_error": null,
+  "response": {
+    "status": "DISABLED",
+    "delivery_verified": false
+  }
+}

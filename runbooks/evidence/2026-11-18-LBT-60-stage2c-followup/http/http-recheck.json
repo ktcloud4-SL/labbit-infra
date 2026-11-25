@@ -1,0 +1,103 @@
+{
+  "run_id": "osaka-http-trial-20261118-02",
+  "started_at_utc": "2026-11-18T07:13:27.124994+00:00",
+  "podproxy": [
+    {
+      "role": "backend",
+      "path": "/livez",
+      "pod_uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "transport": "APISERVER_POD_PROXY",
+      "request_at_utc": "2026-11-18T07:13:27.500548+00:00",
+      "state": "NOT_VERIFIED",
+      "reason_code": "TRANSPORT_TIMEOUT",
+      "completed_at_utc": "2026-11-18T07:13:33.587614+00:00"
+    },
+    {
+      "role": "backend",
+      "path": "/readyz",
+      "pod_uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "transport": "APISERVER_POD_PROXY",
+      "request_at_utc": "2026-11-18T07:13:33.590614+00:00",
+      "state": "NOT_VERIFIED",
+      "reason_code": "TRANSPORT_TIMEOUT",
+      "completed_at_utc": "2026-11-18T07:13:39.703207+00:00"
+    },
+    {
+      "role": "web",
+      "path": "/healthz",
+      "pod_uid": "f789fc7b-42bd-4e44-a4f3-21a6757ee418",
+      "transport": "APISERVER_POD_PROXY",
+      "request_at_utc": "2026-11-18T07:13:42.769283+00:00",
+      "state": "NOT_VERIFIED",
+      "reason_code": "TRANSPORT_TIMEOUT",
+      "completed_at_utc": "2026-11-18T07:13:48.872537+00:00"
+    }
+  ],
+  "portforward": [
+    {
+      "role": "backend",
+      "path": "/livez",
+      "pod_uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "transport": "LOOPBACK_KUBECTL_PORT_FORWARD",
+      "state": "OBSERVED",
+      "request_at_utc": "2026-11-18T07:13:40.969213+00:00",
+      "http_status": 200,
+      "body_bytes": 3,
+      "body_sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "pod_uid_verified_after": true,
+      "completed_at_utc": "2026-11-18T07:13:41.719871+00:00"
+    },
+    {
+      "role": "backend",
+      "path": "/readyz",
+      "pod_uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "transport": "LOOPBACK_KUBECTL_PORT_FORWARD",
+      "state": "OBSERVED",
+      "request_at_utc": "2026-11-18T07:13:41.720864+00:00",
+      "http_status": 200,
+      "body_bytes": 3,
+      "body_sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "pod_uid_verified_after": true,
+      "completed_at_utc": "2026-11-18T07:13:42.461436+00:00"
+    },
+    {
+      "role": "web",
+      "path": "/healthz",
+      "pod_uid": "f789fc7b-42bd-4e44-a4f3-21a6757ee418",
+      "transport": "LOOPBACK_KUBECTL_PORT_FORWARD",
+      "state": "OBSERVED",
+      "request_at_utc": "2026-11-18T07:13:50.099485+00:00",
+      "http_status": 200,
+      "body_bytes": 3,
+      "body_sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+      "pod_uid_verified_after": true,
+      "completed_at_utc": "2026-11-18T07:13:50.834578+00:00"
+    }
+  ],
+  "tunnels": [
+    {
+      "role": "backend",
+      "pod_uid": "846d811f-fe53-46fa-991e-4a208d7df0f6",
+      "local_port": 57140,
+      "remote_port": 9090,
+      "listener_confirmed": true,
+      "pid": 22796
+    },
+    {
+      "role": "web",
+      "pod_uid": "f789fc7b-42bd-4e44-a4f3-21a6757ee418",
+      "local_port": 52377,
+      "remote_port": 8080,
+      "listener_confirmed": true,
+      "pid": 12060
+    }
+  ],
+  "tunnels_terminated": true,
+  "ports_closed": true,
+  "state": "PASS_SCOPED",
+  "raw_body_or_error_retained": false,
+  "kubeconfig_sha256": "b354ed16c8504ecffc894e6feec41624810361a2d6f2d6574871f97dbc891a9d",
+  "target_endpoint_verified": true,
+  "cluster_ca_verified": true,
+  "completed_at_utc": "2026-11-18T07:13:51.253907+00:00"
+}

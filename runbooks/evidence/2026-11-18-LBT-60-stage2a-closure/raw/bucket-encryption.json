@@ -1,0 +1,37 @@
+{
+  "label": "bucket-encryption",
+  "started_at_utc": "2026-11-18T01:09:02.918208+00:00",
+  "completed_at_utc": "2026-11-18T01:09:03.823726+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "get-bucket-encryption",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 0,
+  "response": {
+    "ServerSideEncryptionConfiguration": {
+      "Rules": [
+        {
+          "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "AES256"
+          },
+          "BucketKeyEnabled": false,
+          "BlockedEncryptionTypes": {
+            "EncryptionType": [
+              "SSE-C"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

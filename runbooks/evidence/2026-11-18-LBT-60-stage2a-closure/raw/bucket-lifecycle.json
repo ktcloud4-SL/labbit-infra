@@ -1,0 +1,21 @@
+{
+  "label": "bucket-lifecycle",
+  "started_at_utc": "2026-11-18T01:09:03.484550+00:00",
+  "completed_at_utc": "2026-11-18T01:09:04.425327+00:00",
+  "command": [
+    "aws",
+    "s3api",
+    "get-bucket-lifecycle-configuration",
+    "--bucket",
+    "labbit-osaka-dr-slack-299311846289-trial01",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--no-cli-pager",
+    "--output",
+    "json"
+  ],
+  "exit_code": 254,
+  "stderr": "aws: [ERROR]: An error occurred (NoSuchLifecycleConfiguration) when calling the GetBucketLifecycleConfiguration operation: The lifecycle configuration does not exist"
+}

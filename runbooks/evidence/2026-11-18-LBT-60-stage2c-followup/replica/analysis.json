@@ -1,0 +1,1038 @@
+{
+  "window_end_utc": [
+    "2026-11-18T15:43:00+09:00"
+  ],
+  "mutations": 0,
+  "source": {
+    "metadata": {
+      "id": "labbit-seoul-rds",
+      "arn": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+      "status": "available",
+      "source": null,
+      "replicas": [
+        "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica"
+      ],
+      "replication": null,
+      "pending": {},
+      "parameterGroups": [
+        {
+          "DBParameterGroupName": "labbit-seoul-rds-20261117011007091000000001",
+          "ParameterApplyStatus": "in-sync"
+        }
+      ],
+      "engine": "postgres",
+      "version": "16.15",
+      "created": "2026-11-17T01:14:01.383000+00:00",
+      "storage": 20,
+      "storageType": "gp3",
+      "instanceClass": "db.t3.micro",
+      "backup": 7,
+      "logs": null,
+      "piEnabled": false
+    },
+    "events": {
+      "Events": []
+    },
+    "metrics": {
+      "CPUUtilization": {
+        "status": "Complete",
+        "samples": 119,
+        "min": 4.84951504849515,
+        "max": 8.359004246107734,
+        "mean": 5.745145162103889
+      },
+      "DatabaseConnections": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 5.0,
+        "max": 9.0,
+        "mean": 7.216666666666667
+      },
+      "ReadIOPS": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 4.8831705609813,
+        "mean": 0.7888079934692838
+      },
+      "WriteIOPS": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.14986013054482483,
+        "max": 5.521451925001668,
+        "mean": 1.4603032516495809
+      },
+      "ReadLatency": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 0.004,
+        "mean": 0.00041470180933074523
+      },
+      "WriteLatency": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.00022222222222222223,
+        "max": 0.041848739495798315,
+        "mean": 0.005108161609290645
+      },
+      "DiskQueueDepth": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 4.99542086420781e-05,
+        "max": 0.09142618849040868,
+        "mean": 0.005975291045609037
+      },
+      "FreeableMemory": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 162664448.0,
+        "max": 189276160.0,
+        "mean": 171040017.06666666
+      },
+      "FreeStorageSpace": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 18384637952.0,
+        "max": 18384936960.0,
+        "mean": 18384899310.933334
+      },
+      "NetworkReceiveThroughput": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 10027.47646421728,
+        "max": 42284.02060996148,
+        "mean": 14095.159444774414
+      },
+      "NetworkTransmitThroughput": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 29223.356009070296,
+        "max": 2417090.893926504,
+        "mean": 507892.7503367298
+      },
+      "TransactionLogsGeneration": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 1137415.186440678,
+        "mean": 225276.0032391714
+      },
+      "TransactionLogsDiskUsage": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 2281709568.0,
+        "max": 2281709568.0,
+        "mean": 2281709568.0
+      },
+      "ReplicationSlotDiskUsage": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 8392.0,
+        "max": 8392.0,
+        "mean": 8392.0
+      },
+      "OldestReplicationSlotLag": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "CPUCreditBalance": {
+        "status": "Complete",
+        "samples": 24,
+        "min": 147.0644011,
+        "max": 156.86478771666665,
+        "mean": 151.9826765673611
+      },
+      "CPUCreditUsage": {
+        "status": "Complete",
+        "samples": 24,
+        "min": 0.558091,
+        "max": 0.6429878166666667,
+        "mean": 0.5754964194444444
+      },
+      "BurstBalance": {
+        "status": "Complete",
+        "samples": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      }
+    },
+    "pagination": {
+      "next_token_present": false,
+      "messages": []
+    },
+    "log_summaries": [
+      {
+        "log_file": "error/postgresql.log.2026-11-18-05",
+        "pages": [
+          {
+            "page": 0,
+            "requested_marker": "0",
+            "returned_marker": "7:4332",
+            "more": false,
+            "sha256": "6fc0be89345e5fc7d379d3610a4661c27f72a0a864de387fbc39756dc6d6512d",
+            "bytes": 4332,
+            "lines": 24,
+            "events": [
+              {
+                "utc": "2026-11-18 05:04:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:04:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:09:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:09:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:14:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:14:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:19:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:19:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:24:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:24:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:29:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:29:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:34:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:34:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:39:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:39:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:44:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:44:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:49:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:49:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:54:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:54:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:59:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:59:44 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              }
+            ],
+            "observed_at_utc": "2026-11-18T06:45:02.278008+00:00"
+          }
+        ],
+        "complete_at_observation": true,
+        "raw_log_retained": false,
+        "limit": "Open current log can receive later events; no raw SQL/error message persisted."
+      },
+      {
+        "log_file": "error/postgresql.log.2026-11-18-06",
+        "pages": [
+          {
+            "page": 0,
+            "requested_marker": "0",
+            "returned_marker": "7:3249",
+            "more": false,
+            "sha256": "92105e461985671868994102767caf6f909dcb25138e713b7e1d4f7ac3feaae2",
+            "bytes": 3249,
+            "lines": 18,
+            "events": [
+              {
+                "utc": "2026-11-18 06:04:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:04:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:09:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:09:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:14:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:14:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:19:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:19:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:24:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:24:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:29:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:29:46 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:34:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:34:45 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:39:46 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:39:46 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:44:46 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:44:46 UTC",
+                "codes": [
+                  "CHECKPOINT"
+                ]
+              }
+            ],
+            "observed_at_utc": "2026-11-18T06:45:03.168033+00:00"
+          }
+        ],
+        "complete_at_observation": true,
+        "raw_log_retained": false,
+        "limit": "Open current log can receive later events; no raw SQL/error message persisted."
+      }
+    ]
+  },
+  "replica": {
+    "metadata": {
+      "id": "labbit-osaka-replica",
+      "arn": "arn:aws:rds:ap-northeast-3:299311846289:db:labbit-osaka-replica",
+      "status": "available",
+      "source": "arn:aws:rds:ap-northeast-2:299311846289:db:labbit-seoul-rds",
+      "replicas": [],
+      "replication": [
+        {
+          "StatusType": "read replication",
+          "Normal": true,
+          "Status": "replicating"
+        }
+      ],
+      "pending": {},
+      "parameterGroups": [
+        {
+          "DBParameterGroupName": "default.postgres16",
+          "ParameterApplyStatus": "in-sync"
+        }
+      ],
+      "engine": "postgres",
+      "version": "16.15",
+      "created": "2026-11-18T01:59:48.592000+00:00",
+      "storage": 20,
+      "storageType": "gp3",
+      "instanceClass": "db.t3.micro",
+      "backup": 7,
+      "logs": null,
+      "piEnabled": false
+    },
+    "events": {
+      "Events": []
+    },
+    "metrics": {
+      "ReplicaLag": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 11.0,
+        "max": 311.0,
+        "mean": 149.75
+      },
+      "CPUUtilization": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 3.3814735228957407,
+        "max": 7.5,
+        "mean": 4.270158466099673
+      },
+      "DatabaseConnections": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.025
+      },
+      "ReadIOPS": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 1.4354146846260412,
+        "mean": 0.3065489325151417
+      },
+      "WriteIOPS": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.1500100006667111,
+        "max": 9.45031501050035,
+        "mean": 2.2014081880748653
+      },
+      "ReadLatency": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 0.004,
+        "mean": 0.00029088226067099305
+      },
+      "WriteLatency": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.0,
+        "max": 0.0020833333333333333,
+        "mean": 0.0007806922607197603
+      },
+      "DiskQueueDepth": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 0.00013334000033335001,
+        "max": 0.01830091504575229,
+        "mean": 0.004061428413572557
+      },
+      "FreeableMemory": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 164261888.0,
+        "max": 199061504.0,
+        "mean": 173737267.2
+      },
+      "FreeStorageSpace": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 18317914112.0,
+        "max": 18318209024.0,
+        "mean": 18318118297.6
+      },
+      "NetworkReceiveThroughput": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 989.1976594928901,
+        "max": 1241341.5613853794,
+        "mean": 247911.90177761836
+      },
+      "NetworkTransmitThroughput": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 10155.379614967915,
+        "max": 39900.076671778115,
+        "mean": 15212.181458066361
+      },
+      "TransactionLogsGeneration": {
+        "status": "Complete",
+        "samples": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "TransactionLogsDiskUsage": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 2348818432.0,
+        "max": 2348818432.0,
+        "mean": 2348818432.0
+      },
+      "ReplicationSlotDiskUsage": {
+        "status": "Complete",
+        "samples": 120,
+        "min": 4096.0,
+        "max": 4096.0,
+        "mean": 4096.0
+      },
+      "OldestReplicationSlotLag": {
+        "status": "Complete",
+        "samples": 120,
+        "min": -1.0,
+        "max": -1.0,
+        "mean": -1.0
+      },
+      "CPUCreditBalance": {
+        "status": "Complete",
+        "samples": 24,
+        "min": 15.551076066666667,
+        "max": 28.727322016666665,
+        "mean": 22.122807507638885
+      },
+      "CPUCreditUsage": {
+        "status": "Complete",
+        "samples": 24,
+        "min": 0.4030177833333333,
+        "max": 0.48247781666666667,
+        "mean": 0.42685991875
+      },
+      "BurstBalance": {
+        "status": "Complete",
+        "samples": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      }
+    },
+    "pagination": {
+      "next_token_present": false,
+      "messages": []
+    },
+    "lag_last_20": [
+      [
+        "2026-11-18T15:24:00+09:00",
+        206.0
+      ],
+      [
+        "2026-11-18T15:25:00+09:00",
+        266.0
+      ],
+      [
+        "2026-11-18T15:26:00+09:00",
+        11.0
+      ],
+      [
+        "2026-11-18T15:27:00+09:00",
+        71.0
+      ],
+      [
+        "2026-11-18T15:28:00+09:00",
+        131.0
+      ],
+      [
+        "2026-11-18T15:29:00+09:00",
+        191.0
+      ],
+      [
+        "2026-11-18T15:30:00+09:00",
+        251.0
+      ],
+      [
+        "2026-11-18T15:31:00+09:00",
+        11.0
+      ],
+      [
+        "2026-11-18T15:32:00+09:00",
+        71.0
+      ],
+      [
+        "2026-11-18T15:33:00+09:00",
+        131.0
+      ],
+      [
+        "2026-11-18T15:34:00+09:00",
+        191.0
+      ],
+      [
+        "2026-11-18T15:35:00+09:00",
+        251.0
+      ],
+      [
+        "2026-11-18T15:36:00+09:00",
+        11.0
+      ],
+      [
+        "2026-11-18T15:37:00+09:00",
+        71.0
+      ],
+      [
+        "2026-11-18T15:38:00+09:00",
+        131.0
+      ],
+      [
+        "2026-11-18T15:39:00+09:00",
+        191.0
+      ],
+      [
+        "2026-11-18T15:40:00+09:00",
+        251.0
+      ],
+      [
+        "2026-11-18T15:41:00+09:00",
+        311.0
+      ],
+      [
+        "2026-11-18T15:42:00+09:00",
+        56.0
+      ],
+      [
+        "2026-11-18T15:43:00+09:00",
+        116.0
+      ]
+    ],
+    "lag_reset_times": [
+      "2026-11-18T13:49:00+09:00",
+      "2026-11-18T13:55:00+09:00",
+      "2026-11-18T14:00:00+09:00",
+      "2026-11-18T14:05:00+09:00",
+      "2026-11-18T14:10:00+09:00",
+      "2026-11-18T14:15:00+09:00",
+      "2026-11-18T14:20:00+09:00",
+      "2026-11-18T14:25:00+09:00",
+      "2026-11-18T14:30:00+09:00",
+      "2026-11-18T14:35:00+09:00",
+      "2026-11-18T14:40:00+09:00",
+      "2026-11-18T14:45:00+09:00",
+      "2026-11-18T14:50:00+09:00",
+      "2026-11-18T14:56:00+09:00",
+      "2026-11-18T15:01:00+09:00",
+      "2026-11-18T15:06:00+09:00",
+      "2026-11-18T15:11:00+09:00",
+      "2026-11-18T15:16:00+09:00",
+      "2026-11-18T15:21:00+09:00",
+      "2026-11-18T15:26:00+09:00",
+      "2026-11-18T15:31:00+09:00",
+      "2026-11-18T15:36:00+09:00",
+      "2026-11-18T15:42:00+09:00"
+    ],
+    "log_summaries": [
+      {
+        "log_file": "error/postgresql.log.2026-11-18-05",
+        "pages": [
+          {
+            "page": 0,
+            "requested_marker": "0",
+            "returned_marker": "7:6707",
+            "more": false,
+            "sha256": "0caccda3eb92674177a7b1c1d12cad73d2181fc5115a96a7449ef5f509582162",
+            "bytes": 6707,
+            "lines": 48,
+            "events": [
+              {
+                "utc": "2026-11-18 05:03:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:03:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:08:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:08:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:13:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:13:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:18:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:18:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:23:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:23:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:28:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:28:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:33:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:33:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:38:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:38:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:43:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:43:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:48:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:48:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:53:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:53:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:58:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 05:58:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              }
+            ],
+            "observed_at_utc": "2026-11-18T06:45:04.141212+00:00"
+          }
+        ],
+        "complete_at_observation": true,
+        "raw_log_retained": false,
+        "limit": "Open current log can receive later events; no raw SQL/error message persisted."
+      },
+      {
+        "log_file": "error/postgresql.log.2026-11-18-06",
+        "pages": [
+          {
+            "page": 0,
+            "requested_marker": "0",
+            "returned_marker": "7:5030",
+            "more": false,
+            "sha256": "47a3aa9d60e745e62b0fcf0946fc5e2db24ca9fef1adb556f1685fcb4e887eb0",
+            "bytes": 5030,
+            "lines": 36,
+            "events": [
+              {
+                "utc": "2026-11-18 06:03:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:03:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:08:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:08:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:13:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:13:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:18:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:18:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:23:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:23:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:28:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:28:40 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:33:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:33:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:38:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:38:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:43:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              },
+              {
+                "utc": "2026-11-18 06:43:41 UTC",
+                "codes": [
+                  "RESTARTPOINT"
+                ]
+              }
+            ],
+            "observed_at_utc": "2026-11-18T06:45:05.178543+00:00"
+          }
+        ],
+        "complete_at_observation": true,
+        "raw_log_retained": false,
+        "limit": "Open current log can receive later events; no raw SQL/error message persisted."
+      }
+    ]
+  }
+}

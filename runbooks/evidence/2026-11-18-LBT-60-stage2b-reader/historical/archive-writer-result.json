@@ -1,0 +1,80 @@
+{
+  "manifest": {
+    "binding": {
+      "archive_id": "slack-2a-20261112-f37f853a",
+      "archive_sha256": "4c86b4c04fd5ff6fe718e181727dc5a26588eb86480aceefd01ee43888107f76",
+      "collection_id": "cw-20261113-01",
+      "collector_request_sha256": "79b3e4266b4788593fc5a38bbdd28ca2f254cbe735a12b701355065ba9a01a68",
+      "scope_sha256": "ef6becc0bea8b95c5e3b355500a3072353c8e65e23bd200fb8df2459d0575751",
+      "source_commit": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb"
+    },
+    "bytes": 26449,
+    "destination": {
+      "account_id": "299311846289",
+      "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+      "key": "cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/archive.json",
+      "region": "ap-northeast-3"
+    },
+    "execution_gate": "HOLD",
+    "integrity_checked_utc": "2026-11-13T07:45:19.476576+00:00",
+    "preserve_until_utc": "2026-12-13T07:45:20+00:00",
+    "recovery_authorized": false,
+    "remaining_not_verified": [
+      "REQUIRED_SETTINGS",
+      "RUNTIME_PROVENANCE",
+      "SERVICE_FUNCTIONS",
+      "SINGLE_WRITER"
+    ],
+    "schema": "labbit.dr.archive-version-manifest.v1",
+    "status": "NOT_VERIFIED",
+    "version_created_utc": "2026-11-13T07:45:20+00:00",
+    "version_id": "DioUjQ7yeoa0oKMI2PrOnHIYgX1kkUBk",
+    "writer_identity": {
+      "account": "299311846289",
+      "arn": "arn:aws:sts::299311846289:assumed-role/labbit-dr-archive-cw-20261113-01-writer/stage2-writer-20261113",
+      "request_id": "dadab7af-9ffc-4a7c-8a8c-8e07baaca5f7",
+      "user_id": "AROAULMDAKOI5MWLTI7C4:stage2-writer-20261113"
+    },
+    "writer_request_sha256": "0d12954eda4fa936fc3215d19b4e197c387691bf3ab8f20e23ed8b33fcace541"
+  },
+  "receipt": {
+    "archive_sha256": "4c86b4c04fd5ff6fe718e181727dc5a26588eb86480aceefd01ee43888107f76",
+    "bytes": 26449,
+    "destination": {
+      "account_id": "299311846289",
+      "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+      "key": "cloudwatch-archive/slack-2a-20261112-f37f853a/cw-20261113-01/archive.json",
+      "region": "ap-northeast-3"
+    },
+    "execution_gate": "HOLD",
+    "identity_attempts": 1,
+    "independent_qa_verified": false,
+    "last_readback": {
+      "at_utc": "2026-11-13T07:45:20.345319+00:00",
+      "bytes": 26449,
+      "integrity_checked_utc": "2026-11-13T07:45:19.476576+00:00",
+      "intent_seq": 5,
+      "request_id": "S6Q7Q35HYJH59RJA",
+      "server_side_encryption": "AES256",
+      "sha256": "4c86b4c04fd5ff6fe718e181727dc5a26588eb86480aceefd01ee43888107f76",
+      "version_created_utc": "2026-11-13T07:45:20+00:00",
+      "version_id": "DioUjQ7yeoa0oKMI2PrOnHIYgX1kkUBk"
+    },
+    "local_replay_only": false,
+    "manifest_sha256": "ac97e778d1b18766c0059f6334f6aa14919bd179a1cde0ad695db5065b5c6233",
+    "mode": "APPROVED_UPLOAD",
+    "observation": "PINNED_BYTES_MATCH_NOT_ACCEPTANCE",
+    "recovery_authorized": false,
+    "remaining_not_verified": [
+      "REQUIRED_SETTINGS",
+      "RUNTIME_PROVENANCE",
+      "SERVICE_FUNCTIONS",
+      "SINGLE_WRITER"
+    ],
+    "remote_archive_verified": false,
+    "role": "writer",
+    "schema": "labbit.dr.archive-storage-receipt.v1",
+    "status": "NOT_VERIFIED",
+    "version_id": "DioUjQ7yeoa0oKMI2PrOnHIYgX1kkUBk"
+  }
+}

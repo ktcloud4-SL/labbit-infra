@@ -1,0 +1,24 @@
+[
+  {
+    "key": "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+    "source_sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9",
+    "receipt": {
+      "ETag": "\"3a728f16d9ecdaf8513a002865ab638a\"",
+      "ChecksumCRC64NVME": "BhwiTH7Qi70=",
+      "ChecksumType": "FULL_OBJECT",
+      "ServerSideEncryption": "AES256",
+      "VersionId": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla"
+    }
+  },
+  {
+    "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json",
+    "source_sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a",
+    "receipt": {
+      "ETag": "\"717f34d62ce14f67246453dc1a37cdd3\"",
+      "ChecksumCRC64NVME": "i3XyzfCtMAw=",
+      "ChecksumType": "FULL_OBJECT",
+      "ServerSideEncryption": "AES256",
+      "VersionId": "JjqayFgoawVSQEERRYvGFGbAoE4jB4Wm"
+    }
+  }
+]

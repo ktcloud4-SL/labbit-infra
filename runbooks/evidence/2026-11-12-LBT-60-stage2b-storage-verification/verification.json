@@ -1,0 +1,19 @@
+{
+  "schema_version": "labbit.dr.storage-rehearsal-verification.v1",
+  "scope": "OFFLINE_PACKAGE_CONSISTENCY_ONLY",
+  "status": "PASS",
+  "reason_code": "SYNTHETIC_PACKAGE_CONSISTENT",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false,
+  "independent_qa_verified": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "cases_checked": 12,
+  "index_sha256": "5b5b3b931ec0297fa635e4f078b7b365d4bd858aeef0dfc8434364dcf0e4b77c",
+  "source_commit_label": "cac3d9e8e8fdf31343692a8042bfc4c321f9ed44"
+}

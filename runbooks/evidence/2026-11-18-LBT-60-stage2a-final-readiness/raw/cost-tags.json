@@ -1,0 +1,29 @@
+{
+  "service": "ce",
+  "region": "us-east-1",
+  "operation": "list_cost_allocation_tags",
+  "parameters": {
+    "TagKeys": [
+      "Purpose",
+      "Jira"
+    ]
+  },
+  "started_at_utc": "2026-11-18T05:34:39.602415+00:00",
+  "completed_at_utc": "2026-11-18T05:34:40.351311+00:00",
+  "response": {
+    "CostAllocationTags": [
+      {
+        "TagKey": "Purpose",
+        "Type": "UserDefined",
+        "Status": "Inactive",
+        "LastUsedDate": "2026-11-01T00:00:00Z"
+      },
+      {
+        "TagKey": "Jira",
+        "Type": "UserDefined",
+        "Status": "Inactive",
+        "LastUsedDate": "2026-11-01T00:00:00Z"
+      }
+    ]
+  }
+}

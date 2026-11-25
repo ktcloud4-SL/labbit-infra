@@ -1,0 +1,59 @@
+{
+  "observed_at_utc": "2026-11-18T06:18:16.735793+00:00",
+  "bucket": "labbit-tfstate-ktcloud4-sl",
+  "key": "osaka/dr-precheck/terraform.tfstate",
+  "region": "ap-northeast-2",
+  "version_id": ".Jo.yQ0u8ZA9jP1bD5ec1lPCAgdJsmck",
+  "bytes": 48621,
+  "sha256": "f0321c0f5415af389192d08fbd694db38fe6a41a0d7ab85a9f4010ea3d363f2b",
+  "lineage": "50127c80-16b0-f5d1-d7df-3e18887a3501",
+  "serial": 2,
+  "resources": [
+    {
+      "type": "aws_s3_bucket",
+      "name": "evidence",
+      "count": 1
+    },
+    {
+      "type": "aws_cloudwatch_log_group",
+      "name": "task",
+      "count": 4
+    },
+    {
+      "type": "aws_iam_role",
+      "name": "machine",
+      "count": 1
+    },
+    {
+      "type": "aws_iam_role",
+      "name": "task",
+      "count": 4
+    },
+    {
+      "type": "aws_iam_role_policy",
+      "name": "check_reads",
+      "count": 1
+    },
+    {
+      "type": "aws_iam_role_policy",
+      "name": "machine",
+      "count": 1
+    },
+    {
+      "type": "aws_iam_role_policy",
+      "name": "task",
+      "count": 4
+    },
+    {
+      "type": "aws_lambda_function",
+      "name": "task",
+      "count": 4
+    },
+    {
+      "type": "aws_sfn_state_machine",
+      "name": "precheck",
+      "count": 1
+    }
+  ],
+  "raw_state_persisted": false
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "FunctionName": "labbit-dr-precheck-trial01-begin",
+    "FunctionArn": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-begin",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "pkZnMHflRtLp6/K4tXr0nAOzOTPUP4jTRHa1/i71B7A=",
+    "LastModified": "2026-11-17T06:43:10.611+0000",
+    "Role": "arn:aws:iam::299311846289:role/labbit-dr-precheck-trial01-begin",
+    "Runtime": "python3.12",
+    "Handler": "dr_precheck.handlers.begin_handler",
+    "observed_at_utc": "2026-11-18T06:10:20.168899+00:00",
+    "expected_sha256_match": true
+  },
+  {
+    "FunctionName": "labbit-dr-precheck-trial01-check",
+    "FunctionArn": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-check",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "pkZnMHflRtLp6/K4tXr0nAOzOTPUP4jTRHa1/i71B7A=",
+    "LastModified": "2026-11-17T06:42:57.645+0000",
+    "Role": "arn:aws:iam::299311846289:role/labbit-dr-precheck-trial01-check",
+    "Runtime": "python3.12",
+    "Handler": "dr_precheck.handlers.check_handler",
+    "observed_at_utc": "2026-11-18T06:10:20.286581+00:00",
+    "expected_sha256_match": true
+  },
+  {
+    "FunctionName": "labbit-dr-precheck-trial01-finalize",
+    "FunctionArn": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-finalize",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "pkZnMHflRtLp6/K4tXr0nAOzOTPUP4jTRHa1/i71B7A=",
+    "LastModified": "2026-11-17T06:42:45.045+0000",
+    "Role": "arn:aws:iam::299311846289:role/labbit-dr-precheck-trial01-finalize",
+    "Runtime": "python3.12",
+    "Handler": "dr_precheck.handlers.finalize_handler",
+    "observed_at_utc": "2026-11-18T06:10:20.407753+00:00",
+    "expected_sha256_match": true
+  },
+  {
+    "FunctionName": "labbit-dr-precheck-trial01-hold",
+    "FunctionArn": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-precheck-trial01-hold",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "pkZnMHflRtLp6/K4tXr0nAOzOTPUP4jTRHa1/i71B7A=",
+    "LastModified": "2026-11-17T06:42:23.604+0000",
+    "Role": "arn:aws:iam::299311846289:role/labbit-dr-precheck-trial01-hold",
+    "Runtime": "python3.12",
+    "Handler": "dr_precheck.handlers.hold_handler",
+    "observed_at_utc": "2026-11-18T06:10:20.526029+00:00",
+    "expected_sha256_match": true
+  }
+]

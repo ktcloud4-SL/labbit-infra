@@ -1,0 +1,42 @@
+test_409_timeout_and_second_write_do_not_retry (test_dr_storage_transport.StorageTransportTests.test_409_timeout_and_second_write_do_not_retry) ... ok
+test_412_is_sanitized_and_preserved_for_identical_readback (test_dr_storage_transport.StorageTransportTests.test_412_is_sanitized_and_preserved_for_identical_readback) ... ok
+test_close_blocks_reuse_and_attempts_both_client_closes (test_dr_storage_transport.StorageTransportTests.test_close_blocks_reuse_and_attempts_both_client_closes) ... ok
+test_construction_is_offline_and_ignores_ambient_profile_endpoint_retry_and_proxy (test_dr_storage_transport.StorageTransportTests.test_construction_is_offline_and_ignores_ambient_profile_endpoint_retry_and_proxy) ... ERROR
+test_endpoint_scheme_userinfo_port_path_and_query_are_restricted (test_dr_storage_transport.StorageTransportTests.test_endpoint_scheme_userinfo_port_path_and_query_are_restricted) ... ok
+test_exact_assumed_role_identity_once_and_hold_fields (test_dr_storage_transport.StorageTransportTests.test_exact_assumed_role_identity_once_and_hold_fields) ... ok
+test_fake_http_503_and_redirect_cannot_send_a_second_request (test_dr_storage_transport.StorageTransportTests.test_fake_http_503_and_redirect_cannot_send_a_second_request) ... FAIL
+test_identity_query_failure_and_missing_request_evidence_stay_unverified (test_dr_storage_transport.StorageTransportTests.test_identity_query_failure_and_missing_request_evidence_stay_unverified) ... ok
+test_missing_temporary_credentials_role_or_target_reject_before_sdk_setup (test_dr_storage_transport.StorageTransportTests.test_missing_temporary_credentials_role_or_target_reject_before_sdk_setup) ... ok
+test_qa_requires_pinned_get_and_never_put (test_dr_storage_transport.StorageTransportTests.test_qa_requires_pinned_get_and_never_put) ... ok
+test_real_sdk_before_send_hook_blocks_other_region_before_fake_http (test_dr_storage_transport.StorageTransportTests.test_real_sdk_before_send_hook_blocks_other_region_before_fake_http) ... ok
+test_s3_blocked_before_identity (test_dr_storage_transport.StorageTransportTests.test_s3_blocked_before_identity) ... ok
+test_writer_probe_serializes_expected_sdk_parameters_and_preserves_body_hash (test_dr_storage_transport.StorageTransportTests.test_writer_probe_serializes_expected_sdk_parameters_and_preserves_body_hash) ... ok
+test_wrong_account_admin_role_or_incoherent_user_session_blocks_all_s3 (test_dr_storage_transport.StorageTransportTests.test_wrong_account_admin_role_or_incoherent_user_session_blocks_all_s3) ... ok
+test_wrong_bucket_key_owner_unconditional_write_or_arbitrary_body_reject_without_sdk (test_dr_storage_transport.StorageTransportTests.test_wrong_bucket_key_owner_unconditional_write_or_arbitrary_body_reject_without_sdk) ... ok
+
+======================================================================
+ERROR: test_construction_is_offline_and_ignores_ambient_profile_endpoint_retry_and_proxy (test_dr_storage_transport.StorageTransportTests.test_construction_is_offline_and_ignores_ambient_profile_endpoint_retry_and_proxy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/tests/test_dr_storage_transport.py", line 62, in test_construction_is_offline_and_ignores_ambient_profile_endpoint_retry_and_proxy
+    value = self.transport()
+            ^^^^^^^^^^^^^^^^
+  File "scripts/tests/test_dr_storage_transport.py", line 32, in transport
+    value = t.build_transport(self.req, role, CREDENTIALS)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/dr_storage_transport.py", line 193, in build_transport
+    raise TransportBlocked("SDK_CLIENT_SETUP_FAILED") from None
+dr_storage_transport.TransportBlocked: SDK_CLIENT_SETUP_FAILED
+
+======================================================================
+FAIL: test_fake_http_503_and_redirect_cannot_send_a_second_request (test_dr_storage_transport.StorageTransportTests.test_fake_http_503_and_redirect_cannot_send_a_second_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/tests/test_dr_storage_transport.py", line 198, in test_fake_http_503_and_redirect_cannot_send_a_second_request
+    self.assertEqual(send.call_count, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.161s
+
+FAILED (failures=1, errors=1)

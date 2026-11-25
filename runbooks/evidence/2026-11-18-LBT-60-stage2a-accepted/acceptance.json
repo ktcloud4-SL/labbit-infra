@@ -1,0 +1,26 @@
+{
+  "source": "Jira LBT-60 comment11234",
+  "url": "https://samsunglions.atlassian.net/browse/LBT-60?focusedCommentId=11234",
+  "created": "2026-11-18T14:50:36.364+0900",
+  "reviewer": "박희철",
+  "reviewed_head": "208a11436afdc7b1f826a582537c39e3e3e8c7a9",
+  "qa_status": "PASS_SCOPED",
+  "current_stage2a06": "ACCEPTED_SCOPED",
+  "scope": "SUBMITTED_EVIDENCE_AND_RETENTION_COST_CLEANUP_MANAGEMENT",
+  "confluence": {
+    "page_id": "62881813",
+    "version": 11
+  },
+  "followups": [
+    "SECRET_REUSE_REVIEW_20261120T090000Z",
+    "SECRET_TEMPORARY_RETENTION_REVIEW_20261127T090000Z",
+    "S3_RETENTION_REVIEW_20261218T090000Z",
+    "ACTUAL_COST_ATTRIBUTION_NOT_VERIFIED",
+    "DISPOSAL_REQUIRES_SEPARATE_APPROVAL"
+  ],
+  "stage2b_independent_reader": "NOT_VERIFIED",
+  "stage2c": "ACTUAL_SCOPED_TRIAL_RECORDED_SEPARATELY_NOT_ACCEPTED",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "cloud_verified": false
+}

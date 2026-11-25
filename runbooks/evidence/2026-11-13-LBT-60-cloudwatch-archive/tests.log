@@ -1,0 +1,26 @@
+test_cli_synthetic_and_exclusive_output (test_dr_cloudwatch_archive.ArchiveTests.test_cli_synthetic_and_exclusive_output) ... ok
+test_describe_token_cycle_stops (test_dr_cloudwatch_archive.ArchiveTests.test_describe_token_cycle_stops) ... ok
+test_duplicate_json_key_and_missing_metadata_rejected (test_dr_cloudwatch_archive.ArchiveTests.test_duplicate_json_key_and_missing_metadata_rejected) ... ok
+test_duplicate_stream_and_missing_forward_token_fail_closed (test_dr_cloudwatch_archive.ArchiveTests.test_duplicate_stream_and_missing_forward_token_fail_closed) ... ok
+test_empty_pages_continue_until_same_forward_token (test_dr_cloudwatch_archive.ArchiveTests.test_empty_pages_continue_until_same_forward_token) ... ok
+test_event_token_cycle_stops (test_dr_cloudwatch_archive.ArchiveTests.test_event_token_cycle_stops) ... ok
+test_external_hash_anchors_required (test_dr_cloudwatch_archive.ArchiveTests.test_external_hash_anchors_required) ... ok
+test_fixed_window_no_unmask_no_date_stream_filter (test_dr_cloudwatch_archive.ArchiveTests.test_fixed_window_no_unmask_no_date_stream_filter) ... ok
+test_identical_events_not_deduplicated (test_dr_cloudwatch_archive.ArchiveTests.test_identical_events_not_deduplicated) ... ok
+test_invalid_event_boundaries (test_dr_cloudwatch_archive.ArchiveTests.test_invalid_event_boundaries) ... ok
+test_limits_bound_calls_bytes_and_streams (test_dr_cloudwatch_archive.ArchiveTests.test_limits_bound_calls_bytes_and_streams) ... ok
+test_malformed_response_preserved (test_dr_cloudwatch_archive.ArchiveTests.test_malformed_response_preserved) ... ok
+test_missing_request_ids_does_not_claim_coverage (test_dr_cloudwatch_archive.ArchiveTests.test_missing_request_ids_does_not_claim_coverage) ... ok
+test_no_live_or_recovery_acceptance (test_dr_cloudwatch_archive.ArchiveTests.test_no_live_or_recovery_acceptance) ... ok
+test_no_streams_is_only_pagination_consistency (test_dr_cloudwatch_archive.ArchiveTests.test_no_streams_is_only_pagination_consistency) ... ok
+test_original_bytes_preserved_including_whitespace_and_unicode (test_dr_cloudwatch_archive.ArchiveTests.test_original_bytes_preserved_including_whitespace_and_unicode) ... ok
+test_page_larger_than_old_64k_storage_limit (test_dr_cloudwatch_archive.ArchiveTests.test_page_larger_than_old_64k_storage_limit) ... ok
+test_partial_reader_error_preserves_prior_bytes_and_redacts_exception (test_dr_cloudwatch_archive.ArchiveTests.test_partial_reader_error_preserves_prior_bytes_and_redacts_exception) ... ok
+test_reader_rejected_exception_cannot_leak_provider_body (test_dr_cloudwatch_archive.ArchiveTests.test_reader_rejected_exception_cannot_leak_provider_body) ... ok
+test_tamper_not_hidden_by_rehashing_outer_bundle (test_dr_cloudwatch_archive.ArchiveTests.test_tamper_not_hidden_by_rehashing_outer_bundle) ... ok
+test_wrong_target_or_mutation_flag_rejected_before_calls (test_dr_cloudwatch_archive.ArchiveTests.test_wrong_target_or_mutation_flag_rejected_before_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.049s
+
+OK

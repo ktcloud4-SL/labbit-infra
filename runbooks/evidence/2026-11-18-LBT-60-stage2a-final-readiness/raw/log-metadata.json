@@ -1,0 +1,26 @@
+{
+  "service": "logs",
+  "region": "ap-northeast-3",
+  "operation": "describe_log_groups",
+  "parameters": {
+    "logGroupNamePrefix": "/aws/lambda/labbit-dr-slack-trial-sender"
+  },
+  "started_at_utc": "2026-11-18T05:34:37.265643+00:00",
+  "completed_at_utc": "2026-11-18T05:34:37.558278+00:00",
+  "response": {
+    "logGroups": [
+      {
+        "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+        "creationTime": 1794448849631,
+        "retentionInDays": 30,
+        "metricFilterCount": 0,
+        "arn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender:*",
+        "storedBytes": 1848,
+        "logGroupClass": "STANDARD",
+        "logGroupArn": "arn:aws:logs:ap-northeast-3:299311846289:log-group:/aws/lambda/labbit-dr-slack-trial-sender",
+        "deletionProtectionEnabled": false,
+        "bearerTokenAuthenticationEnabled": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "operation": "get-bucket-encryption",
+  "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+  "expected_owner": "299311846289",
+  "region": "ap-northeast-3",
+  "started_at_utc": "2026-11-13T07:43:03.9752736Z",
+  "completed_at_utc": "2026-11-13T07:43:05.2835376Z",
+  "exit_code": 0,
+  "output": "{\n    \"ServerSideEncryptionConfiguration\": {\n        \"Rules\": [\n            {\n                \"ApplyServerSideEncryptionByDefault\": {\n                    \"SSEAlgorithm\": \"AES256\"\n                },\n                \"BucketKeyEnabled\": false,\n                \"BlockedEncryptionTypes\": {\n                    \"EncryptionType\": [\n                        \"SSE-C\"\n                    ]\n                }\n            }\n        ]\n    }\n}"
+}

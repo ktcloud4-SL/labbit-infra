@@ -1,0 +1,59 @@
+{
+  "scope": "READ_ONLY",
+  "started_at_utc": "2026-11-18T06:44:29.959735+00:00",
+  "command": [
+    "aws",
+    "rds",
+    "describe-db-log-files",
+    "--db-instance-identifier",
+    "labbit-osaka-replica",
+    "--profile",
+    "labbit-admin3",
+    "--region",
+    "ap-northeast-3",
+    "--output",
+    "json",
+    "--no-cli-pager"
+  ],
+  "completed_at_utc": "2026-11-18T06:44:30.986006+00:00",
+  "exit_code": 0,
+  "response": {
+    "DescribeDBLogFiles": [
+      {
+        "LogFileName": "error/postgres.log",
+        "LastWritten": 1794967416456,
+        "Size": 784
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-01",
+        "LastWritten": 1794967157309,
+        "Size": 22942
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-02",
+        "LastWritten": 1794970717809,
+        "Size": 9194
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-03",
+        "LastWritten": 1794974318235,
+        "Size": 6682
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-04",
+        "LastWritten": 1794977920561,
+        "Size": 6703
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-05",
+        "LastWritten": 1794981521080,
+        "Size": 6707
+      },
+      {
+        "LogFileName": "error/postgresql.log.2026-11-18-06",
+        "LastWritten": 1794984221912,
+        "Size": 5030
+      }
+    ]
+  }
+}

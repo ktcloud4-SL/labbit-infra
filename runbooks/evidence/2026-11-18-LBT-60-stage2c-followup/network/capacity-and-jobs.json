@@ -1,0 +1,474 @@
+{
+  "observed_at_utc": "2026-11-18T07:11:12.536323+00:00",
+  "nodes": [
+    {
+      "name": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "allocatable": {
+        "cpu": "1930m",
+        "ephemeral-storage": "18181869946",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "3372852Ki",
+        "pods": "17"
+      },
+      "conditions": [
+        {
+          "type": "MemoryPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientMemory"
+        },
+        {
+          "type": "DiskPressure",
+          "status": "False",
+          "reason": "KubeletHasNoDiskPressure"
+        },
+        {
+          "type": "PIDPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientPID"
+        },
+        {
+          "type": "Ready",
+          "status": "True",
+          "reason": "KubeletReady"
+        }
+      ]
+    },
+    {
+      "name": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "allocatable": {
+        "cpu": "1930m",
+        "ephemeral-storage": "18181869946",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "3372852Ki",
+        "pods": "17"
+      },
+      "conditions": [
+        {
+          "type": "MemoryPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientMemory"
+        },
+        {
+          "type": "DiskPressure",
+          "status": "False",
+          "reason": "KubeletHasNoDiskPressure"
+        },
+        {
+          "type": "PIDPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientPID"
+        },
+        {
+          "type": "Ready",
+          "status": "True",
+          "reason": "KubeletReady"
+        }
+      ]
+    },
+    {
+      "name": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "allocatable": {
+        "cpu": "1930m",
+        "ephemeral-storage": "18181869946",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "3372848Ki",
+        "pods": "17"
+      },
+      "conditions": [
+        {
+          "type": "MemoryPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientMemory"
+        },
+        {
+          "type": "DiskPressure",
+          "status": "False",
+          "reason": "KubeletHasNoDiskPressure"
+        },
+        {
+          "type": "PIDPressure",
+          "status": "False",
+          "reason": "KubeletHasSufficientPID"
+        },
+        {
+          "type": "Ready",
+          "status": "True",
+          "reason": "KubeletReady"
+        }
+      ]
+    }
+  ],
+  "pod_requests": [
+    {
+      "namespace": "argocd",
+      "name": "argocd-application-controller-0",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "192Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-applicationset-controller-7968d7b865-2lzjc",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "128Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-dex-server-b5f456b97-hz5h4",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "20m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-notifications-controller-85d86d6f64-nvzvx",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "20m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-redis-764848f7c4-jdqc8",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "128Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-repo-server-569f46f688-cg2qv",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "192Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "argocd",
+      "name": "argocd-server-64f674c947-4zckq",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "128Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "istio-system",
+      "name": "istio-ingressgateway-986fb994c-x74nd",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "istio-system",
+      "name": "istiod-798d5d8649-wfwtv",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "500m",
+          "memory": "512Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "aws-load-balancer-controller-5bbf5b459d-vqmfm",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "aws-node-9vt67",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "128Mi"
+        },
+        {
+          "cpu": "25m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "aws-node-v7b8f",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "128Mi"
+        },
+        {
+          "cpu": "25m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "aws-node-x2v5c",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "128Mi"
+        },
+        {
+          "cpu": "25m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-5f789d7587-8c5qd",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "70Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-5f789d7587-t5rtp",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "70Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "csi-secrets-store-secrets-store-csi-driver-bnqmr",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        },
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "csi-secrets-store-secrets-store-csi-driver-wv9v5",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        },
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "csi-secrets-store-secrets-store-csi-driver-znvkq",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        },
+        {
+          "cpu": "10m",
+          "memory": "20Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "eks-pod-identity-agent-2d4rw",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "32Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "eks-pod-identity-agent-pj77g",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "32Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "eks-pod-identity-agent-w9drg",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "25m",
+          "memory": "32Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "istio-cni-node-dc2m4",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "100Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "istio-cni-node-shgkl",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "100Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "istio-cni-node-xrn9l",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "100Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-proxy-cswlk",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-proxy-rskjq",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-proxy-v6gkt",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "100m",
+          "memory": "64Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "secrets-provider-aws-secrets-store-csi-driver-provider-aws6l7l6",
+      "node": "ip-10-20-17-112.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "secrets-provider-aws-secrets-store-csi-driver-provider-awsg92ll",
+      "node": "ip-10-20-31-47.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        }
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "secrets-provider-aws-secrets-store-csi-driver-provider-awssh7l2",
+      "node": "ip-10-20-19-42.ap-northeast-3.compute.internal",
+      "requests": [
+        {
+          "cpu": "50m",
+          "memory": "100Mi"
+        }
+      ]
+    }
+  ],
+  "jobs": [],
+  "cronjobs": []
+}

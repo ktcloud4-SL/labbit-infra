@@ -1,0 +1,48 @@
+{
+  "offline_checks_passed": 60,
+  "negative_checks": [
+    {
+      "case": "raw_change",
+      "rejected": true,
+      "reason": "artifact byte count: raw/LBT60_Stage2B_QA_Result.json"
+    },
+    {
+      "case": "false_acceptance",
+      "rejected": true,
+      "reason": "no broad acceptance"
+    },
+    {
+      "case": "outside_path",
+      "rejected": true,
+      "reason": "manifest completeness"
+    }
+  ],
+  "aws_calls": 0,
+  "slack_sends": 0,
+  "product_runtime_tests": "NOT_RERUN_FOR_DOCUMENTATION_ONLY_INCREMENT",
+  "independent_review": {
+    "reviewer": "/root/review_activation_impact",
+    "result": "NO_REMAINING_BLOCKING_FINDINGS_IN_PUBLICATION_INCREMENT",
+    "resolved": [
+      "F-S2BR-PATH-01",
+      "F-S2BR-MANIFEST-01"
+    ],
+    "scope": "Latest SSOT, raw ZIP3, historical3, Jira snapshot, staged19 files, prior421 inventory/inherited audits, whole437 count; no new AWS or full product re-audit",
+    "checks": 60,
+    "boundary_pass": 6,
+    "boundary_skip": 1
+  },
+  "remote_ci": "CHECK_EXACT_PUBLICATION_HEAD_IN_PR",
+  "staged_byte_files": 16,
+  "existing_followup_checks": 160,
+  "existing_phase_checks": 263,
+  "local_skips": 1,
+  "local_failures": 0,
+  "live_results": "SUBMITTED_OPERATOR_EVIDENCE_ONLY",
+  "boundary_tests": {
+    "run": 7,
+    "pass": 6,
+    "skip": 1,
+    "skip_reason": "Host symlink creation privilege unavailable; three escaped paths checked with Mock external reads=0"
+  }
+}

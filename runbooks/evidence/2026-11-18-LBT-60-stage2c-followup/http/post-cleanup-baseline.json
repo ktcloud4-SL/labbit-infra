@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-11-18T07:16:44.618819+00:00",
+  "applications_absent": true,
+  "app_resources_absent": true,
+  "external_routes_absent": true,
+  "image_pull_secret_metadata_present": false,
+  "argo_repository_credential_secret_names": [],
+  "namespace_uid": "64f93a6c-c612-4660-9ba6-8a939d8c511b",
+  "namespace_labels": {
+    "app.kubernetes.io/managed-by": "Helm",
+    "istio-injection": "enabled",
+    "kubernetes.io/metadata.name": "labbit",
+    "name": "labbit",
+    "pod-security.kubernetes.io/audit": "restricted",
+    "pod-security.kubernetes.io/audit-version": "v1.36",
+    "pod-security.kubernetes.io/enforce": "restricted",
+    "pod-security.kubernetes.io/enforce-version": "v1.36",
+    "pod-security.kubernetes.io/warn": "restricted",
+    "pod-security.kubernetes.io/warn-version": "v1.36"
+  },
+  "shared_spc_uid_unchanged": true
+}

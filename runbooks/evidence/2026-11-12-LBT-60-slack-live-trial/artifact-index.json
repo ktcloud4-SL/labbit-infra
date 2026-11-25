@@ -1,0 +1,279 @@
+{
+  "schema": "labbit.dr.slack-trial.publication-index.v1",
+  "scope": "Selected immutable trial bytes and explicitly derived publication records; hashes are integrity checks, not provider attestations.",
+  "artifacts": [
+    {
+      "path": "raw/manifest.json",
+      "source_artifact": "manifest.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9"
+    },
+    {
+      "path": "raw/notice.json",
+      "source_artifact": "notice.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a"
+    },
+    {
+      "path": "raw/source-1.readback.json",
+      "source_artifact": "source-1.readback.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 918,
+      "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9"
+    },
+    {
+      "path": "raw/source-2.readback.json",
+      "source_artifact": "source-2.readback.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 550,
+      "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a"
+    },
+    {
+      "path": "raw/claim.before-duplicate.json",
+      "source_artifact": "claim.before-duplicate.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea"
+    },
+    {
+      "path": "raw/claim.after-duplicate.json",
+      "source_artifact": "claim.after-duplicate.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 50,
+      "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea"
+    },
+    {
+      "path": "raw/result.before-duplicate.json",
+      "source_artifact": "result.before-duplicate.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5"
+    },
+    {
+      "path": "raw/result.after-duplicate.json",
+      "source_artifact": "result.after-duplicate.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 154,
+      "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5"
+    },
+    {
+      "path": "raw/first.receipt.json",
+      "source_artifact": "first.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 545,
+      "sha256": "b90946fc9ca56d16461441d453dde6cad4daaab694650bba91aae29383d52526"
+    },
+    {
+      "path": "raw/first.response.json",
+      "source_artifact": "first.response.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 141,
+      "sha256": "bbacd0d12bfd0cd043f0714442bb33ce1920b0faf8c9429305b329385ab04993"
+    },
+    {
+      "path": "raw/first.invoke-metadata.json",
+      "source_artifact": "first.invoke-metadata.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 478,
+      "sha256": "7081b69dfd675e419f6a0c0691a299a449d0bc3766c1035c71f7e5ad791417a6"
+    },
+    {
+      "path": "raw/duplicate.receipt.json",
+      "source_artifact": "duplicate.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 545,
+      "sha256": "1310a47b62fa47c5716f358f6cdf8f1df12e5aa44798c3589218a810edf74911"
+    },
+    {
+      "path": "raw/duplicate.response.json",
+      "source_artifact": "duplicate.response.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 141,
+      "sha256": "1dca4aa47c8be5c85834c065b4556aa622bf3ed81840e97499bd7036a5d1f156"
+    },
+    {
+      "path": "raw/duplicate.invoke-metadata.json",
+      "source_artifact": "duplicate.invoke-metadata.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 442,
+      "sha256": "2c3945ec19ea4ebe36db12b3acdac3603952d51675964e53710649be37069449"
+    },
+    {
+      "path": "raw/stopped.receipt.json",
+      "source_artifact": "stopped.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 302,
+      "sha256": "d1afe4613fc3d85241f6d36d36a804a96a1ccc8607e3adbe435b40948ea12e8f"
+    },
+    {
+      "path": "raw/stopped.response.json",
+      "source_artifact": "stopped.response.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119"
+    },
+    {
+      "path": "raw/stopped.invoke-metadata.json",
+      "source_artifact": "stopped.invoke-metadata.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 474,
+      "sha256": "4a234813e121e2a0d3e5e349ea25a50711f85e0b2720efc91242d10f1bd63058"
+    },
+    {
+      "path": "raw/invoke.event.json",
+      "source_artifact": "invoke.event.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 134,
+      "sha256": "5725a60d4f1cc6b786bf94e4e83d246fcbb566d4e81cdf1c99ac0959d7844cc2"
+    },
+    {
+      "path": "raw/s3-upload.receipts.json",
+      "source_artifact": "s3-upload.receipts.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 950,
+      "sha256": "1c54072f5160b65c932fe44eba8b08505ba3621f3ab7f86ddc1a6f688ec72804"
+    },
+    {
+      "path": "raw/before-duplicate.artifacts.json",
+      "source_artifact": "before-duplicate.artifacts.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 649,
+      "sha256": "4646a78abfec850c15f9a0fe9d69216ef8fc59eaaae92863bb3a6e8cab5938ce"
+    },
+    {
+      "path": "raw/duplicate-artifact-comparison.json",
+      "source_artifact": "duplicate-artifact-comparison.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 773,
+      "sha256": "aa83ee5cd18d1eca6a55f0488eca67d4762f7ac295d06e3895c620e42b716352"
+    },
+    {
+      "path": "raw/final-lambda.readback.json",
+      "source_artifact": "final-lambda.readback.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 274,
+      "sha256": "cab61101cb36b04f61c984adcd11551fed60a8994417a22d4fadb661e48ab491"
+    },
+    {
+      "path": "raw/final-disabled.plan.log",
+      "source_artifact": "final-disabled.plan.log",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 1505,
+      "sha256": "12882f05136672de149013b05f3f341fd3b9f0790300c52288d4747c209b6d24"
+    },
+    {
+      "path": "raw/disable.apply.log",
+      "source_artifact": "disable.apply.log",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 593,
+      "sha256": "7d17d7bfb218ba2c36b8f2d27b4ffe963de7192d15b9dfc82639b49d3c048005"
+    },
+    {
+      "path": "raw/disabled-probe.receipt.json",
+      "source_artifact": "disabled-probe.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 444,
+      "sha256": "1b64a19e99da3a23e204b6814104333c9a159a6d456865f18c98a5e8bba57192"
+    },
+    {
+      "path": "raw/disabled-probe.response.json",
+      "source_artifact": "disabled-probe.response.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 50,
+      "sha256": "2d68ab1a8ff5f0fdb73ce4353ea076f0d0d07564202f34b732c17c44aa50e119"
+    },
+    {
+      "path": "raw/disabled-probe.invoke-metadata.json",
+      "source_artifact": "disabled-probe.invoke-metadata.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 474,
+      "sha256": "227e6076fc561c3edce79bbe799b02e5a80d814692047f4faea23d485a5eb0b3"
+    },
+    {
+      "path": "raw/deployment.receipt.json",
+      "source_artifact": "deployment.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 1755,
+      "sha256": "b65c81692c2c92cf3b47a2fbf267a249e272cc1d3b1d721d7dace9d3c03eb36a"
+    },
+    {
+      "path": "raw/secret-registration.receipt.json",
+      "source_artifact": "secret-registration.receipt.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 234,
+      "sha256": "d3e88a86b18dff2635705a34cd6dd31432a49f088ebaa00cf6d6856c79f39907"
+    },
+    {
+      "path": "raw/sender-iam-policy.readback.json",
+      "source_artifact": "sender-iam-policy.readback.json",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 2230,
+      "sha256": "a7a1e21df04b905fb2b1855194130e7aad17315d2d96c740eb53d1ba94b619f3"
+    },
+    {
+      "path": "raw/state-resources.txt",
+      "source_artifact": "state-resources.txt",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 446,
+      "sha256": "6074cebf467f21b08615dcd88c601ac9cce2f84e309e93500dc05aac58e05a19"
+    },
+    {
+      "path": "raw/apply.disabled.log",
+      "source_artifact": "apply.disabled.log",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 2483,
+      "sha256": "1fd7b78e7e9dd3bd472919e6d4a55a3e5bab828325afa75fe21f1806e37487f3"
+    },
+    {
+      "path": "slack-received-once.png",
+      "source_artifact": "slack-received-once.png",
+      "representation": "BYTE_IDENTICAL_COPY",
+      "bytes": 101435,
+      "sha256": "706ec308799aa0f33b052ba032bb138eebd44938c3b3c93315aac75657334767"
+    },
+    {
+      "path": "channel-receipt.json",
+      "source_artifact": "channel-receipt.json",
+      "source_sha256": "2765861ae56ba9abc95e599045f0b6c184d97250f4be034c70121f60a90493ef",
+      "representation": "DERIVED_PUBLICATION_COPY",
+      "transformations": [
+        "Remove restricted message permalink; retain channel, timestamp, counts and observer identity."
+      ],
+      "bytes": 768,
+      "sha256": "4c860b2fb0c86dfaa6198e21dd45345aeb9ad48ac3e8a40207299a58cc59d9e6"
+    },
+    {
+      "path": "trial-receipt.json",
+      "source_artifact": "live-trial.receipt.json",
+      "source_sha256": "20ff3c21bc5ebd4d755e9fe899e935d23a6b32b10fac02dcec232ff09767088a",
+      "representation": "DERIVED_PUBLICATION_COPY",
+      "transformations": [
+        "Replace private Windows paths with repository-relative artifact references.",
+        "Remove restricted Slack permalink from nested receipt.",
+        "Add explicit publication/QA/closure limits; original historical execution flags are not current Git status.",
+        "Mark exact readback collection UTC as unrecorded; LastModified is not observation time."
+      ],
+      "bytes": 4881,
+      "sha256": "20def975719efe641caf7c65f33c1c88a9f6d16694926e7eca144bf56e2f2d85"
+    },
+    {
+      "path": "tested-source.json",
+      "source_artifact": "trial-phase-sdk-final.zip.manifest.json",
+      "source_sha256": "485117c3849b76c839624c47066a593133a657fec30562c06261f2f34268d624",
+      "representation": "DERIVED_PUBLICATION_COPY",
+      "transformations": [
+        "Select runtime source hashes, SDK versions and ZIP digest; exclude full third-party file inventory."
+      ],
+      "bytes": 1871,
+      "sha256": "4bd7f959426e97110ceaea27ea34882884f4b81b0e2399b523a801f3c6fa9805"
+    }
+  ],
+  "exclusions": [
+    "Webhook URL, Secret value, credentials, temporary payload, tfstate, binary plans, deployment ZIP and absolute-path tfvars are not published.",
+    "Full channel accessibility trees and restricted message permalink remain outside Git; screenshot and derived channel receipt are included.",
+    "Historical local execution-review and artifact-index are not independent QA and are not republished.",
+    "README and this index are not self-hashed; Git commit identifies publication bytes."
+  ]
+}

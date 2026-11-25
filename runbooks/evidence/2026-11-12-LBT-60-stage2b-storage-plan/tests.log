@@ -1,0 +1,23 @@
+test_all_fields_recorded_never_becomes_approval_or_execution_readiness (test_dr_storage_plan.StoragePlanTests.test_all_fields_recorded_never_becomes_approval_or_execution_readiness) ... ok
+test_cli_read_errors_and_unc_paths_are_safe (test_dr_storage_plan.StoragePlanTests.test_cli_read_errors_and_unc_paths_are_safe) ... ok
+test_cli_uses_standard_library_only_and_never_exposes_live_mode (test_dr_storage_plan.StoragePlanTests.test_cli_uses_standard_library_only_and_never_exposes_live_mode) ... ok
+test_current_plan_lists_ten_missing_references_and_unresolved_target (test_dr_storage_plan.StoragePlanTests.test_current_plan_lists_ten_missing_references_and_unresolved_target) ... ok
+test_disabled_switches_are_strict_false (test_dr_storage_plan.StoragePlanTests.test_disabled_switches_are_strict_false) ... ok
+test_exact_plan_bytes_are_pinned_not_parsed_json_equivalence (test_dr_storage_plan.StoragePlanTests.test_exact_plan_bytes_are_pinned_not_parsed_json_equivalence) ... ok
+test_malformed_reference_has_safe_failure_without_echo (test_dr_storage_plan.StoragePlanTests.test_malformed_reference_has_safe_failure_without_echo) ... ok
+test_malformed_request_and_source_pin_requirements (test_dr_storage_plan.StoragePlanTests.test_malformed_request_and_source_pin_requirements) ... ok
+test_missing_or_extra_required_decision_and_changed_kms_scope_rejected (test_dr_storage_plan.StoragePlanTests.test_missing_or_extra_required_decision_and_changed_kms_scope_rejected) ... ok
+test_no_network_sdk_reference_resolution_or_file_mutation (test_dr_storage_plan.StoragePlanTests.test_no_network_sdk_reference_resolution_or_file_mutation) ... ok
+test_placeholder_references_stay_unresolved (test_dr_storage_plan.StoragePlanTests.test_placeholder_references_stay_unresolved) ... ok
+test_proposal_markers_and_remaining_safety_conditions_cannot_be_upgraded (test_dr_storage_plan.StoragePlanTests.test_proposal_markers_and_remaining_safety_conditions_cannot_be_upgraded) ... ok
+test_request_cannot_resolve_unspecified_plan_trial (test_dr_storage_plan.StoragePlanTests.test_request_cannot_resolve_unspecified_plan_trial) ... ok
+test_request_changed_plan_source_bucket_or_trial_rejected (test_dr_storage_plan.StoragePlanTests.test_request_changed_plan_source_bucket_or_trial_rejected) ... ok
+test_request_plan_source_and_target_binding (test_dr_storage_plan.StoragePlanTests.test_request_plan_source_and_target_binding) ... ok
+test_selected_design_rejects_policy_drift_and_numeric_type_confusion (test_dr_storage_plan.StoragePlanTests.test_selected_design_rejects_policy_drift_and_numeric_type_confusion) ... ok
+test_strict_json_duplicates_nonfinite_invalid_and_oversize (test_dr_storage_plan.StoragePlanTests.test_strict_json_duplicates_nonfinite_invalid_and_oversize) ... ok
+test_trial_prefix_cannot_escape_or_change_trial (test_dr_storage_plan.StoragePlanTests.test_trial_prefix_cannot_escape_or_change_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.428s
+
+OK

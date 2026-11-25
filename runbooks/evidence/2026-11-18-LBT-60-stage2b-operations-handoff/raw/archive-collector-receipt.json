@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "fd3e9c0ffabc107ad5120bc017b77e6aabee297dc7012aa7f12c07ff03dcf879",
+  "collection_id": "cw-20261113-01",
+  "committed_records": 24,
+  "execution_gate": "HOLD",
+  "identity_attempts": 1,
+  "independent_qa_verified": false,
+  "journal_head_sha256": "cc742e0b43e5282c32b117da19ea251e418ce16c9daa825e502fb112ddcb59bc",
+  "log_calls_this_session": 10,
+  "pages": 10,
+  "recovery_authorized": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "remote_archive_verified": false,
+  "representation": "SDK_PARSED_RESPONSE_CANONICAL_JSON_NOT_HTTP_WIRE",
+  "schema": "labbit.dr.cloudwatch-collector-receipt.v1",
+  "status": "NOT_VERIFIED"
+}

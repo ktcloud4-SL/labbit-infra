@@ -1,0 +1,363 @@
+{
+  "schema": "labbit.dr.slack-closure.readonly.v1",
+  "source_head": "d0cd965ac4f8a0c857c4721bcdfc89064675ac65",
+  "scope": "CURRENT_READ_ONLY_SNAPSHOT_NOT_HISTORICAL_TRIAL_REPLACEMENT_OR_INDEPENDENT_QA",
+  "account_id": "299311846289",
+  "region": "ap-northeast-3",
+  "recorded_at_utc": "2026-11-12T02:29:02.738145+00:00",
+  "calls": [
+    {
+      "api": "sts:GetCallerIdentity",
+      "started_at_utc": "2026-11-12T02:28:58.842493+00:00",
+      "completed_at_utc": "2026-11-12T02:28:59.176322+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "45d8ad36-6db5-4061-8ed0-cbdc49c8c846",
+      "observation": {
+        "account_id": "299311846289",
+        "principal_arn": "arn:aws:iam::299311846289:user/admin3"
+      }
+    },
+    {
+      "api": "lambda:GetFunctionConfiguration",
+      "started_at_utc": "2026-11-12T02:28:59.185324+00:00",
+      "completed_at_utc": "2026-11-12T02:28:59.526076+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "f6141c23-dce1-4431-b1c1-86f3e3a7c9fe",
+      "observation": {
+        "FunctionName": "labbit-dr-slack-trial-sender",
+        "FunctionArn": "arn:aws:lambda:ap-northeast-3:299311846289:function:labbit-dr-slack-trial-sender",
+        "State": "Active",
+        "LastUpdateStatus": "Successful",
+        "LastModified": "2026-11-12T02:11:59.000+0000",
+        "CodeSha256": "oCHdfgrqZO5+O7fk9y6RD0BuFXZ2yuZfXQjjVjhXmHo=",
+        "Runtime": "python3.12",
+        "MemorySize": 256,
+        "Timeout": 120,
+        "Role": "arn:aws:iam::299311846289:role/labbit-dr-slack-trial-sender",
+        "delivery_enabled": "false"
+      }
+    },
+    {
+      "api": "lambda:GetFunctionConcurrency",
+      "started_at_utc": "2026-11-12T02:28:59.526076+00:00",
+      "completed_at_utc": "2026-11-12T02:28:59.592481+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "26c9c24f-bffd-4835-8ec2-0a0c508ec521",
+      "observation": {
+        "reserved_concurrency": 1
+      }
+    },
+    {
+      "api": "lambda:GetFunctionEventInvokeConfig",
+      "started_at_utc": "2026-11-12T02:28:59.592481+00:00",
+      "completed_at_utc": "2026-11-12T02:28:59.677797+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "8bf7c795-01d2-42ef-a79c-0f3c8bd902d0",
+      "observation": {
+        "MaximumRetryAttempts": 0,
+        "MaximumEventAgeInSeconds": 60,
+        "DestinationConfig": {
+          "OnSuccess": {},
+          "OnFailure": {}
+        }
+      }
+    },
+    {
+      "api": "s3:get_bucket_location",
+      "started_at_utc": "2026-11-12T02:28:59.708232+00:00",
+      "completed_at_utc": "2026-11-12T02:28:59.885279+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "5VRWTG7BB5V1ETVM",
+      "observation": {
+        "LocationConstraint": "ap-northeast-3"
+      }
+    },
+    {
+      "api": "s3:get_bucket_versioning",
+      "started_at_utc": "2026-11-12T02:28:59.885279+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.088897+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX8MJMT58Y0WN2A",
+      "observation": {
+        "Status": "Enabled"
+      }
+    },
+    {
+      "api": "s3:get_public_access_block",
+      "started_at_utc": "2026-11-12T02:29:00.088897+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.140690+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX93XN0ZY47JSSF",
+      "observation": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      }
+    },
+    {
+      "api": "s3:get_bucket_encryption",
+      "started_at_utc": "2026-11-12T02:29:00.140690+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.190061+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX5H2DC1G9G822R",
+      "observation": {
+        "ServerSideEncryptionConfiguration": {
+          "Rules": [
+            {
+              "ApplyServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              },
+              "BucketKeyEnabled": false,
+              "BlockedEncryptionTypes": {
+                "EncryptionType": [
+                  "SSE-C"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "api": "s3:get_bucket_lifecycle_configuration",
+      "started_at_utc": "2026-11-12T02:29:00.190061+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.255413+00:00",
+      "status": "QUERY_UNAVAILABLE",
+      "safe_code": "NoSuchLifecycleConfiguration"
+    },
+    {
+      "api": "s3:get_object_lock_configuration",
+      "started_at_utc": "2026-11-12T02:29:00.255413+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.319008+00:00",
+      "status": "QUERY_UNAVAILABLE",
+      "safe_code": "ObjectLockConfigurationNotFoundError"
+    },
+    {
+      "api": "s3:get_bucket_tagging",
+      "started_at_utc": "2026-11-12T02:29:00.319008+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.367076+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FXCFTWBV25WKWDN",
+      "observation": {
+        "TagSet": [
+          {
+            "Key": "Jira",
+            "Value": "LBT-60"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "standalone-slack-trial"
+          }
+        ]
+      }
+    },
+    {
+      "api": "s3:ListObjectVersions",
+      "started_at_utc": "2026-11-12T02:29:00.367076+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.421644+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FXA8CP547H3QRS1",
+      "observation": {
+        "is_truncated": false,
+        "versions": [
+          {
+            "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+            "VersionId": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+            "IsLatest": true,
+            "LastModified": "2026-11-12T02:10:04+00:00",
+            "Size": 918
+          },
+          {
+            "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+            "VersionId": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+            "IsLatest": true,
+            "LastModified": "2026-11-12T02:11:20+00:00",
+            "Size": 50
+          },
+          {
+            "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json",
+            "VersionId": "JjqayFgoawVSQEERRYvGFGbAoE4jB4Wm",
+            "IsLatest": true,
+            "LastModified": "2026-11-12T02:10:05+00:00",
+            "Size": 550
+          },
+          {
+            "Key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+            "VersionId": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+            "IsLatest": true,
+            "LastModified": "2026-11-12T02:11:22+00:00",
+            "Size": 154
+          }
+        ],
+        "delete_markers": []
+      }
+    },
+    {
+      "api": "s3:GetObjectVersion",
+      "started_at_utc": "2026-11-12T02:29:00.421644+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.493476+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX80V05FQXE6MD8",
+      "observation": {
+        "key": "slack-trial/trial01/s2-live-20261112-f37f853a/manifest.json",
+        "version_id": "8UPg9nYIUV3GbRkjEspXRQph_qe.Nzla",
+        "bytes": 918,
+        "sha256": "f2de96018324fa7a2623fe5a2cf78a08e9182d4ec19bd2669124c4f875b722b9"
+      }
+    },
+    {
+      "api": "s3:GetObjectVersion",
+      "started_at_utc": "2026-11-12T02:29:00.493476+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.557446+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX35MCJRQ3FAN43",
+      "observation": {
+        "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/claim.json",
+        "version_id": "pGaBxY2HIszi9z2vS9jpYAPODyc6612f",
+        "bytes": 50,
+        "sha256": "04a1772059cf473bcdc7a09f54a631be82f124294f110fdbf9f0da92c68083ea"
+      }
+    },
+    {
+      "api": "s3:GetObjectVersion",
+      "started_at_utc": "2026-11-12T02:29:00.557446+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.617930+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FXCHTRA63DCSZXW",
+      "observation": {
+        "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/notice.json",
+        "version_id": "JjqayFgoawVSQEERRYvGFGbAoE4jB4Wm",
+        "bytes": 550,
+        "sha256": "112392123d84a51f8f84e21e13725bcba4f68c120c1c80b60dce782a6ab7a78a"
+      }
+    },
+    {
+      "api": "s3:GetObjectVersion",
+      "started_at_utc": "2026-11-12T02:29:00.617930+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.679481+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3FX4C4GJ1A5JM8J3",
+      "observation": {
+        "key": "slack-trial/trial01/s2-live-20261112-f37f853a/notifications/bd72318bf851f981b51391491d6d274ccd3e30bb45d5527248274e2ee0edada5/result.json",
+        "version_id": "ue5ZYVtpPcX_4bUKe_9lzf85NzIcufbf",
+        "bytes": 154,
+        "sha256": "b44c24627358351ff6c8f4dfafa40b38d6b2eb4259d323bb68bde27dde8fb1f5"
+      }
+    },
+    {
+      "api": "secretsmanager:DescribeSecret",
+      "started_at_utc": "2026-11-12T02:29:00.679481+00:00",
+      "completed_at_utc": "2026-11-12T02:29:00.851758+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "40cc4bcf-37eb-4cfe-988a-07cc41e506d6",
+      "observation": {
+        "ARN": "arn:aws:secretsmanager:ap-northeast-3:299311846289:secret:labbit/osaka/dr-precheck/slack-trial-7HK3NV",
+        "Name": "labbit/osaka/dr-precheck/slack-trial",
+        "CreatedDate": "2026-11-12T11:00:49.635000+09:00",
+        "LastChangedDate": "2026-11-12T11:03:51.841000+09:00",
+        "DeletedDate": null,
+        "KmsKeyId": null,
+        "RotationEnabled": null,
+        "Tags": [
+          {
+            "Key": "Jira",
+            "Value": "LBT-60"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "standalone-slack-trial"
+          }
+        ],
+        "VersionIdsToStages": {
+          "7651ab3f-e7a7-4253-a0e8-2f646179b1b0": [
+            "AWSCURRENT"
+          ]
+        }
+      }
+    },
+    {
+      "api": "logs:DescribeLogGroups",
+      "started_at_utc": "2026-11-12T02:29:00.851758+00:00",
+      "completed_at_utc": "2026-11-12T02:29:01.076144+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "1ceead5c-931c-45ea-8f6b-8d97df279f07",
+      "observation": {
+        "log_groups": [
+          {
+            "logGroupName": "/aws/lambda/labbit-dr-slack-trial-sender",
+            "retentionInDays": 7,
+            "storedBytes": 0,
+            "creationTime": 1794448849631
+          }
+        ]
+      }
+    },
+    {
+      "api": "ce:ListCostAllocationTags",
+      "started_at_utc": "2026-11-12T02:29:01.085199+00:00",
+      "completed_at_utc": "2026-11-12T02:29:01.843918+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "3b2a49d6-7e61-492c-8db5-142b2c3e5741",
+      "observation": {
+        "tags": [
+          {
+            "TagKey": "Jira",
+            "Type": "UserDefined",
+            "Status": "Inactive",
+            "LastUsedDate": "2026-11-01T00:00:00Z"
+          },
+          {
+            "TagKey": "Purpose",
+            "Type": "UserDefined",
+            "Status": "Inactive",
+            "LastUsedDate": "2026-11-01T00:00:00Z"
+          }
+        ],
+        "next_page_token_present": false
+      }
+    },
+    {
+      "api": "ce:GetCostAndUsage",
+      "started_at_utc": "2026-11-12T02:29:01.843918+00:00",
+      "completed_at_utc": "2026-11-12T02:29:02.738145+00:00",
+      "status": "READ_SUCCESS",
+      "request_id": "803c91b1-8c74-4ace-b677-8e78b367db7a",
+      "observation": {
+        "periods": [
+          {
+            "TimePeriod": {
+              "Start": "2026-11-12",
+              "End": "2026-11-13"
+            },
+            "Total": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            },
+            "Groups": [],
+            "Estimated": true
+          }
+        ],
+        "next_page_token_present": false
+      }
+    }
+  ],
+  "mutations": 0,
+  "lambda_invocations": 0,
+  "slack_posts": 0,
+  "secret_values_read": false,
+  "cost_attribution": "NOT_VERIFIED: allocation-tag activation, reporting delay and query scope must be checked; zero/missing result is not proof of zero trial cost.",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false,
+  "independent_qa": "PENDING",
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ]
+}

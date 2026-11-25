@@ -1,0 +1,64 @@
+{
+  "purpose": "Local byte inventory; not a signature, AWS attestation, or proof of retrospective approval",
+  "excluded": [
+    "manifest.json",
+    "validation.json"
+  ],
+  "files": [
+    {
+      "path": "acceptance-status.json",
+      "bytes": 5510,
+      "sha256": "800d18a890ef1722fb0614dae2551c556a8b1e96798e1b0e5ffa2da66a50965e"
+    },
+    {
+      "path": "audit.md",
+      "bytes": 10874,
+      "sha256": "c7ccde15f3a59f88e5f1bd32c3504c4ba010a736c98b288e2d8de11850dbbd61"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 202468,
+      "sha256": "7d2c064e5adddd99728b378cca42d2cfed72c37d00fbc45719839420e9fb36e5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6548,
+      "sha256": "fb0b291658690d5f05aca65e155c01c573ecfd63fd87396464e4ade56d73f176"
+    },
+    {
+      "path": "sources/jira-11234.json",
+      "bytes": 5241,
+      "sha256": "9415fb351d815dd52555e7c75ac48ac5211ce39ee9ba84f37006ab733db6cc85"
+    },
+    {
+      "path": "sources/jira-11235.json",
+      "bytes": 5296,
+      "sha256": "96a609e4fc17c783a006490395d9e0cbb0a2a208668dcbf6ca07a012617468c2"
+    },
+    {
+      "path": "sources/jira-11236.json",
+      "bytes": 5685,
+      "sha256": "9c8883d1f281a0969837ec18238b50d335df2792336d437e26f265ab8f249fc6"
+    },
+    {
+      "path": "sources/jira-11241.json",
+      "bytes": 5256,
+      "sha256": "44972bd6747ae8d9f796230844e236989dcc071bbefcbd956691e5779d978b1e"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 1482,
+      "sha256": "6eae8d6b0760e248a3c2a49c806c6608b71d370ee4ff74d9c8d3f966371123a8"
+    },
+    {
+      "path": "test_verify.py",
+      "bytes": 1041,
+      "sha256": "bfa61bb985197cc6b4b34bafd5b2e62e304211db407d6a84fa25e251a6ce1a11"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 6039,
+      "sha256": "08af58519c6594513911793b6422d61e914a19c9b8455cb3c436213b3436695f"
+    }
+  ]
+}

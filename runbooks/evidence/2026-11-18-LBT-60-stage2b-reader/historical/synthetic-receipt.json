@@ -1,0 +1,57 @@
+{
+  "attempt_id": "c7dc34c4e5e145c088e1e6213acf308f",
+  "binding": {
+    "account_id": "299311846289",
+    "bucket": "labbit-osaka-dr-evidence-299311846289-trial01",
+    "fixture_bytes": 299,
+    "fixture_sha256": "f6653ed09ac89fbfd2fb72c566e9343524699f40ce38fa5c6b32f376dc4c0d2c",
+    "fixture_variant": "baseline",
+    "key": "dr-precheck/storage-trial/s2b-20261113-01/synthetic-20261113-01/storage-fixture.json",
+    "plan_sha256": "414b6477a27a926a10949abd91e6a9ae2c1a0279cde11b411bdd5bb0211ec5eb",
+    "region": "ap-northeast-3",
+    "run_id": "synthetic-20261113-01",
+    "schema_version": "labbit.dr.storage-probe-request.v1",
+    "source_commit": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb",
+    "trial_id": "s2b-20261113-01"
+  },
+  "calls": [
+    {
+      "api": "PutObject",
+      "completed_at_utc": "2026-11-13T08:02:43.354825Z",
+      "request_id": "2HR1884GTQP39KCR",
+      "safe_result": "RESPONSE_RECEIVED",
+      "started_at_utc": "2026-11-13T08:02:43.078879Z"
+    },
+    {
+      "api": "GetObject",
+      "completed_at_utc": "2026-11-13T08:02:43.426876Z",
+      "request_id": "2HR5TDXDN7C1PF4A",
+      "safe_result": "RESPONSE_RECEIVED",
+      "started_at_utc": "2026-11-13T08:02:43.355823Z"
+    }
+  ],
+  "cloud_verified": false,
+  "completed_at_utc": "2026-11-13T08:02:43.427876Z",
+  "execution_gate": "HOLD",
+  "independent_qa_verified": false,
+  "observed_encryption": "AES256",
+  "operation": "CREATE_AND_READBACK",
+  "outcome": "CREATED_VERIFIED",
+  "readback_bytes": 299,
+  "readback_sha256": "f6653ed09ac89fbfd2fb72c566e9343524699f40ce38fa5c6b32f376dc4c0d2c",
+  "reason_code": "BYTES_AND_VERSION_OBSERVED",
+  "recovery_authorized": false,
+  "remaining_not_verified": [
+    "REQUIRED_SETTINGS",
+    "RUNTIME_PROVENANCE",
+    "SERVICE_FUNCTIONS",
+    "SINGLE_WRITER"
+  ],
+  "schema_version": "labbit.dr.storage-probe-receipt.v1",
+  "started_at_utc": "2026-11-13T08:02:43.078879Z",
+  "status": "PASS",
+  "synthetic_data": true,
+  "verification_scope": "INJECTED_CLIENT_ONLY",
+  "version_id": "4x.NNaLbAyvV.pSbL93_1frJywTF4xtI",
+  "write_outcome": "ACCEPTED_RESPONSE"
+}

@@ -1,0 +1,9 @@
+{
+  "marker": "LABBIT_2B_SYNTHETIC_ONLY",
+  "request_sha256": "993a58eab3d224720318dbc6e350b62ada42f9c86291ae939d4fdc0f7f7590b6",
+  "run_id": "simulation-run01",
+  "schema_version": "labbit.dr.storage-fixture.v1",
+  "synthetic": true,
+  "trial_id": "simulation-2b",
+  "variant": "baseline"
+}

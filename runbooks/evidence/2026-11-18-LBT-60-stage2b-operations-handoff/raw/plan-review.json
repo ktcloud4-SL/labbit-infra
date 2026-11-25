@@ -1,0 +1,122 @@
+{
+  "recorded_at_utc": "2026-11-13T07:40:07.9879241Z",
+  "source_head": "e9b764248f5a68d1c3e2f23f0ce896f3657a90fb",
+  "plan_sha256": "221e43b640386fd93ee3bc663c71a45443c3d178a2f54c2b7faf0f05320342cc",
+  "tfvars_sha256": "d4a028c8a22bbe898dfc1987f7c7876d273ab19da2c05c83df0b79ffb34b551b",
+  "create": 16,
+  "update": 0,
+  "destroy": 0,
+  "addresses": [
+    "aws_iam_role.archive[\"collector\"]",
+    "aws_iam_role.archive[\"qa_reader\"]",
+    "aws_iam_role.archive[\"writer\"]",
+    "aws_iam_role.qa_reader[0]",
+    "aws_iam_role.writer[0]",
+    "aws_iam_role_policy.archive[\"collector\"]",
+    "aws_iam_role_policy.archive[\"qa_reader\"]",
+    "aws_iam_role_policy.archive[\"writer\"]",
+    "aws_iam_role_policy.qa_reader[0]",
+    "aws_iam_role_policy.writer[0]",
+    "aws_s3_bucket.evidence[0]",
+    "aws_s3_bucket_ownership_controls.evidence[0]",
+    "aws_s3_bucket_policy.evidence[0]",
+    "aws_s3_bucket_public_access_block.evidence[0]",
+    "aws_s3_bucket_server_side_encryption_configuration.evidence[0]",
+    "aws_s3_bucket_versioning.evidence[0]"
+  ],
+  "roles": [
+    {
+      "address": "aws_iam_role.archive[\"collector\"]",
+      "name": "labbit-dr-archive-cw-20261113-01-collector",
+      "trust": {
+        "Statement": [
+          {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::299311846289:user/admin3"
+              ]
+            }
+          }
+        ],
+        "Version": "2012-10-17"
+      }
+    },
+    {
+      "address": "aws_iam_role.archive[\"qa_reader\"]",
+      "name": "labbit-dr-archive-cw-20261113-01-qa_reader",
+      "trust": {
+        "Statement": [
+          {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::299311846289:user/admin5"
+              ]
+            }
+          }
+        ],
+        "Version": "2012-10-17"
+      }
+    },
+    {
+      "address": "aws_iam_role.archive[\"writer\"]",
+      "name": "labbit-dr-archive-cw-20261113-01-writer",
+      "trust": {
+        "Statement": [
+          {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::299311846289:user/admin3"
+              ]
+            }
+          }
+        ],
+        "Version": "2012-10-17"
+      }
+    },
+    {
+      "address": "aws_iam_role.qa_reader[0]",
+      "name": "labbit-dr-evidence-s2b-20261113-01-qa-reader",
+      "trust": {
+        "Statement": [
+          {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::299311846289:user/admin5"
+              ]
+            }
+          }
+        ],
+        "Version": "2012-10-17"
+      }
+    },
+    {
+      "address": "aws_iam_role.writer[0]",
+      "name": "labbit-dr-evidence-s2b-20261113-01-writer",
+      "trust": {
+        "Statement": [
+          {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": [
+                "arn:aws:iam::299311846289:user/admin3"
+              ]
+            }
+          }
+        ],
+        "Version": "2012-10-17"
+      }
+    }
+  ],
+  "independent_qa": "admin5 only; actual separate session/readback pending",
+  "execution_gate": "HOLD",
+  "recovery_authorized": false
+}
