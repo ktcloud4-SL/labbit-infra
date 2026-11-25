@@ -1,0 +1,166 @@
+{
+  "schema": "labbit.dr.backend-control-examples.proposal.v1",
+  "proposal_only": true,
+  "direction_decision": {
+    "status": "IMPLEMENTATION_DIRECTION_CONFIRMED_BY_INFRA_OWNER",
+    "decided_by": "SEOBIN_INFRA_DATA_OWNER",
+    "date": "2026-11-19",
+    "authority_source": "USER_REPORTED_PM_DELEGATION_IN_TASK_CONVERSATION",
+    "publication_authority": "USER_REQUEST_TO_UPDATE_EXISTING_DRAFT_PR_57",
+    "direct_pm_message_verified": false,
+    "pm_message_permalink": null,
+    "interface_status": "DRAFT_NOT_IMPLEMENTED",
+    "live_execution_authorized_by_this_change": false,
+    "decision_refs": ["D01", "D02", "D03", "D04", "D05", "D06"]
+  },
+  "purpose": "Design examples and future regression expectations; no Backend function was invoked.",
+  "materialization": "Recursively merge common_request, requests[function], then case.request_overrides. Arrays replace. All references are synthetic.",
+  "given_semantics": "Discussion premises only. A real implementation must independently authenticate and observe these facts, never trust these strings as attestation.",
+  "expected_semantics": "Partial expected assertions, not complete wire responses or test results. Merge common_expected and common_safety into each expected object. Actual observed state, RUN/Target, timestamps and Evidence must be supplied by independently verified implementation results, never fabricated from these premises. Direction is confirmed by the Infra/Data Owner; field names and reason codes remain draft details to reconcile with owning contracts during implementation.",
+  "common_request": {
+    "schema": "labbit.dr.backend-control-request.proposal.v1",
+    "proposal_only": true,
+    "request_id": "synthetic-request-001",
+    "command_id": "synthetic-command-001",
+    "trial_id": "synthetic-controls-trial",
+    "run_id": "synthetic-controls-run",
+    "phase": "FENCING",
+    "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "target": {
+      "account_id": "000000000000",
+      "region": "ap-northeast-3",
+      "cluster": "synthetic-osaka-cluster",
+      "namespace": "synthetic-labbit",
+      "workload": "synthetic-backend",
+      "db": "synthetic-osaka-db"
+    },
+    "expected_control_revision": 7,
+    "fencing_epoch": 2,
+    "approval_ref": "synthetic://approval/fencing-only",
+    "precondition_refs": ["synthetic://preconditions/target-plan-and-scope"],
+    "requested_at": "2026-11-19T03:00:00Z",
+    "valid_until": "2026-11-19T03:02:00Z"
+  },
+  "requests": {
+    "observe_controls": {"command_id": null, "expected_control_revision": null},
+    "set_admission": {"desired": "BLOCK_NEW", "operations": ["PROVISION", "RESET", "CLEANUP"]},
+    "set_worker_control": {"desired": "PAUSE_NEW"}
+  },
+  "common_safety": {
+    "execution_gate": "HOLD",
+    "recovery_authorized": false,
+    "cloud_verified": false,
+    "remaining_not_verified": ["REQUIRED_SETTINGS", "RUNTIME_PROVENANCE", "SERVICE_FUNCTIONS", "SINGLE_WRITER"],
+    "existing_replica_lag_policy_fail": "PRESERVE"
+  },
+  "common_expected": {
+    "next_step_allowed": false,
+    "retry_policy": "NO_AUTOMATIC_MUTATION_RETRY"
+  },
+  "cases": [
+    {
+      "id": "C01", "function": "set_admission", "request_overrides": {},
+      "given": ["Authenticated target, scope and revision match", "All intended instances enforce BLOCK_NEW", "Authorized request-path checks create no new Operation/Item or Provider mutation; old work preserved"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "ADMISSION_BLOCK_VERIFIED"}, "mutation_attempts_this_invocation": 1, "new_operations": 0, "new_operation_items": 0, "new_provider_mutations": 0}
+    },
+    {
+      "id": "C02", "function": "set_worker_control", "request_overrides": {},
+      "given": ["All instances block new mutation claims and dispatches, including claims acquired before pause", "One previously accepted Provider task remains UNKNOWN; it is not cancelled or re-executed"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "NEW_WORK_PAUSE_VERIFIED_EXISTING_WORK_HELD"}, "mutation_attempts_this_invocation": 1, "inflight": {"accepted": 1, "unknown": 1}, "provider_settled": false}
+    },
+    {
+      "id": "C03", "function": "set_worker_control",
+      "request_overrides": {"desired": "RECONCILE_ONLY", "phase": "WORK_RECONCILIATION", "approval_ref": "synthetic://approval/reconciliation-only"},
+      "given": ["Current sole Writer, lineage, authorization, fresh evidence and all instances verified", "Provider operations are queries; DB lease and observation writes occur only on the authorized Writer"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "RECONCILIATION_ONLY_VERIFIED"}, "mutation_attempts_this_invocation": 1, "new_mutation_claims": 0, "new_provider_mutations": 0, "db_observation_writes_permitted": true}
+    },
+    {
+      "id": "C04", "function": "set_worker_control",
+      "request_overrides": {"desired": "ACTIVE", "phase": "WORKER_ACTIVATION", "approval_ref": "synthetic://approval/worker-activation"},
+      "given": ["Fresh sole-Writer, remote fencing, existing-work settlement, epoch and Worker readiness verified", "All instances observed ACTIVE; new API admission remains BLOCK_NEW"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "WORKER_ACTIVE_VERIFIED"}, "mutation_attempts_this_invocation": 1, "observed_admission": "BLOCK_NEW"}
+    },
+    {
+      "id": "C05", "function": "set_admission",
+      "request_overrides": {"desired": "OPEN", "phase": "MUTATION_REOPEN", "approval_ref": "synthetic://approval/mutation-reopen"},
+      "given": ["Fresh sole-Writer, remote fencing, reconciliation, Worker, service and routing evidence verified", "Separate phase approval and all-instance readback verified"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "ADMISSION_OPEN_VERIFIED"}, "mutation_attempts_this_invocation": 1}
+    },
+    {
+      "id": "C06", "function": "set_admission", "request_overrides": {},
+      "given": ["Actual authenticated account or workload does not match the requested target"],
+      "expected": {"command_status": "REJECTED", "verification": {"result": "FAIL", "reason_code": "TARGET_MISMATCH"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C07", "function": "set_admission", "request_overrides": {},
+      "given": ["No authenticated approval decision can be established"],
+      "expected": {"command_status": "NOT_ATTEMPTED", "verification": {"result": "NOT_VERIFIED", "reason_code": "APPROVAL_UNAVAILABLE"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C08", "function": "set_admission", "request_overrides": {},
+      "given": ["Authenticated approval is known to be expired or scoped to a different phase"],
+      "expected": {"command_status": "REJECTED", "verification": {"result": "FAIL", "reason_code": "APPROVAL_SCOPE_OR_TIME_MISMATCH"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C09", "function": "set_worker_control", "request_overrides": {},
+      "given": ["Actual revision is 8; request expects revision 7"],
+      "expected": {"command_status": "REJECTED", "verification": {"result": "FAIL", "reason_code": "CONTROL_REVISION_CONFLICT"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C10", "function": "set_worker_control", "request_overrides": {},
+      "given": ["One mutation attempt was sent; its response and effect cannot be established"],
+      "expected": {"command_status": "UNKNOWN", "verification": {"result": "NOT_VERIFIED", "reason_code": "CONTROL_EFFECT_UNKNOWN"}, "mutation_attempts_this_invocation": 1, "observed": null, "manual_reconciliation_required": true}
+    },
+    {
+      "id": "C11", "function": "set_admission", "request_overrides": {},
+      "given": ["Command returned success; actual enforcement could not be observed"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "NOT_VERIFIED", "reason_code": "CONTROL_READBACK_MISSING"}, "mutation_attempts_this_invocation": 1}
+    },
+    {
+      "id": "C12", "function": "set_worker_control", "request_overrides": {},
+      "given": ["One expected instance cannot be queried; the other instances are paused"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "NOT_VERIFIED", "reason_code": "INSTANCE_COVERAGE_INCOMPLETE"}, "mutation_attempts_this_invocation": 1}
+    },
+    {
+      "id": "C13", "function": "set_worker_control", "request_overrides": {},
+      "given": ["A new mutation dispatch is positively observed after the agreed pause cut-off"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "FAIL", "reason_code": "DISPATCH_AFTER_PAUSE"}, "mutation_attempts_this_invocation": 1, "manual_reconciliation_required": true}
+    },
+    {
+      "id": "C14", "function": "set_admission", "request_overrides": {},
+      "given": ["Durable record binds identical command ID and payload to a confirmed result"],
+      "expected": {"command_status": "SUCCEEDED", "verification": {"result": "PASS", "reason_code": "ADMISSION_BLOCK_VERIFIED"}, "mutation_attempts_this_invocation": 0, "replayed": true, "observed_at": "2026-11-19T03:00:05Z", "fresh_recheck_required": true}
+    },
+    {
+      "id": "C15", "function": "set_admission", "request_overrides": {"desired": "OPEN"},
+      "given": ["Durable command ID already exists with desired BLOCK_NEW; incoming payload requests OPEN"],
+      "expected": {"command_status": "REJECTED", "verification": {"result": "FAIL", "reason_code": "COMMAND_PAYLOAD_CONFLICT"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C16", "function": "set_worker_control", "request_overrides": {},
+      "given": ["Durable INTENT exists without a confirmed result; effects remain unknown"],
+      "expected": {"command_status": "UNKNOWN", "verification": {"result": "NOT_VERIFIED", "reason_code": "CONTROL_EFFECT_UNKNOWN"}, "mutation_attempts_this_invocation": 0, "replayed": true, "manual_reconciliation_required": true}
+    },
+    {
+      "id": "C17", "function": "set_worker_control",
+      "request_overrides": {"desired": "ACTIVE", "phase": "WORKER_ACTIVATION", "approval_ref": "synthetic://approval/worker-activation"},
+      "given": ["Remote Writer fencing cannot be verified; desired ACTIVE is not attempted"],
+      "expected": {"command_status": "NOT_ATTEMPTED", "verification": {"result": "NOT_VERIFIED", "reason_code": "WRITER_FENCING_NOT_VERIFIED"}, "mutation_attempts_this_invocation": 0}
+    },
+    {
+      "id": "C18", "function": "set_worker_control", "request_overrides": {"desired": "RECONCILE_ONLY", "phase": "WORK_RECONCILIATION", "approval_ref": "synthetic://approval/reconciliation-only"},
+      "given": ["Target is confirmed to be an unpromoted replica; reconciliation may write DB leases and observations"],
+      "expected": {"command_status": "REJECTED", "verification": {"result": "FAIL", "reason_code": "RECONCILIATION_WRITER_REQUIRED"}, "mutation_attempts_this_invocation": 0, "db_observation_writes_permitted": false, "new_mutation_claims": 0, "new_provider_mutations": 0}
+    },
+    {
+      "id": "C19", "function": "observe_controls", "request_overrides": {},
+      "given": ["Observation is stale, future-dated, or cannot be verified against its source hash", "An earlier confirmed FAIL exists and must not be erased"],
+      "expected": {"command_status": "NOT_ATTEMPTED", "verification": {"result": "NOT_VERIFIED", "reason_code": "OBSERVATION_NOT_TRUSTED"}, "mutation_attempts_this_invocation": 0, "prior_confirmed_fail_preserved": true}
+    },
+    {
+      "id": "C20", "function": "set_worker_control", "request_overrides": {},
+      "given": ["No usable control implementation or intended workload exists; zero Pods is not a pause proof"],
+      "expected": {"command_status": "NOT_ATTEMPTED", "verification": {"result": "NOT_VERIFIED", "reason_code": "CONTROL_CAPABILITY_NOT_VERIFIED"}, "mutation_attempts_this_invocation": 0}
+    }
+  ]
+}

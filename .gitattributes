@@ -55,3 +55,26 @@
 /scripts/tests/test_stage1_acceptance.py text eol=lf
 /runbooks/inputs/dr-stage1-limited-trial.plan.json text eol=lf
 /runbooks/evidence/2026-11-11-LBT-60-stage1-reference/*.json -text -ident -filter -working-tree-encoding whitespace=cr-at-eol
+
+/scripts/dr_recovery_simulator.py text eol=lf
+/scripts/dr_recovery_rehearsal.py text eol=lf
+/scripts/dr_recovery_model.py text eol=lf
+/scripts/tests/test_dr_recovery_simulator.py text eol=lf
+/scripts/tests/test_dr_recovery_full_simulation.py text eol=lf
+/runbooks/inputs/dr-recovery-simulation.plan.json text eol=lf
+/runbooks/inputs/dr-recovery-full-simulation.plan.json text eol=lf
+/runbooks/operations/aws-dr-recovery-simulation.md text eol=lf
+/runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+/scripts/dr_recovery_readiness.py text eol=lf
+/scripts/tests/test_dr_recovery_readiness.py text eol=lf
+/runbooks/inputs/dr-recovery-readiness/** -text -ident -filter -working-tree-encoding
+/runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof
+# Preserve trailing whitespace in the original failed unittest transcript.
+/runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/runbooks/evidence/2026-11-19-LBT-60-recovery-ci-budget/** -text -ident -filter -working-tree-encoding whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Keep the confirmed direction and audit inventory stable across checkouts.
+/runbooks/operations/aws-dr-backend-controls-proposal.md text eol=lf
+/runbooks/inputs/backend-control-proposal.examples.json text eol=lf
+/runbooks/evidence/2026-11-19-LBT-60-backend-controls-proposal-review.md text eol=lf
+/runbooks/evidence/2026-11-19-LBT-60-backend-controls-decision/** -text -ident -filter -working-tree-encoding

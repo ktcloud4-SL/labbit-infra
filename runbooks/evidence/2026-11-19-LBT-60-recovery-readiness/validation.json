@@ -1,0 +1,1675 @@
+{
+  "schema": "labbit.dr.stage3-offline-audit.v1",
+  "base": "eab14c79b7b8fbc63f3c19831eafde4e78c61dc4",
+  "start_head": "d6cbb620e385f65dddf811c4d47f4e9e2f6018ca",
+  "latest_main": "2f34902b2c805bd39429ff0e49fd8f725a4f83f5",
+  "branch": "codex/feat/LBT-60-recovery-approval-simulation",
+  "self_excluded": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/validation.json",
+  "scope": "OFFLINE_ONLY_NO_DR_GO",
+  "checks_passed": 139,
+  "checks": [
+    "count_tests-final.log",
+    "pass_tests-final.log",
+    "skip0_tests-final.log",
+    "count_readiness-final.log",
+    "pass_readiness-final.log",
+    "skip0_readiness-final.log",
+    "count_runtime-regression.log",
+    "pass_runtime-regression.log",
+    "skip0_runtime-regression.log",
+    "count_contract-tests.log",
+    "pass_contract-tests.log",
+    "skip0_contract-tests.log",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+    "credential_scan_runbooks/inputs/dr-recovery-simulation.plan.json",
+    "credential_scan_scripts/dr_recovery_readiness.py",
+    "credential_scan_scripts/dr_recovery_rehearsal.py",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+    "credential_scan_scripts/dr_recovery_simulator.py",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+    "credential_scan_runbooks/inputs/dr-recovery-full-simulation.plan.json",
+    "credential_scan_scripts/tests/test_dr_recovery_readiness.py",
+    "credential_scan_runbooks/inputs/dr-recovery-readiness/finalize.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+    "credential_scan_.gitattributes",
+    "credential_scan_runbooks/operations/aws-dr-recovery-simulation.md",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+    "credential_scan_scripts/tests/test_dr_recovery_simulator.py",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+    "credential_scan_runbooks/inputs/dr-recovery-readiness/plan.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+    "credential_scan_runbooks/inputs/dr-recovery-readiness/expected.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+    "credential_scan_runbooks/inputs/dr-recovery-readiness/README.md",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+    "credential_scan_.github/workflows/dr-preflight-contract-offline.yml",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+    "credential_scan_runbooks/inputs/dr-recovery-readiness/manifest.json",
+    "credential_scan_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+    "credential_scan_scripts/tests/test_dr_recovery_full_simulation.py",
+    "credential_scan_runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+    "credential_scan_scripts/dr_recovery_model.py",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+    "credential_scan_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+    "no_cloud_code_changes",
+    "unchanged_boundary_aws/lambda/dr_precheck/__init__.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/contract.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/delivery_adapter.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/handlers.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/identity_adapter.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/notifications.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/phase_delivery.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/replica_metadata.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/slack_delivery.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/storage.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/target_identity.py",
+    "unchanged_boundary_aws/lambda/dr_precheck/workflow.py",
+    "unchanged_boundary_runbooks/automation/dr-precheck.asl.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/HANDOFF.md",
+    "unchanged_boundary_scripts/dr_preflight_contract/README.md",
+    "unchanged_boundary_scripts/dr_preflight_contract/__init__.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/assemble_preflight.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/delivery_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/evidence_bundle.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/prepared.expected.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/prepared.input.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/handoff-source.sha256.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/offline_runner.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/preflight_contract.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/read_only_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/replica_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/sample_preflight_input.json",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_assemble_preflight.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_delivery_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_evidence_bundle.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_offline_runner.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_preflight_contract.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_read_only_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/test_replica_verdict.py",
+    "unchanged_boundary_scripts/dr_preflight_contract/verify_examples.py",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+    "historical_packet_runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+    "historical_git_blob_runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+    "whitespace_unstaged",
+    "whitespace_staged"
+  ],
+  "tested_sources": [
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "bytes": 26388,
+      "sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "bytes": 7932,
+      "sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "bytes": 6830,
+      "sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "bytes": 12209,
+      "sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "bytes": 20057,
+      "sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "bytes": 16988,
+      "sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "bytes": 12106,
+      "sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-simulation.plan.json",
+      "bytes": 852,
+      "sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-full-simulation.plan.json",
+      "bytes": 2162,
+      "sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/expected.json",
+      "bytes": 4845,
+      "sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/finalize.json",
+      "bytes": 1481,
+      "sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/manifest.json",
+      "bytes": 1187,
+      "sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "purpose": "Exact locally tested source/fixture bytes"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/plan.json",
+      "bytes": 730,
+      "sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "purpose": "Exact locally tested source/fixture bytes"
+    }
+  ],
+  "source_definitions": [
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "definitions": [
+        {
+          "name": "Blocked",
+          "line": 39,
+          "end_line": 39
+        },
+        {
+          "name": "require",
+          "line": 42,
+          "end_line": 43
+        },
+        {
+          "name": "encode",
+          "line": 46,
+          "end_line": 47
+        },
+        {
+          "name": "digest",
+          "line": 50,
+          "end_line": 50
+        },
+        {
+          "name": "decode",
+          "line": 53,
+          "end_line": 59
+        },
+        {
+          "name": "utc",
+          "line": 62,
+          "end_line": 66
+        },
+        {
+          "name": "stamp",
+          "line": 69,
+          "end_line": 69
+        },
+        {
+          "name": "now",
+          "line": 70,
+          "end_line": 70
+        },
+        {
+          "name": "identifier",
+          "line": 71,
+          "end_line": 71
+        },
+        {
+          "name": "is_full",
+          "line": 74,
+          "end_line": 74
+        },
+        {
+          "name": "steps",
+          "line": 76,
+          "end_line": 76
+        },
+        {
+          "name": "conditions",
+          "line": 78,
+          "end_line": 78
+        },
+        {
+          "name": "validate_plan",
+          "line": 81,
+          "end_line": 101
+        },
+        {
+          "name": "_challenge",
+          "line": 104,
+          "end_line": 109
+        },
+        {
+          "name": "_simulate",
+          "line": 112,
+          "end_line": 116
+        },
+        {
+          "name": "_fixture_observation",
+          "line": 119,
+          "end_line": 128
+        },
+        {
+          "name": "_validate_observation",
+          "line": 131,
+          "end_line": 144
+        },
+        {
+          "name": "_recheck",
+          "line": 147,
+          "end_line": 154
+        },
+        {
+          "name": "_apply",
+          "line": 157,
+          "end_line": 223
+        },
+        {
+          "name": "_report",
+          "line": 226,
+          "end_line": 245
+        },
+        {
+          "name": "Simulation",
+          "line": 248,
+          "end_line": 360
+        },
+        {
+          "name": "main",
+          "line": 363,
+          "end_line": 388
+        },
+        {
+          "name": "pairs",
+          "line": 54,
+          "end_line": 58
+        },
+        {
+          "name": "__init__",
+          "line": 250,
+          "end_line": 258
+        },
+        {
+          "name": "close",
+          "line": 259,
+          "end_line": 260
+        },
+        {
+          "name": "__enter__",
+          "line": 261,
+          "end_line": 261
+        },
+        {
+          "name": "__exit__",
+          "line": 262,
+          "end_line": 262
+        },
+        {
+          "name": "create",
+          "line": 265,
+          "end_line": 278
+        },
+        {
+          "name": "_load",
+          "line": 280,
+          "end_line": 295
+        },
+        {
+          "name": "_append",
+          "line": 297,
+          "end_line": 303
+        },
+        {
+          "name": "show",
+          "line": 305,
+          "end_line": 307
+        },
+        {
+          "name": "command",
+          "line": 309,
+          "end_line": 360
+        }
+      ]
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "definitions": [
+        {
+          "name": "requirements_met",
+          "line": 78,
+          "end_line": 80
+        },
+        {
+          "name": "invariant",
+          "line": 83,
+          "end_line": 92
+        },
+        {
+          "name": "after_verified",
+          "line": 95,
+          "end_line": 98
+        }
+      ]
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "definitions": [
+        {
+          "name": "rehearse",
+          "line": 13,
+          "end_line": 46
+        },
+        {
+          "name": "rehearse_full",
+          "line": 49,
+          "end_line": 95
+        },
+        {
+          "name": "main",
+          "line": 98,
+          "end_line": 105
+        },
+        {
+          "name": "command",
+          "line": 24,
+          "end_line": 28
+        },
+        {
+          "name": "approve",
+          "line": 29,
+          "end_line": 31
+        },
+        {
+          "name": "command",
+          "line": 73,
+          "end_line": 78
+        }
+      ]
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "definitions": [
+        {
+          "name": "InvalidHandoff",
+          "line": 21,
+          "end_line": 22
+        },
+        {
+          "name": "require",
+          "line": 25,
+          "end_line": 27
+        },
+        {
+          "name": "sha",
+          "line": 30,
+          "end_line": 31
+        },
+        {
+          "name": "decode",
+          "line": 34,
+          "end_line": 59
+        },
+        {
+          "name": "utc",
+          "line": 62,
+          "end_line": 69
+        },
+        {
+          "name": "fresh",
+          "line": 72,
+          "end_line": 81
+        },
+        {
+          "name": "inspect",
+          "line": 84,
+          "end_line": 181
+        },
+        {
+          "name": "read_input",
+          "line": 184,
+          "end_line": 186
+        },
+        {
+          "name": "main",
+          "line": 189,
+          "end_line": 206
+        },
+        {
+          "name": "pairs",
+          "line": 37,
+          "end_line": 42
+        }
+      ]
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "definitions": [
+        {
+          "name": "plan",
+          "line": 23,
+          "end_line": 28
+        },
+        {
+          "name": "Interrupted",
+          "line": 31,
+          "end_line": 31
+        },
+        {
+          "name": "SimulationTests",
+          "line": 34,
+          "end_line": 244
+        },
+        {
+          "name": "InputAndCLITests",
+          "line": 247,
+          "end_line": 285
+        },
+        {
+          "name": "setUp",
+          "line": 35,
+          "end_line": 38
+        },
+        {
+          "name": "new",
+          "line": 39,
+          "end_line": 40
+        },
+        {
+          "name": "show",
+          "line": 41,
+          "end_line": 42
+        },
+        {
+          "name": "command",
+          "line": 43,
+          "end_line": 46
+        },
+        {
+          "name": "approve",
+          "line": 47,
+          "end_line": 49
+        },
+        {
+          "name": "outcome",
+          "line": 50,
+          "end_line": 51
+        },
+        {
+          "name": "assert_hold",
+          "line": 52,
+          "end_line": 54
+        },
+        {
+          "name": "test_create_requires_approval_and_cannot_advance",
+          "line": 56,
+          "end_line": 60
+        },
+        {
+          "name": "test_all_five_stages_each_require_new_approval_and_remain_hold",
+          "line": 61,
+          "end_line": 71
+        },
+        {
+          "name": "test_approval_reject_is_terminal",
+          "line": 72,
+          "end_line": 76
+        },
+        {
+          "name": "test_wrong_challenge_actor_confirmation_refuse_without_event",
+          "line": 77,
+          "end_line": 80
+        },
+        {
+          "name": "test_cross_run_or_changed_plan_challenge_is_not_reusable",
+          "line": 81,
+          "end_line": 84
+        },
+        {
+          "name": "test_stop_resume_invalidates_previous_approval_and_requests_fresh_one",
+          "line": 85,
+          "end_line": 92
+        },
+        {
+          "name": "test_stop_while_awaiting_approval_does_not_execute_any_stage",
+          "line": 93,
+          "end_line": 94
+        },
+        {
+          "name": "test_approval_expiry_exact_boundary_and_resume_from_expired_view",
+          "line": 95,
+          "end_line": 101
+        },
+        {
+          "name": "test_expired_advance_records_expiry_without_simulated_action",
+          "line": 102,
+          "end_line": 106
+        },
+        {
+          "name": "test_total_run_expiry_cannot_be_extended_by_resume_or_approval",
+          "line": 107,
+          "end_line": 112
+        },
+        {
+          "name": "test_fail_not_verified_and_command_only_do_not_progress",
+          "line": 113,
+          "end_line": 118
+        },
+        {
+          "name": "test_unknown_outcome_is_preserved_and_only_cancelled_not_retried",
+          "line": 119,
+          "end_line": 128
+        },
+        {
+          "name": "test_unknown_and_known_fail_survive_run_expiry_in_report",
+          "line": 129,
+          "end_line": 134
+        },
+        {
+          "name": "test_setup_failure_closes_connection",
+          "line": 135,
+          "end_line": 139
+        },
+        {
+          "name": "test_completed_command_duplicate_has_no_second_action",
+          "line": 140,
+          "end_line": 145
+        },
+        {
+          "name": "test_command_id_reuse_with_other_action_and_stale_revision_are_rejected",
+          "line": 146,
+          "end_line": 149
+        },
+        {
+          "name": "test_old_approval_replay_never_reactivates_stopped_run",
+          "line": 150,
+          "end_line": 154
+        },
+        {
+          "name": "test_cancel_is_terminal_and_does_not_rollback_completed_steps",
+          "line": 155,
+          "end_line": 158
+        },
+        {
+          "name": "test_stale_future_or_wrong_bound_result_never_advances",
+          "line": 159,
+          "end_line": 166
+        },
+        {
+          "name": "test_result_command_success_does_not_replace_condition_verification",
+          "line": 167,
+          "end_line": 170
+        },
+        {
+          "name": "test_failure_before_intent_commit_has_no_action_and_can_explicitly_retry",
+          "line": 171,
+          "end_line": 178
+        },
+        {
+          "name": "test_failure_saving_result_leaves_unknown_and_cannot_repeat_action",
+          "line": 179,
+          "end_line": 187
+        },
+        {
+          "name": "test_subprocess_exit_after_intent_or_action_preserves_unknown",
+          "line": 188,
+          "end_line": 201
+        },
+        {
+          "name": "test_subprocess_exit_after_result_commit_resumes_at_next_step",
+          "line": 202,
+          "end_line": 213
+        },
+        {
+          "name": "test_concurrent_approvals_allow_one_revision_winner",
+          "line": 214,
+          "end_line": 224
+        },
+        {
+          "name": "test_tampered_hash_or_missing_event_is_rejected",
+          "line": 225,
+          "end_line": 229
+        },
+        {
+          "name": "test_resealed_result_with_different_target_still_fails_semantic_replay",
+          "line": 230,
+          "end_line": 238
+        },
+        {
+          "name": "test_clock_reversal_cannot_approve_or_replay_future_record",
+          "line": 239,
+          "end_line": 240
+        },
+        {
+          "name": "test_existing_journal_cannot_be_recreated_or_plan_changed",
+          "line": 241,
+          "end_line": 244
+        },
+        {
+          "name": "test_seven_synthetic_rehearsals_preserve_real_gate_and_expected_states",
+          "line": 248,
+          "end_line": 256
+        },
+        {
+          "name": "test_rehearsal_cli_uses_no_site_packages_and_refuses_overwrite",
+          "line": 257,
+          "end_line": 264
+        },
+        {
+          "name": "test_real_targets_modes_execute_flags_and_dynamic_commands_are_rejected",
+          "line": 265,
+          "end_line": 269
+        },
+        {
+          "name": "test_json_duplicate_nan_bad_hash_ttl_and_size_are_rejected",
+          "line": 270,
+          "end_line": 273
+        },
+        {
+          "name": "test_cli_create_show_and_approve_without_sdk_and_sanitized_error",
+          "line": 274,
+          "end_line": 282
+        },
+        {
+          "name": "test_committed_example_is_synthetic_canonical_and_valid",
+          "line": 283,
+          "end_line": 285
+        },
+        {
+          "name": "fail",
+          "line": 173,
+          "end_line": 174
+        },
+        {
+          "name": "fail",
+          "line": 181,
+          "end_line": 182
+        },
+        {
+          "name": "approve",
+          "line": 216,
+          "end_line": 222
+        },
+        {
+          "name": "wrong",
+          "line": 163,
+          "end_line": 163
+        }
+      ]
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "definitions": [
+        {
+          "name": "full_plan",
+          "line": 22,
+          "end_line": 24
+        },
+        {
+          "name": "FullRecoveryTests",
+          "line": 27,
+          "end_line": 258
+        },
+        {
+          "name": "setUp",
+          "line": 28,
+          "end_line": 30
+        },
+        {
+          "name": "create",
+          "line": 32,
+          "end_line": 34
+        },
+        {
+          "name": "show",
+          "line": 36,
+          "end_line": 37
+        },
+        {
+          "name": "command",
+          "line": 39,
+          "end_line": 42
+        },
+        {
+          "name": "approve",
+          "line": 44,
+          "end_line": 46
+        },
+        {
+          "name": "advance_to",
+          "line": 48,
+          "end_line": 51
+        },
+        {
+          "name": "assert_boundaries",
+          "line": 53,
+          "end_line": 57
+        },
+        {
+          "name": "test_full_roundtrip_requires_22_distinct_approvals_and_fresh_checks",
+          "line": 59,
+          "end_line": 77
+        },
+        {
+          "name": "test_every_stage_failure_unknown_timeout_and_command_only_stop_following_work",
+          "line": 79,
+          "end_line": 98
+        },
+        {
+          "name": "test_every_stage_precheck_failure_has_no_intent_or_simulated_action",
+          "line": 100,
+          "end_line": 113
+        },
+        {
+          "name": "test_resume_and_expiry_require_new_approval_and_current_generation_check",
+          "line": 115,
+          "end_line": 123
+        },
+        {
+          "name": "test_resume_cannot_reuse_earlier_stage_pass_when_current_recheck_fails",
+          "line": 125,
+          "end_line": 129
+        },
+        {
+          "name": "test_model_rejects_stale_writer_or_unsettled_work_even_with_verified_fixture",
+          "line": 131,
+          "end_line": 139
+        },
+        {
+          "name": "test_failback_is_separate_approval_and_rejection_keeps_osaka_running",
+          "line": 141,
+          "end_line": 145
+        },
+        {
+          "name": "test_partial_failback_failure_does_not_automatically_unfence_or_switch_writer",
+          "line": 147,
+          "end_line": 152
+        },
+        {
+          "name": "test_recheck_storage_failure_rolls_back_before_intent_and_never_runs_action",
+          "line": 154,
+          "end_line": 160
+        },
+        {
+          "name": "test_crash_during_failback_and_result_commit_loss_are_unknown_without_retry",
+          "line": 162,
+          "end_line": 176
+        },
+        {
+          "name": "test_same_command_replay_does_not_recheck_or_execute_again",
+          "line": 178,
+          "end_line": 184
+        },
+        {
+          "name": "test_show_and_completed_journal_replay_never_call_simulated_action",
+          "line": 186,
+          "end_line": 189
+        },
+        {
+          "name": "test_cancel_wins_between_intent_and_action_without_clearing_uncertainty",
+          "line": 191,
+          "end_line": 200
+        },
+        {
+          "name": "reseal",
+          "line": 202,
+          "end_line": 214
+        },
+        {
+          "name": "test_resealed_recheck_cannot_change_target_or_skip_pre_action_verification",
+          "line": 216,
+          "end_line": 225
+        },
+        {
+          "name": "test_resealed_result_cannot_reuse_wrong_approval_generation",
+          "line": 227,
+          "end_line": 233
+        },
+        {
+          "name": "test_pre_action_recheck_failure_duplicate_is_read_only_and_preserves_reason",
+          "line": 235,
+          "end_line": 243
+        },
+        {
+          "name": "test_v2_plan_requires_fixed_graph_and_explicit_offline_fixtures",
+          "line": 245,
+          "end_line": 250
+        },
+        {
+          "name": "test_rehearsal_has_expected_final_states_and_no_live_authority",
+          "line": 252,
+          "end_line": 258
+        },
+        {
+          "name": "fault",
+          "line": 156,
+          "end_line": 157
+        },
+        {
+          "name": "fault",
+          "line": 193,
+          "end_line": 194
+        },
+        {
+          "name": "mutate",
+          "line": 229,
+          "end_line": 231
+        },
+        {
+          "name": "mutate",
+          "line": 219,
+          "end_line": 223
+        }
+      ]
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "definitions": [
+        {
+          "name": "encoded",
+          "line": 21,
+          "end_line": 22
+        },
+        {
+          "name": "inputs",
+          "line": 25,
+          "end_line": 50
+        },
+        {
+          "name": "ReadinessBoundaries",
+          "line": 53,
+          "end_line": 185
+        },
+        {
+          "name": "test_packet_verifier_rejects_tested_source_path_escape_before_read",
+          "line": 54,
+          "end_line": 74
+        },
+        {
+          "name": "test_committed_sample_matches_expected_blocked_report",
+          "line": 76,
+          "end_line": 81
+        },
+        {
+          "name": "inspect",
+          "line": 83,
+          "end_line": 91
+        },
+        {
+          "name": "test_valid_historical_review_preserves_fail_and_has_no_live_or_simulation_action",
+          "line": 93,
+          "end_line": 106
+        },
+        {
+          "name": "test_replica_and_common_ttl_boundaries_are_separate_and_do_not_clear_fail",
+          "line": 108,
+          "end_line": 116
+        },
+        {
+          "name": "test_missing_or_future_timestamp_is_unverified_not_fresh",
+          "line": 118,
+          "end_line": 121
+        },
+        {
+          "name": "test_hash_pins_reject_modified_source_before_accepting_context",
+          "line": 123,
+          "end_line": 128
+        },
+        {
+          "name": "test_run_target_plan_and_phase_bindings_reject_cross_run_evidence",
+          "line": 130,
+          "end_line": 141
+        },
+        {
+          "name": "test_source_gate_promotion_or_missing_safety_gates_is_rejected",
+          "line": 143,
+          "end_line": 152
+        },
+        {
+          "name": "test_policy_relaxation_unknown_check_or_duplicate_check_is_rejected",
+          "line": 154,
+          "end_line": 163
+        },
+        {
+          "name": "test_duplicate_nonfinite_oversized_and_deep_json_are_rejected",
+          "line": 165,
+          "end_line": 168
+        },
+        {
+          "name": "test_cli_is_create_only_and_failure_does_not_expose_paths_or_source_content",
+          "line": 170,
+          "end_line": 185
+        },
+        {
+          "name": "resolve_link",
+          "line": 63,
+          "end_line": 64
+        },
+        {
+          "name": "guarded",
+          "line": 69,
+          "end_line": 71
+        }
+      ]
+    }
+  ],
+  "unchanged_boundaries": [
+    {
+      "path": "aws/lambda/dr_precheck/__init__.py",
+      "bytes": 85,
+      "sha256": "433c6fca858811bf16c1d0c7117db9fa6e065d5a0fa612fbda907b09c5ee66ae",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/contract.py",
+      "bytes": 6100,
+      "sha256": "e5fe607e8cdad0462005f686a906fe6afb0aa7013564f4f381f5079559893776",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/delivery_adapter.py",
+      "bytes": 10690,
+      "sha256": "a88aa0e55d0652c4409ba342884dedc768ed22683dfbb08a5d110c4bda2f88a2",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/handlers.py",
+      "bytes": 1818,
+      "sha256": "7053bce6c284d9be0610e8fc135484643b0195e76f4b40b776ee200f7292c604",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/identity_adapter.py",
+      "bytes": 6618,
+      "sha256": "14fb1f0f7261c426c730ee94f8371b4a9fc161aed15d93c14b0b24dda66b8899",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/notifications.py",
+      "bytes": 9601,
+      "sha256": "ca7622a625b5547f72c400b7a34cd98392d140c9dc1744f5d0969a4554090373",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/phase_delivery.py",
+      "bytes": 12217,
+      "sha256": "8dd8a7a4d7d83de135048b8d05ab19c04c0ef6bc3c318d9b65b0dc7b8ce98f39",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/replica_metadata.py",
+      "bytes": 12917,
+      "sha256": "0b1a545b48c6c76b725ee5764b0c2096bccb681ba16647220b4b7f5b414a0a63",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/slack_delivery.py",
+      "bytes": 7835,
+      "sha256": "0c9e64f2c29657710c092c52f08ba055ed6b97a8004c13d843a6e176bdc42484",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/storage.py",
+      "bytes": 3833,
+      "sha256": "7b895c58ce33d8b01955a4ffc2d653d2306214c21ff5b87c03e0dde37ab5f5af",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/target_identity.py",
+      "bytes": 8357,
+      "sha256": "f0aa2a5e2aa05a1f80fe1ba9b31511448168670f0907761b7785904069a3812c",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "aws/lambda/dr_precheck/workflow.py",
+      "bytes": 16921,
+      "sha256": "3843b1374fdb53c7802462e861f7f33a7c946b0e169196a12171ed9d08d1705e",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "runbooks/automation/dr-precheck.asl.json",
+      "bytes": 3172,
+      "sha256": "98cc8c75c340241a589914e14ce1e8055fb0dfc8308563431d211245d7cb1366",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/HANDOFF.md",
+      "bytes": 3058,
+      "sha256": "89c37b5d64a0ee924f4c1befc77335818827f22a1aecd85b9f4b0378b85a3f80",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/README.md",
+      "bytes": 7788,
+      "sha256": "7bb3beff2fa3b6f02de7f63c175ec6767a0c958057a0b294447b7261c14fb326",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/__init__.py",
+      "bytes": 273,
+      "sha256": "25ed42a524102508d53a30ee88c0e03b1cc992f452cd788b4e89ca1abcc8ce34",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/assemble_preflight.py",
+      "bytes": 3730,
+      "sha256": "d763db7060dd8cbc94e59e52dbab3aed9aab8d32572fa9b60d1dfd140b6b9c6b",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/delivery_verdict.py",
+      "bytes": 6761,
+      "sha256": "f5b727a451261c22b1d4a198428b802f77490ed3358c894b956d65fb83221ce6",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/evidence_bundle.py",
+      "bytes": 3261,
+      "sha256": "16c95f9a90d55411154dd2cad34d0d77fd1f820d05e9c2d7d4d72d4d29e869c4",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.expected.json",
+      "bytes": 1261,
+      "sha256": "729f384541ab2b1950a8cbdcdf0c84eed7c910ab2dbc5e3bb4f0de51d4e9aab9",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/evidence_missing.input.json",
+      "bytes": 3889,
+      "sha256": "c3253f78d910d7fc93322ff64c14a3a733c0079675d765271b624c3389c9f4e0",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.expected.json",
+      "bytes": 1312,
+      "sha256": "c359859a17bd2ba23452c7c49a5f5fd8ebfe416ac6cb3f69cb5c1f081ff267f8",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/identity_unavailable.input.json",
+      "bytes": 3789,
+      "sha256": "35f8221a36beb75b33ca1c689ec1f55d20838f7bacd4088022b183b628e1058d",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.expected.json",
+      "bytes": 1342,
+      "sha256": "ecca682965175f53c157bca4803c5c9d7bbe53953a331a4c3f075bbbf3f6bd1d",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/prepared.input.json",
+      "bytes": 3927,
+      "sha256": "b9a01fd2f98472b0c6311e0982e3ddc035780a658471feb994fb3ed9583609b0",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.expected.json",
+      "bytes": 1291,
+      "sha256": "cdbb7bc780c84d7a7327c38ca1156fda04905e2d2a8ecb88537bf92dd7ca522a",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/examples/source_mismatch.input.json",
+      "bytes": 3927,
+      "sha256": "0511dff1f3be1807009976b0eed147e39f6d1de54dc0fff68a468f4e36bce2b4",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/handoff-source.sha256.json",
+      "bytes": 3638,
+      "sha256": "e3e78014c7bed1f5795abe623e2b1638421bfd49b8f81419beeea37c50094e3e",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/offline_runner.py",
+      "bytes": 3348,
+      "sha256": "a96719ad3373b2917291eca6914f895e80675a3b7a32fc144ebec7e8d38c4e7d",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/osaka_snapshot_adapter.py",
+      "bytes": 4410,
+      "sha256": "750ceb706db73623d5200d33bcdde535869eb537039456209d59d9c2f6cc80a2",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/preflight_contract.py",
+      "bytes": 7721,
+      "sha256": "0598cf0d3b96efa4972122051770dc2223b0424aa469a6b5ed2043b178c48fbf",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/read_only_verdict.py",
+      "bytes": 6318,
+      "sha256": "2702d89c623dd40461c115683841200e8b1423781f81f92678bbfe7483e7c5e0",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/replica_verdict.py",
+      "bytes": 7051,
+      "sha256": "354beebd48147a25c22a0e50d0fe41861d01a974024ea78debfb7c0026bf79b2",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/sample_preflight_input.json",
+      "bytes": 3927,
+      "sha256": "49669a0b29fd4d901f62acf256d3b0ee03a8971540dab66d0e51786840a634f4",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_assemble_preflight.py",
+      "bytes": 6756,
+      "sha256": "108657b9fcc06b078ed16da65a65b62853a6d9e7868ff2ede4d10f1e6242a88f",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_delivery_verdict.py",
+      "bytes": 8364,
+      "sha256": "be500b8de10191117b1355da1cede364291cceceac4aa9ae5e1eb857053d13cb",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_evidence_bundle.py",
+      "bytes": 6904,
+      "sha256": "7e88417b3f55d357c5618c2ff80e48cc9a3fdd0cc4550f12e144e80ebcca2a95",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_offline_runner.py",
+      "bytes": 7414,
+      "sha256": "7775490dbf9903192c069ef08732166a2badf384694ff0989b8fdb1ce497c1eb",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_osaka_snapshot_adapter.py",
+      "bytes": 5003,
+      "sha256": "57f92e6d999778c604d4b09b11b4441a367d0a72ebe9d0087220e231136d6470",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_preflight_contract.py",
+      "bytes": 11395,
+      "sha256": "3fd041ee2b49d7334111e4db89fdfa0f693f9e3946f9a92e415e005e150a2fa9",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_read_only_verdict.py",
+      "bytes": 8249,
+      "sha256": "5ec3bc77ad87224e75837f8c0925fe8ab127492551a5feb125a5a39d2b5fc867",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/test_replica_verdict.py",
+      "bytes": 8726,
+      "sha256": "d65551bb921d6dae8a0ba6649fdcd3c3277959b16c3006321cd691b9f3488b12",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    },
+    {
+      "path": "scripts/dr_preflight_contract/verify_examples.py",
+      "bytes": 802,
+      "sha256": "82c1de964e50f7c3aeee71c1caa0baffb0153b71924938309c3cda5cf04df950",
+      "purpose": "Unchanged Lambda/ASL/shared predicate consumer boundary"
+    }
+  ],
+  "tests": {
+    "recovery": 64,
+    "local_combined_run": 63,
+    "final_readiness_rerun": 11,
+    "overlap_readiness": 10,
+    "disjoint_runtime_regression": 322,
+    "total_runtime": 386,
+    "common_contract": 138,
+    "examples": 4,
+    "skip": 0,
+    "failures": 0,
+    "independent_recovery_runs": [
+      {
+        "count": 53,
+        "seconds": 175.849
+      },
+      {
+        "count": 10,
+        "seconds": 0.052
+      },
+      {
+        "count": 11,
+        "seconds": 0.054,
+        "overlaps_prior_readiness": true
+      }
+    ],
+    "mock": "All provider/Backend/DB/Worker/DNS operations synthetic; real SQLite/subprocess/file tests",
+    "live_aws": "NOT_RUN",
+    "slack": "NOT_RUN",
+    "remote_ci": "Checked separately against publication commit; not represented as local test"
+  },
+  "findings": [
+    {
+      "id": "F-S3-DECISION-01",
+      "status": "RESOLVED_AND_REGRESSION_VERIFIED"
+    },
+    {
+      "id": "F-S3-JSON-01",
+      "status": "RESOLVED_AND_REGRESSION_VERIFIED"
+    },
+    {
+      "id": "F-S3-PACKET-PATH-01",
+      "status": "RESOLVED_AND_REGRESSION_VERIFIED"
+    },
+    {
+      "id": "F-S3-STAGED-01",
+      "status": "RESOLVED_AND_REGRESSION_VERIFIED"
+    }
+  ],
+  "execution": {
+    "aws_calls": 0,
+    "changes": 0,
+    "uploads": 0,
+    "deletes": 0,
+    "slack_sends": 0,
+    "execution_gate": "HOLD",
+    "recovery_authorized": false,
+    "cloud_verified": false
+  },
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 4804,
+      "sha256": "bfb859bf08f784404875280ccec7fc84fbbd8ec29ba98b9a3788905f055d3665",
+      "purpose": "Exact LF source and sealed packet byte preservation across Windows/Linux"
+    },
+    {
+      "path": ".github/workflows/dr-preflight-contract-offline.yml",
+      "bytes": 4453,
+      "sha256": "9e9dd62c0321b7e2cd912a01b4438371b1bcb33907675d1d3d2ddf2ca82c62c9",
+      "purpose": "Read-only offline Linux/Windows CI, recovery module discovery and fixtures trigger"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/audit.md",
+      "bytes": 10434,
+      "sha256": "dc717b5e70a42f86fff536cbb97e95e84cada7702aeb4b5c161bd0253159fc84",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "c5ffc93275b9e66b58c44d8126c47a5faa817a59aa829967dc40137369447ee4",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-runtime-environment.redacted.log",
+      "bytes": 50480,
+      "sha256": "af3864dfed4b8976303578a8ecfc32f17780231fdcd357fe2b47538726053d3c",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-source.json",
+      "bytes": 53975,
+      "sha256": "c90d69bf5d197bb770b37e16bfa999abec836244feabe1620990156327c6d0ab",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/initial-tests.redacted.log",
+      "bytes": 10024,
+      "sha256": "ed8428f972ee564ef244f6ebd4a527fdd9a13cf92f27e11d4e88efaf9cd3a218",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/rehearsal.json",
+      "bytes": 112059,
+      "sha256": "710ad47d2082fe281677314d3e81eba8c27f18bee5211b755db2c05338e70bee",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/runtime-all.log",
+      "bytes": 60528,
+      "sha256": "946572dcb13a4ebde7c582e19e4e453413594f53dbdd96746d2b629f31c7a084",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/second-source.json",
+      "bytes": 52986,
+      "sha256": "d87102475d21303a83f75441ce74599583ccaa443beaf71310f61a26b299881f",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/tests.log",
+      "bytes": 6169,
+      "sha256": "c16786aea84211ba7b23696270abdae75c6f999128adbf571a15c396e06dad0a",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-13-LBT-60-recovery-simulation/validation.json",
+      "bytes": 44401,
+      "sha256": "eb89f5addbc358ff0fd6f357648b58dc8aba699ed3030d078992daba713f3989",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/README.md",
+      "bytes": 1946,
+      "sha256": "f5154c3859ce229bef92a264266bab0f37b5ab984c04b7e04a115deaccff1ddf",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/audit.md",
+      "bytes": 12819,
+      "sha256": "d46961803795d18541e98ebc5a899c62f31910bea545c7a562fe82c973db5bf0",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "01d77eb4c9450b7cb2f745d0632ba7c52c737f7d77f2c22d8c5a6a4b3fc6a11a",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/examples.log",
+      "bytes": 215,
+      "sha256": "8a0fe0675a964c7116be3f09d4ac20941f9d3df5df9b54cf9293109fd2f876da",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/full-rehearsal.json",
+      "bytes": 199762,
+      "sha256": "57ea25a43a7a58c59df5d1c7f6050b14a51955683ae1c7113256d913a25d8ba9",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-source-exact.json",
+      "bytes": 62928,
+      "sha256": "5a6e878d6fc6bff18709bf06fb25d04d0d410838702f6a016cd101394eced29a",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-tests.redacted.log",
+      "bytes": 500758,
+      "sha256": "4894b8ba6e35ca8753710c60f0d6a2e0258d4a9a5f84806c7f79eb2c211d86ad",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/initial-unknown-cancel.json",
+      "bytes": 252,
+      "sha256": "c3274883bc698796ed6deed0f6ccc7a0226efcaad0fc6d09afd1b5e2b7d40573",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tested-source.json",
+      "bytes": 690,
+      "sha256": "2930a04316e29078f4eb32cdd57b73d96c0185e9faae4f86f6c0486af57cba67",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/intermediate-tests-49.log",
+      "bytes": 8999,
+      "sha256": "27f7188268df41867f29ce4cfa1977efee2d1e5ab7afda05dc3a188ee2d8cb91",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/legacy-rehearsal.json",
+      "bytes": 112059,
+      "sha256": "483188af97361b6b7d32037d83cfe3ad027c45568a23dac76187315133620b8e",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/runtime-regression.log",
+      "bytes": 54525,
+      "sha256": "58a75bb7a8e5d396e0fd40526becf9620b0eed81530eef5309eccf5af7ff13b3",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tested-source.json",
+      "bytes": 805,
+      "sha256": "74f0286343c932a402ed6c6b814d6a598a00898ac40e32427ad12171bd9de05f",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/tests-final.log",
+      "bytes": 9809,
+      "sha256": "28ea7f0d33e8acb02c798a4b36636bfc35e834de3bc3736b5fdae8295a638615",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-18-LBT-60-recovery-full-simulation/validation.json",
+      "bytes": 61294,
+      "sha256": "7d78ae180ee46e07e85efb4266b2ddecc3b71fd766c33fdd9b19de9d6298dcc8",
+      "purpose": "Unmodified historical offline test, failures, source snapshots and audit evidence; historical decision scope retained"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/README.md",
+      "bytes": 2543,
+      "sha256": "349103e550795b57b30c6c23fb2b139e90973715d4454302d75a12700c5b0022",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/audit.md",
+      "bytes": 11277,
+      "sha256": "df4445fe3b892a80b57685ae432695d002eb49e5f26131157e252211a17de522",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/contract-tests.log",
+      "bytes": 20284,
+      "sha256": "d32f4c328a6ca8c5da619c2b0de3ef732e90f0510c95c98e6531d3ec87e81d5e",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/finalize.json",
+      "bytes": 3966,
+      "sha256": "9fb21b2f6f14599d87dd04370cfff8175b75e5fe71d67ca00e2ef5b7c35ba4c5",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-provenance.json",
+      "bytes": 983,
+      "sha256": "5f4e86862749edce85f189eb8f3bb99f5f9966e878515bd107a6e6625ab7de5e",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/historical-review.json",
+      "bytes": 4912,
+      "sha256": "45ae9dc948c78931cb5e631a5f6b9a81fd08605b7b7843fa5357b8fe1dc032ac",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/manifest.json",
+      "bytes": 1820,
+      "sha256": "0b4d0bcbf27fa70e8820378b928d7e95428d0f1f6e7cd5a23c6682bc27a70bd2",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/plan.json",
+      "bytes": 773,
+      "sha256": "06c518aa7c4a5a2306035d7441c7ef4cad2c6029b21310e0871c39fc935a194a",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/readiness-final.log",
+      "bytes": 2193,
+      "sha256": "44bfd701097b4ebcb5da4cbcba0417c7c608541233d29b4910357a28f8b331d0",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/runtime-regression.log",
+      "bytes": 54506,
+      "sha256": "565a9038c363f648a4fdc14d9970cc76017a8327896cd0822ffb8156560ec221",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/ssot-reviewed.json",
+      "bytes": 13704,
+      "sha256": "133054caa424ad0f757795de10761a23640dd2f46318888caa486eec30bbb45e",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/tests-final.log",
+      "bytes": 11707,
+      "sha256": "bf48f372d665dd7c1ef45b1aaa33b3f655e88206e33b39e980d6d3af384004dc",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/evidence/2026-11-19-LBT-60-recovery-readiness/verify_packet.py",
+      "bytes": 1508,
+      "sha256": "d6c684cfc6ec45613dd5ffc1735fb7658a8e3e780a7080e6e4cf6faf9180eb39",
+      "purpose": "Current offline handoff review, exact historical source, SSOT/test/audit/inventory evidence; no new cloud observation"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-full-simulation.plan.json",
+      "bytes": 2162,
+      "sha256": "d7455b1b72cbe92061cffd92d6483c210656353f296234650522554ae9959020",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/README.md",
+      "bytes": 675,
+      "sha256": "2b53b4f855be7660ecbaa3cb672994378a03af0ac48621eb36754d13827e3b1c",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/expected.json",
+      "bytes": 4845,
+      "sha256": "4031679ca133256ac0712e97a1fd4020e61ed640513438c401e7b749072ac56f",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/finalize.json",
+      "bytes": 1481,
+      "sha256": "c1f7aec23a886736a39f6517f8e007c61ad9a0137fc4d854dcb47f2ce45dbf42",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/manifest.json",
+      "bytes": 1187,
+      "sha256": "52d6b0edc7b3e62572445516a1dfa8b547fbaa1215fa59a368463e8e1a58c90d",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-readiness/plan.json",
+      "bytes": 730,
+      "sha256": "2448b6679f57706d2137915426a61f160c88f265fd5ec8568a9a47f1009a09a5",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/inputs/dr-recovery-simulation.plan.json",
+      "bytes": 852,
+      "sha256": "1d228314bdad60add4848d054704a539a515c6ca271069c3d1464497ca4a6db7",
+      "purpose": "Synthetic Plan/Manifest/Finalize and expected blocked report; no live action input"
+    },
+    {
+      "path": "runbooks/operations/aws-dr-recovery-simulation.md",
+      "bytes": 17139,
+      "sha256": "6d60236650caa3f01656b5f949281015415d3fe83f9a8ff7e6362f5acad90e63",
+      "purpose": "Current recovery scope, approved B development vs missing controls/live GO, usage and limitations"
+    },
+    {
+      "path": "scripts/dr_recovery_model.py",
+      "bytes": 7932,
+      "sha256": "8f1adfae398bcbf4fc3fe3b7c92ea72e3134d9764115b245e407f9b0de0b2d15",
+      "purpose": "Fixed22 synthetic control prerequisites/effects and non-writer activity invariant"
+    },
+    {
+      "path": "scripts/dr_recovery_readiness.py",
+      "bytes": 12209,
+      "sha256": "2a8865edb846a1898dc1c2f015d4f953c4b5eaa0f155738eac9b025b4ebb9db3",
+      "purpose": "Pure local pinned Manifest/Finalize consistency and timestamp review, always BLOCKED/HOLD"
+    },
+    {
+      "path": "scripts/dr_recovery_rehearsal.py",
+      "bytes": 6830,
+      "sha256": "0e84d2baac1643f0cf697d0264e917494c0079086a35346ae0c486058945aa79",
+      "purpose": "Seven legacy/nine full fixed synthetic approval-generating rehearsals"
+    },
+    {
+      "path": "scripts/dr_recovery_simulator.py",
+      "bytes": 26388,
+      "sha256": "236fed8d1dd5449478937b118c790cd2e36c8acab2a54e8360c0744929f17125",
+      "purpose": "SQLite synthetic approval/recheck/INTENT/RESULT, stop/resume, idempotence, unknown containment"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_full_simulation.py",
+      "bytes": 16988,
+      "sha256": "db58413c3e5ac8039ff2155d47737489bee319f729e5245013091542f4818015",
+      "purpose": "Recovery/offline boundary, failure, lifecycle and no-live-authority regression tests"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_readiness.py",
+      "bytes": 12106,
+      "sha256": "6eaecbfb9abcb7eb1346c18813851ec16e27e83a3a98e3712451975c1fe94bcf",
+      "purpose": "Pure local pinned Manifest/Finalize consistency and timestamp review, always BLOCKED/HOLD"
+    },
+    {
+      "path": "scripts/tests/test_dr_recovery_simulator.py",
+      "bytes": 20057,
+      "sha256": "dee498b343b21f5d41d2b0d839ff74ebedbbde3e139202cd20f8915158ffdf2d",
+      "purpose": "SQLite synthetic approval/recheck/INTENT/RESULT, stop/resume, idempotence, unknown containment"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+﻿2026-11-19T01:46:40.1453202Z Current runner version: '2.338.2'
+2026-11-19T01:46:40.1493054Z ##[group]Runner Image Provisioner
+2026-11-19T01:46:40.1494441Z Hosted Compute Agent
+2026-11-19T01:46:40.1495314Z Version: 20261103.629
+2026-11-19T01:46:40.1496416Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-19T01:46:40.1497756Z Build Date: 2026-11-03T17:26:59Z
+2026-11-19T01:46:40.1499223Z Worker ID: {e333b5bb-429a-4159-bf51-a89c1e792190}
+2026-11-19T01:46:40.1500663Z Region: eastus
+2026-11-19T01:46:40.1501751Z Cloud: Azure
+2026-11-19T01:46:40.1503080Z ##[endgroup]
+2026-11-19T01:46:40.1505606Z ##[group]Operating System
+2026-11-19T01:46:40.1506967Z Microsoft Windows Server 2025
+2026-11-19T01:46:40.1507975Z 10.0.26100
+2026-11-19T01:46:40.1508785Z Datacenter
+2026-11-19T01:46:40.1509749Z ##[endgroup]
+2026-11-19T01:46:40.1510633Z ##[group]Runner Image
+2026-11-19T01:46:40.1511616Z Image: windows-2025-vs2026
+2026-11-19T01:46:40.1512685Z Version: 20261103.298.1
+2026-11-19T01:46:40.1515552Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261103.298/images/windows/Windows2025-VS2026-Readme.md
+2026-11-19T01:46:40.1518756Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261103.298
+2026-11-19T01:46:40.1520513Z ##[endgroup]
+2026-11-19T01:46:40.1522432Z ##[group]GITHUB_TOKEN Permissions
+2026-11-19T01:46:40.1525543Z Contents: read
+2026-11-19T01:46:40.1526678Z Metadata: read
+2026-11-19T01:46:40.1527772Z ##[endgroup]
+2026-11-19T01:46:40.1531152Z Secret source: Actions
+2026-11-19T01:46:40.1532720Z Cache mode: write
+2026-11-19T01:46:40.1533906Z Prepare workflow directory
+2026-11-19T01:46:40.2028450Z Prepare all required actions
+2026-11-19T01:46:40.2103376Z Getting action download info
+2026-11-19T01:46:40.3982841Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-19T01:46:40.5665276Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-19T01:46:40.9414262Z Complete job name: windows-recovery-simulation
+2026-11-19T01:46:41.1730967Z ##[group]Run actions/checkout@v4
+2026-11-19T01:46:41.1732325Z with:
+2026-11-19T01:46:41.1732896Z   persist-credentials: false
+2026-11-19T01:46:41.1733605Z   repository: ktcloud4-SL/labbit-infra
+2026-11-19T01:46:41.1738500Z   token: ***
+2026-11-19T01:46:41.1738941Z   ssh-strict: true
+2026-11-19T01:46:41.1739384Z   ssh-user: git
+2026-11-19T01:46:41.1739804Z   clean: true
+2026-11-19T01:46:41.1740257Z   sparse-checkout-cone-mode: true
+2026-11-19T01:46:41.1740811Z   fetch-depth: 1
+2026-11-19T01:46:41.1741247Z   fetch-tags: false
+2026-11-19T01:46:41.1741692Z   show-progress: true
+2026-11-19T01:46:41.1742147Z   lfs: false
+2026-11-19T01:46:41.1742577Z   submodules: false
+2026-11-19T01:46:41.1743048Z   set-safe-directory: true
+2026-11-19T01:46:41.1743567Z   allow-unsafe-pr-checkout: false
+2026-11-19T01:46:41.1744328Z ##[endgroup]
+2026-11-19T01:46:41.4867416Z Syncing repository: ktcloud4-SL/labbit-infra
+2026-11-19T01:46:41.4874134Z ##[group]Getting Git version info
+2026-11-19T01:46:41.4876633Z Working directory is 'D:\a\labbit-infra\labbit-infra'
+2026-11-19T01:46:41.4906772Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-19T01:46:41.8715019Z git version 2.56.0.windows.4
+2026-11-19T01:46:41.8720148Z ##[endgroup]
+2026-11-19T01:46:41.8728427Z Temporarily overriding HOME='D:\a\_temp\b079b05d-a982-4046-a505-9f9d6235ed1c' before making global git config changes
+2026-11-19T01:46:41.8731898Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-19T01:46:41.8735049Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\labbit-infra\labbit-infra
+2026-11-19T01:46:42.8047146Z Deleting the contents of 'D:\a\labbit-infra\labbit-infra'
+2026-11-19T01:46:42.8051066Z ##[group]Initializing the repository
+2026-11-19T01:46:42.8052058Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\labbit-infra\labbit-infra
+2026-11-19T01:46:42.8053707Z Initialized empty Git repository in D:/a/labbit-infra/labbit-infra/.git/
+2026-11-19T01:46:42.8058803Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ktcloud4-SL/labbit-infra
+2026-11-19T01:46:42.8061740Z ##[endgroup]
+2026-11-19T01:46:42.8062220Z ##[group]Disabling automatic garbage collection
+2026-11-19T01:46:42.8062698Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-19T01:46:42.8064380Z ##[endgroup]
+2026-11-19T01:46:42.8064787Z ##[group]Setting up auth
+2026-11-19T01:46:42.8065693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-19T01:46:42.8068187Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-19T01:46:44.0221545Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-19T01:46:44.0645488Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-19T01:46:44.6958762Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-19T01:46:44.7430285Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-19T01:46:45.3592894Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-19T01:46:45.3995612Z ##[endgroup]
+2026-11-19T01:46:45.4001337Z ##[group]Fetching the repository
+2026-11-19T01:46:45.4035489Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +449cba2b2238db0feef6f75c5cf7cc4796a56f44:refs/remotes/pull/57/merge
+2026-11-19T01:46:46.6586083Z From https://github.com/ktcloud4-SL/labbit-infra
+2026-11-19T01:46:46.6596096Z  * [new ref]         449cba2b2238db0feef6f75c5cf7cc4796a56f44 -> pull/57/merge
+2026-11-19T01:46:46.6655450Z ##[endgroup]
+2026-11-19T01:46:46.6656643Z ##[group]Determining the checkout info
+2026-11-19T01:46:46.6657447Z ##[endgroup]
+2026-11-19T01:46:46.6665406Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-19T01:46:46.7291049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-19T01:46:46.7731474Z ##[group]Checking out the ref
+2026-11-19T01:46:46.7742135Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/57/merge
+2026-11-19T01:46:47.0363518Z Note: switching to 'refs/remotes/pull/57/merge'.
+2026-11-19T01:46:47.0365758Z 
+2026-11-19T01:46:47.0366431Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-19T01:46:47.0367142Z changes and commit them, and you can discard any commits you make in this
+2026-11-19T01:46:47.0367657Z state without impacting any branches by switching back to a branch.
+2026-11-19T01:46:47.0367955Z 
+2026-11-19T01:46:47.0368151Z If you want to create a new branch to retain commits you create, you may
+2026-11-19T01:46:47.0368655Z do so (now or later) by using -c with the switch command. Example:
+2026-11-19T01:46:47.0368931Z 
+2026-11-19T01:46:47.0369072Z   git switch -c <new-branch-name>
+2026-11-19T01:46:47.0369255Z 
+2026-11-19T01:46:47.0369365Z Or undo this operation with:
+2026-11-19T01:46:47.0369541Z 
+2026-11-19T01:46:47.0369640Z   git switch -
+2026-11-19T01:46:47.0369757Z 
+2026-11-19T01:46:47.0369983Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-19T01:46:47.0370335Z 
+2026-11-19T01:46:47.0371280Z HEAD is now at 449cba2 Merge dbc683dce74e858cab513c23525e78658ad1c4a7 into 2f34902b2c805bd39429ff0e49fd8f725a4f83f5
+2026-11-19T01:46:47.0539753Z ##[endgroup]
+2026-11-19T01:46:47.1100126Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-19T01:46:47.1587019Z 449cba2b2238db0feef6f75c5cf7cc4796a56f44
+2026-11-19T01:46:47.1915831Z ##[group]Removing auth
+2026-11-19T01:46:47.1927481Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-19T01:46:47.2525708Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-19T01:46:47.9531964Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-19T01:46:47.9897431Z http.https://github.com/.extraheader
+2026-11-19T01:46:47.9947589Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-11-19T01:46:48.0415586Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-19T01:46:48.6650487Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-19T01:46:48.7065437Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-19T01:46:49.3315953Z ##[endgroup]
+2026-11-19T01:46:49.3850387Z ##[group]Run actions/setup-python@v5
+2026-11-19T01:46:49.3850906Z with:
+2026-11-19T01:46:49.3851203Z   python-version: 3.12
+2026-11-19T01:46:49.3851571Z   check-latest: false
+2026-11-19T01:46:49.3856544Z   token: ***
+2026-11-19T01:46:49.3856877Z   update-environment: true
+2026-11-19T01:46:49.3857257Z   allow-prereleases: false
+2026-11-19T01:46:49.3857624Z   freethreaded: false
+2026-11-19T01:46:49.3857974Z ##[endgroup]
+2026-11-19T01:46:49.6052365Z ##[group]Installed versions
+2026-11-19T01:46:49.6263635Z (node:3228) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-19T01:46:49.6265165Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-19T01:46:49.6266256Z Successfully set up CPython (3.12.10)
+2026-11-19T01:46:49.6267271Z ##[endgroup]
+2026-11-19T01:46:49.6602471Z ##[group]Run python -S -m unittest discover -s scripts/tests -p 'test_dr_recovery*.py' -v
+2026-11-19T01:46:49.6603466Z [36;1mpython -S -m unittest discover -s scripts/tests -p 'test_dr_recovery*.py' -v[0m
+2026-11-19T01:46:49.7370516Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-19T01:46:49.7371723Z env:
+2026-11-19T01:46:49.7372448Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-19T01:46:49.7373634Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-11-19T01:46:49.7374415Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-19T01:46:49.7375098Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-19T01:46:49.7375768Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-11-19T01:46:49.7376285Z ##[endgroup]
+2026-11-19T01:46:55.3993149Z test_cancel_wins_between_intent_and_action_without_clearing_uncertainty (test_dr_recovery_full_simulation.FullRecoveryTests.test_cancel_wins_between_intent_and_action_without_clearing_uncertainty) ... ok
+2026-11-19T01:47:04.2575600Z test_crash_during_failback_and_result_commit_loss_are_unknown_without_retry (test_dr_recovery_full_simulation.FullRecoveryTests.test_crash_during_failback_and_result_commit_loss_are_unknown_without_retry) ... ok
+2026-11-19T01:52:17.6066978Z test_every_stage_failure_unknown_timeout_and_command_only_stop_following_work (test_dr_recovery_full_simulation.FullRecoveryTests.test_every_stage_failure_unknown_timeout_and_command_only_stop_following_work) ... ok
+2026-11-19T01:55:26.4601365Z test_every_stage_precheck_failure_has_no_intent_or_simulated_action (test_dr_recovery_full_simulation.FullRecoveryTests.test_every_stage_precheck_failure_has_no_intent_or_simulated_action) ... ok
+2026-11-19T01:55:28.8626210Z test_failback_is_separate_approval_and_rejection_keeps_osaka_running (test_dr_recovery_full_simulation.FullRecoveryTests.test_failback_is_separate_approval_and_rejection_keeps_osaka_running) ... ok
+2026-11-19T01:55:34.5347155Z test_full_roundtrip_requires_22_distinct_approvals_and_fresh_checks (test_dr_recovery_full_simulation.FullRecoveryTests.test_full_roundtrip_requires_22_distinct_approvals_and_fresh_checks) ... ok
+2026-11-19T01:55:48.1835024Z test_model_rejects_stale_writer_or_unsettled_work_even_with_verified_fixture (test_dr_recovery_full_simulation.FullRecoveryTests.test_model_rejects_stale_writer_or_unsettled_work_even_with_verified_fixture) ... ok
+2026-11-19T01:55:50.9547326Z test_partial_failback_failure_does_not_automatically_unfence_or_switch_writer (test_dr_recovery_full_simulation.FullRecoveryTests.test_partial_failback_failure_does_not_automatically_unfence_or_switch_writer) ... ok
+2026-11-19T01:55:51.0871985Z test_pre_action_recheck_failure_duplicate_is_read_only_and_preserves_reason (test_dr_recovery_full_simulation.FullRecoveryTests.test_pre_action_recheck_failure_duplicate_is_read_only_and_preserves_reason) ... ok
+2026-11-19T01:55:51.1920258Z test_recheck_storage_failure_rolls_back_before_intent_and_never_runs_action (test_dr_recovery_full_simulation.FullRecoveryTests.test_recheck_storage_failure_rolls_back_before_intent_and_never_runs_action) ... ok
+2026-11-19T01:56:12.3824447Z test_rehearsal_has_expected_final_states_and_no_live_authority (test_dr_recovery_full_simulation.FullRecoveryTests.test_rehearsal_has_expected_final_states_and_no_live_authority) ... ok
+2026-11-19T01:56:12.7903102Z test_resealed_recheck_cannot_change_target_or_skip_pre_action_verification (test_dr_recovery_full_simulation.FullRecoveryTests.test_resealed_recheck_cannot_change_target_or_skip_pre_action_verification) ... ok
+2026-11-19T01:56:13.0225902Z test_resealed_result_cannot_reuse_wrong_approval_generation (test_dr_recovery_full_simulation.FullRecoveryTests.test_resealed_result_cannot_reuse_wrong_approval_generation) ... ok
+2026-11-19T01:56:15.2202383Z test_resume_and_expiry_require_new_approval_and_current_generation_check (test_dr_recovery_full_simulation.FullRecoveryTests.test_resume_and_expiry_require_new_approval_and_current_generation_check) ... ok
+2026-11-19T01:56:17.0506375Z test_resume_cannot_reuse_earlier_stage_pass_when_current_recheck_fails (test_dr_recovery_full_simulation.FullRecoveryTests.test_resume_cannot_reuse_earlier_stage_pass_when_current_recheck_fails) ... ok
+2026-11-19T01:56:17.8824164Z test_same_command_replay_does_not_recheck_or_execute_again (test_dr_recovery_full_simulation.FullRecoveryTests.test_same_command_replay_does_not_recheck_or_execute_again) ... ok
+2026-11-19T01:56:23.0191735Z test_show_and_completed_journal_replay_never_call_simulated_action (test_dr_recovery_full_simulation.FullRecoveryTests.test_show_and_completed_journal_replay_never_call_simulated_action) ... ok
+2026-11-19T01:56:23.0236543Z test_v2_plan_requires_fixed_graph_and_explicit_offline_fixtures (test_dr_recovery_full_simulation.FullRecoveryTests.test_v2_plan_requires_fixed_graph_and_explicit_offline_fixtures) ... ok
+2026-11-19T01:56:23.0284760Z test_cli_is_create_only_and_failure_does_not_expose_paths_or_source_content (test_dr_recovery_readiness.ReadinessBoundaries.test_cli_is_create_only_and_failure_does_not_expose_paths_or_source_content) ... ok
+2026-11-19T01:56:23.0297608Z test_committed_sample_matches_expected_blocked_report (test_dr_recovery_readiness.ReadinessBoundaries.test_committed_sample_matches_expected_blocked_report) ... ok
+2026-11-19T01:56:23.0306780Z test_duplicate_nonfinite_oversized_and_deep_json_are_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_duplicate_nonfinite_oversized_and_deep_json_are_rejected) ... ok
+2026-11-19T01:56:23.0313558Z test_hash_pins_reject_modified_source_before_accepting_context (test_dr_recovery_readiness.ReadinessBoundaries.test_hash_pins_reject_modified_source_before_accepting_context) ... ok
+2026-11-19T01:56:23.0338572Z test_missing_or_future_timestamp_is_unverified_not_fresh (test_dr_recovery_readiness.ReadinessBoundaries.test_missing_or_future_timestamp_is_unverified_not_fresh) ... ok
+2026-11-19T01:56:23.0431147Z test_packet_verifier_rejects_tested_source_path_escape_before_read (test_dr_recovery_readiness.ReadinessBoundaries.test_packet_verifier_rejects_tested_source_path_escape_before_read) ... ok
+2026-11-19T01:56:23.0460000Z test_policy_relaxation_unknown_check_or_duplicate_check_is_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_policy_relaxation_unknown_check_or_duplicate_check_is_rejected) ... ok
+2026-11-19T01:56:23.0480053Z test_replica_and_common_ttl_boundaries_are_separate_and_do_not_clear_fail (test_dr_recovery_readiness.ReadinessBoundaries.test_replica_and_common_ttl_boundaries_are_separate_and_do_not_clear_fail) ... ok
+2026-11-19T01:56:23.0591980Z test_run_target_plan_and_phase_bindings_reject_cross_run_evidence (test_dr_recovery_readiness.ReadinessBoundaries.test_run_target_plan_and_phase_bindings_reject_cross_run_evidence) ... ok
+2026-11-19T01:56:23.0616736Z test_source_gate_promotion_or_missing_safety_gates_is_rejected (test_dr_recovery_readiness.ReadinessBoundaries.test_source_gate_promotion_or_missing_safety_gates_is_rejected) ... ok
+2026-11-19T01:56:23.0627640Z test_valid_historical_review_preserves_fail_and_has_no_live_or_simulation_action (test_dr_recovery_readiness.ReadinessBoundaries.test_valid_historical_review_preserves_fail_and_has_no_live_or_simulation_action) ... ok
+2026-11-19T01:56:23.1305110Z test_cli_create_show_and_approve_without_sdk_and_sanitized_error (test_dr_recovery_simulator.InputAndCLITests.test_cli_create_show_and_approve_without_sdk_and_sanitized_error) ... ok
+2026-11-19T01:56:23.1316147Z test_committed_example_is_synthetic_canonical_and_valid (test_dr_recovery_simulator.InputAndCLITests.test_committed_example_is_synthetic_canonical_and_valid) ... ok
+2026-11-19T01:56:23.1318642Z test_json_duplicate_nan_bad_hash_ttl_and_size_are_rejected (test_dr_recovery_simulator.InputAndCLITests.test_json_duplicate_nan_bad_hash_ttl_and_size_are_rejected) ... ok
+2026-11-19T01:56:23.1323141Z test_real_targets_modes_execute_flags_and_dynamic_commands_are_rejected (test_dr_recovery_simulator.InputAndCLITests.test_real_targets_modes_execute_flags_and_dynamic_commands_are_rejected) ... ok
+2026-11-19T01:56:28.3311474Z test_rehearsal_cli_uses_no_site_packages_and_refuses_overwrite (test_dr_recovery_simulator.InputAndCLITests.test_rehearsal_cli_uses_no_site_packages_and_refuses_overwrite) ... ok
+2026-11-19T01:56:30.7737604Z test_seven_synthetic_rehearsals_preserve_real_gate_and_expected_states (test_dr_recovery_simulator.InputAndCLITests.test_seven_synthetic_rehearsals_preserve_real_gate_and_expected_states) ... ok
+2026-11-19T01:56:31.4943396Z test_all_five_stages_each_require_new_approval_and_remain_hold (test_dr_recovery_simulator.SimulationTests.test_all_five_stages_each_require_new_approval_and_remain_hold) ... ok
+2026-11-19T01:56:32.3201295Z test_approval_expiry_exact_boundary_and_resume_from_expired_view (test_dr_recovery_simulator.SimulationTests.test_approval_expiry_exact_boundary_and_resume_from_expired_view) ... ok
+2026-11-19T01:56:32.4932036Z test_approval_reject_is_terminal (test_dr_recovery_simulator.SimulationTests.test_approval_reject_is_terminal) ... ok
+2026-11-19T01:56:32.9639151Z test_cancel_is_terminal_and_does_not_rollback_completed_steps (test_dr_recovery_simulator.SimulationTests.test_cancel_is_terminal_and_does_not_rollback_completed_steps) ... ok
+2026-11-19T01:56:33.0329752Z test_clock_reversal_cannot_approve_or_replay_future_record (test_dr_recovery_simulator.SimulationTests.test_clock_reversal_cannot_approve_or_replay_future_record) ... ok
+2026-11-19T01:56:33.1936884Z test_command_id_reuse_with_other_action_and_stale_revision_are_rejected (test_dr_recovery_simulator.SimulationTests.test_command_id_reuse_with_other_action_and_stale_revision_are_rejected) ... ok
+2026-11-19T01:56:33.4820113Z test_completed_command_duplicate_has_no_second_action (test_dr_recovery_simulator.SimulationTests.test_completed_command_duplicate_has_no_second_action) ... ok
+2026-11-19T01:56:33.7738858Z test_concurrent_approvals_allow_one_revision_winner (test_dr_recovery_simulator.SimulationTests.test_concurrent_approvals_allow_one_revision_winner) ... ok
+2026-11-19T01:56:33.8627057Z test_create_requires_approval_and_cannot_advance (test_dr_recovery_simulator.SimulationTests.test_create_requires_approval_and_cannot_advance) ... ok
+2026-11-19T01:56:34.3157435Z test_cross_run_or_changed_plan_challenge_is_not_reusable (test_dr_recovery_simulator.SimulationTests.test_cross_run_or_changed_plan_challenge_is_not_reusable) ... ok
+2026-11-19T01:56:34.3796184Z test_existing_journal_cannot_be_recreated_or_plan_changed (test_dr_recovery_simulator.SimulationTests.test_existing_journal_cannot_be_recreated_or_plan_changed) ... ok
+2026-11-19T01:56:34.5449820Z test_expired_advance_records_expiry_without_simulated_action (test_dr_recovery_simulator.SimulationTests.test_expired_advance_records_expiry_without_simulated_action) ... ok
+2026-11-19T01:56:35.1026781Z test_fail_not_verified_and_command_only_do_not_progress (test_dr_recovery_simulator.SimulationTests.test_fail_not_verified_and_command_only_do_not_progress) ... ok
+2026-11-19T01:56:35.2599394Z test_failure_before_intent_commit_has_no_action_and_can_explicitly_retry (test_dr_recovery_simulator.SimulationTests.test_failure_before_intent_commit_has_no_action_and_can_explicitly_retry) ... ok
+2026-11-19T01:56:35.4074812Z test_failure_saving_result_leaves_unknown_and_cannot_repeat_action (test_dr_recovery_simulator.SimulationTests.test_failure_saving_result_leaves_unknown_and_cannot_repeat_action) ... ok
+2026-11-19T01:56:35.5299198Z test_old_approval_replay_never_reactivates_stopped_run (test_dr_recovery_simulator.SimulationTests.test_old_approval_replay_never_reactivates_stopped_run) ... ok
+2026-11-19T01:56:35.7231321Z test_resealed_result_with_different_target_still_fails_semantic_replay (test_dr_recovery_simulator.SimulationTests.test_resealed_result_with_different_target_still_fails_semantic_replay) ... ok
+2026-11-19T01:56:35.9469767Z test_result_command_success_does_not_replace_condition_verification (test_dr_recovery_simulator.SimulationTests.test_result_command_success_does_not_replace_condition_verification) ... ok
+2026-11-19T01:56:36.0029171Z test_setup_failure_closes_connection (test_dr_recovery_simulator.SimulationTests.test_setup_failure_closes_connection) ... ok
+2026-11-19T01:56:36.6166611Z test_stale_future_or_wrong_bound_result_never_advances (test_dr_recovery_simulator.SimulationTests.test_stale_future_or_wrong_bound_result_never_advances) ... ok
+2026-11-19T01:56:37.0408839Z test_stop_resume_invalidates_previous_approval_and_requests_fresh_one (test_dr_recovery_simulator.SimulationTests.test_stop_resume_invalidates_previous_approval_and_requests_fresh_one) ... ok
+2026-11-19T01:56:37.1712379Z test_stop_while_awaiting_approval_does_not_execute_any_stage (test_dr_recovery_simulator.SimulationTests.test_stop_while_awaiting_approval_does_not_execute_any_stage) ... ok
+2026-11-19T01:56:37.6457042Z test_subprocess_exit_after_intent_or_action_preserves_unknown (test_dr_recovery_simulator.SimulationTests.test_subprocess_exit_after_intent_or_action_preserves_unknown) ... ok
+2026-11-19T01:56:37.8679185Z test_subprocess_exit_after_result_commit_resumes_at_next_step (test_dr_recovery_simulator.SimulationTests.test_subprocess_exit_after_result_commit_resumes_at_next_step) ... ok
+2026-11-19T01:56:37.9983461Z test_tampered_hash_or_missing_event_is_rejected (test_dr_recovery_simulator.SimulationTests.test_tampered_hash_or_missing_event_is_rejected) ... ok
+2026-11-19T01:56:38.0946826Z test_total_run_expiry_cannot_be_extended_by_resume_or_approval (test_dr_recovery_simulator.SimulationTests.test_total_run_expiry_cannot_be_extended_by_resume_or_approval) ... ok
+2026-11-19T01:56:38.4575289Z test_unknown_and_known_fail_survive_run_expiry_in_report (test_dr_recovery_simulator.SimulationTests.test_unknown_and_known_fail_survive_run_expiry_in_report) ... ok
+2026-11-19T01:56:38.6925937Z test_unknown_outcome_is_preserved_and_only_cancelled_not_retried (test_dr_recovery_simulator.SimulationTests.test_unknown_outcome_is_preserved_and_only_cancelled_not_retried) ... ok
+2026-11-19T01:56:38.7563498Z test_wrong_challenge_actor_confirmation_refuse_without_event (test_dr_recovery_simulator.SimulationTests.test_wrong_challenge_actor_confirmation_refuse_without_event) ... ok
+2026-11-19T01:56:38.7565233Z 
+2026-11-19T01:56:38.7566002Z ----------------------------------------------------------------------
+2026-11-19T01:56:38.7566978Z Ran 64 tests in 586.337s
+2026-11-19T01:56:38.7567387Z 
+2026-11-19T01:56:38.7567766Z OK
+2026-11-19T01:56:38.9272298Z Post job cleanup.
+2026-11-19T01:56:39.1143587Z (node:4928) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-19T01:56:39.1145150Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-19T01:56:39.1627155Z Post job cleanup.
+2026-11-19T01:56:39.4293771Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-19T01:56:39.4855678Z git version 2.56.0.windows.4
+2026-11-19T01:56:39.4941885Z Temporarily overriding HOME='D:\a\_temp\07425721-15fd-4fa1-afe1-0c990f0f9e9c' before making global git config changes
+2026-11-19T01:56:39.4943374Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-19T01:56:39.4954438Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\labbit-infra\labbit-infra
+2026-11-19T01:56:39.5406095Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-19T01:56:39.5839786Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-19T01:56:40.4215171Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-19T01:56:40.4637330Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-19T01:56:41.1504522Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-19T01:56:41.1991667Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-19T01:56:41.8563560Z Cleaning up orphan processes
+2026-11-19T01:56:41.9362209Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

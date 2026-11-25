@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "contract_issues": [],
+      "declared_evidence_sha256": "fa1f8f3995459439f12e2c0dee4efdcc03c623a63fe554dbd0e7d636cb827eea",
+      "observed_at_utc": "2026-11-18T06:12:59.597837Z",
+      "probe_reason_code": "SNAPSHOT_FIELDS_CONSISTENT_ONLY",
+      "reason_code": "CONDITION_PASSED",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "contract_issues": [],
+      "declared_evidence_sha256": "fc5af187a7341bf313c97ab1ea189ad2e3d1c5969d9ea234e9f5a22ba06f3f6f",
+      "observed_at_utc": "2026-11-18T06:12:00Z",
+      "probe_reason_code": "LAG_EXCEEDS_EXPLICIT_POLICY",
+      "reason_code": "CONDITION_FAILED",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "contract_issues": [],
+      "declared_evidence_sha256": "99fcf5cf611a4d45ecceb38c2d36f029fc8452bd2c7a67047dca02b139d07d1c",
+      "observed_at_utc": "2026-11-18T06:12:26.636673Z",
+      "probe_reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+      "reason_code": "PROBE_UNVERIFIED",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "cloud_verified": false,
+  "contract_issues": [],
+  "evidence_checks": [
+    {
+      "check_id": "TARGET_IDENTITY",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "OSAKA_REPLICA_METADATA",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    },
+    {
+      "check_id": "DELIVERY_CONFIG",
+      "reason_code": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+      "status": "PASS"
+    }
+  ],
+  "evidence_review": "LOCAL_BYTES_MATCH_CLAIMS_ONLY",
+  "execution_gate": "HOLD",
+  "extensions": {
+    "plan_ref": "s2c-phases-readonly-20261118",
+    "policy_version": "EXPLICIT_PREFLIGHT_ONLY",
+    "schema_version": "labbit.dr.preflight.v0.1-proposal"
+  },
+  "mode": "READ_ONLY",
+  "phase_evidence": {
+    "cleanup_ownership_verified": false,
+    "collected_at_utc": "2026-11-18T06:12:35.415246Z",
+    "cross_phase_order_verified": false,
+    "input_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/s2c-phases-20261118T061225Z-pre/inputs/delivery.json",
+      "sha256": "06256e9c18635d973c564c8ab4c54275dc62fb6788db0c82d7c7b36b34f0d7a1"
+    },
+    "input_state": "OBSERVED",
+    "observed_at_utc": "2026-11-18T06:12:26.636673Z",
+    "provider_provenance_verified": false,
+    "reason_code": "PHASE_FOUR_REQUIRED_CHECKS_UNVERIFIED",
+    "required_unverified_checks": [
+      {
+        "check_id": "REQUIRED_SETTINGS",
+        "reason_code": "SECRET_EXISTENCE_AND_MOUNT_NOT_READ",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "RUNTIME_PROVENANCE",
+        "reason_code": "POD_OWNERSHIP_DIGEST_NOT_ATTESTED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SERVICE_FUNCTIONS",
+        "reason_code": "API_AUTH_DB_CONNECTOR_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SINGLE_WRITER",
+        "reason_code": "WRITE_FENCING_NOT_PROBED",
+        "status": "NOT_VERIFIED"
+      }
+    ],
+    "status": "NOT_VERIFIED",
+    "trial": {
+      "activation_replicas": {
+        "backend": 1,
+        "web": 1
+      },
+      "phase": "pre-activation",
+      "run_ids": {
+        "post-activation": "s2c-phases-20261118T061225Z-active",
+        "post-cleanup": "s2c-phases-20261118T061225Z-cleanup",
+        "pre-activation": "s2c-phases-20261118T061225Z-pre"
+      },
+      "trial_id": "s2c-phases-20261118T061225Z"
+    },
+    "trial_evidence": {
+      "ref": "s3://labbit-osaka-dr-evidence-299311846289-trial01/precheck/trial01/trials/s2c-phases-20261118T061225Z/trial.json",
+      "sha256": "de16bd8d18a0cea702ca23a060bc8c92e6f9a956e5260f5fdad780994f0f7938"
+    }
+  },
+  "precheck_status": "HOLD",
+  "recovery_authorized": false,
+  "review_status": "HOLD",
+  "reviewed_at_utc": "2026-11-18T06:13:11.195091Z",
+  "run_id": "s2c-phases-20261118T061225Z-pre"
+}
