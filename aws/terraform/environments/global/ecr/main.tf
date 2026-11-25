@@ -75,7 +75,11 @@ resource "aws_iam_role" "github_actions_ecr" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:ktcloud4-SL/labbit-app:*"
+            "token.actions.githubusercontent.com:sub" = [
+              "repo:ktcloud4-SL/labbit-app:*",
+              "repo:ktcloud4-SL@318577824/labbit-app@1373890308:*",
+              "repo:ktcloud4-SL@*/labbit-app@*:*"
+            ]
           }
         }
       }
